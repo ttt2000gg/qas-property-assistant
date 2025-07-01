@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>QAS Property Assistant</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; max-width: 1200px; margin: 0 auto; }
+        h1 { color: #2c3e50; }
+        .filters { background: #f8f9fa; padding: 15px; border-radius: 5px; margin-bottom: 20px; }
+        .filter-group { margin-bottom: 10px; }
+        label { display: inline-block; width: 150px; font-weight: bold; }
+        input, select, button { 
+            padding: 8px 12px; 
+            border: 1px solid #ddd; 
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        button { 
+            background-color: #3498db; 
+            color: white; 
+            border: none; 
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-right: 10px;
+        }
+        button:hover { background-color: #2980b9; }
+        button:disabled {
+            background-color: #cccccc;
+            cursor: not-allowed;
+        }
+        table { 
+            width: 100%; 
+            border-collapse: collapse; 
+            margin-top: 20px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        th, td { 
+            border: 1px solid #ddd; 
+            padding: 12px; 
+            text-align: left; 
+        }
+        th { 
+            background-color: #3498db; 
+            color: white; 
+            position: sticky;
+            top: 0;
+        }
+        tr:nth-child(even) { background-color: #f2f2f2; }
+        tr:hover { background-color: #e9e9e9; }
+        a { color: #3498db; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .status { margin-top: 20px; padding: 10px; border-radius: 4px; }
+        .success { background-color: #d4edda; color: #155724; }
+        .error { background-color: #f8d7da; color: #721c24; }
+        .pagination { 
+            display: flex; 
+            justify-content: center; 
+            margin-top: 20px;
+            align-items: center;
+        }
+        .page-info {
+            margin: 0 15px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h1>QAS Property Assistant</h1>
+    
+    <div class="filters">
+        <h2>Фильтры</h2>
+        <div class="filter-group">
+            <label for="propertyType">Тип недвижимости:</label>
+            <select id="propertyType">
+                <option value="">Все</option>
+                <option value="Apartment">Квартира</option>
+                <option value="Villa">Вилла</option>
+                <option value="Townhouse">Таунхаус</option>
+                <option value="Penthouse">Пентхаус</option>
+                <option value="Land">Участок</option>
+                <option value="Duplex">Дуплекс</option>
+                <option value="Hotel & Hotel Apartment">Номер в отеле</option>
+                <option value="Whole Building">Целое здание</option>
+                <option value="Full Floor">Целый этаж</option>
+            </select>
+        </div>
+        
+        <div class="filter-group">
+            <label for="location">Район:</label>
+            <input type="text" id="location" placeholder="Введите район">
+        </div>
+        
+        <div class="filter-group">
+            <label for="minPrice">Цена от (AED):</label>
+            <input type="number" id="minPrice" placeholder="Минимальная цена">
+            
+            <label for="maxPrice" style="margin-left: 20px;">до:</label>
+            <input type="number" id="maxPrice" placeholder="Максимальная цена">
+        </div>
+        
+        <button onclick="loadProperties(1)">Применить фильтры</button>
+        <button onclick="resetFilters()">Сбросить</button>
+    </div>
+    
+    <div id="status" class="status"></div>
+    
+    <table id="propertiesTable">
+        <thead>
+            <tr>
+                <th>Тип</th>
+                <th>Район</th>
+                <th>Цена (AED)</th>
+                <th>Площадь</th>
+                <th>Телефон</th>
+                <th>Ссылка</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+
+    <div class="pagination">
+        <button id="prevPage" onclick="prevPage()" disabled>Назад</button>
+        <span id="pageInfo" class="page-info">Страница 1 из 1</span>
+        <button id="nextPage" onclick="nextPage()" disabled>Вперед</button>
+    </div>
+
+    <script>
+        let currentPage = 1;
+        let totalPages = 1;
+        let perPage = 25;
+
+        async function loadProperties(page = 1) {
+            const statusElement = document.getElementById('status');
+            statusElement.textContent = "Загрузка данных...";
+            statusElement.className = "status";
+            
+            try {
+                // 1. Формируем базовый URL
+                const baseUrl = "https://f29b-5-44-42-60.ngrok-free.app/properties";
+                
+                // 2. Создаем параметры запроса
+                const params = new URLSearchParams({
+                    page: page,
+                    per_page: perPage
+                });
+
+                // 3. Добавляем фильтры
+                const propertyType = document.getElementById('propertyType').value;
+                const location = document.getElementById('location').value;
+                const minPrice = document.getElementById('minPrice').value;
+                const maxPrice = document.getElementById('maxPrice').value;
+                
+                if (propertyType) params.append('property_type', propertyType);
+                if (location) params.append('location', location);
+                if (minPrice) params.append('min_price', minPrice);
+                if (maxPrice) params.append('max_price', maxPrice);
+
+                // 4. Формируем полный URL
+                const fullUrl = `${baseUrl}?${params.toString()}`;
+                
+                // 5. Отправляем запрос с нужными заголовками
+                const response = await fetch(fullUrl, {
+                    headers: {
+                        'ngrok-skip-browser-warning': '1',
+                        'User-Agent': 'MyCustomApp/1.0',
+                        'Accept': 'application/json'
+                    }
+                });
+
+                if (!response.ok) throw new Error(`Ошибка сервера: ${response.status}`);
+                
+                const result = await response.json();
+                const properties = result.data;
+                
+                // Обработка данных (ваш существующий код)
+                const tableBody = document.querySelector('#propertiesTable tbody');
+                tableBody.innerHTML = properties.map(prop => `
+                    <tr>
+                        <td>${prop.property_type || '-'}</td>
+                        <td>${prop.location || '-'}</td>
+                        <td>${prop.price ? formatPrice(prop.price) : '-'}</td>
+                        <td>${prop.area || '-'}</td>
+                        <td>${prop.phone || '-'}</td>
+                        <td>${prop.link ? `<a href="${prop.link}" target="_blank">Подробнее</a>` : '-'}</td>
+                    </tr>
+                `).join('');
+
+                // Обновляем пагинацию
+                totalPages = result.total_pages;
+                document.getElementById('pageInfo').textContent = `Страница ${currentPage} из ${totalPages}`;
+                document.getElementById('prevPage').disabled = currentPage <= 1;
+                document.getElementById('nextPage').disabled = currentPage >= totalPages;
+                
+                statusElement.textContent = `Найдено ${result.total} объектов. Показано ${properties.length}`;
+                statusElement.className = "status success";
+                
+            } catch (error) {
+                console.error('Ошибка:', error);
+                statusElement.textContent = `Ошибка загрузки: ${error.message}`;
+                statusElement.className = "status error";
+            }
+        }
+        
+        function prevPage() {
+            if (currentPage > 1) {
+                loadProperties(currentPage - 1);
+            }
+        }
+        
+        function nextPage() {
+            if (currentPage < totalPages) {
+                loadProperties(currentPage + 1);
+            }
+        }
+        
+        function resetFilters() {
+            document.getElementById('propertyType').value = '';
+            document.getElementById('location').value = '';
+            document.getElementById('minPrice').value = '';
+            document.getElementById('maxPrice').value = '';
+            loadProperties(1);
+        }
+        
+        function formatPrice(price) {
+            return price.replace(/,/g, ' ');
+        }
+        
+        document.addEventListener('DOMContentLoaded', () => loadProperties(1));
+    </script>
+</body>
+</html>
