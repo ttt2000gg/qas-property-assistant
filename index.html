@@ -1,142 +1,539 @@
 <!DOCTYPE html>
-<html>
+<html lang="ru">
 <head>
-    <title>QAS Property Assistant</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QAS Property Assistant | Dubai Real Estate</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
     <style>
-        body { font-family: Arial, sans-serif; padding: 20px; max-width: 1200px; margin: 0 auto; }
-        h1 { color: #2c3e50; }
-        .filters { background: #f8f9fa; padding: 15px; border-radius: 5px; margin-bottom: 20px; }
-        .filter-group { margin-bottom: 10px; }
-        label { display: inline-block; width: 150px; font-weight: bold; }
-        input, select, button { 
-            padding: 8px 12px; 
-            border: 1px solid #ddd; 
-            border-radius: 4px;
-            font-size: 14px;
+        :root {
+            --primary: #3498db;
+            --primary-dark: #2980b9;
+            --secondary: #2c3e50;
+            --light: #f8f9fa;
+            --dark: #343a40;
+            --success: #28a745;
+            --danger: #dc3545;
+            --warning: #ffc107;
+            --info: #17a2b8;
+            --transition: all 0.3s ease;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --shadow-hover: 0 8px 15px rgba(0, 0, 0, 0.1);
+            --border-radius: 8px;
         }
-        button { 
-            background-color: #3498db; 
-            color: white; 
-            border: none; 
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #f5f7fa;
+            color: var(--dark);
+            line-height: 1.6;
+            padding: 0;
+            margin: 0;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 2rem 0;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1512917774080-9991f1c4c750?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') center/cover;
+            opacity: 0.2;
+            z-index: 0;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-bottom: 1.5rem;
+        }
+
+        .filters {
+            background: white;
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            margin: -2rem auto 2rem;
+            position: relative;
+            z-index: 10;
+            max-width: 1200px;
+            transition: var(--transition);
+        }
+
+        .filters:hover {
+            box-shadow: var(--shadow-hover);
+        }
+
+        .filters h2 {
+            color: var(--secondary);
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .filters h2 i {
+            color: var(--primary);
+        }
+
+        .filter-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .filter-group {
+            margin-bottom: 0;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--secondary);
+        }
+
+        input, select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+        }
+
+        .button-group {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+            grid-column: 1 / -1;
+        }
+
+        button {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            font-weight: 500;
             cursor: pointer;
-            transition: background-color 0.3s;
-            margin-right: 10px;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
         }
-        button:hover { background-color: #2980b9; }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: white;
+            color: var(--primary);
+            border: 1px solid var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background-color: #f0f7ff;
+            transform: translateY(-2px);
+        }
+
         button:disabled {
-            background-color: #cccccc;
+            opacity: 0.6;
             cursor: not-allowed;
+            transform: none !important;
         }
-        table { 
-            width: 100%; 
-            border-collapse: collapse; 
-            margin-top: 20px;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+
+        button i {
+            font-size: 0.9rem;
         }
-        th, td { 
-            border: 1px solid #ddd; 
-            padding: 12px; 
-            text-align: left; 
+
+        .status {
+            padding: 1rem;
+            border-radius: var(--border-radius);
+            margin: 1.5rem 0;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: var(--transition);
         }
-        th { 
-            background-color: #3498db; 
-            color: white; 
+
+        .status.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .success {
+            background-color: rgba(40, 167, 69, 0.1);
+            color: var(--success);
+            border-left: 4px solid var(--success);
+        }
+
+        .error {
+            background-color: rgba(220, 53, 69, 0.1);
+            color: var(--danger);
+            border-left: 4px solid var(--danger);
+        }
+
+        .table-container {
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            margin-bottom: 2rem;
+            transition: var(--transition);
+        }
+
+        .table-container:hover {
+            box-shadow: var(--shadow-hover);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        th {
+            background-color: var(--primary);
+            color: white;
             position: sticky;
             top: 0;
+            font-weight: 500;
         }
-        tr:nth-child(even) { background-color: #f2f2f2; }
-        tr:hover { background-color: #e9e9e9; }
-        a { color: #3498db; text-decoration: none; }
-        a:hover { text-decoration: underline; }
-        .status { margin-top: 20px; padding: 10px; border-radius: 4px; }
-        .success { background-color: #d4edda; color: #155724; }
-        .error { background-color: #f8d7da; color: #721c24; }
-        .pagination { 
-            display: flex; 
-            justify-content: center; 
-            margin-top: 20px;
+
+        tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+
+        tr:hover {
+            background-color: #f1f5ff;
+        }
+
+        .price {
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .link-btn {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background-color: rgba(52, 152, 219, 0.1);
+            color: var(--primary);
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            border: 1px solid transparent;
+        }
+
+        .link-btn:hover {
+            background-color: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+            border-color: var(--primary);
+        }
+
+        .link-btn i {
+            margin-left: 5px;
+            font-size: 0.8rem;
+        }
+
+        .pagination {
+            display: flex;
+            justify-content: center;
             align-items: center;
+            gap: 1rem;
+            margin: 2rem 0;
         }
+
         .page-info {
-            margin: 0 15px;
-            font-weight: bold;
+            font-weight: 500;
+            color: var(--secondary);
         }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .loading.show {
+            display: block;
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            margin: 0 auto;
+            border: 4px solid rgba(52, 152, 219, 0.2);
+            border-top: 4px solid var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            color: #6c757d;
+            display: none;
+        }
+
+        .empty-state.show {
+            display: block;
+        }
+
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #adb5bd;
+        }
+
+        footer {
+            background-color: var(--secondary);
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        @media (max-width: 768px) {
+            .filter-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            th, td {
+                padding: 0.75rem;
+                font-size: 0.9rem;
+            }
+            
+            .button-group {
+                flex-direction: column;
+            }
+            
+            button {
+                width: 100%;
+            }
+        }
+
+        /* Анимация загрузки строк таблицы */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        tr {
+            animation: fadeIn 0.3s ease forwards;
+            opacity: 0;
+        }
+
+        tr:nth-child(1) { animation-delay: 0.1s; }
+        tr:nth-child(2) { animation-delay: 0.2s; }
+        tr:nth-child(3) { animation-delay: 0.3s; }
+        tr:nth-child(4) { animation-delay: 0.4s; }
+        tr:nth-child(5) { animation-delay: 0.5s; }
+        tr:nth-child(6) { animation-delay: 0.6s; }
+        tr:nth-child(7) { animation-delay: 0.7s; }
+        tr:nth-child(8) { animation-delay: 0.8s; }
+        tr:nth-child(9) { animation-delay: 0.9s; }
+        tr:nth-child(10) { animation-delay: 1s; }
     </style>
 </head>
 <body>
-    <h1>QAS Property Assistant</h1>
-    
-    <div class="filters">
-        <h2>Фильтры</h2>
-        <div class="filter-group">
-            <label for="propertyType">Тип недвижимости:</label>
-            <select id="propertyType">
-                <option value="">Все</option>
-                <option value="Apartment">Квартира</option>
-                <option value="Villa">Вилла</option>
-                <option value="Townhouse">Таунхаус</option>
-                <option value="Penthouse">Пентхаус</option>
-                <option value="Land">Участок</option>
-                <option value="Duplex">Дуплекс</option>
-                <option value="Hotel & Hotel Apartment">Номер в отеле</option>
-                <option value="Whole Building">Целое здание</option>
-                <option value="Full Floor">Целый этаж</option>
-            </select>
+    <header>
+        <div class="container header-content">
+            <h1>QAS Property Assistant</h1>
+            <p class="subtitle">Найдите свою идеальную недвижимость в Дубае</p>
         </div>
-        
-        <div class="filter-group">
-            <label for="location">Район:</label>
-            <input type="text" id="location" placeholder="Введите район">
-        </div>
-        
-        <div class="filter-group">
-            <label for="minPrice">Цена от (AED):</label>
-            <input type="number" id="minPrice" placeholder="Минимальная цена">
-            
-            <label for="maxPrice" style="margin-left: 20px;">до:</label>
-            <input type="number" id="maxPrice" placeholder="Максимальная цена">
-        </div>
-        
-        <button onclick="loadProperties(1)">Применить фильтры</button>
-        <button onclick="resetFilters()">Сбросить</button>
-    </div>
-    
-    <div id="status" class="status"></div>
-    
-    <table id="propertiesTable">
-        <thead>
-            <tr>
-                <th>Тип</th>
-                <th>Район</th>
-                <th>Цена (AED)</th>
-                <th>Площадь</th>
-                <th>Телефон</th>
-                <th>Ссылка</th>
-            </tr>
-        </thead>
-        <tbody></tbody>
-    </table>
+    </header>
 
-    <div class="pagination">
-        <button id="prevPage" onclick="prevPage()" disabled>Назад</button>
-        <span id="pageInfo" class="page-info">Страница 1 из 1</span>
-        <button id="nextPage" onclick="nextPage()" disabled>Вперед</button>
+    <div class="container">
+        <div class="filters">
+            <h2><i class="fas fa-sliders-h"></i> Фильтры поиска</h2>
+            <div class="filter-grid">
+                <div class="filter-group">
+                    <label for="propertyType"><i class="fas fa-home"></i> Тип недвижимости</label>
+                    <select id="propertyType">
+                        <option value="">Все типы</option>
+                        <option value="Apartment">Квартира</option>
+                        <option value="Villa">Вилла</option>
+                        <option value="Townhouse">Таунхаус</option>
+                        <option value="Penthouse">Пентхаус</option>
+                        <option value="Land">Участок</option>
+                        <option value="Duplex">Дуплекс</option>
+                        <option value="Hotel & Hotel Apartment">Номер в отеле</option>
+                        <option value="Whole Building">Целое здание</option>
+                        <option value="Full Floor">Целый этаж</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label for="location"><i class="fas fa-map-marker-alt"></i> Район</label>
+                    <input type="text" id="location" placeholder="Например: Downtown Dubai">
+                </div>
+                
+                <div class="filter-group">
+                    <label for="minPrice"><i class="fas fa-money-bill-wave"></i> Цена от (AED)</label>
+                    <input type="number" id="minPrice" placeholder="Минимальная цена">
+                </div>
+                
+                <div class="filter-group">
+                    <label for="maxPrice"><i class="fas fa-money-bill-wave"></i> Цена до (AED)</label>
+                    <input type="number" id="maxPrice" placeholder="Максимальная цена">
+                </div>
+                
+                <div class="button-group">
+                    <button class="btn-primary" onclick="loadProperties(1)">
+                        <i class="fas fa-search"></i> Найти недвижимость
+                    </button>
+                    <button class="btn-secondary" onclick="resetFilters()">
+                        <i class="fas fa-undo"></i> Сбросить фильтры
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div id="status" class="status"></div>
+        
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p>Загрузка данных...</p>
+        </div>
+        
+        <div class="empty-state" id="emptyState">
+            <i class="fas fa-home"></i>
+            <h3>Нет данных для отображения</h3>
+            <p>Попробуйте изменить параметры поиска</p>
+        </div>
+        
+        <div class="table-container">
+            <table id="propertiesTable">
+                <thead>
+                    <tr>
+                        <th><i class="fas fa-building"></i> Тип</th>
+                        <th><i class="fas fa-map-marker-alt"></i> Район</th>
+                        <th><i class="fas fa-tag"></i> Цена (AED)</th>
+                        <th><i class="fas fa-ruler-combined"></i> Площадь</th>
+                        <th><i class="fas fa-phone"></i> Телефон</th>
+                        <th><i class="fas fa-link"></i> Ссылка</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+
+        <div class="pagination">
+            <button id="prevPage" class="btn-secondary" onclick="prevPage()" disabled>
+                <i class="fas fa-chevron-left"></i> Назад
+            </button>
+            <span id="pageInfo" class="page-info">Страница 1 из 1</span>
+            <button id="nextPage" class="btn-secondary" onclick="nextPage()" disabled>
+                Вперед <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
     </div>
+
+    <footer>
+        <div class="footer-content">
+            <h3>QAS Property Assistant</h3>
+            <p>© 2023 Все права защищены. Инструмент для поиска недвижимости в Дубае.</p>
+        </div>
+    </footer>
 
     <script>
         let currentPage = 1;
         let totalPages = 1;
         let perPage = 25;
+        let isLoading = false;
 
         async function loadProperties(page = 1) {
+            if (isLoading) return;
+            
+            isLoading = true;
+            currentPage = page;
+            
+            // Показать загрузку, скрыть таблицу и пустое состояние
+            document.getElementById('loading').classList.add('show');
+            document.getElementById('emptyState').classList.remove('show');
+            document.querySelector('.table-container').style.opacity = '0.5';
+            
             const statusElement = document.getElementById('status');
-            statusElement.textContent = "Загрузка данных...";
+            statusElement.textContent = "Идет поиск недвижимости...";
             statusElement.className = "status";
             
             try {
-                currentPage = page; // Важно: обновляем текущую страницу
-                
-                const baseUrl = "https://f29b-5-44-42-60.ngrok-free.app/properties";
+                const baseUrl = "http://localhost:8000/properties";
                 const params = new URLSearchParams({
                     page: page,
                     per_page: perPage
@@ -153,9 +550,11 @@
                 if (minPrice) params.append('min_price', minPrice);
                 if (maxPrice) params.append('max_price', maxPrice);
 
+                // Имитация задержки для демонстрации анимации
+                await new Promise(resolve => setTimeout(resolve, 500));
+                
                 const response = await fetch(`${baseUrl}?${params}`, {
                     headers: {
-                        'ngrok-skip-browser-warning': '1',
                         'Accept': 'application/json'
                     }
                 });
@@ -167,31 +566,44 @@
                 
                 // Обновляем данные пагинации
                 totalPages = result.total_pages;
-                currentPage = result.page; // Используем page из ответа сервера
+                currentPage = result.page;
                 
                 // Обновляем таблицу
                 const tableBody = document.querySelector('#propertiesTable tbody');
-                tableBody.innerHTML = properties.map(prop => `
-                    <tr>
-                        <td>${prop.property_type || '-'}</td>
-                        <td>${prop.location || '-'}</td>
-                        <td>${prop.price ? formatPrice(prop.price) : '-'}</td>
-                        <td>${prop.area || '-'}</td>
-                        <td>${prop.phone || '-'}</td>
-                        <td>${prop.link ? `<a href="${prop.link}" target="_blank">Подробнее</a>` : '-'}</td>
-                    </tr>
-                `).join('');
+                
+                if (properties.length === 0) {
+                    document.getElementById('emptyState').classList.add('show');
+                    tableBody.innerHTML = '';
+                } else {
+                    tableBody.innerHTML = properties.map((prop, index) => `
+                        <tr style="animation-delay: ${index * 0.1}s">
+                            <td>${prop.property_type || '-'}</td>
+                            <td>${prop.location || '-'}</td>
+                            <td class="price">${prop.price ? formatPrice(prop.price) : '-'}</td>
+                            <td>${prop.area || '-'}</td>
+                            <td>${prop.phone ? `<a href="tel:${prop.phone}">${prop.phone}</a>` : '-'}</td>
+                            <td>${prop.link ? `<a href="${prop.link}" target="_blank" class="link-btn">Подробнее <i class="fas fa-external-link-alt"></i></a>` : '-'}</td>
+                        </tr>
+                    `).join('');
+                }
 
                 // Обновляем UI пагинации
                 updatePaginationUI();
                 
                 statusElement.textContent = `Найдено ${result.total} объектов. Показано ${properties.length}`;
-                statusElement.className = "status success";
+                statusElement.className = "status success show";
                 
             } catch (error) {
                 console.error('Ошибка:', error);
                 statusElement.textContent = `Ошибка загрузки: ${error.message}`;
-                statusElement.className = "status error";
+                statusElement.className = "status error show";
+                
+                document.getElementById('emptyState').classList.add('show');
+                document.querySelector('#propertiesTable tbody').innerHTML = '';
+            } finally {
+                isLoading = false;
+                document.getElementById('loading').classList.remove('show');
+                document.querySelector('.table-container').style.opacity = '1';
             }
         }
         
@@ -222,10 +634,27 @@
         }
         
         function formatPrice(price) {
-            return price.replace(/,/g, ' ');
+            if (!price) return '-';
+            // Удаляем все нецифровые символы, кроме точек
+            const numericValue = price.replace(/[^\d.]/g, '');
+            if (!numericValue) return price;
+            
+            // Форматируем с разделителями тысяч
+            return parseFloat(numericValue).toLocaleString('en-US') + ' AED';
         }
         
-        document.addEventListener('DOMContentLoaded', () => loadProperties(1));
+        // Загрузка данных при старте
+        document.addEventListener('DOMContentLoaded', () => {
+            loadProperties(1);
+            
+            // Анимация появления элементов
+            setTimeout(() => {
+                document.querySelectorAll('.filters, .table-container').forEach(el => {
+                    el.style.opacity = 1;
+                    el.style.transform = 'translateY(0)';
+                });
+            }, 100);
+        });
     </script>
 </body>
 </html>
