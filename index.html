@@ -134,16 +134,15 @@
             statusElement.className = "status";
             
             try {
-                // 1. Формируем базовый URL
-                const baseUrl = "https://f29b-5-44-42-60.ngrok-free.app/properties";
+                currentPage = page; // Важно: обновляем текущую страницу
                 
-                // 2. Создаем параметры запроса
+                const baseUrl = "https://f29b-5-44-42-60.ngrok-free.app/properties";
                 const params = new URLSearchParams({
                     page: page,
                     per_page: perPage
                 });
 
-                // 3. Добавляем фильтры
+                // Добавляем фильтры
                 const propertyType = document.getElementById('propertyType').value;
                 const location = document.getElementById('location').value;
                 const minPrice = document.getElementById('minPrice').value;
@@ -154,14 +153,9 @@
                 if (minPrice) params.append('min_price', minPrice);
                 if (maxPrice) params.append('max_price', maxPrice);
 
-                // 4. Формируем полный URL
-                const fullUrl = `${baseUrl}?${params.toString()}`;
-                
-                // 5. Отправляем запрос с нужными заголовками
-                const response = await fetch(fullUrl, {
+                const response = await fetch(`${baseUrl}?${params}`, {
                     headers: {
                         'ngrok-skip-browser-warning': '1',
-                        'User-Agent': 'MyCustomApp/1.0',
                         'Accept': 'application/json'
                     }
                 });
@@ -171,7 +165,11 @@
                 const result = await response.json();
                 const properties = result.data;
                 
-                // Обработка данных (ваш существующий код)
+                // Обновляем данные пагинации
+                totalPages = result.total_pages;
+                currentPage = result.page; // Используем page из ответа сервера
+                
+                // Обновляем таблицу
                 const tableBody = document.querySelector('#propertiesTable tbody');
                 tableBody.innerHTML = properties.map(prop => `
                     <tr>
@@ -184,11 +182,8 @@
                     </tr>
                 `).join('');
 
-                // Обновляем пагинацию
-                totalPages = result.total_pages;
-                document.getElementById('pageInfo').textContent = `Страница ${currentPage} из ${totalPages}`;
-                document.getElementById('prevPage').disabled = currentPage <= 1;
-                document.getElementById('nextPage').disabled = currentPage >= totalPages;
+                // Обновляем UI пагинации
+                updatePaginationUI();
                 
                 statusElement.textContent = `Найдено ${result.total} объектов. Показано ${properties.length}`;
                 statusElement.className = "status success";
@@ -200,12 +195,18 @@
             }
         }
         
+        function updatePaginationUI() {
+            document.getElementById('pageInfo').textContent = `Страница ${currentPage} из ${totalPages}`;
+            document.getElementById('prevPage').disabled = currentPage <= 1;
+            document.getElementById('nextPage').disabled = currentPage >= totalPages || totalPages === 0;
+        }
+
         function prevPage() {
             if (currentPage > 1) {
                 loadProperties(currentPage - 1);
             }
         }
-        
+
         function nextPage() {
             if (currentPage < totalPages) {
                 loadProperties(currentPage + 1);
