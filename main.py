@@ -6,12 +6,17 @@ import pandas as pd
 from fastapi.staticfiles import StaticFiles
 from contextlib import asynccontextmanager
 import os
+import datetime
 
-
+current_date_today = datetime.date.today().isoformat()
+current_date_yesterday = (datetime.date.today() - datetime.timedelta(days=1)).isoformat()
+# current_date_today = '2025-07-05'
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    file_path = '/home/t2g/Codes/work/qas_property/Dubai_Full--2025-06-29.xlsx'
+    file_path = f'/home/t2g/Codes/work/shmur/excel_data/Dubai_Full--{current_date_today}.xlsx'
+    if not os.path.exists(file_path):
+        file_path = f'/home/t2g/Codes/work/shmur/excel_data/Dubai_Full--{current_date_yesterday}.xlsx'
     success = load_data_from_excel(file_path)
     if success:
         print("Данные успешно загружены при старте сервера")
@@ -24,10 +29,15 @@ app = FastAPI(lifespan=lifespan)
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=[
+        "https://6c15-5-44-42-60.ngrok-free.app",
+        "http://localhost:8000",
+        "http://127.0.0.1:8000"
+    ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
+    expose_headers=["*"]
 )
 
 class Property(BaseModel):
@@ -56,11 +66,9 @@ def load_data_from_excel(file_path: str) -> bool:
             'Price:', 'Area:', 
             'Phone number:', 'Link:'
         ]
-        
         for col in required_columns:
             if col not in df.columns:
                 raise ValueError(f"Отсутствует обязательная колонка: {col}")
-        
         df = df.rename(columns={
             'Property type:': 'property_type',
             'Location:': 'location',
@@ -145,6 +153,24 @@ async def serve_index():
     html_path = os.path.join(os.path.dirname(__file__), "index.html")
     with open(html_path, "r", encoding="utf-8") as f:
         return Response(content=f.read(), media_type="text/html")
+
+@app.get("/locations")
+async def get_locations(search: Optional[str] = None):
+    if not properties_data:
+        raise HTTPException(status_code=404, detail="Данные не загружены")
+    
+    locations = set()
+    for prop in properties_data:
+        loc = prop.get("location")
+        if loc:
+            locations.add(loc.strip())
+    
+    locations = sorted(locations)
+    
+    if search:
+        locations = [loc for loc in locations if search.lower() in loc.lower()]
+    
+    return {"locations": list(locations)[:50]}  # Ограничим количество вариантов
 
 if __name__ == "__main__":
     import uvicorn
