@@ -713,22 +713,17 @@
     let debounceTimer;
     locationInput.addEventListener('input', async (e) => {
         const searchText = e.target.value.trim();
-        const propertyType = document.getElementById('propertyType').value; // Получаем выбранный тип
-        
+        const propertyType = document.getElementById('propertyType').value;
         if (searchText.length < 2) return;
-        
         clearTimeout(debounceTimer);
         debounceTimer = setTimeout(async () => {
             try {
-                // Добавляем property_type в URL, если он выбран
                 let url = `/locations?search=${encodeURIComponent(searchText)}`;
                 if (propertyType) {
                     url += `&property_type=${encodeURIComponent(propertyType)}`;
                 }
-                
                 const response = await fetch(url);
                 const data = await response.json();
-                
                 datalist.innerHTML = data.locations.map(loc => 
                     `<option value="${loc}">${loc}</option>`
                 ).join('');

@@ -134,31 +134,23 @@ async def force_reload():
 @app.get("/locations")
 async def get_locations(
     search: Optional[str] = None,
-    property_type: Optional[str] = None  # Добавляем параметр типа недвижимости
+    property_type: Optional[str] = None
 ):
     if not properties_data:
         raise HTTPException(status_code=404, detail="Data not loaded")
-    
-    # Фильтруем данные по типу недвижимости, если он указан
     filtered_data = properties_data.copy()
     if property_type:
-        filtered_data = [p for p in filtered_data 
-                       if property_type.lower() in str(p.get('property_type', '')).lower()]
-    
-    # Получаем уникальные локации из отфильтрованных данных
+        filtered_data = [p for p in filtered_data  
+                         if property_type.lower() in str(p.get('property_type', '')).lower()]
     locations = set()
     for prop in filtered_data:
         loc = prop.get("location")
         if loc:
             locations.add(loc.strip())
-    
     locations = sorted(locations)
-    
-    # Фильтруем по поисковому запросу (если есть)
     if search:
         search_lower = search.lower()
         locations = [loc for loc in locations if search_lower in loc.lower()]
-    
     return {"locations": locations[:50]}
 
 @app.get("/status")
