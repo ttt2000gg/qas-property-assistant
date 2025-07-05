@@ -46,7 +46,6 @@
             padding: 0 20px;
         }
 
-        /* Навигационное меню */
         .navbar {
             background-color: var(--secondary);
             color: white;
@@ -465,7 +464,6 @@
             }
         }
 
-        /* Анимация загрузки строк таблицы */
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(10px); }
             to { opacity: 1; transform: translateY(0); }
@@ -489,7 +487,6 @@
     </style>
 </head>
 <body>
-    <!-- Навигационное меню (без кнопок "База данных") -->
     <nav class="navbar">
         <div class="navbar-container">
             <a href="/" class="logo">
@@ -504,8 +501,6 @@
             </div>
         </div>
     </nav>
-
-    <!-- Основная вкладка -->
     <div id="main-tab" class="tab-content active">
         <header>
             <div class="container header-content">
@@ -538,7 +533,6 @@
                         <label for="location"><i class="fas fa-map-marker-alt"></i> Район</label>
                         <input type="text" id="location" placeholder="Например: Downtown Dubai" list="locationSuggestions">
                         <datalist id="locationSuggestions">
-                            <!-- Варианты будут загружаться динамически -->
                         </datalist>
                     </div>
                     
@@ -616,56 +610,42 @@
         let totalPages = 1;
         let perPage = 25;
         let isLoading = false;
-
         async function loadProperties(page = 1) {
             if (isLoading) return;
-            
             isLoading = true;
             currentPage = page;
-            
             document.getElementById('loading').classList.add('show');
             document.getElementById('emptyState').classList.remove('show');
             document.querySelector('.table-container').style.opacity = '0.5';
-            
             const statusElement = document.getElementById('status');
             statusElement.textContent = "Идет поиск недвижимости...";
             statusElement.className = "status";
-            
             try {
                 const baseUrl = window.location.origin + "/properties";
                 const params = new URLSearchParams({
                     page: page,
                     per_page: perPage
                 });
-
                 const propertyType = document.getElementById('propertyType').value;
                 const location = document.getElementById('location').value;
                 const minPrice = document.getElementById('minPrice').value;
                 const maxPrice = document.getElementById('maxPrice').value;
-                
                 if (propertyType) params.append('property_type', propertyType);
                 if (location) params.append('location', location);
                 if (minPrice) params.append('min_price', minPrice);
                 if (maxPrice) params.append('max_price', maxPrice);
-
                 await new Promise(resolve => setTimeout(resolve, 500));
-                
                 const response = await fetch(`${baseUrl}?${params}`, {
                     headers: {
                         'Accept': 'application/json'
                     }
                 });
-
                 if (!response.ok) throw new Error(`Ошибка сервера: ${response.status}`);
-                
                 const result = await response.json();
                 const properties = result.data;
-                
                 totalPages = result.total_pages;
                 currentPage = result.page;
-                
                 const tableBody = document.querySelector('#propertiesTable tbody');
-                
                 if (properties.length === 0) {
                     document.getElementById('emptyState').classList.add('show');
                     tableBody.innerHTML = '';
@@ -681,12 +661,9 @@
                         </tr>
                     `).join('');
                 }
-
                 updatePaginationUI();
-                
                 statusElement.textContent = `Найдено ${result.total} объектов. Показано ${properties.length}`;
                 statusElement.className = "status success show";
-                
             } catch (error) {
                 console.error('Ошибка:', error);
                 statusElement.textContent = `Ошибка загрузки: ${error.message}`;
@@ -700,25 +677,21 @@
                 document.querySelector('.table-container').style.opacity = '1';
             }
         }
-        
         function updatePaginationUI() {
             document.getElementById('pageInfo').textContent = `Страница ${currentPage} из ${totalPages}`;
             document.getElementById('prevPage').disabled = currentPage <= 1;
             document.getElementById('nextPage').disabled = currentPage >= totalPages || totalPages === 0;
         }
-
         function prevPage() {
             if (currentPage > 1) {
                 loadProperties(currentPage - 1);
             }
         }
-
         function nextPage() {
             if (currentPage < totalPages) {
                 loadProperties(currentPage + 1);
             }
         }
-        
         function resetFilters() {
             document.getElementById('propertyType').value = '';
             document.getElementById('location').value = '';
@@ -726,35 +699,45 @@
             document.getElementById('maxPrice').value = '';
             loadProperties(1);
         }
-        
         function formatPrice(price) {
             if (!price) return '-';
             const numericValue = price.replace(/[^\d.]/g, '');
             if (!numericValue) return price;
             return parseFloat(numericValue).toLocaleString('en-US') + ' AED';
         }
-        
         document.addEventListener('DOMContentLoaded', () => {
-            loadProperties(1);
-            const locationInput = document.getElementById('location');
-            const datalist = document.getElementById('locationSuggestions');
-
-            locationInput.addEventListener('input', async (e) => {
-                const searchText = e.target.value.trim();
-                if (searchText.length < 2) return;  // Не ищем при слишком коротком запросе
-                
-                try {
-                    const response = await fetch(`/locations?search=${encodeURIComponent(searchText)}`);
-                    const data = await response.json();
-                    
-                    datalist.innerHTML = data.locations.map(loc => 
-                        `<option value="${loc}">${loc}</option>`
-                    ).join('');
-                } catch (error) {
-                    console.error("Ошибка загрузки подсказок:", error);
+    loadProperties(1);
+    const locationInput = document.getElementById('location');
+    const datalist = document.getElementById('locationSuggestions');
+    let lastSearch = '';
+    let debounceTimer;
+    locationInput.addEventListener('input', async (e) => {
+        const searchText = e.target.value.trim();
+        const propertyType = document.getElementById('propertyType').value; // Получаем выбранный тип
+        
+        if (searchText.length < 2) return;
+        
+        clearTimeout(debounceTimer);
+        debounceTimer = setTimeout(async () => {
+            try {
+                // Добавляем property_type в URL, если он выбран
+                let url = `/locations?search=${encodeURIComponent(searchText)}`;
+                if (propertyType) {
+                    url += `&property_type=${encodeURIComponent(propertyType)}`;
                 }
-            });
-            
+                
+                const response = await fetch(url);
+                const data = await response.json();
+                
+                datalist.innerHTML = data.locations.map(loc => 
+                    `<option value="${loc}">${loc}</option>`
+                ).join('');
+            } catch (error) {
+                console.error("Ошибка загрузки подсказок:", error);
+                datalist.innerHTML = '';
+            }
+        }, 300);
+    });     
             setTimeout(() => {
                 document.querySelectorAll('.filters, .table-container').forEach(el => {
                     el.style.opacity = 1;
