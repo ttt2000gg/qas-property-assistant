@@ -57,7 +57,7 @@ def load_data_from_excel():
     except Exception as e:
         print(f"Error loading data: {e}")
 
-scheduler.add_job(load_data_from_excel, 'interval', minutes=1)
+scheduler.add_job(load_data_from_excel, 'interval', minutes=3)
 scheduler.start()
 load_data_from_excel()
 
