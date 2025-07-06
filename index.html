@@ -498,6 +498,9 @@
                 <a href="/" class="nav-link active">
                     <i class="fas fa-search"></i> Поиск
                 </a>
+                <a href="https://8a9e-5-44-42-60.ngrok-free.app/analyzed" class="nav-link">
+                    <i class="fas fa-chart-bar"></i> Анализ
+                </a>
             </div>
         </div>
     </nav>
@@ -657,7 +660,7 @@
                             <td class="price">${prop.price ? formatPrice(prop.price) : '-'}</td>
                             <td>${prop.area || '-'}</td>
                             <td>${prop.phone ? `<a href="tel:${prop.phone}">${prop.phone}</a>` : '-'}</td>
-                            <td>${prop.link ? `<a href="${prop.link}" target="_blank" class="link-btn">Подробнее <i class="fas fa-external-link-alt"></i></a>` : '-'}</td>
+                            <td>${prop.link ? `<a href="${prop.link}" target="_blank" class="link-btn"><i class="fas fa-external-link-alt"></i></a>` : '-'}</td>
                         </tr>
                     `).join('');
                 }
@@ -706,38 +709,38 @@
             return parseFloat(numericValue).toLocaleString('en-US') + ' AED';
         }
         document.addEventListener('DOMContentLoaded', () => {
-    loadProperties(1);
-    const locationInput = document.getElementById('location');
-    const datalist = document.getElementById('locationSuggestions');
-    let lastSearch = '';
-    let debounceTimer;
-    locationInput.addEventListener('input', async (e) => {
-        const searchText = e.target.value.trim();
-        const propertyType = document.getElementById('propertyType').value; // Получаем выбранный тип
-        
-        if (searchText.length < 2) return;
-        
-        clearTimeout(debounceTimer);
-        debounceTimer = setTimeout(async () => {
-            try {
-                // Добавляем property_type в URL, если он выбран
-                let url = `/locations?search=${encodeURIComponent(searchText)}`;
-                if (propertyType) {
-                    url += `&property_type=${encodeURIComponent(propertyType)}`;
-                }
+            loadProperties(1);
+            const locationInput = document.getElementById('location');
+            const datalist = document.getElementById('locationSuggestions');
+            let lastSearch = '';
+            let debounceTimer;
+            locationInput.addEventListener('input', async (e) => {
+                const searchText = e.target.value.trim();
+                const propertyType = document.getElementById('propertyType').value; // Получаем выбранный тип
                 
-                const response = await fetch(url);
-                const data = await response.json();
+                if (searchText.length < 2) return;
                 
-                datalist.innerHTML = data.locations.map(loc => 
-                    `<option value="${loc}">${loc}</option>`
-                ).join('');
-            } catch (error) {
-                console.error("Ошибка загрузки подсказок:", error);
-                datalist.innerHTML = '';
-            }
-        }, 300);
-    });     
+                clearTimeout(debounceTimer);
+                debounceTimer = setTimeout(async () => {
+                    try {
+                        // Добавляем property_type в URL, если он выбран
+                        let url = `/locations?search=${encodeURIComponent(searchText)}`;
+                        if (propertyType) {
+                            url += `&property_type=${encodeURIComponent(propertyType)}`;
+                        }
+                        
+                        const response = await fetch(url);
+                        const data = await response.json();
+                        
+                        datalist.innerHTML = data.locations.map(loc => 
+                            `<option value="${loc}">${loc}</option>`
+                        ).join('');
+                    } catch (error) {
+                        console.error("Ошибка загрузки подсказок:", error);
+                        datalist.innerHTML = '';
+                    }
+                }, 300);
+            });     
             setTimeout(() => {
                 document.querySelectorAll('.filters, .table-container').forEach(el => {
                     el.style.opacity = 1;

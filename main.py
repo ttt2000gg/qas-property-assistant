@@ -1,6 +1,6 @@
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse, HTMLResponse
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse
 from pydantic import BaseModel
 from typing import List, Dict, Optional
 import pandas as pd
@@ -134,31 +134,23 @@ async def force_reload():
 @app.get("/locations")
 async def get_locations(
     search: Optional[str] = None,
-    property_type: Optional[str] = None  # Добавляем параметр типа недвижимости
+    property_type: Optional[str] = None
 ):
     if not properties_data:
         raise HTTPException(status_code=404, detail="Data not loaded")
-    
-    # Фильтруем данные по типу недвижимости, если он указан
     filtered_data = properties_data.copy()
     if property_type:
-        filtered_data = [p for p in filtered_data 
-                       if property_type.lower() in str(p.get('property_type', '')).lower()]
-    
-    # Получаем уникальные локации из отфильтрованных данных
+        filtered_data = [p for p in filtered_data  
+                         if property_type.lower() in str(p.get('property_type', '')).lower()]
     locations = set()
     for prop in filtered_data:
         loc = prop.get("location")
         if loc:
             locations.add(loc.strip())
-    
     locations = sorted(locations)
-    
-    # Фильтруем по поисковому запросу (если есть)
     if search:
         search_lower = search.lower()
         locations = [loc for loc in locations if search_lower in loc.lower()]
-    
     return {"locations": locations[:50]}
 
 @app.get("/status")
@@ -169,6 +161,89 @@ async def get_status():
         "last_file": last_loaded_file,
         "last_modified": time.ctime(last_modified_time),
     }
+
+def analyze_data():
+    try:
+        current_date = datetime.date.today()
+        current_date_today = current_date.isoformat()
+        current_date_yesterday = (current_date - datetime.timedelta(days=1)).isoformat()
+        file_yesterday = f'/home/t2g/Codes/work/shmur/excel_data/Dubai_Full--{current_date_yesterday}.xlsx'
+        file_today = f'/home/t2g/Codes/work/shmur/excel_data/Dubai_Full--{current_date_today}.xlsx'
+        print(f"Пытаюсь прочитать файлы:\nВчера: {file_yesterday}\nСегодня: {file_today}")
+        if not os.path.exists(file_yesterday):
+            print(f"Файл за вчера не найден: {file_yesterday}")
+        if not os.path.exists(file_today):
+            print(f"Файл за сегодня не найден: {file_today}")
+        try:
+            df_yesterday = pd.read_excel(file_yesterday, nrows=100) if os.path.exists(file_yesterday) else pd.DataFrame()
+            df_today = pd.read_excel(file_today, nrows=100) if os.path.exists(file_today) else pd.DataFrame()
+        except Exception as e:
+            print(f"Ошибка чтения файлов: {str(e)}")
+            return []
+        print(f"Прочитано строк: вчера - {len(df_yesterday)}, сегодня - {len(df_today)}")
+        if df_yesterday.empty or df_today.empty:
+            print("Один из DataFrame пуст")
+            return []
+        required_columns = ["Property type:", "Location:", "Price:", "Area:", "Phone number:", "Link:"]
+        missing_cols_yesterday = [col for col in required_columns if col not in df_yesterday.columns]
+        missing_cols_today = [col for col in required_columns if col not in df_today.columns]
+        if missing_cols_yesterday or missing_cols_today:
+            print(f"Отсутствуют колонки:\nВчера: {missing_cols_yesterday}\nСегодня: {missing_cols_today}")
+            return []
+        df_yesterday.columns = df_yesterday.columns.str.strip()
+        df_today.columns = df_today.columns.str.strip()
+        comparison_df = df_yesterday.merge(
+            df_today, 
+            on=["Property type:", "Location:", "Area:", "Phone number:", "Link:"], 
+            how="outer", 
+            suffixes=("_yesterday", "_today"),
+            indicator=True
+        )
+        comparison_df["Changes:"] = comparison_df["_merge"].map({
+            "left_only": "Disappeared",
+            "right_only": "New",
+            "both": "Price changed"
+        })
+        def process_price(row):
+            if row["Changes:"] == "Disappeared":
+                return str(row.get("Price:_yesterday", "N/A"))
+            elif row["Changes:"] == "New":
+                return str(row.get("Price:_today", "N/A"))
+            elif row["Changes:"] == "Price changed":
+                return f"Было: {row.get('Price:_yesterday', 'N/A')} → Стало: {row.get('Price:_today', 'N/A')}"
+            return "N/A"
+        comparison_df["Price:"] = comparison_df.apply(process_price, axis=1)
+        result_df = comparison_df[
+            ["Property type:", "Location:", "Area:", "Phone number:", "Link:", "Price:", "Changes:"]
+        ]
+        result_df = result_df[result_df["Changes:"] != "both"].copy()
+        print(f"Найдено изменений: {len(result_df)}")
+        return result_df.to_dict(orient="records")
+    except Exception as e:
+        print(f"Критическая ошибка в analyze_data(): {str(e)}")
+        return []
+
+@app.get("/api/analyzed")
+async def get_analyzed_data():
+    try:
+        data = analyze_data()
+        if not data:
+            print("Анализ вернул пустые данные")
+        return JSONResponse(content={
+            "status": "success",
+            "data": data,
+            "count": len(data)
+        })
+    except Exception as e:
+        print(f"Ошибка в /api/analyzed: {str(e)}")
+        return JSONResponse(
+            content={"status": "error", "message": str(e)},
+            status_code=500
+        )
+
+@app.get("/analyzed", response_class=HTMLResponse)
+async def analyzed_page():
+    return FileResponse("analyzed.html")
 
 @app.get("/", response_class=HTMLResponse)
 async def serve_index():
