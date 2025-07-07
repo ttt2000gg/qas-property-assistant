@@ -1,0 +1,842 @@
+[
+  {
+    "id": 4,
+    "name": "1 JBR, Jumeirah Beach Residence, Dubai",
+    "coords": [
+      25.083879,
+      55.138892
+    ]
+  },
+  {
+    "id": 5,
+    "name": "1 Residences - 1, Al Kifaf, Zabeel, Dubai",
+    "coords": [
+      25.2321585,
+      55.2954312
+    ]
+  },
+  {
+    "id": 6,
+    "name": "1 Residences - 2, Al Kifaf, Zabeel, Dubai",
+    "coords": [
+      25.2321585,
+      55.2954312
+    ]
+  },
+  {
+    "id": 7,
+    "name": "1 Residences, Al Kifaf, Zabeel, Dubai",
+    "coords": [
+      25.2321585,
+      55.2954312
+    ]
+  },
+  {
+    "id": 8,
+    "name": "10 Oxford, Jumeirah Village Circle, Dubai",
+    "coords": [
+      25.0566193,
+      55.2015221
+    ]
+  },
+  {
+    "id": 9,
+    "name": "105 Residences, Jumeirah Village Circle, Dubai",
+    "coords": [
+      25.0556292,
+      55.2199409
+    ]
+  },
+  {
+    "id": 20,
+    "name": "23 Marina, Dubai Marina, Dubai",
+    "coords": [
+      25.0897473,
+      55.1507172
+    ]
+  },
+  {
+    "id": 26,
+    "name": "29 Burj Boulevard, Downtown Dubai, Dubai",
+    "coords": [
+      25.1941523,
+      55.2858959
+    ]
+  },
+  {
+    "id": 42,
+    "name": "5th Avenue, Al Furjan, Dubai",
+    "coords": [
+      25.0267099,
+      55.1469903
+    ]
+  },
+  {
+    "id": 51,
+    "name": "A99, Dubai Land, Dubai",
+    "coords": [
+      25.0776752,
+      55.3661413
+    ]
+  },
+  {
+    "id": 58,
+    "name": "AG Residence, Jumeirah Village Circle, Dubai",
+    "coords": [
+      25.0653615,
+      55.2117448
+    ]
+  },
+  {
+    "id": 60,
+    "name": "AG Tower, Business Bay, Dubai",
+    "coords": [
+      25.1797276,
+      55.2691507
+    ]
+  },
+  {
+    "id": 62,
+    "name": "AL KHAIL HEIGHTS 1A-1B, Al Quoz 4, Al Quoz, Dubai",
+    "coords": [
+      25.1572497,
+      55.2541129
+    ]
+  },
+  {
+    "id": 63,
+    "name": "AL KHAIL HEIGHTS 3A-3B, Al Quoz 4, Al Quoz, Dubai",
+    "coords": [
+      25.1548144,
+      55.2532417
+    ]
+  },
+  {
+    "id": 71,
+    "name": "AURA by Grovy, Jumeirah Village Circle, Dubai",
+    "coords": [
+      25.0503989,
+      55.2061437
+    ]
+  },
+  {
+    "id": 73,
+    "name": "AZIZI Berton, Al Furjan, Dubai",
+    "coords": [
+      25.0201279,
+      55.1501782
+    ]
+  },
+  {
+    "id": 115,
+    "name": "Abu Hail, Deira, Dubai",
+    "coords": [
+      25.2860287,
+      55.328865
+    ]
+  },
+  {
+    "id": 118,
+    "name": "Acacia Avenues, Al Sufouh, Dubai",
+    "coords": [
+      25.1109034,
+      55.1768869
+    ]
+  },
+  {
+    "id": 178,
+    "name": "Al Arta, Greens, Dubai",
+    "coords": [
+      25.0904594,
+      55.1736674
+    ]
+  },
+  {
+    "id": 180,
+    "name": "Al Badia Hillside Village, Dubai Festival City, Dubai",
+    "coords": [
+      25.2211725,
+      55.361244
+    ]
+  },
+  {
+    "id": 184,
+    "name": "Al Barari, Dubai",
+    "coords": [
+      25.118865,
+      55.3209685
+    ]
+  },
+  {
+    "id": 186,
+    "name": "Al Barsha 1, Al Barsha, Dubai",
+    "coords": [
+      25.1162402,
+      55.1940311
+    ]
+  },
+  {
+    "id": 188,
+    "name": "Al Barsha 2, Al Barsha, Dubai",
+    "coords": [
+      25.0987149,
+      55.2058346
+    ]
+  },
+  {
+    "id": 190,
+    "name": "Al Barsha 3, Al Barsha, Dubai",
+    "coords": [
+      25.0893997,
+      55.2005851
+    ]
+  },
+  {
+    "id": 191,
+    "name": "Al Barsha South 1, Al Barsha South, Al Barsha, Dubai",
+    "coords": [
+      25.0907435,
+      55.237969
+    ]
+  },
+  {
+    "id": 192,
+    "name": "Al Barsha South 2, Al Barsha South, Al Barsha, Dubai",
+    "coords": [
+      25.0698614,
+      55.2441573
+    ]
+  },
+  {
+    "id": 193,
+    "name": "Al Barsha South 3, Al Barsha South, Al Barsha, Dubai",
+    "coords": [
+      25.0747157,
+      55.2320479
+    ]
+  },
+  {
+    "id": 194,
+    "name": "Al Barsha South 4, Al Barsha South, Al Barsha, Dubai",
+    "coords": [
+      25.0779378,
+      55.2140307
+    ]
+  },
+  {
+    "id": 195,
+    "name": "Al Barsha South 5, Al Barsha South, Al Barsha, Dubai",
+    "coords": [
+      25.0747157,
+      55.2320479
+    ]
+  },
+  {
+    "id": 197,
+    "name": "Al Barsha South, Al Barsha, Dubai",
+    "coords": [
+      25.0747157,
+      55.2320479
+    ]
+  },
+  {
+    "id": 198,
+    "name": "Al Barsha, Dubai",
+    "coords": [
+      25.096326,
+      55.1984022
+    ]
+  },
+  {
+    "id": 201,
+    "name": "Al Burj Street, Naif, Deira, Dubai",
+    "coords": [
+      25.2735028,
+      55.3125596
+    ]
+  },
+  {
+    "id": 206,
+    "name": "Al Dar tower, Dubai Marina, Dubai",
+    "coords": [
+      25.0836104,
+      55.1421539
+    ]
+  },
+  {
+    "id": 213,
+    "name": "Al Fahidi Street, Al Souk Al Kabeer, Bur Dubai, Dubai",
+    "coords": [
+      25.2625163,
+      55.2958482
+    ]
+  },
+  {
+    "id": 215,
+    "name": "Al Falak Residence, Dubai Silicon Oasis, Dubai",
+    "coords": [
+      25.1191289,
+      55.3964283
+    ]
+  },
+  {
+    "id": 218,
+    "name": "Al Fattan Marine Towers, Jumeirah Beach Residence, Dubai",
+    "coords": [
+      25.0793633,
+      55.1363427
+    ]
+  },
+  {
+    "id": 219,
+    "name": "Al Fouad Building, Al Furjan, Dubai",
+    "coords": [
+      25.0200402,
+      55.1491181
+    ]
+  },
+  {
+    "id": 221,
+    "name": "Al Furjan West, Al Furjan, Dubai",
+    "coords": [
+      25.0220452,
+      55.130265
+    ]
+  },
+  {
+    "id": 222,
+    "name": "Al Furjan, Dubai",
+    "coords": [
+      25.0304736,
+      55.1522307
+    ]
+  },
+  {
+    "id": 223,
+    "name": "Al Garhoud, Dubai",
+    "coords": [
+      25.1786104,
+      55.2694092
+    ]
+  },
+  {
+    "id": 233,
+    "name": "Al Habtoor City, Business Bay, Dubai",
+    "coords": [
+      25.1831798,
+      55.2558165
+    ]
+  },
+  {
+    "id": 242,
+    "name": "Al Haseen Residences, Dubai Industrial City, Dubai",
+    "coords": [
+      24.8763546,
+      55.0496142
+    ]
+  },
+  {
+    "id": 250,
+    "name": "Al Jaddaf, Dubai",
+    "coords": [
+      25.2142937,
+      55.324569
+    ]
+  },
+  {
+    "id": 253,
+    "name": "Al Jawzaa, International City, Dubai",
+    "coords": [
+      25.1482874,
+      55.4055273
+    ]
+  },
+  {
+    "id": 259,
+    "name": "Al Karama, Dubai",
+    "coords": [
+      25.2482136,
+      55.3050609
+    ]
+  },
+  {
+    "id": 260,
+    "name": "Al Khail Heights 2A-2B, Al Quoz 4, Al Quoz, Dubai",
+    "coords": [
+      25.1559485,
+      55.253984
+    ]
+  },
+  {
+    "id": 265,
+    "name": "Al Khail Heights, Al Quoz, Dubai",
+    "coords": [
+      25.1543519,
+      55.2520425
+    ]
+  },
+  {
+    "id": 266,
+    "name": "Al Khawaneej 1, Al Khawaneej, Dubai",
+    "coords": [
+      25.2407108,
+      55.4890201
+    ]
+  },
+  {
+    "id": 267,
+    "name": "Al Khawaneej, Dubai",
+    "coords": [
+      25.2269753,
+      55.5215613
+    ]
+  },
+  {
+    "id": 270,
+    "name": "Al Liwan Building, Dubai Silicon Oasis, Dubai",
+    "coords": [
+      25.1156959,
+      55.3881937
+    ]
+  },
+  {
+    "id": 271,
+    "name": "Al Maali Complex, Jumeirah Village Circle, Dubai",
+    "coords": [
+      25.0479021,
+      55.2021319
+    ]
+  },
+  {
+    "id": 277,
+    "name": "Al Mamzar, Deira, Dubai",
+    "coords": [
+      25.297641,
+      55.3602914
+    ]
+  },
+  {
+    "id": 282,
+    "name": "Al Manara, Dubai",
+    "coords": [
+      25.1448185,
+      55.2144527
+    ]
+  },
+  {
+    "id": 288,
+    "name": "Al Mizhar 1, Al Mizhar, Dubai",
+    "coords": [
+      25.2453456,
+      55.4401969
+    ]
+  },
+  {
+    "id": 289,
+    "name": "Al Mizhar 2, Al Mizhar, Dubai",
+    "coords": [
+      25.2433423,
+      55.460553
+    ]
+  },
+  {
+    "id": 291,
+    "name": "Al Muhaisnah 1, Al Muhaisnah, Dubai",
+    "coords": [
+      25.2453543,
+      55.4174686
+    ]
+  },
+  {
+    "id": 296,
+    "name": "Al Muteena, Deira, Dubai",
+    "coords": [
+      25.2741549,
+      55.3225565
+    ]
+  },
+  {
+    "id": 302,
+    "name": "Al Qudra 3, Town Square, Dubai",
+    "coords": [
+      25.0018166,
+      55.2887991
+    ]
+  },
+  {
+    "id": 304,
+    "name": "Al Quoz 1, Al Quoz, Dubai",
+    "coords": [
+      25.1687523,
+      55.2562974
+    ]
+  },
+  {
+    "id": 305,
+    "name": "Al Quoz, Dubai",
+    "coords": [
+      25.1626708,
+      55.2534456
+    ]
+  },
+  {
+    "id": 306,
+    "name": "Al Qusais Industrial Area 4, Al Qusais Industrial Area, Al Qusais, Dubai",
+    "coords": [
+      25.2975365,
+      55.3929346
+    ]
+  },
+  {
+    "id": 307,
+    "name": "Al Qusais Industrial Area 5, Al Qusais Industrial Area, Al Qusais, Dubai",
+    "coords": [
+      25.2891248,
+      55.4020346
+    ]
+  },
+  {
+    "id": 308,
+    "name": "Al Qusais, Dubai",
+    "coords": [
+      25.2673436,
+      55.3876601
+    ]
+  },
+  {
+    "id": 310,
+    "name": "Al Raffa, Bur Dubai, Dubai",
+    "coords": [
+      25.2601834,
+      55.2897484
+    ]
+  },
+  {
+    "id": 336,
+    "name": "Al Rashidiya, Dubai",
+    "coords": [
+      25.222025,
+      55.3910064
+    ]
+  },
+  {
+    "id": 337,
+    "name": "Al Reem 1, Al Reem, Arabian Ranches, Dubai",
+    "coords": [
+      25.0586298,
+      55.2902456
+    ]
+  },
+  {
+    "id": 338,
+    "name": "Al Reem 2, Al Reem, Arabian Ranches, Dubai",
+    "coords": [
+      25.0586298,
+      55.2902456
+    ]
+  },
+  {
+    "id": 339,
+    "name": "Al Reem 3, Al Reem, Arabian Ranches, Dubai",
+    "coords": [
+      25.0590024,
+      55.2886179
+    ]
+  },
+  {
+    "id": 342,
+    "name": "Al Safa, Dubai",
+    "coords": [
+      25.15563,
+      55.2285156
+    ]
+  },
+  {
+    "id": 347,
+    "name": "Al Salam, Mudon, Dubai",
+    "coords": [
+      25.0281989,
+      55.2679494
+    ]
+  },
+  {
+    "id": 353,
+    "name": "Al Satwa, Dubai",
+    "coords": [
+      25.2208602,
+      55.2737617
+    ]
+  },
+  {
+    "id": 357,
+    "name": "Al Seef Tower, Dubai Marina, Dubai",
+    "coords": [
+      25.090167,
+      55.1499259
+    ]
+  },
+  {
+    "id": 366,
+    "name": "Al Sufouh 1, Al Sufouh, Dubai",
+    "coords": [
+      25.1077976,
+      55.1651761
+    ]
+  },
+  {
+    "id": 368,
+    "name": "Al Sufouh, Dubai",
+    "coords": [
+      25.1095362,
+      55.1722137
+    ]
+  },
+  {
+    "id": 401,
+    "name": "Al Thanya, Umm Suqeim 2, Umm Suqeim, Dubai",
+    "coords": [
+      25.146352,
+      55.1956583
+    ]
+  },
+  {
+    "id": 408,
+    "name": "Al Twar 3, Al Twar, Dubai",
+    "coords": [
+      25.2484314,
+      55.3960523
+    ]
+  },
+  {
+    "id": 413,
+    "name": "Al Waleed Garden, Al Jaddaf, Dubai",
+    "coords": [
+      25.2119485,
+      55.3189161
+    ]
+  },
+  {
+    "id": 416,
+    "name": "Al Warqa'a 2, Al Warqa'a, Dubai",
+    "coords": [
+      25.1890201,
+      55.4308318
+    ]
+  },
+  {
+    "id": 417,
+    "name": "Al Warqa'a 3, Al Warqa'a, Dubai",
+    "coords": [
+      25.190661,
+      55.4227554
+    ]
+  },
+  {
+    "id": 418,
+    "name": "Al Warsan 1, Al Warsan, Dubai",
+    "coords": [
+      25.176589,
+      55.413324
+    ]
+  },
+  {
+    "id": 421,
+    "name": "Al Warsan, Dubai",
+    "coords": [
+      25.1575113,
+      55.414915
+    ]
+  },
+  {
+    "id": 422,
+    "name": "Al Wasl Road, Al Wasl, Dubai",
+    "coords": [
+      25.1897718,
+      55.2418614
+    ]
+  },
+  {
+    "id": 424,
+    "name": "Al Wasl, Dubai",
+    "coords": [
+      25.1959326,
+      55.2557371
+    ]
+  },
+  {
+    "id": 425,
+    "name": "Al Wuheida, Deira, Dubai",
+    "coords": [
+      25.2903648,
+      55.3303478
+    ]
+  },
+  {
+    "id": 439,
+    "name": "Albizia, Damac Hills 2, Dubai",
+    "coords": [
+      24.9850104,
+      55.3778957
+    ]
+  },
+  {
+    "id": 461,
+    "name": "Alvorada 1, Alvorada, Arabian Ranches, Dubai",
+    "coords": [
+      25.0429685,
+      55.2575357
+    ]
+  },
+  {
+    "id": 462,
+    "name": "Alvorada 2, Alvorada, Arabian Ranches, Dubai",
+    "coords": [
+      25.043276,
+      55.2577825
+    ]
+  },
+  {
+    "id": 463,
+    "name": "Alvorada 3, Alvorada, Arabian Ranches, Dubai",
+    "coords": [
+      25.0436866,
+      55.2577422
+    ]
+  },
+  {
+    "id": 464,
+    "name": "Alvorada 4, Alvorada, Arabian Ranches, Dubai",
+    "coords": [
+      25.043372,
+      55.2575974
+    ]
+  },
+  {
+    "id": 471,
+    "name": "Amargo, Damac Hills 2, Dubai",
+    "coords": [
+      24.9851528,
+      55.3778944
+    ]
+  },
+  {
+    "id": 474,
+    "name": "Amazonia, Damac Hills 2, Dubai",
+    "coords": [
+      24.9913413,
+      55.3737658
+    ]
+  },
+  {
+    "id": 492,
+    "name": "Aquamarine, Tiara Residences, Palm Jumeirah, Dubai",
+    "coords": [
+      25.1170306,
+      55.1416934
+    ]
+  },
+  {
+    "id": 494,
+    "name": "Arabella Townhouses 1, Arabella Townhouses, Mudon, Dubai",
+    "coords": [
+      25.0140894,
+      55.266713
+    ]
+  },
+  {
+    "id": 495,
+    "name": "Arabella Townhouses 2, Arabella Townhouses, Mudon, Dubai",
+    "coords": [
+      25.0116051,
+      55.2654845
+    ]
+  },
+  {
+    "id": 496,
+    "name": "Arabella Townhouses 3, Arabella Townhouses, Mudon, Dubai",
+    "coords": [
+      25.0140894,
+      55.266713
+    ]
+  },
+  {
+    "id": 497,
+    "name": "Arabella Townhouses, Mudon, Dubai",
+    "coords": [
+      25.0130262,
+      55.2665399
+    ]
+  },
+  {
+    "id": 500,
+    "name": "Arabian Ranches 2, Dubai",
+    "coords": [
+      25.0348347,
+      55.2719219
+    ]
+  },
+  {
+    "id": 501,
+    "name": "Arabian Ranches 3, Dubai",
+    "coords": [
+      25.065163,
+      55.3227864
+    ]
+  },
+  {
+    "id": 502,
+    "name": "Arabian Ranches, Dubai",
+    "coords": [
+      25.048762,
+      55.2672753
+    ]
+  },
+  {
+    "id": 518,
+    "name": "Arjan, Dubai",
+    "coords": [
+      25.0627549,
+      55.2392983
+    ]
+  },
+  {
+    "id": 542,
+    "name": "Aseel, Arabian Ranches, Dubai",
+    "coords": [
+      25.0466454,
+      55.2726904
+    ]
+  },
+  {
+    "id": 548,
+    "name": "Ashjar, Al Barari, Dubai",
+    "coords": [
+      25.0998565,
+      55.3158181
+    ]
+  },
+  {
+    "id": 552,
+    "name": "Astoria Residence, Jumeirah Village Circle, Dubai",
+    "coords": [
+      25.0653615,
+      55.2117448
+    ]
+  },
+  {
+    "id": 577,
+    "name": "Avani Palm View Hotel & Suites, Dubai Media City, Dubai",
+    "coords": [
+      25.0987845,
+      55.1567694
+    ]
+  },
+  {
+    "id": 595,
+    "name": "Avenue Residence, Al Furjan, Dubai",
+    "coords": [
+      25.0337309,
+      55.1464715
+    ]
+  }
+]
