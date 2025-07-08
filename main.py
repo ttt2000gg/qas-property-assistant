@@ -20,8 +20,8 @@ scheduler = BackgroundScheduler()
 def get_latest_file_path():
     current_date_today = datetime.date.today().isoformat()
     current_date_yesterday = (datetime.date.today() - datetime.timedelta(days=1)).isoformat()
-    file_path_today = f'/home/t2g/Codes/work/shmur/excel_data/Dubai_Full--{current_date_today}.xlsx'
-    file_path_yesterday = f'/home/t2g/Codes/work/shmur/excel_data/Dubai_Full--{current_date_yesterday}.xlsx'
+    file_path_today = f'"C:\\Users\\DJ_WINDOWS\\Desktop\\qas-property-assistant\\Dubai_Full--{current_date_today}.xlsx'
+    file_path_yesterday = f'"C:\\Users\\DJ_WINDOWS\\Desktop\\qas-property-assistant\\Dubai_Full--{current_date_yesterday}.xlsx'
     if os.path.exists(file_path_today):
         return file_path_today
     elif os.path.exists(file_path_yesterday):
