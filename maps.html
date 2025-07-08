@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>QAS Property Analysis</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Montserrat:wght@500;600;700&display=swap">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <link rel="stylesheet" href="https://unpkg.com/@tarekraafat/autocomplete.js@10.2.7/dist/css/autoComplete.min.css">
   <style>
@@ -13,67 +13,107 @@
       --primary-color: #4361ee;
       --primary-hover: #3a56d4;
       --secondary-color: #3f37c9;
+      --accent-color: #7209b7;
       --text-color: #2b2d42;
       --light-gray: #f8f9fa;
       --medium-gray: #e9ecef;
       --dark-gray: #6c757d;
       --white: #ffffff;
       --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.15);
       --border-radius: 8px;
+      --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
     }
     
     body {
       font-family: 'Roboto', sans-serif;
       margin: 0;
       padding: 0;
-      background-color: var(--light-gray);
+      background-color: #f0f2f5;
       display: flex;
-      justify-content: center;
-      height: 100vh;
-      overflow: hidden;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
       color: var(--text-color);
+      background-image: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+    }
+    
+    .header {
+      width: 100%;
+      background: var(--white);
+      box-shadow: var(--shadow);
+      padding: 15px 0;
+      text-align: center;
+      z-index: 100;
+    }
+    
+    .header h1 {
+      margin: 0;
+      color: var(--primary-color);
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      font-family: 'Montserrat', sans-serif;
+    }
+    
+    .header p {
+      margin: 5px 0 0;
+      color: var(--dark-gray);
+      font-size: 14px;
     }
     
     #app {
       display: flex;
       flex-direction: column;
       width: 1200px;
-      height: 90vh;
-      margin-top: 20px;
-      box-shadow: var(--shadow);
+      height: 80vh;
+      margin: 20px 0;
+      box-shadow: var(--shadow-lg);
       background: var(--white);
       border-radius: var(--border-radius);
       overflow: hidden;
-      transition: all 0.3s ease;
+      transition: var(--transition);
+      position: relative;
+      border: 2px solid var(--primary-color);
+    }
+    
+    #app:hover {
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
     }
     
     #search-bar {
-      width: 100%;
+      width: calc(100% - 40px);
       padding: 15px 20px;
       background: var(--white);
       box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
       z-index: 1000;
       position: relative;
+      display: flex;
+      align-items: center;
+      border-bottom: 1px solid var(--medium-gray);
     }
     
     .search-container {
       position: relative;
       width: 100%;
+      display: flex;
+      align-items: center;
+      border: 1px solid var(--medium-gray);
+      border-radius: var(--border-radius);
+      overflow: hidden;
     }
     
     #autocomplete {
       width: 100%;
       padding: 12px 15px 12px 40px;
       font-size: 16px;
-      border-radius: var(--border-radius);
-      border: 1px solid var(--medium-gray);
-      transition: all 0.3s ease;
-      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+      border: none;
+      transition: var(--transition);
+      flex-grow: 1;
     }
     
     #autocomplete:focus {
       outline: none;
-      border-color: var(--primary-color);
       box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2);
     }
     
@@ -83,17 +123,37 @@
       top: 50%;
       transform: translateY(-50%);
       color: var(--dark-gray);
+      pointer-events: none;
+    }
+    
+    #search-button {
+      padding: 12px 20px;
+      background-color: var(--primary-color);
+      color: white;
+      border: none;
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-left: 1px solid rgba(255,255,255,0.2);
+    }
+    
+    #search-button:hover {
+      background-color: var(--primary-hover);
     }
     
     #content {
       display: flex;
       flex-grow: 1;
+      position: relative;
     }
     
     #map {
       flex-grow: 1;
       height: 100%;
       position: relative;
+      transition: var(--transition);
     }
     
     #sidebar {
@@ -117,7 +177,7 @@
       font-size: 16px;
       font-weight: 500;
       border-radius: var(--border-radius);
-      transition: all 0.3s ease;
+      transition: var(--transition);
       box-shadow: var(--shadow);
       display: flex;
       align-items: center;
@@ -128,10 +188,12 @@
     button:hover {
       background-color: var(--primary-hover);
       transform: translateY(-1px);
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
     }
     
     button:active {
       transform: translateY(0);
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
     }
     
     button:disabled {
@@ -147,6 +209,9 @@
       font-weight: 600;
       color: var(--text-color);
       font-size: 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
     
     #selected-areas {
@@ -161,6 +226,7 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
+      transition: var(--transition);
     }
     
     .empty-state {
@@ -175,14 +241,16 @@
       padding: 10px 15px;
       border-radius: 6px;
       margin: 0;
-      transition: all 0.2s ease;
+      transition: var(--transition);
       display: flex;
       justify-content: space-between;
       align-items: center;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
     }
     
     .district-item:hover {
       background: #e2e6ea;
+      transform: translateX(2px);
     }
     
     .district-item.highlighted {
@@ -198,16 +266,19 @@
       padding: 2px;
       font-size: 14px;
       box-shadow: none;
+      transition: var(--transition);
     }
     
     .district-item .remove-btn:hover {
       color: #dc3545;
+      transform: scale(1.2);
     }
     
     /* Autocomplete customization */
     .autoComplete_wrapper {
       display: block;
       position: relative;
+      flex-grow: 1;
     }
     
     .autoComplete_highlight {
@@ -233,7 +304,7 @@
     .autoComplete_result {
       padding: 12px 15px;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: var(--transition);
     }
     
     .autoComplete_result:hover, .autoComplete_result[aria-selected="true"] {
@@ -249,19 +320,417 @@
     .leaflet-draw-toolbar a {
       background-color: var(--white) !important;
       color: var(--text-color) !important;
+      transition: var(--transition) !important;
     }
     
     .leaflet-draw-toolbar a:hover {
       background-color: var(--light-gray) !important;
     }
     
+    /* Floating action button */
+    .fab {
+      position: absolute;
+      bottom: 30px;
+      right: 30px;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background-color: var(--primary-color);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+      z-index: 1000;
+      transition: var(--transition);
+    }
+    
+    .fab:hover {
+      background-color: var(--primary-hover);
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+    }
+    
+    .fab:active {
+      transform: translateY(0) scale(0.98);
+    }
+    
+    /* Pulse animation */
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+    
+    .pulse {
+      animation: pulse 2s infinite;
+    }
+    
+    /* Loading spinner */
+    .spinner {
+      display: none;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 1001;
+    }
+    
+    .spinner::after {
+      content: "";
+      display: block;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 4px solid var(--primary-color);
+      border-color: var(--primary-color) transparent var(--primary-color) transparent;
+      animation: spinner 1.2s linear infinite;
+    }
+    
+    @keyframes spinner {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    
+    /* Tooltip */
+    .tooltip {
+      position: relative;
+      display: inline-block;
+    }
+    
+    .tooltip .tooltiptext {
+      visibility: hidden;
+      width: 120px;
+      background-color: #555;
+      color: #fff;
+      text-align: center;
+      border-radius: 6px;
+      padding: 5px;
+      position: absolute;
+      z-index: 1;
+      bottom: 125%;
+      left: 50%;
+      margin-left: -60px;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    
+    .tooltip .tooltiptext::after {
+      content: "";
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      margin-left: -5px;
+      border-width: 5px;
+      border-style: solid;
+      border-color: #555 transparent transparent transparent;
+    }
+    
+    .tooltip:hover .tooltiptext {
+      visibility: visible;
+      opacity: 1;
+    }
+    
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    
+    ::-webkit-scrollbar-track {
+      background: var(--light-gray);
+    }
+    
+    ::-webkit-scrollbar-thumb {
+      background: var(--dark-gray);
+      border-radius: 4px;
+    }
+    
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--primary-color);
+    }
+    
+    /* Project Info Section */
+    .project-info {
+      width: 1200px;
+      background: var(--white);
+      padding: 40px;
+      margin-bottom: 20px;
+      border-radius: var(--border-radius);
+      box-shadow: var(--shadow);
+    }
+    
+    .project-info h2 {
+      font-size: 24px;
+      margin-bottom: 20px;
+      color: var(--primary-color);
+      font-family: 'Montserrat', sans-serif;
+      border-bottom: 2px solid var(--primary-color);
+      padding-bottom: 10px;
+    }
+    
+    .info-section {
+      margin-bottom: 30px;
+    }
+    
+    .info-section h3 {
+      font-size: 20px;
+      color: var(--accent-color);
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .info-section ul {
+      padding-left: 20px;
+      margin: 0;
+    }
+    
+    .info-section li {
+      margin-bottom: 8px;
+      line-height: 1.6;
+    }
+    
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      margin-top: 15px;
+    }
+    
+    .info-card {
+      background: var(--light-gray);
+      padding: 20px;
+      border-radius: var(--border-radius);
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+    }
+    
+    .info-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    }
+    
+    .info-card h4 {
+      margin-top: 0;
+      color: var(--primary-color);
+      font-size: 18px;
+    }
+    
+    .stage-list {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+    
+    .stage-item {
+      background: var(--light-gray);
+      padding: 15px;
+      border-radius: var(--border-radius);
+      position: relative;
+      padding-left: 50px;
+    }
+    
+    .stage-item::before {
+      content: "";
+      position: absolute;
+      left: 15px;
+      top: 15px;
+      width: 24px;
+      height: 24px;
+      background-color: var(--primary-color);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: bold;
+    }
+    
+    .stage-item.completed::before {
+      content: "✓";
+      background-color: #4caf50;
+    }
+    
+    .stage-item.current::before {
+      content: "→";
+      background-color: var(--accent-color);
+    }
+    
+    .stage-item.planned::before {
+      content: "○";
+      background-color: var(--dark-gray);
+    }
+    
+/* Обновлённые стили для галереи с размытым фоном */
+    .image-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+    
+    .gallery-item {
+      position: relative;
+      border-radius: var(--border-radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+      height: 200px;
+      background-color: #f0f0f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+  }
+
+    .gallery-item-img-container {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+  }
+
+    .gallery-item-blur-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-size: cover;
+      background-position: center;
+      filter: blur(20px) brightness(0.8);
+      z-index: 1;
+      opacity: 0;
+      transition: opacity 0.5s ease;
+      transform: scale(1.1); /* Улучшает эффект размытия по краям */
+    }
+
+    .gallery-item img {
+      max-width: 90%;
+      max-height: 90%;
+      object-fit: contain;
+      position: relative;
+      z-index: 2;
+      transition: transform 0.3s ease;
+    }
+    
+    /* Стили для модального окна */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 10000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0,0,0,0.9);
+      overflow: auto;
+    }
+    
+    .modal-content {
+      margin: auto;
+      display: block;
+      max-width: 90%;
+      max-height: 90%;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+    
+    .close {
+      position: absolute;
+      top: 20px;
+      right: 35px;
+      color: #fff;
+      font-size: 40px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    
+    .close:hover {
+      color: #bbb;
+    }
+    
+    /* Footer */
+    .footer {
+      width: 100%;
+      background: var(--white);
+      padding: 40px 0;
+      text-align: center;
+      box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
+      border-top: 1px solid var(--medium-gray);
+    }
+    
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 25px;
+    }
+    
+    .footer-logo {
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--primary-color);
+      font-family: 'Montserrat', sans-serif;
+    }
+    
+    .footer-description {
+      color: var(--dark-gray);
+      line-height: 1.6;
+      max-width: 800px;
+      margin: 0 auto;
+      font-size: 16px;
+    }
+    
+    .footer-contacts {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+    
+    .footer-contacts a {
+      color: var(--dark-gray);
+      text-decoration: none;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 15px;
+    }
+    
+    .footer-contacts a:hover {
+      color: var(--primary-color);
+    }
+    
+    .footer-bottom {
+      margin-top: 25px;
+      font-size: 14px;
+      color: var(--dark-gray);
+      opacity: 0.8;
+    }
+    
     /* Responsive adjustments */
     @media (max-width: 768px) {
-      #app {
+      #app, .project-info {
         width: 100%;
-        height: 100vh;
-        margin-top: 0;
         border-radius: 0;
+      }
+      
+      #app {
+        height: 80vh;
+        margin: 10px 0;
       }
       
       #content {
@@ -272,15 +741,48 @@
         width: 100%;
         max-height: 200px;
       }
+      
+      .fab {
+        bottom: 20px;
+        right: 20px;
+        width: 40px;
+        height: 40px;
+      }
+      
+      .header h1 {
+        font-size: 22px;
+      }
+      
+      .project-info {
+        padding: 20px;
+      }
+      
+      .footer-content {
+        padding: 0 15px;
+      }
+      
+      .footer-contacts {
+        flex-direction: column;
+        gap: 10px;
+      }
     }
   </style>
 </head>
 <body>
+  <div class="header">
+    <h1>QAS Property Analysis</h1>
+    <p>Инновационные решения для анализа недвижимости</p>
+  </div>
+  
   <div id="app">
     <div id="search-bar">
       <div class="search-container">
         <i class="fas fa-search search-icon"></i>
         <input id="autocomplete" type="text" placeholder="Поиск района..." autocomplete="off" />
+        <button id="search-button" class="tooltip">
+          <i class="fas fa-search"></i>
+          <span class="tooltiptext">Найти район</span>
+        </button>
       </div>
     </div>
     <div id="content">
@@ -288,11 +790,13 @@
       <div id="sidebar">
         <div>
           <h2><i class="fas fa-tools"></i> Инструменты</h2>
-          <button id="draw-rect-btn">
+          <button id="draw-rect-btn" class="tooltip">
             <i class="fas fa-vector-square"></i> Выделить область
+            <span class="tooltiptext">Нарисовать прямоугольник для выделения районов</span>
           </button>
-          <button id="clear-btn" disabled>
+          <button id="clear-btn" disabled class="tooltip">
             <i class="fas fa-eraser"></i> Стереть
+            <span class="tooltiptext">Очистить выделение</span>
           </button>
         </div>
         <div>
@@ -301,6 +805,225 @@
             <div class="empty-state">Пока ничего не выделено</div>
           </div>
         </div>
+      </div>
+    </div>
+    <div class="fab pulse" id="locate-btn" title="Найти мое местоположение">
+      <i class="fas fa-location-arrow"></i>
+    </div>
+    <div class="spinner" id="spinner"></div>
+  </div>
+  
+  <!-- Project Info Section -->
+  <div class="project-info">
+    <h2><i class="fas fa-info-circle"></i> О проекте QAS Property</h2>
+    
+    <div class="info-section">
+      <h3><i class="fas fa-bullseye"></i> Главные цели проекта</h3>
+      <ul>
+        <li>Предоставление ежедневной аналитики по земельным участкам в Дубае</li>
+        <li>Упрощение анализа, поиска и сравнения участков и их потенциала</li>
+        <li>Генерация готовых предложений по строительству (вилла / апарт-комплекс / mixed-use)</li>
+        <li>Привлечение клиентов на этапе покупки земли</li>
+        <li>Ведение воронки до сделки: финмодель, проект, строительство, ROI, продажа</li>
+        <li>Формирование доверия к QAS как девелоперу с полным циклом</li>
+      </ul>
+    </div>
+    
+    <div class="info-section">
+      <h3><i class="fas fa-users"></i> Целевая аудитория</h3>
+      <div class="info-grid">
+        <div class="info-card">
+          <h4>Покупатели земли</h4>
+          <p>Инвесторы и девелоперы, ищущие перспективные участки для развития</p>
+        </div>
+        <div class="info-card">
+          <h4>Агентства недвижимости</h4>
+          <p>Профессионалы, которым нужны инструменты для анализа и презентации участков</p>
+        </div>
+        <div class="info-card">
+          <h4>Частные агенты</h4>
+          <p>Индивидуальные специалисты, работающие с клиентами по покупке земли</p>
+        </div>
+        <div class="info-card">
+          <h4>Продавцы участков</h4>
+          <p>Владельцы земли, заинтересованные в эффективной монетизации активов</p>
+        </div>
+      </div>
+    </div>
+    
+    <div class="info-section">
+      <h3><i class="fas fa-star"></i> Ключевые фишки приложения</h3>
+      <div class="info-grid">
+        <div class="info-card">
+          <h4><i class="fas fa-map-marked-alt"></i> Интерактивная карта</h4>
+          <p>Участки с фильтрами по параметрам и характеристикам</p>
+        </div>
+        <div class="info-card">
+          <h4><i class="fas fa-chart-line"></i> Аналитика по районам</h4>
+          <p>Детальные отчеты по каждому району по утвержденному шаблону</p>
+        </div>
+        <div class="info-card">
+          <h4><i class="fas fa-file-pdf"></i> Генератор предложений</h4>
+          <p>Создание инвестиционного предложения (PDF) на основе выбранного участка</p>
+        </div>
+        <div class="info-card">
+          <h4><i class="fas fa-calculator"></i> ROI калькулятор</h4>
+          <p>Расчет ROI и бюджета строительства для выбранного участка</p>
+        </div>
+      </div>
+    </div>
+    
+    <div class="info-section">
+      <h3><i class="fas fa-cubes"></i> Модули проекта</h3>
+      <div class="info-grid">
+        <div class="info-card">
+          <h4>QAS Property Assistant</h4>
+          <p>Аналитика, поиск, сравнение, генерация предложений</p>
+        </div>
+        <div class="info-card">
+          <h4>QAS Private Development</h4>
+          <p>Премиальный продукт: девелопмент под ключ</p>
+        </div>
+        <div class="info-card">
+          <h4>QAS Construction Services</h4>
+          <p>Готовые шаблоны стройки/ремонта</p>
+        </div>
+        <div class="info-card">
+          <h4>Платные консультации</h4>
+          <p>Лидогенерация через экспертные услуги</p>
+        </div>
+      </div>
+    </div>
+    
+    <div class="info-section">
+      <h3><i class="fas fa-project-diagram"></i> Этапы реализации</h3>
+      <div class="stage-list">
+        <div class="stage-item completed">
+          <h4>Этап 1: Планирование и прототип</h4>
+          <ul>
+            <li>Название, цели, структура</li>
+            <li>Описание аудитории и бизнес-модели</li>
+            <li>Разработка шаблона по району (Arjan)</li>
+            <li>Финализация формата аналитики</li>
+            <li>Создание визуального макета интерфейса</li>
+          </ul>
+        </div>
+        <div class="stage-item current">
+          <h4>Этап 2: Техническая разработка</h4>
+          <ul>
+            <li>Проектирование архитектуры данных</li>
+            <li>Интеграция парсинга Excel</li>
+            <li>Разработка панели администратора</li>
+            <li>Разработка мобильного приложения (Flutter / React Native)</li>
+            <li>Интеграция генерации PDF-файлов (напр. PDFKit)</li>
+          </ul>
+        </div>
+        <div class="stage-item planned">
+          <h4>Этап 3: Бета-тест</h4>
+          <ul>
+            <li>Подгрузка данных по 3–5 районам</li>
+            <li>Тест функционала: фильтры, генерация предложений</li>
+            <li>Обратная связь от агентов</li>
+          </ul>
+        </div>
+        <div class="stage-item planned">
+          <h4>Этап 4: Монетизация и рост</h4>
+          <ul>
+            <li>Внедрение Pro-версии</li>
+            <li>Расширение количества районов</li>
+            <li>Подключение консультаций / подрядчиков</li>
+            <li>Продвижение продукта как витрины QAS Private Development</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    
+    <div class="info-section">
+      <h3><i class="fas fa-money-bill-wave"></i> Монетизация</h3>
+      <div class="info-grid">
+        <div class="info-card">
+          <h4>Бесплатная версия</h4>
+          <ul>
+            <li>Карта участков</li>
+            <li>Базовая аналитика</li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <h4>Pro-версия</h4>
+          <ul>
+            <li>История изменений цен</li>
+            <li>Генерация PDF-предложений</li>
+            <li>Расчет ROI</li>
+            <li>Консультации и сопровождение</li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <h4>Агентский кабинет</h4>
+          <ul>
+            <li>Реферальная система QAS</li>
+            <li>Доступ к эксклюзивным данным</li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <h4>Девелопмент под ключ</h4>
+          <ul>
+            <li>Полный цикл услуг</li>
+            <li>Премиальное обслуживание</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    
+    <div class="info-section">
+      <h3><i class="fas fa-images"></i> Галерея проекта</h3>
+      <div class="image-gallery">
+        <div class="gallery-item" onclick="openModal('images/screenshot1.jpg')">
+          <div class="gallery-item-img-container">
+            <div class="gallery-item-blur-bg" style="background-image: url('images/screenshot1.jpg')"></div>
+            <img src="images/screenshot1.jpg" alt="QAS Property Screenshot 1" onload="this.parentNode.querySelector('.gallery-item-blur-bg').style.opacity = '1'">
+          </div>
+        </div>
+        <div class="gallery-item" onclick="openModal('images/screenshot2.jpg')">
+          <div class="gallery-item-img-container">
+            <div class="gallery-item-blur-bg" style="background-image: url('images/screenshot2.jpg')"></div>
+            <img src="images/screenshot2.jpg" alt="QAS Property Screenshot 2" onload="this.parentNode.querySelector('.gallery-item-blur-bg').style.opacity = '1'">
+          </div>
+        </div>
+        <div class="gallery-item" onclick="openModal('images/screenshot3.jpg')">
+          <div class="gallery-item-img-container">
+            <div class="gallery-item-blur-bg" style="background-image: url('images/screenshot3.jpg')"></div>
+            <img src="images/screenshot3.jpg" alt="QAS Property Screenshot 3" onload="this.parentNode.querySelector('.gallery-item-blur-bg').style.opacity = '1'">
+          </div>
+        </div>
+        <div class="gallery-item" onclick="openModal('images/screenshot4.jpg')">
+          <div class="gallery-item-img-container">
+            <div class="gallery-item-blur-bg" style="background-image: url('images/screenshot4.jpg')"></div>
+            <img src="images/screenshot4.jpg" alt="QAS Property Screenshot 4" onload="this.parentNode.querySelector('.gallery-item-blur-bg').style.opacity = '1'">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Модальное окно -->
+  <div id="imageModal" class="modal">
+    <span class="close" onclick="closeModal()">&times;</span>
+    <img class="modal-content" id="modalImage">
+  </div>
+    
+  <div class="footer">
+    <div class="footer-content">
+      <div class="footer-logo">QAS Property</div>
+      <div class="footer-description">
+        QAS Property Assistant — мобильное приложение для покупателей, агентов и инвесторов, с дополнительным модулем QAS Private Development.
+        Наша миссия — предоставлять инновационные инструменты для анализа недвижимости и упрощать процесс принятия инвестиционных решений.
+      </div>
+      <div class="footer-contacts">
+        <a href="#"><i class="fas fa-phone"></i> +7 (495) 123-45-67</a>
+        <a href="#"><i class="fas fa-envelope"></i> info@qasproperty.com</a>
+        <a href="#"><i class="fas fa-map-marker-alt"></i> Москва, ул. Примерная, 15</a>
+      </div>
+      <div class="footer-bottom">
+        © 2023 QAS Property. Все права защищены. Использование материалов сайта только с разрешения компании.
       </div>
     </div>
   </div>
@@ -332,10 +1055,14 @@
     let districtLayers = [];
     let highlightedDistricts = [];
     let drawnRectangle = null;
+    let autoCompleteJS;
 
     const selectedAreasDiv = document.getElementById('selected-areas');
     const drawRectBtn = document.getElementById('draw-rect-btn');
     const clearBtn = document.getElementById('clear-btn');
+    const searchButton = document.getElementById('search-button');
+    const locateBtn = document.getElementById('locate-btn');
+    const spinner = document.getElementById('spinner');
 
     // Функция для обновления списка выделенных районов
     function updateSelectedAreasList(highlighted) {
@@ -409,10 +1136,40 @@
       highlightedDistricts = [];
       updateSelectedAreasList(highlightedDistricts);
       clearBtn.disabled = true;
+      document.getElementById('autocomplete').value = '';
       
       if (drawnRectangle) {
         map.removeLayer(drawnRectangle);
         drawnRectangle = null;
+      }
+    }
+
+    // Функция для поиска района
+    function searchDistrict() {
+      const input = document.getElementById('autocomplete');
+      const name = input.value.trim();
+      
+      if (!name) return;
+      
+      // Находим соответствующий район
+      const match = districtLayers.find(dl => dl.data.name === name);
+      if (match) {
+        clearHighlights();
+        highlightDistrict(match.polygon);
+        map.fitBounds(match.polygon.getBounds(), { padding: [50, 50] });
+        highlightedDistricts = [match.data];
+        updateSelectedAreasList(highlightedDistricts);
+        clearBtn.disabled = false;
+        input.value = ''; // Очищаем поле ввода после поиска
+      } else {
+        // Если район не найден, показываем сообщение
+        const event = new CustomEvent('autoComplete_noResult', { 
+          detail: { 
+            query: name,
+            results: []
+          }
+        });
+        document.dispatchEvent(event);
       }
     }
 
@@ -460,15 +1217,48 @@
       clearHighlights();
     });
 
+    // Обработчик кнопки поиска
+    searchButton.addEventListener('click', searchDistrict);
+    
+    // Обработчик нажатия Enter в поле поиска
+    document.getElementById('autocomplete').addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') {
+        searchDistrict();
+      }
+    });
+
+    // Обработчик кнопки определения местоположения
+    locateBtn.addEventListener('click', () => {
+      spinner.style.display = 'block';
+      
+      map.locate({
+        setView: true,
+        maxZoom: 15,
+        enableHighAccuracy: true
+      }).on('locationfound', e => {
+        spinner.style.display = 'none';
+        L.circle(e.latlng, {
+          radius: e.accuracy / 2,
+          color: '#4361ee',
+          fillColor: '#3a56d4',
+          fillOpacity: 0.2
+        }).addTo(map).bindPopup("Вы находитесь здесь (точность ±" + Math.round(e.accuracy) + " метров)").openPopup();
+      }).on('locationerror', e => {
+        spinner.style.display = 'none';
+        alert("Не удалось определить ваше местоположение: " + e.message);
+      });
+    });
+
     // Загрузка данных о районах
-    fetch('/districts_coords.json')
+    spinner.style.display = 'block';
+    fetch('/dubai_districts_final.json')
       .then(res => res.json())
       .then(data => {
         districts = data;
         const names = data.map(d => d.name);
 
         // Инициализация автодополнения с улучшенными настройками
-        const autoCompleteJS = new autoComplete({
+        autoCompleteJS = new autoComplete({
           selector: "#autocomplete",
           placeHolder: "Поиск района...",
           data: {
@@ -511,17 +1301,7 @@
               selection: event => {
                 const name = event.detail.selection.value;
                 document.querySelector("#autocomplete").value = name;
-                
-                // Находим соответствующий район
-                const match = districtLayers.find(dl => dl.data.name === name);
-                if (match) {
-                  clearHighlights();
-                  highlightDistrict(match.polygon);
-                  map.fitBounds(match.polygon.getBounds(), { padding: [50, 50] });
-                  highlightedDistricts = [match.data];
-                  updateSelectedAreasList(highlightedDistricts);
-                  clearBtn.disabled = false;
-                }
+                searchDistrict();
               }
             }
           }
@@ -555,12 +1335,13 @@
                 cursor: pointer;
                 margin-top: 5px;
                 width: 100%;
+                transition: var(--transition);
               " onclick="document.querySelector('#autocomplete').value = '${d.name}'; this.closest('.leaflet-popup')._closeButton.click();">
                 Выбрать этот район
               </button>
             `);
             
-            // Добавляем обработчик клика по полигону
+            // Добавляем обработчик клика по полигонам
             polygon.on('click', () => {
               clearHighlights();
               highlightDistrict(polygon);
@@ -568,12 +1349,14 @@
               highlightedDistricts = [d];
               updateSelectedAreasList(highlightedDistricts);
               clearBtn.disabled = false;
-              document.querySelector("#autocomplete").value = d.name;
+              document.querySelector("#autocomplete").value = '';
             });
             
             districtLayers.push({ polygon, data: d });
           }
         });
+        
+        spinner.style.display = 'none';
       })
       .catch(error => {
         console.error("Ошибка загрузки данных районов:", error);
@@ -582,7 +1365,55 @@
             <i class="fas fa-exclamation-circle"></i> Ошибка загрузки данных
           </div>
         `;
+        spinner.style.display = 'none';
       });
   </script>
+  <script>
+    // Функции для работы модального окна
+    function openModal(src) {
+      const modal = document.getElementById('imageModal');
+      const modalImg = document.getElementById('modalImage');
+      
+      if (!modal || !modalImg) return;
+      
+      modal.style.display = "block";
+      modalImg.src = src;
+      modalImg.alt = "Увеличенное изображение";
+      
+      // Закрытие при клике вне изображения
+      modal.onclick = function(e) {
+        if (e.target !== modalImg && e.target.className !== 'gallery-item') {
+          closeModal();
+        }
+      }
+    }
+    
+    function closeModal() {
+      const modal = document.getElementById('imageModal');
+      if (modal) modal.style.display = "none";
+    }
+    
+    // Закрытие по ESC
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        closeModal();
+      }
+    });
+  
+    // Обработка ошибок загрузки изображений
+    document.querySelectorAll('.gallery-item img').forEach(img => {
+      img.onerror = function() {
+        const container = this.closest('.gallery-item');
+        if (container) {
+          container.style.backgroundColor = '#f0f0f0';
+          const errorText = document.createElement('div');
+          errorText.textContent = 'Изображение не загружено';
+          errorText.style.color = '#dc3545';
+          errorText.style.textAlign = 'center';
+          container.appendChild(errorText);
+        }
+      };
+    });
+  </script> 
 </body>
 </html>
