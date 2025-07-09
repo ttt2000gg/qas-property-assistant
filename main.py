@@ -9,6 +9,8 @@ import datetime
 from apscheduler.schedulers.background import BackgroundScheduler
 import time
 import uvicorn
+from fastapi.staticfiles import StaticFiles
+
 
 app = FastAPI()
 
@@ -125,6 +127,10 @@ async def get_properties(
         "per_page": per_page,
         "total_pages": total_pages
     }
+
+@app.get("/districts.json")
+async def get_districts_file():
+    return FileResponse("districts.json")
 
 @app.get("/reload")
 async def force_reload():
@@ -247,7 +253,7 @@ async def analyzed_page():
 
 @app.get("/", response_class=HTMLResponse)
 async def serve_index():
-    return FileResponse("index.html")
+    return FileResponse("maps.html")
 
 if __name__ == "__main__":
     uvicorn.run(app, host="0.0.0.0", port=8000)
