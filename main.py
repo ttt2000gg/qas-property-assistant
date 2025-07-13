@@ -164,7 +164,7 @@ async def get_status():
 
 @app.get("/", response_class=HTMLResponse)
 async def serve_index():
-    return FileResponse("index.html")
+    return FileResponse("maps.html")
 
 if __name__ == "__main__":
     uvicorn.run(app, host="0.0.0.0", port=8000)
