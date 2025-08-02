@@ -1,46 +1,47 @@
-import pandas as pd
+from openpyxl.utils import get_column_letter
+from openpyxl import load_workbook
+file = "/home/t2g/Codes/work/qas_property/disappeared_ads_Palm_Jumeirah.xlsx"
+wb = load_workbook(file)
+sheet = wb.active
+for column in sheet.columns:
+    max_length = 0
+    column_letter = get_column_letter(column[0].column)
+    for cell in column:
+        try:
+            cell_value = str(cell.value) if cell.value else ""
+            if len(cell_value) > max_length:
+                max_length = len(cell_value)
+        except:
+            pass
+    sheet.column_dimensions[column_letter].width = max_length + 2
+wb.save(file)
 
-data_house = []
-data_location = []
-data_price = []
-data_area = []
-data_phone = []
-data_link = []
-data = {
-    'Property type:': data_house,
-    'Location:': data_location,
-    'Price:': data_price,
-    'Area:': data_area,
-    'Phone number:': data_phone,
-    'Link:': data_link
-}
 
-def load_data_from_excel(file_path):
-    try:
-        df = pd.read_excel(file_path)
-        data['Property type:'] = df['Property type:'].tolist()
-        data['Location:'] = df['Location:'].tolist()
-        data['Price:'] = df['Price:'].tolist()
-        data['Area:'] = df['Area:'].tolist()
-        data['Phone number:'] = df['Phone number:'].tolist()
-        data['Link:'] = df['Link:'].tolist()
-        globals().update({
-            'data_house': data['Property type:'],
-            'data_location': data['Location:'],
-            'data_price': data['Price:'],
-            'data_area': data['Area:'],
-            'data_phone': data['Phone number:'],
-            'data_link': data['Link:']
-        })
-        print("Данные успешно загружены!")
-        return True
-    except Exception as e:
-        print(f"Произошла ошибка при чтении файла: {e}")
-        return False
+# import pandas as pd
 
-if __name__ == "__main__":
-    file_path = '/home/t2g/Codes/work/qas_property/temp_Dubai_Full--2025-06-29.xlsx'  # Укажите путь к вашему файлу Excel
-    load_data_from_excel(file_path)
-    print("Первые 5 записей:")
-    for key in data:
-        print(f"{key}: {data[key][:5]}")
+# # Загрузка исходных таблиц
+# df_new = pd.read_excel("/home/t2g/Codes/work/qas_property/new_ads.xlsx")  # Первая таблица (появились)
+# df_removed = pd.read_excel("/home/t2g/Codes/work/qas_property/disappeared_ads.xlsx")  # Вторая таблица (исчезли)
+# df_updated = pd.read_excel("/home/t2g/Codes/work/qas_property/price_changes.xlsx")  # Третья таблица (цена изменилась)
+
+# # Список ключевых слов для фильтрации (можно дополнять)
+# palm_keywords = ["Palm Jumeirah"]
+
+# # Функция для фильтрации по ключевым словам в Location
+# def filter_palm_jumeirah(df):
+#     if "Location" not in df.columns:
+#         return pd.DataFrame()  # Если столбца нет, вернем пустую таблицу
+#     mask = df["Location"].str.contains("|".join(palm_keywords), case=False, na=False)
+#     return df[mask].copy()
+
+# # Применяем фильтрацию к каждой таблице
+# filtered_new = filter_palm_jumeirah(df_new)
+# filtered_removed = filter_palm_jumeirah(df_removed)
+# filtered_updated = filter_palm_jumeirah(df_updated)
+
+# # Сохраняем результаты в новые файлы
+# filtered_new.to_excel("new_ads_Palm_Jumeirah.xlsx", index=False)
+# filtered_removed.to_excel("disappeared_ads_Palm_Jumeirah.xlsx", index=False)
+# filtered_updated.to_excel("price_changes_Palm_Jumeirah.xlsx", index=False)
+
+# print("Фильтрация завершена! Результаты сохранены.")

@@ -1,0 +1,45 @@
+{
+    "name": "Downtown Dubai",
+    "description": "Downtown Dubai — это центральный район Дубая, известный как «Центр всего». Это одно из самых престижных и оживленных мест в городе, где сосредоточены роскошные небоскребы, торговые центры, развлекательные комплексы и культурные достопримечательности мирового уровня.",
+    "location": "Дубай, ОАЭ",
+    "developer": "Emaar Properties",
+    "completion_year": 2008,
+    "total_area": "2 кв. км",
+    "residential_units": "30,000",
+    "hotels": 20,
+    "attractions": [
+      "Бурдж-Халифа (самое высокое здание в мире)",
+      "The Dubai Mall (крупнейший торговый центр в мире)",
+      "Фонтан Дубай (самый большой музыкальный фонтан)",
+      "Dubai Opera (культурный центр)",
+      "Souk Al Bahar (традиционный арабский базар)"
+    ],
+    "average_price": {
+      "apartment": "2,800,000 AED",
+      "penthouse": "15,000,000 AED",
+      "commercial_space": "5,000 AED за кв. фут"
+    },
+    "transport": [
+      "Станция метро Burj Khalifa/Dubai Mall (красная ветка)",
+      "Дубайский трамвай",
+      "Легкий доступ к шоссе Sheikh Zayed Road и Al Khail Road"
+    ],
+    "amenities": [
+      "Роскошные бутики и магазины",
+      "Мишленовские рестораны",
+      "Кинотеатры и развлекательные центры",
+      "Спа-салоны и фитнес-клубы",
+      "Парки и пешеходные зоны"
+    ],
+    "investment_potential": {
+      "roi": "6-8% годовых",
+      "rental_yield": "7.2%",
+      "price_growth": "10% в год"
+    },
+    "photos": [
+      "downtown_dubai_photos/photo1.jpg",
+      "downtown_dubai_photos/photo2.jpg",
+      "downtown_dubai_photos/photo3.jpg",
+      "downtown_dubai_photos/photo4.jpg"
+    ]
+  }

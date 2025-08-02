@@ -1,0 +1,46 @@
+{
+  "name": "Palm Jumeirah",
+  "description": "Palm Jumeirah - это искусственный архипелаг в форме пальмы, одно из самых знаковых мест Дубая. Это престижный жилой и курортный район, известный своими роскошными виллами, апартаментами и отелями мирового класса.",
+  "location": "Дубай, ОАЭ",
+  "developer": "Nakheel Properties",
+  "completion_year": 2006,
+  "total_area": "5.72 кв. км",
+  "residential_units": 4000,
+  "hotels": 32,
+  "attractions": [
+    "Atlantis The Palm",
+    "The Pointe",
+    "Palm West Beach",
+    "Club Vista Mare",
+    "Nakheel Mall"
+  ],
+  "average_price": {
+    "villa": "15,000,000 AED",
+    "apartment": "3,500,000 AED",
+    "land": "25,000 AED за кв. фут"
+  },
+  "transport": [
+    "Монорельс Palm Jumeirah",
+    "Ближайшая станция метро - Nakheel (красная ветка)",
+    "Легкий доступ к шоссе Sheikh Zayed Road"
+  ],
+  "amenities": [
+    "Частные пляжи",
+    "Спа-центры",
+    "Рестораны мирового класса",
+    "Торговые центры",
+    "Гольф-клубы",
+    "Медицинские учреждения"
+  ],
+  "investment_potential": {
+    "roi": "5.5-7% годовых",
+    "rental_yield": "6.8%",
+    "price_growth": "8% в год"
+  },
+  "photos": [
+    "palm_jumeirah_photos/photo1.jpg",
+    "palm_jumeirah_photos/photo2.jpg",
+    "palm_jumeirah_photos/photo3.jpg",
+    "palm_jumeirah_photos/photo4.jpg"
+  ]
+}
