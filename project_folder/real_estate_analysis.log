@@ -1476,3 +1476,5 @@ AttributeError: 'NoneType' object has no attribute 'isoformat'
 2025-08-30 17:21:05,969 - __main__ - INFO - Запуск сервера FastAPI
 2025-08-30 17:34:51,931 - __main__ - INFO - Загружено 4720 районов из JSON файла
 2025-08-30 17:34:51,941 - __main__ - INFO - Запуск сервера FastAPI
+2025-08-30 17:37:06,387 - __main__ - INFO - Загружено 4720 районов из JSON файла
+2025-08-30 17:37:06,397 - __main__ - INFO - Запуск сервера FastAPI

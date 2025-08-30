@@ -1042,21 +1042,7 @@
   <div class="orb o2"></div>
 
   <!-- Проверка URL в самом начале -->
-  <script>
-    const currentPath = decodeURIComponent(window.location.pathname);
-    if (currentPath === '/Palm Jumeirah' || currentPath.startsWith('/district/')) {
-      document.write(`
-        <style>
-          .header, #app, .project-info {
-            display: none !important;
-          }
-          .district-page {
-            display: block !important;
-          }
-        </style>
-      `);
-    }
-  </script>
+
 
   <div class="header">
     <div class="actions">
@@ -1300,125 +1286,18 @@
     </div>
   </div>
 
-  <!-- Страница района -->
-  <div class="district-page" id="districtPage">
-    <button class="back-button" onclick="window.location.href = '/'">
-      <i class="fas fa-arrow-left"></i> Назад к карте
-    </button>
+    <!-- Страница района -->
+    <div class="district-page" id="districtPage" style="display:none;">
+      <button class="back-button" onclick="window.location.href = '/'">
+        <i class="fas fa-arrow-left"></i> Назад к карте
+      </button>
 
-    <div id="districtContent">
-      <!-- Контент для Palm Jumeirah -->
-      <div id="palmJumeirahContent">
-        <h1 class="district-title">Palm Jumeirah</h1>
+      <div id="districtContent"></div>
 
-        <div class="info-section">
-          <h2><i class="fas fa-info-circle"></i> Основная информация</h2>
-          <p>Palm Jumeirah - это искусственный архипелаг в форме пальмы, одно из самых знаковых мест Дубая. Это престижный жилой и курортный район, известный своими роскошными виллами, апартаментами и отелями мирового класса.</p>
-          <div class="info-grid" style="margin-top: 20px;">
-            <div class="info-card">
-              <h4><i class="fas fa-map-marker-alt"></i> Расположение</h4>
-              <p>Дубай, ОАЭ</p>
-            </div>
-            <div class="info-card">
-              <h4><i class="fas fa-building"></i> Застройщик</h4>
-              <p>Nakheel Properties</p>
-            </div>
-            <div class="info-card">
-              <h4><i class="fas fa-calendar-check"></i> Год завершения</h4>
-              <p>2006</p>
-            </div>
-            <div class="info-card">
-              <h4><i class="fas fa-vector-square"></i> Общая площадь</h4>
-              <p>5.72 кв. км</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="info-section">
-          <h2><i class="fas fa-tag"></i> Средние цены</h2>
-          <div class="info-grid">
-            <div class="info-card">
-              <h4><i class="fas fa-home"></i> Виллы</h4>
-              <p>15,000,000 AED</p>
-            </div>
-            <div class="info-card">
-              <h4><i class="fas fa-building"></i> Апартаменты</h4>
-              <p>3,500,000 AED</p>
-            </div>
-            <div class="info-card">
-              <h4><i class="fas fa-vector-square"></i> Земля</h4>
-              <p>25,000 AED за кв. фут</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="info-section">
-          <h2><i class="fas fa-chart-line"></i> Инвестиционный потенциал</h2>
-          <div class="info-grid">
-            <div class="info-card">
-              <h4><i class="fas fa-coins"></i> ROI</h4>
-              <p>5.5-7% годовых</p>
-            </div>
-            <div class="info-card">
-              <h4><i class="fas fa-percentage"></i> Доходность от аренды</h4>
-              <p>6.8%</p>
-            </div>
-            <div class="info-card">
-              <h4><i class="fas fa-arrow-up"></i> Рост цен</h4>
-              <p>8% в год</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="info-section">
-          <h2><i class="fas fa-landmark"></i> Достопримечательности</h2>
-          <ul style="columns: 2; column-gap: 30px;">
-            <li>Atlantis The Palm</li>
-            <li>The Pointe</li>
-            <li>Palm West Beach</li>
-            <li>Club Vista Mare</li>
-            <li>Nakheel Mall</li>
-          </ul>
-        </div>
-
-        <div class="info-section">
-          <h2><i class="fas fa-images"></i> Галерея</h2>
-          <div class="image-gallery">
-            <div class="gallery-item" onclick="openModal('/palm_jumeirah_photos/photos1.jpg')">
-              <div class="gallery-item-img-container">
-                <div class="gallery-item-blur-bg" style="background-image: url('/palm_jumeirah_photos/photos1.jpg')"></div>
-                <img src="/palm_jumeirah_photos/photos1.jpg" alt="Palm Jumeirah" onload="this.parentNode.querySelector('.gallery-item-blur-bg').style.opacity = '1'">
-              </div>
-            </div>
-            <div class="gallery-item" onclick="openModal('/palm_jumeirah_photos/photos2.jpg')">
-              <div class="gallery-item-img-container">
-                <div class="gallery-item-blur-bg" style="background-image: url('/palm_jumeirah_photos/photos2.jpg')"></div>
-                <img src="/palm_jumeirah_photos/photos2.jpg" alt="Palm Jumeirah" onload="this.parentNode.querySelector('.gallery-item-blur-bg').style.opacity = '1'">
-              </div>
-            </div>
-            <div class="gallery-item" onclick="openModal('/palm_jumeirah_photos/photos3.jpg')">
-              <div class="gallery-item-img-container">
-                <div class="gallery-item-blur-bg" style="background-image: url('/palm_jumeirah_photos/photos3.jpg')"></div>
-                <img src="/palm_jumeirah_photos/photos3.jpg" alt="Palm Jumeirah" onload="this.parentNode.querySelector('.gallery-item-blur-bg').style.opacity = '1'">
-              </div>
-            </div>
-            <div class="gallery-item" onclick="openModal('/palm_jumeirah_photos/photos4.jpg')">
-              <div class="gallery-item-img-container">
-                <div class="gallery-item-blur-bg" style="background-image: url('/palm_jumeirah_photos/photos4.jpg')"></div>
-                <img src="/palm_jumeirah_photos/photos4.jpg" alt="Palm Jumeirah" onload="this.parentNode.querySelector('.gallery-item-blur-bg').style.opacity = '1'">
-              </div>
-            </div>
-          </div>
-        </div>
+      <div id="districtNotFound" style="display:none;">
+        <h1>Район не найден</h1>
+        <p>К сожалению, информация о данном районе отсутствует.</p>
       </div>
-
-      <!-- Сообщение о ненайденном районе -->
-      <div id="districtNotFound" class="district-not-found" style="display: none;">
-        <i class="fas fa-exclamation-triangle"></i>
-        <div>Данные о районе не найдены</div>
-        <p>В настоящее время доступна информация только по району Palm Jumeirah</p>
-      </div>
-    </div>
   </div>
 
   <div class="footer">
@@ -1546,28 +1425,40 @@
       }
     }
     
+    // === Обновлённая функция поиска: теперь работает без учёта регистра и редиректит ===
     function searchDistrict() {
       const input = document.getElementById('autocomplete');
-      const name = input.value.trim();
-      if (!name) return;
-      const match = districtLayers.find(dl => dl.data.name === name);
+      const nameRaw = input.value.trim();
+      if (!nameRaw) return;
+      
+      // Нормализуем поисковый запрос
+      const normalizedQuery = nameRaw.toLowerCase().replace(/\s+/g, '-').replace(/[^\w-]/g, '');
+      
+      // Ищем совпадение с разными вариантами написания
+      let match = districtLayers.find(dl => {
+        if (!dl.data || !dl.data.name) return false;
+        
+        // Нормализуем имя района для сравнения
+        const normalizedName = dl.data.name.toLowerCase().replace(/\s+/g, '-').replace(/[^\w-]/g, '');
+        
+        // Проверяем разные варианты совпадения
+        return normalizedName === normalizedQuery || 
+              normalizedName.includes(normalizedQuery) ||
+              normalizedQuery.includes(normalizedName);
+      });
+
       if (match) {
-        clearHighlights();
-        highlightDistrict(match.polygon);
-        map.fitBounds(match.polygon.getBounds(), { padding: [50, 50] });
-        highlightedDistricts = [match.data];
-        updateSelectedAreasList(highlightedDistricts);
-        clearBtn.disabled = false;
-        input.value = '';
-      } else {
-        const event = new CustomEvent('autoComplete_noResult', { 
-          detail: { 
-            query: name,
-            results: []
-          }
-        });
-        document.dispatchEvent(event);
+        // Используем оригинальное имя из данных для URL
+        const urlSafeName = match.data.name.toLowerCase().replace(/\s+/g, '-').replace(/[^\w-]/g, '');
+        window.location.href = '/district/' + encodeURIComponent(urlSafeName);
+        return;
       }
+
+      // Если не найдено
+      const event = new CustomEvent('autoComplete_noResult', { 
+        detail: { query: nameRaw, results: [] }
+      });
+      document.dispatchEvent(event);
     }
     
     drawRectBtn.addEventListener('click', () => {
@@ -1671,6 +1562,7 @@
       .then(data => {
         districts = data;
         const names = data.map(d => d.name);
+
         autoCompleteJS = new autoComplete({
           selector: "#autocomplete",
           placeHolder: "Поиск района...",
@@ -1696,7 +1588,6 @@
           },
           resultItem: {
             element: (item, data) => {
-              item.innerHTML = data.match;
               item.innerHTML = data.value.replace(
                 new RegExp(data.query, "gi"),
                 match => `<b>${match}</b>`
@@ -1711,19 +1602,26 @@
               focus: () => {
                 if (autoCompleteJS.input.value.length) autoCompleteJS.start();
               },
+              // при выборе из списка — редиректим (в нижнем регистре)
               selection: event => {
                 const name = event.detail.selection.value;
                 document.querySelector("#autocomplete").value = name;
-                searchDistrict();
+
+                const urlSafeName = name
+                  .toLowerCase()
+                  .replace(/\s+/g, '-')     // пробел → дефис
+                  .replace(/[^\w-]/g, '');  // убираем лишние символы
+
+                window.location.href = '/district/' + encodeURIComponent(urlSafeName);
               }
             }
           }
         });
-        
+
         map.on('click', () => {
           autoCompleteJS.close();
         });
-        
+
         districts.forEach(d => {
           if (d.boundary && d.boundary.type === "Polygon") {
             const coords = d.boundary.coordinates[0].map(([lng, lat]) => [lat, lng]);
@@ -1733,7 +1631,10 @@
               fillOpacity: 0,
               interactive: true
             }).addTo(map);
-            
+
+
+            // В popup кнопка всегда ведёт на /district/{lowercase-name}
+            const safeUrlName = encodeURIComponent(String(d.name).toLowerCase());
             polygon.bindPopup(`
               <div style="font-weight: 600; margin-bottom: 5px;">${d.name}</div>
               <button style="
@@ -1746,11 +1647,11 @@
                 margin-top: 5px;
                 width: 100%;
                 transition: var(--transition-fast);
-              " onclick="window.location.href = '${d.name === 'Palm Jumeirah' ? '/Palm Jumeirah' : '/district/' + encodeURIComponent(d.name)}'">
+              " onclick="window.location.href = '/district/${safeUrlName}'">
                 Выбрать этот район
               </button>
             `);
-            
+
             polygon.on('click', () => {
               clearHighlights();
               highlightDistrict(polygon);
@@ -1760,11 +1661,11 @@
               clearBtn.disabled = false;
               document.querySelector("#autocomplete").value = '';
             });
-            
+
             districtLayers.push({ polygon, data: d });
           }
         });
-        
+
         spinner.style.display = 'none';
       })
       .catch(error => {
@@ -1776,60 +1677,120 @@
         `;
         spinner.style.display = 'none';
       });
-    
-    document.addEventListener('click', function(e) {
-      if (e.target.classList.contains('remove-district-btn')) { 
-        const districtName = e.target.getAttribute('data-name');
-        const districtIndex = highlightedDistricts.findIndex(d => d.name === districtName);
-        if (districtIndex !== -1) {
-          const layer = districtLayers.find(dl => dl.data.name === districtName);
-          if (layer) {
-            layer.polygon.setStyle({ color: '#999', weight: 1, fillOpacity: 0 });
-          }
-          highlightedDistricts.splice(districtIndex, 1);
-          updateSelectedAreasList(highlightedDistricts);
-          if (highlightedDistricts.length === 0) {
-            clearBtn.disabled = true;
-            if (drawnRectangle) {
-              map.removeLayer(drawnRectangle);
-              drawnRectangle = null;
+
+      document.addEventListener('click', function(e) {
+        if (e.target.classList.contains('remove-district-btn')) { 
+          const districtName = e.target.getAttribute('data-name');
+          const districtIndex = highlightedDistricts.findIndex(d => d.name === districtName);
+          if (districtIndex !== -1) {
+            const layer = districtLayers.find(dl => dl.data.name === districtName);
+            if (layer) {
+              layer.polygon.setStyle({ color: '#999', weight: 1, fillOpacity: 0 });
+            }
+            highlightedDistricts.splice(districtIndex, 1);
+            updateSelectedAreasList(highlightedDistricts);
+            if (highlightedDistricts.length === 0) {
+              clearBtn.disabled = true;
+              if (drawnRectangle) {
+                map.removeLayer(drawnRectangle);
+                drawnRectangle = null;
+              }
             }
           }
         }
-      }
-    });
+      });
+
     
     // Проверяем URL при загрузке страницы
     document.addEventListener('DOMContentLoaded', function() {
       const path = decodeURIComponent(window.location.pathname);
-      
-      if (path === '/Palm Jumeirah') {
-        // Показываем контент для Palm Jumeirah
-        document.getElementById('palmJumeirahContent').style.display = 'block';
-        document.getElementById('districtNotFound').style.display = 'none';
+
+      // Проверяем, если путь начинается с /district/
+      if (path.startsWith('/district/')) {
+        const districtName = path.replace('/district/', '').trim();
+
+        if (districtName) {
+        // Загружаем JSON для района
         
-        // Скрываем все элементы главной страницы
+        fetch(`/districts/${districtName}.json`)
+          .then(response => {
+            if (!response.ok) throw new Error('not found');
+            return response.json();
+          })
+          .then(data => {
+            renderDistrict(data);
+          })
+          .catch(() => {
+            showNotFound();
+          });
+
+        } else {
+          showNotFound();
+        }
+
+        // Скрываем главную страницу
         document.querySelector('.header').style.display = 'none';
         document.getElementById('app').style.display = 'none';
         document.querySelector('.project-info').style.display = 'none';
-        
-        // Показываем страницу района
-        document.getElementById('districtPage').style.display = 'block';
-      } 
-      else if (path.startsWith('/district/')) {
-        // Для всех других районов показываем сообщение "не найдено"
-        document.getElementById('palmJumeirahContent').style.display = 'none';
-        document.getElementById('districtNotFound').style.display = 'block';
-        
-        // Скрываем все элементы главной страницы
-        document.querySelector('.header').style.display = 'none';
-        document.getElementById('app').style.display = 'none';
-        document.querySelector('.project-info').style.display = 'none';
-        
+
         // Показываем страницу района
         document.getElementById('districtPage').style.display = 'block';
       }
     });
+
+    // Функция рендера района
+    function renderDistrict(data) {
+      const container = document.getElementById('districtContent');
+      container.innerHTML = `<h1 class="district-title">${data.name}</h1>`;
+
+      data.sections.forEach(section => {
+        let sectionHTML = `
+          <div class="info-section">
+            <h2><i class="${section.icon}"></i> ${section.title}</h2>
+            ${section.description ? `<p>${section.description}</p>` : ''}
+        `;
+
+        if (section.type === "list") {
+          sectionHTML += `<ul style="columns:2; column-gap:30px;">${
+            section.items.map(item => `<li>${item}</li>`).join('')
+          }</ul>`;
+        } else if (section.type === "gallery") {
+          sectionHTML += `<div class="image-gallery">${
+            section.items.map(photo => `
+              <div class="gallery-item" onclick="openModal('/${photo}')">
+                <div class="gallery-item-img-container">
+                  <div class="gallery-item-blur-bg" style="background-image:url('/${photo}')"></div>
+                  <img src="/${photo}" alt="${data.name}" 
+                      onload="this.parentNode.querySelector('.gallery-item-blur-bg').style.opacity='1'">
+                </div>
+              </div>
+            `).join('')
+          }</div>`;
+        } else if (section.items && Array.isArray(section.items)) {
+          sectionHTML += `<div class="info-grid">${
+            section.items.map(item => `
+              <div class="info-card">
+                <h4>${item.icon ? `<i class="${item.icon}"></i>` : ''} ${item.label}</h4>
+                <p>${item.value}</p>
+              </div>
+            `).join('')
+          }</div>`;
+        }
+
+        sectionHTML += `</div>`;
+        container.innerHTML += sectionHTML;
+      });
+
+      document.getElementById('districtNotFound').style.display = 'none';
+    }
+
+
+    // Функция, если района нет
+    function showNotFound() {
+      document.getElementById('districtContent').innerHTML = '';
+      document.getElementById('districtNotFound').style.display = 'block';
+    }
+
     
     // Функции для модального окна галереи
     function openModal(src) {
