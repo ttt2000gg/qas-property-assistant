@@ -2,8 +2,10 @@ from fastapi import FastAPI, Request
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse, HTMLResponse
 import os
+import logging
 
 app = FastAPI()
+logger = logging.getLogger(__name__)
 
 app.mount("/static", StaticFiles(directory="."), name="static")
 @app.get("/api/district/{district_name}")
@@ -16,3 +18,7 @@ async def serve_spa(request: Request, full_path: str):
     if os.path.exists(full_path) and full_path != "main.py":
         return FileResponse(full_path)
     return FileResponse("index.html")
+if __name__ == "__main__":
+    logger.info("Запуск сервера FastAPI")
+    import uvicorn
+    uvicorn.run(app, host="0.0.0.0", port=8000, log_level="info")

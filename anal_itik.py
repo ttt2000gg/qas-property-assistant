@@ -59,7 +59,8 @@ def analyze_property_data():
             try:
                 date_str = file.split('.')[0]
                 file_date = datetime.strptime(date_str, "%Y-%m-%d")
-                if file_date != datetime.strptime("2025-06-28", "%Y-%m-%d"):
+                ignore_date = "2025-06-28"
+                if file_date != datetime.strptime(ignore_date, "%Y-%m-%d"):
                     date_files.append(file)
             except ValueError:
                 continue
@@ -72,8 +73,8 @@ def analyze_property_data():
     print(", ".join(sorted([f.split('.')[0] for f in date_files][:5])) + ", ...")
     
     while True:
-        start_date = input("\nВведите начальную дату анализа (формат YYYY-MM-DD): ")
-        end_date = input("Введите конечную дату анализа (формат YYYY-MM-DD): ")
+        start_date = "2025-05-10"
+        end_date = "2025-10-10"
         try:
             start_dt = datetime.strptime(start_date, "%Y-%m-%d")
             end_dt = datetime.strptime(end_date, "%Y-%m-%d")
