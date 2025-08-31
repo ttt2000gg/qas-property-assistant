@@ -12,13 +12,13 @@ def load_keywords_from_json(json_file_path):
     return keywords
 
 # Загрузка ключевых слов из JSON
-palm_keywords = load_keywords_from_json("/home/t2g/Codes/work/qas_property/project_folder/districts_data.json")
+palm_keywords = load_keywords_from_json("./project_folder/districts_data.json")
 
 # Загрузка исходных таблиц
 print("Загрузка исходных таблиц...")
-df_new = pd.read_excel("/home/t2g/Codes/work/qas_property/new_ads.xlsx")
-df_removed = pd.read_excel("/home/t2g/Codes/work/qas_property/disappeared_ads.xlsx")
-df_updated = pd.read_excel("/home/t2g/Codes/work/qas_property/price_changes.xlsx")
+df_new = pd.read_excel("./new_ads.xlsx")
+df_removed = pd.read_excel("./disappeared_ads.xlsx")
+df_updated = pd.read_excel("./price_changes.xlsx")
 
 def filter_by_keyword(df, keyword):
     if "Location" not in df.columns:
@@ -48,7 +48,7 @@ def adjust_column_width(file_path):
         return False
 
 # ПРАВИЛЬНЫЙ путь к папке для результатов
-output_dir = "/home/t2g/Codes/work/qas_property/excel_analytics"
+output_dir = "./excel_analytics"
 
 # Создаем папку, если она не существует
 os.makedirs(output_dir, exist_ok=True)

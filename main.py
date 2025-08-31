@@ -11,7 +11,7 @@ logger = logging.getLogger(__name__)
 app.mount("/static", StaticFiles(directory="."), name="static")
 
 # 📸 Подключаем папку с фотографиями
-app.mount("/photos", StaticFiles(directory="/home/t2g/Codes/work/qas_property/photos"), name="photos")
+app.mount("/photos", StaticFiles(directory="./photos"), name="photos")
 
 @app.get("/{full_path:path}")
 async def serve_spa(request: Request, full_path: str):

@@ -32,7 +32,7 @@ app.add_middleware(
 )
 
 # Путь к JSON файлу с районами
-DISTRICTS_JSON_PATH = "/home/t2g/Codes/work/qas_property/districts_data.json"
+DISTRICTS_JSON_PATH = "./districts_data.json"
 
 def load_districts_from_json():
     """Загружает список районов из JSON файла"""
@@ -81,7 +81,7 @@ class DateRange(BaseModel):
 
 def get_district_file_path(district: str, file_type: str) -> str:
     """Получает путь к файлу для указанного района и типа данных"""
-    base_path = "/home/t2g/Codes/work/qas_property/excel_analytics"
+    base_path = "./excel_analytics"
     
     # Преобразуем отображаемое название в файловое
     if district in DISPLAY_TO_FILE_MAPPING:
@@ -343,7 +343,7 @@ def extract_price_value(price_str: str) -> Optional[float]:
 
 @app.get("/")
 async def get_index():
-    return FileResponse("/home/t2g/Codes/work/qas_property/analyst.html")
+    return FileResponse("./analyst.html")
 
 if __name__ == "__main__":
     logger.info("Запуск сервера FastAPI")

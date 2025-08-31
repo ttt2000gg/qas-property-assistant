@@ -693,7 +693,7 @@
 
         if (districtName) {
           // Загружаем JSON для района
-          fetch(`/home/t2g/Codes/work/qas_property/districts/${districtName}.json`)
+          fetch(`./districts/${districtName}.json`)
             .then(response => {
               if (!response.ok) throw new Error('not found');
               return response.json();
