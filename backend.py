@@ -17,7 +17,7 @@ logging.basicConfig(
     level=logging.INFO,
     format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
     handlers=[
-        logging.FileHandler("real_estate_analysis.log"),
+        logging.FileHandler("/var/log/qas/real_estate_analysis.log"),
         logging.StreamHandler()
     ]
 )
