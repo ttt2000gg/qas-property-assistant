@@ -5,7 +5,7 @@ sudo docker image build -t qas:0.1 .
 sudo docker run --rm --network host --name qas-service --volume ./:/qas --volume /var/log/qas:/var/log/qas qas:0.1
 
 # Запуск сервиса shmurik_full в 02:00 по Дубайскому времени
-sudo docker run --rm --network host --name qas-shmurik --volume ./:/qas --volume /va/log/qas:/var/log/qas qas:0.1 python shmurik_full.py
+sudo docker run --rm --network host --name qas-shmurik --volume ./:/qas --volume /var/log/qas:/var/log/qas qas:0.1 python shmurik_full.py
 
 # Запуск backend на пустом сервере
 sudo -i
