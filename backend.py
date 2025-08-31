@@ -35,9 +35,9 @@ app.add_middleware(
 )
 
 # Пути к файлам
-DISTRICTS_JSON_PATH = "/home/t2g/Codes/work/qas_property/districts_data.json"
-BASE_ANALYTICS_PATH = "/home/t2g/Codes/work/qas_property/excel_analytics"
-PHOTOS_DIR = "/home/t2g/Codes/work/qas_property/photos"
+DISTRICTS_JSON_PATH = "./districts_data.json"
+BASE_ANALYTICS_PATH = "./excel_analytics"
+PHOTOS_DIR = "./photos"
 
 # Монтирование статических файлов
 app.mount("/static", StaticFiles(directory="."), name="static")
@@ -175,7 +175,7 @@ async def serve_main_page():
 @app.get("/analyst")
 async def serve_analyst_page():
     """Альтернативный путь к странице анализа"""
-    return FileResponse("/home/t2g/Codes/work/qas_property/analyst.html")
+    return FileResponse("./analyst.html")
 
 # API маршруты
 @app.post("/api/analyze")

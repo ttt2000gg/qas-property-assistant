@@ -5,12 +5,12 @@
 2025-08-30 22:56:46,417 - __main__ - INFO - Инициализировано 4720 районов
 2025-08-30 22:56:46,420 - __main__ - INFO - Запуск объединенного сервера FastAPI
 2025-08-30 23:13:37,219 - __main__ - INFO - Запрос на анализ данных для района Jebel Ali Hills с 2025-07-01 по 2025-08-30
-2025-08-30 23:13:37,219 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Jebel_Ali_Hills--.xlsx
-2025-08-30 23:13:37,302 - __main__ - INFO - Успешно загружено 275 записей из /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Jebel_Ali_Hills--.xlsx
-2025-08-30 23:13:37,302 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Jebel_Ali_Hills--.xlsx
-2025-08-30 23:13:37,314 - __main__ - INFO - Успешно загружено 159 записей из /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Jebel_Ali_Hills--.xlsx
-2025-08-30 23:13:37,314 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Jebel_Ali_Hills--.xlsx
-2025-08-30 23:13:37,342 - __main__ - INFO - Успешно загружено 9 записей из /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Jebel_Ali_Hills--.xlsx
+2025-08-30 23:13:37,219 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/disappeared_ads--Jebel_Ali_Hills--.xlsx
+2025-08-30 23:13:37,302 - __main__ - INFO - Успешно загружено 275 записей из ./excel_analytics/disappeared_ads--Jebel_Ali_Hills--.xlsx
+2025-08-30 23:13:37,302 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/new_ads--Jebel_Ali_Hills--.xlsx
+2025-08-30 23:13:37,314 - __main__ - INFO - Успешно загружено 159 записей из ./excel_analytics/new_ads--Jebel_Ali_Hills--.xlsx
+2025-08-30 23:13:37,314 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/price_changes--Jebel_Ali_Hills--.xlsx
+2025-08-30 23:13:37,342 - __main__ - INFO - Успешно загружено 9 записей из ./excel_analytics/price_changes--Jebel_Ali_Hills--.xlsx
 2025-08-30 23:13:37,342 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-07-01 до 2025-08-30
 2025-08-30 23:13:37,345 - __main__ - INFO - После фильтрации осталось 275 записей
 2025-08-30 23:13:37,345 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-07-01 до 2025-08-30
@@ -22,12 +22,12 @@
 2025-08-30 23:13:37,349 - __main__ - INFO - Успешно обработано 9 записей об изменениях цен
 2025-08-30 23:13:37,351 - __main__ - INFO - Анализ данных успешно завершен
 2025-08-30 23:14:02,376 - __main__ - INFO - Запрос на анализ данных для района Al Furjan с 2025-07-01 по 2025-08-30
-2025-08-30 23:14:02,376 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Al_Furjan--.xlsx
-2025-08-30 23:14:02,674 - __main__ - INFO - Успешно загружено 4882 записей из /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Al_Furjan--.xlsx
-2025-08-30 23:14:02,674 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Al_Furjan--.xlsx
-2025-08-30 23:14:02,865 - __main__ - INFO - Успешно загружено 3691 записей из /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Al_Furjan--.xlsx
-2025-08-30 23:14:02,866 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Al_Furjan--.xlsx
-2025-08-30 23:14:02,884 - __main__ - INFO - Успешно загружено 273 записей из /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Al_Furjan--.xlsx
+2025-08-30 23:14:02,376 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/disappeared_ads--Al_Furjan--.xlsx
+2025-08-30 23:14:02,674 - __main__ - INFO - Успешно загружено 4882 записей из ./excel_analytics/disappeared_ads--Al_Furjan--.xlsx
+2025-08-30 23:14:02,674 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/new_ads--Al_Furjan--.xlsx
+2025-08-30 23:14:02,865 - __main__ - INFO - Успешно загружено 3691 записей из ./excel_analytics/new_ads--Al_Furjan--.xlsx
+2025-08-30 23:14:02,866 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/price_changes--Al_Furjan--.xlsx
+2025-08-30 23:14:02,884 - __main__ - INFO - Успешно загружено 273 записей из ./excel_analytics/price_changes--Al_Furjan--.xlsx
 2025-08-30 23:14:02,884 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-07-01 до 2025-08-30
 2025-08-30 23:14:02,888 - __main__ - INFO - После фильтрации осталось 4882 записей
 2025-08-30 23:14:02,888 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-07-01 до 2025-08-30
@@ -48,12 +48,12 @@
 2025-08-31 17:22:59,868 - __main__ - INFO - Инициализировано 4720 районов
 2025-08-31 17:22:59,871 - __main__ - INFO - Запуск объединенного сервера FastAPI
 2025-08-31 17:42:46,231 - __main__ - INFO - Запрос на анализ данных для района F08 с 2025-07-03 по 2025-08-29
-2025-08-31 17:42:46,232 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--F08--.xlsx
-2025-08-31 17:42:46,413 - __main__ - INFO - Успешно загружено 1 записей из /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--F08--.xlsx
-2025-08-31 17:42:46,413 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--F08--.xlsx
-2025-08-31 17:42:46,417 - __main__ - INFO - Успешно загружено 1 записей из /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--F08--.xlsx
-2025-08-31 17:42:46,417 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--F08--.xlsx
-2025-08-31 17:42:46,420 - __main__ - INFO - Успешно загружено 0 записей из /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--F08--.xlsx
+2025-08-31 17:42:46,232 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/disappeared_ads--F08--.xlsx
+2025-08-31 17:42:46,413 - __main__ - INFO - Успешно загружено 1 записей из ./excel_analytics/disappeared_ads--F08--.xlsx
+2025-08-31 17:42:46,413 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/new_ads--F08--.xlsx
+2025-08-31 17:42:46,417 - __main__ - INFO - Успешно загружено 1 записей из ./excel_analytics/new_ads--F08--.xlsx
+2025-08-31 17:42:46,417 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/price_changes--F08--.xlsx
+2025-08-31 17:42:46,420 - __main__ - INFO - Успешно загружено 0 записей из ./excel_analytics/price_changes--F08--.xlsx
 2025-08-31 17:42:46,421 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-07-03 до 2025-08-29
 2025-08-31 17:42:46,425 - __main__ - INFO - После фильтрации осталось 1 записей
 2025-08-31 17:42:46,425 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-07-03 до 2025-08-29
@@ -65,12 +65,12 @@
 2025-08-31 17:42:46,430 - __main__ - INFO - Успешно обработано 0 записей об изменениях цен
 2025-08-31 17:42:46,431 - __main__ - INFO - Анализ данных успешно завершен
 2025-08-31 17:56:39,012 - __main__ - INFO - Запрос на анализ данных для района Palm Jumeirah с 2025-08-01 по 2025-08-31
-2025-08-31 17:56:39,012 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
-2025-08-31 17:56:39,297 - __main__ - INFO - Успешно загружено 4354 записей из /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
-2025-08-31 17:56:39,297 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Palm_Jumeirah--.xlsx
-2025-08-31 17:56:39,468 - __main__ - INFO - Успешно загружено 2379 записей из /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Palm_Jumeirah--.xlsx
-2025-08-31 17:56:39,468 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Palm_Jumeirah--.xlsx
-2025-08-31 17:56:39,489 - __main__ - INFO - Успешно загружено 158 записей из /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Palm_Jumeirah--.xlsx
+2025-08-31 17:56:39,012 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
+2025-08-31 17:56:39,297 - __main__ - INFO - Успешно загружено 4354 записей из ./excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
+2025-08-31 17:56:39,297 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/new_ads--Palm_Jumeirah--.xlsx
+2025-08-31 17:56:39,468 - __main__ - INFO - Успешно загружено 2379 записей из ./excel_analytics/new_ads--Palm_Jumeirah--.xlsx
+2025-08-31 17:56:39,468 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/price_changes--Palm_Jumeirah--.xlsx
+2025-08-31 17:56:39,489 - __main__ - INFO - Успешно загружено 158 записей из ./excel_analytics/price_changes--Palm_Jumeirah--.xlsx
 2025-08-31 17:56:39,489 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
 2025-08-31 17:56:39,495 - __main__ - INFO - После фильтрации осталось 2784 записей
 2025-08-31 17:56:39,495 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
@@ -82,12 +82,12 @@
 2025-08-31 17:56:39,501 - __main__ - INFO - Успешно обработано 11 записей об изменениях цен
 2025-08-31 17:56:39,515 - __main__ - INFO - Анализ данных успешно завершен
 2025-08-31 17:58:58,321 - __main__ - INFO - Запрос на анализ данных для района Palm Jumeirah с 2025-08-01 по 2025-08-31
-2025-08-31 17:58:58,322 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
-2025-08-31 17:58:58,605 - __main__ - INFO - Успешно загружено 4354 записей из /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
-2025-08-31 17:58:58,605 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Palm_Jumeirah--.xlsx
-2025-08-31 17:58:58,733 - __main__ - INFO - Успешно загружено 2379 записей из /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Palm_Jumeirah--.xlsx
-2025-08-31 17:58:58,733 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Palm_Jumeirah--.xlsx
-2025-08-31 17:58:58,745 - __main__ - INFO - Успешно загружено 158 записей из /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Palm_Jumeirah--.xlsx
+2025-08-31 17:58:58,322 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
+2025-08-31 17:58:58,605 - __main__ - INFO - Успешно загружено 4354 записей из ./excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
+2025-08-31 17:58:58,605 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/new_ads--Palm_Jumeirah--.xlsx
+2025-08-31 17:58:58,733 - __main__ - INFO - Успешно загружено 2379 записей из ./excel_analytics/new_ads--Palm_Jumeirah--.xlsx
+2025-08-31 17:58:58,733 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/price_changes--Palm_Jumeirah--.xlsx
+2025-08-31 17:58:58,745 - __main__ - INFO - Успешно загружено 158 записей из ./excel_analytics/price_changes--Palm_Jumeirah--.xlsx
 2025-08-31 17:58:58,745 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
 2025-08-31 17:58:58,748 - __main__ - INFO - После фильтрации осталось 2784 записей
 2025-08-31 17:58:58,748 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
@@ -99,12 +99,12 @@
 2025-08-31 17:58:58,752 - __main__ - INFO - Успешно обработано 11 записей об изменениях цен
 2025-08-31 17:58:58,763 - __main__ - INFO - Анализ данных успешно завершен
 2025-08-31 17:59:41,890 - __main__ - INFO - Запрос на анализ данных для района Palm Jumeirah с 2025-08-01 по 2025-08-31
-2025-08-31 17:59:41,891 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
-2025-08-31 17:59:42,157 - __main__ - INFO - Успешно загружено 4354 записей из /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
-2025-08-31 17:59:42,157 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Palm_Jumeirah--.xlsx
-2025-08-31 17:59:42,314 - __main__ - INFO - Успешно загружено 2379 записей из /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Palm_Jumeirah--.xlsx
-2025-08-31 17:59:42,314 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Palm_Jumeirah--.xlsx
-2025-08-31 17:59:42,326 - __main__ - INFO - Успешно загружено 158 записей из /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Palm_Jumeirah--.xlsx
+2025-08-31 17:59:41,891 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
+2025-08-31 17:59:42,157 - __main__ - INFO - Успешно загружено 4354 записей из ./excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
+2025-08-31 17:59:42,157 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/new_ads--Palm_Jumeirah--.xlsx
+2025-08-31 17:59:42,314 - __main__ - INFO - Успешно загружено 2379 записей из ./excel_analytics/new_ads--Palm_Jumeirah--.xlsx
+2025-08-31 17:59:42,314 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/price_changes--Palm_Jumeirah--.xlsx
+2025-08-31 17:59:42,326 - __main__ - INFO - Успешно загружено 158 записей из ./excel_analytics/price_changes--Palm_Jumeirah--.xlsx
 2025-08-31 17:59:42,326 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
 2025-08-31 17:59:42,329 - __main__ - INFO - После фильтрации осталось 2784 записей
 2025-08-31 17:59:42,329 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
@@ -116,12 +116,12 @@
 2025-08-31 17:59:42,333 - __main__ - INFO - Успешно обработано 11 записей об изменениях цен
 2025-08-31 17:59:42,344 - __main__ - INFO - Анализ данных успешно завершен
 2025-08-31 17:59:48,904 - __main__ - INFO - Запрос на анализ данных для района Palm Jumeirah с 2025-08-01 по 2025-08-31
-2025-08-31 17:59:48,904 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
-2025-08-31 17:59:49,197 - __main__ - INFO - Успешно загружено 4354 записей из /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
-2025-08-31 17:59:49,197 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Palm_Jumeirah--.xlsx
-2025-08-31 17:59:49,325 - __main__ - INFO - Успешно загружено 2379 записей из /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Palm_Jumeirah--.xlsx
-2025-08-31 17:59:49,325 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Palm_Jumeirah--.xlsx
-2025-08-31 17:59:49,337 - __main__ - INFO - Успешно загружено 158 записей из /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Palm_Jumeirah--.xlsx
+2025-08-31 17:59:48,904 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
+2025-08-31 17:59:49,197 - __main__ - INFO - Успешно загружено 4354 записей из ./excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
+2025-08-31 17:59:49,197 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/new_ads--Palm_Jumeirah--.xlsx
+2025-08-31 17:59:49,325 - __main__ - INFO - Успешно загружено 2379 записей из ./excel_analytics/new_ads--Palm_Jumeirah--.xlsx
+2025-08-31 17:59:49,325 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/price_changes--Palm_Jumeirah--.xlsx
+2025-08-31 17:59:49,337 - __main__ - INFO - Успешно загружено 158 записей из ./excel_analytics/price_changes--Palm_Jumeirah--.xlsx
 2025-08-31 17:59:49,337 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
 2025-08-31 17:59:49,340 - __main__ - INFO - После фильтрации осталось 2784 записей
 2025-08-31 17:59:49,340 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
@@ -133,12 +133,12 @@
 2025-08-31 17:59:49,344 - __main__ - INFO - Успешно обработано 11 записей об изменениях цен
 2025-08-31 17:59:49,355 - __main__ - INFO - Анализ данных успешно завершен
 2025-08-31 18:01:16,650 - __main__ - INFO - Запрос на анализ данных для района Palm Jumeirah с 2025-08-01 по 2025-08-31
-2025-08-31 18:01:16,651 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:01:16,922 - __main__ - INFO - Успешно загружено 4354 записей из /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:01:16,922 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:01:17,079 - __main__ - INFO - Успешно загружено 2379 записей из /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:01:17,079 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Palm_Jumeirah--.xlsx
-2025-08-31 18:01:17,091 - __main__ - INFO - Успешно загружено 158 записей из /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Palm_Jumeirah--.xlsx
+2025-08-31 18:01:16,651 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:01:16,922 - __main__ - INFO - Успешно загружено 4354 записей из ./excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:01:16,922 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/new_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:01:17,079 - __main__ - INFO - Успешно загружено 2379 записей из ./excel_analytics/new_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:01:17,079 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/price_changes--Palm_Jumeirah--.xlsx
+2025-08-31 18:01:17,091 - __main__ - INFO - Успешно загружено 158 записей из ./excel_analytics/price_changes--Palm_Jumeirah--.xlsx
 2025-08-31 18:01:17,091 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
 2025-08-31 18:01:17,094 - __main__ - INFO - После фильтрации осталось 2784 записей
 2025-08-31 18:01:17,094 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
@@ -150,12 +150,12 @@
 2025-08-31 18:01:17,098 - __main__ - INFO - Успешно обработано 11 записей об изменениях цен
 2025-08-31 18:01:17,109 - __main__ - INFO - Анализ данных успешно завершен
 2025-08-31 18:01:41,655 - __main__ - INFO - Запрос на анализ данных для района Palm Jumeirah с 2025-08-01 по 2025-08-30
-2025-08-31 18:01:41,656 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:01:41,891 - __main__ - INFO - Успешно загружено 4354 записей из /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:01:41,891 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:01:42,047 - __main__ - INFO - Успешно загружено 2379 записей из /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:01:42,047 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Palm_Jumeirah--.xlsx
-2025-08-31 18:01:42,060 - __main__ - INFO - Успешно загружено 158 записей из /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Palm_Jumeirah--.xlsx
+2025-08-31 18:01:41,656 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:01:41,891 - __main__ - INFO - Успешно загружено 4354 записей из ./excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:01:41,891 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/new_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:01:42,047 - __main__ - INFO - Успешно загружено 2379 записей из ./excel_analytics/new_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:01:42,047 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/price_changes--Palm_Jumeirah--.xlsx
+2025-08-31 18:01:42,060 - __main__ - INFO - Успешно загружено 158 записей из ./excel_analytics/price_changes--Palm_Jumeirah--.xlsx
 2025-08-31 18:01:42,060 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-30
 2025-08-31 18:01:42,062 - __main__ - INFO - После фильтрации осталось 2784 записей
 2025-08-31 18:01:42,062 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-30
@@ -167,12 +167,12 @@
 2025-08-31 18:01:42,067 - __main__ - INFO - Успешно обработано 11 записей об изменениях цен
 2025-08-31 18:01:42,077 - __main__ - INFO - Анализ данных успешно завершен
 2025-08-31 18:02:49,430 - __main__ - INFO - Запрос на анализ данных для района Palm Jumeirah с 2025-08-01 по 2025-08-30
-2025-08-31 18:02:49,430 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:02:49,701 - __main__ - INFO - Успешно загружено 4354 записей из /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:02:49,701 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:02:49,833 - __main__ - INFO - Успешно загружено 2379 записей из /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:02:49,833 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Palm_Jumeirah--.xlsx
-2025-08-31 18:02:49,846 - __main__ - INFO - Успешно загружено 158 записей из /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Palm_Jumeirah--.xlsx
+2025-08-31 18:02:49,430 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:02:49,701 - __main__ - INFO - Успешно загружено 4354 записей из ./excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:02:49,701 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/new_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:02:49,833 - __main__ - INFO - Успешно загружено 2379 записей из ./excel_analytics/new_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:02:49,833 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/price_changes--Palm_Jumeirah--.xlsx
+2025-08-31 18:02:49,846 - __main__ - INFO - Успешно загружено 158 записей из ./excel_analytics/price_changes--Palm_Jumeirah--.xlsx
 2025-08-31 18:02:49,846 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-30
 2025-08-31 18:02:49,849 - __main__ - INFO - После фильтрации осталось 2784 записей
 2025-08-31 18:02:49,849 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-30
@@ -184,12 +184,12 @@
 2025-08-31 18:02:49,853 - __main__ - INFO - Успешно обработано 11 записей об изменениях цен
 2025-08-31 18:02:49,864 - __main__ - INFO - Анализ данных успешно завершен
 2025-08-31 18:03:37,019 - __main__ - INFO - Запрос на анализ данных для района Palm Jumeirah с 2025-08-01 по 2025-08-30
-2025-08-31 18:03:37,019 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:03:37,292 - __main__ - INFO - Успешно загружено 4354 записей из /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:03:37,292 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:03:37,448 - __main__ - INFO - Успешно загружено 2379 записей из /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:03:37,449 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Palm_Jumeirah--.xlsx
-2025-08-31 18:03:37,461 - __main__ - INFO - Успешно загружено 158 записей из /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Palm_Jumeirah--.xlsx
+2025-08-31 18:03:37,019 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:03:37,292 - __main__ - INFO - Успешно загружено 4354 записей из ./excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:03:37,292 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/new_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:03:37,448 - __main__ - INFO - Успешно загружено 2379 записей из ./excel_analytics/new_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:03:37,449 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/price_changes--Palm_Jumeirah--.xlsx
+2025-08-31 18:03:37,461 - __main__ - INFO - Успешно загружено 158 записей из ./excel_analytics/price_changes--Palm_Jumeirah--.xlsx
 2025-08-31 18:03:37,461 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-30
 2025-08-31 18:03:37,464 - __main__ - INFO - После фильтрации осталось 2784 записей
 2025-08-31 18:03:37,464 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-30
@@ -201,12 +201,12 @@
 2025-08-31 18:03:37,468 - __main__ - INFO - Успешно обработано 11 записей об изменениях цен
 2025-08-31 18:03:37,479 - __main__ - INFO - Анализ данных успешно завершен
 2025-08-31 18:04:55,946 - __main__ - INFO - Запрос на анализ данных для района Palm Jumeirah с 2025-08-01 по 2025-08-30
-2025-08-31 18:04:55,947 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:04:56,217 - __main__ - INFO - Успешно загружено 4354 записей из /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:04:56,217 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:04:56,344 - __main__ - INFO - Успешно загружено 2379 записей из /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:04:56,345 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Palm_Jumeirah--.xlsx
-2025-08-31 18:04:56,357 - __main__ - INFO - Успешно загружено 158 записей из /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Palm_Jumeirah--.xlsx
+2025-08-31 18:04:55,947 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:04:56,217 - __main__ - INFO - Успешно загружено 4354 записей из ./excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:04:56,217 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/new_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:04:56,344 - __main__ - INFO - Успешно загружено 2379 записей из ./excel_analytics/new_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:04:56,345 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/price_changes--Palm_Jumeirah--.xlsx
+2025-08-31 18:04:56,357 - __main__ - INFO - Успешно загружено 158 записей из ./excel_analytics/price_changes--Palm_Jumeirah--.xlsx
 2025-08-31 18:04:56,357 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-30
 2025-08-31 18:04:56,360 - __main__ - INFO - После фильтрации осталось 2784 записей
 2025-08-31 18:04:56,360 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-30
@@ -218,12 +218,12 @@
 2025-08-31 18:04:56,364 - __main__ - INFO - Успешно обработано 11 записей об изменениях цен
 2025-08-31 18:04:56,375 - __main__ - INFO - Анализ данных успешно завершен
 2025-08-31 18:05:02,864 - __main__ - INFO - Запрос на анализ данных для района Palm Jumeirah с 2025-08-01 по 2025-08-30
-2025-08-31 18:05:02,865 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:05:03,131 - __main__ - INFO - Успешно загружено 4354 записей из /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:05:03,131 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:05:03,288 - __main__ - INFO - Успешно загружено 2379 записей из /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:05:03,288 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Palm_Jumeirah--.xlsx
-2025-08-31 18:05:03,301 - __main__ - INFO - Успешно загружено 158 записей из /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Palm_Jumeirah--.xlsx
+2025-08-31 18:05:02,865 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:05:03,131 - __main__ - INFO - Успешно загружено 4354 записей из ./excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:05:03,131 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/new_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:05:03,288 - __main__ - INFO - Успешно загружено 2379 записей из ./excel_analytics/new_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:05:03,288 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/price_changes--Palm_Jumeirah--.xlsx
+2025-08-31 18:05:03,301 - __main__ - INFO - Успешно загружено 158 записей из ./excel_analytics/price_changes--Palm_Jumeirah--.xlsx
 2025-08-31 18:05:03,301 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-30
 2025-08-31 18:05:03,304 - __main__ - INFO - После фильтрации осталось 2784 записей
 2025-08-31 18:05:03,304 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-30
@@ -235,12 +235,12 @@
 2025-08-31 18:05:03,308 - __main__ - INFO - Успешно обработано 11 записей об изменениях цен
 2025-08-31 18:05:03,319 - __main__ - INFO - Анализ данных успешно завершен
 2025-08-31 18:07:07,137 - __main__ - INFO - Запрос на анализ данных для района Palm Jumeirah с 2025-08-01 по 2025-08-30
-2025-08-31 18:07:07,137 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:07:07,428 - __main__ - INFO - Успешно загружено 4354 записей из /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:07:07,428 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:07:07,556 - __main__ - INFO - Успешно загружено 2379 записей из /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:07:07,556 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Palm_Jumeirah--.xlsx
-2025-08-31 18:07:07,568 - __main__ - INFO - Успешно загружено 158 записей из /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Palm_Jumeirah--.xlsx
+2025-08-31 18:07:07,137 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:07:07,428 - __main__ - INFO - Успешно загружено 4354 записей из ./excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:07:07,428 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/new_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:07:07,556 - __main__ - INFO - Успешно загружено 2379 записей из ./excel_analytics/new_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:07:07,556 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/price_changes--Palm_Jumeirah--.xlsx
+2025-08-31 18:07:07,568 - __main__ - INFO - Успешно загружено 158 записей из ./excel_analytics/price_changes--Palm_Jumeirah--.xlsx
 2025-08-31 18:07:07,568 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-30
 2025-08-31 18:07:07,571 - __main__ - INFO - После фильтрации осталось 2784 записей
 2025-08-31 18:07:07,571 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-30
@@ -252,12 +252,12 @@
 2025-08-31 18:07:07,575 - __main__ - INFO - Успешно обработано 11 записей об изменениях цен
 2025-08-31 18:07:07,586 - __main__ - INFO - Анализ данных успешно завершен
 2025-08-31 18:12:18,605 - __main__ - INFO - Запрос на анализ данных для района Palm Jumeirah с 2025-08-01 по 2025-08-30
-2025-08-31 18:12:18,605 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:12:18,862 - __main__ - INFO - Успешно загружено 4354 записей из /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:12:18,862 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:12:18,985 - __main__ - INFO - Успешно загружено 2379 записей из /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:12:18,985 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Palm_Jumeirah--.xlsx
-2025-08-31 18:12:19,020 - __main__ - INFO - Успешно загружено 158 записей из /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Palm_Jumeirah--.xlsx
+2025-08-31 18:12:18,605 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:12:18,862 - __main__ - INFO - Успешно загружено 4354 записей из ./excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:12:18,862 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/new_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:12:18,985 - __main__ - INFO - Успешно загружено 2379 записей из ./excel_analytics/new_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:12:18,985 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/price_changes--Palm_Jumeirah--.xlsx
+2025-08-31 18:12:19,020 - __main__ - INFO - Успешно загружено 158 записей из ./excel_analytics/price_changes--Palm_Jumeirah--.xlsx
 2025-08-31 18:12:19,020 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-30
 2025-08-31 18:12:19,023 - __main__ - INFO - После фильтрации осталось 2784 записей
 2025-08-31 18:12:19,023 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-30
@@ -269,12 +269,12 @@
 2025-08-31 18:12:19,027 - __main__ - INFO - Успешно обработано 11 записей об изменениях цен
 2025-08-31 18:12:19,037 - __main__ - INFO - Анализ данных успешно завершен
 2025-08-31 18:13:32,290 - __main__ - INFO - Запрос на анализ данных для района Palm Jumeirah с 2025-08-01 по 2025-08-30
-2025-08-31 18:13:32,291 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:13:32,524 - __main__ - INFO - Успешно загружено 4354 записей из /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:13:32,524 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:13:32,674 - __main__ - INFO - Успешно загружено 2379 записей из /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:13:32,674 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Palm_Jumeirah--.xlsx
-2025-08-31 18:13:32,686 - __main__ - INFO - Успешно загружено 158 записей из /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Palm_Jumeirah--.xlsx
+2025-08-31 18:13:32,291 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:13:32,524 - __main__ - INFO - Успешно загружено 4354 записей из ./excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:13:32,524 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/new_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:13:32,674 - __main__ - INFO - Успешно загружено 2379 записей из ./excel_analytics/new_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:13:32,674 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/price_changes--Palm_Jumeirah--.xlsx
+2025-08-31 18:13:32,686 - __main__ - INFO - Успешно загружено 158 записей из ./excel_analytics/price_changes--Palm_Jumeirah--.xlsx
 2025-08-31 18:13:32,686 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-30
 2025-08-31 18:13:32,688 - __main__ - INFO - После фильтрации осталось 2784 записей
 2025-08-31 18:13:32,688 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-30
@@ -286,12 +286,12 @@
 2025-08-31 18:13:32,693 - __main__ - INFO - Успешно обработано 11 записей об изменениях цен
 2025-08-31 18:13:32,703 - __main__ - INFO - Анализ данных успешно завершен
 2025-08-31 18:14:06,540 - __main__ - INFO - Запрос на анализ данных для района Palm Jumeirah с 2025-08-01 по 2025-08-31
-2025-08-31 18:14:06,541 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:14:06,808 - __main__ - INFO - Успешно загружено 4354 записей из /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:14:06,808 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:14:06,949 - __main__ - INFO - Успешно загружено 2379 записей из /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:14:06,949 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Palm_Jumeirah--.xlsx
-2025-08-31 18:14:06,961 - __main__ - INFO - Успешно загружено 158 записей из /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Palm_Jumeirah--.xlsx
+2025-08-31 18:14:06,541 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:14:06,808 - __main__ - INFO - Успешно загружено 4354 записей из ./excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:14:06,808 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/new_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:14:06,949 - __main__ - INFO - Успешно загружено 2379 записей из ./excel_analytics/new_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:14:06,949 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/price_changes--Palm_Jumeirah--.xlsx
+2025-08-31 18:14:06,961 - __main__ - INFO - Успешно загружено 158 записей из ./excel_analytics/price_changes--Palm_Jumeirah--.xlsx
 2025-08-31 18:14:06,961 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
 2025-08-31 18:14:06,963 - __main__ - INFO - После фильтрации осталось 2784 записей
 2025-08-31 18:14:06,963 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
@@ -303,12 +303,12 @@
 2025-08-31 18:14:06,967 - __main__ - INFO - Успешно обработано 11 записей об изменениях цен
 2025-08-31 18:14:06,978 - __main__ - INFO - Анализ данных успешно завершен
 2025-08-31 18:14:24,479 - __main__ - INFO - Запрос на анализ данных для района Palm Jumeirah с 2025-08-01 по 2025-08-31
-2025-08-31 18:14:24,480 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:14:24,741 - __main__ - INFO - Успешно загружено 4354 записей из /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:14:24,741 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:14:24,898 - __main__ - INFO - Успешно загружено 2379 записей из /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:14:24,898 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Palm_Jumeirah--.xlsx
-2025-08-31 18:14:24,910 - __main__ - INFO - Успешно загружено 158 записей из /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Palm_Jumeirah--.xlsx
+2025-08-31 18:14:24,480 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:14:24,741 - __main__ - INFO - Успешно загружено 4354 записей из ./excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:14:24,741 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/new_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:14:24,898 - __main__ - INFO - Успешно загружено 2379 записей из ./excel_analytics/new_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:14:24,898 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/price_changes--Palm_Jumeirah--.xlsx
+2025-08-31 18:14:24,910 - __main__ - INFO - Успешно загружено 158 записей из ./excel_analytics/price_changes--Palm_Jumeirah--.xlsx
 2025-08-31 18:14:24,910 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
 2025-08-31 18:14:24,913 - __main__ - INFO - После фильтрации осталось 2784 записей
 2025-08-31 18:14:24,913 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
@@ -320,12 +320,12 @@
 2025-08-31 18:14:24,917 - __main__ - INFO - Успешно обработано 11 записей об изменениях цен
 2025-08-31 18:14:24,928 - __main__ - INFO - Анализ данных успешно завершен
 2025-08-31 18:15:14,468 - __main__ - INFO - Запрос на анализ данных для района Palm Jumeirah с 2025-08-01 по 2025-08-31
-2025-08-31 18:15:14,469 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:15:14,735 - __main__ - INFO - Успешно загружено 4354 записей из /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:15:14,735 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:15:14,858 - __main__ - INFO - Успешно загружено 2379 записей из /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:15:14,858 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Palm_Jumeirah--.xlsx
-2025-08-31 18:15:14,870 - __main__ - INFO - Успешно загружено 158 записей из /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Palm_Jumeirah--.xlsx
+2025-08-31 18:15:14,469 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:15:14,735 - __main__ - INFO - Успешно загружено 4354 записей из ./excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:15:14,735 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/new_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:15:14,858 - __main__ - INFO - Успешно загружено 2379 записей из ./excel_analytics/new_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:15:14,858 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/price_changes--Palm_Jumeirah--.xlsx
+2025-08-31 18:15:14,870 - __main__ - INFO - Успешно загружено 158 записей из ./excel_analytics/price_changes--Palm_Jumeirah--.xlsx
 2025-08-31 18:15:14,870 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
 2025-08-31 18:15:14,873 - __main__ - INFO - После фильтрации осталось 2784 записей
 2025-08-31 18:15:14,873 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
@@ -337,12 +337,12 @@
 2025-08-31 18:15:14,877 - __main__ - INFO - Успешно обработано 11 записей об изменениях цен
 2025-08-31 18:15:14,887 - __main__ - INFO - Анализ данных успешно завершен
 2025-08-31 18:16:31,656 - __main__ - INFO - Запрос на анализ данных для района Palm Jumeirah с 2025-08-01 по 2025-08-31
-2025-08-31 18:16:31,656 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:16:31,913 - __main__ - INFO - Успешно загружено 4354 записей из /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:16:31,913 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:16:32,061 - __main__ - INFO - Успешно загружено 2379 записей из /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:16:32,061 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Palm_Jumeirah--.xlsx
-2025-08-31 18:16:32,073 - __main__ - INFO - Успешно загружено 158 записей из /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Palm_Jumeirah--.xlsx
+2025-08-31 18:16:31,656 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:16:31,913 - __main__ - INFO - Успешно загружено 4354 записей из ./excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:16:31,913 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/new_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:16:32,061 - __main__ - INFO - Успешно загружено 2379 записей из ./excel_analytics/new_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:16:32,061 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/price_changes--Palm_Jumeirah--.xlsx
+2025-08-31 18:16:32,073 - __main__ - INFO - Успешно загружено 158 записей из ./excel_analytics/price_changes--Palm_Jumeirah--.xlsx
 2025-08-31 18:16:32,073 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
 2025-08-31 18:16:32,075 - __main__ - INFO - После фильтрации осталось 2784 записей
 2025-08-31 18:16:32,075 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
@@ -354,12 +354,12 @@
 2025-08-31 18:16:32,079 - __main__ - INFO - Успешно обработано 11 записей об изменениях цен
 2025-08-31 18:16:32,090 - __main__ - INFO - Анализ данных успешно завершен
 2025-08-31 18:17:17,851 - __main__ - INFO - Запрос на анализ данных для района Palm Jumeirah с 2025-08-01 по 2025-08-31
-2025-08-31 18:17:17,851 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:17:18,124 - __main__ - INFO - Успешно загружено 4354 записей из /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:17:18,124 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:17:18,247 - __main__ - INFO - Успешно загружено 2379 записей из /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:17:18,247 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Palm_Jumeirah--.xlsx
-2025-08-31 18:17:18,259 - __main__ - INFO - Успешно загружено 158 записей из /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Palm_Jumeirah--.xlsx
+2025-08-31 18:17:17,851 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:17:18,124 - __main__ - INFO - Успешно загружено 4354 записей из ./excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:17:18,124 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/new_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:17:18,247 - __main__ - INFO - Успешно загружено 2379 записей из ./excel_analytics/new_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:17:18,247 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/price_changes--Palm_Jumeirah--.xlsx
+2025-08-31 18:17:18,259 - __main__ - INFO - Успешно загружено 158 записей из ./excel_analytics/price_changes--Palm_Jumeirah--.xlsx
 2025-08-31 18:17:18,259 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
 2025-08-31 18:17:18,262 - __main__ - INFO - После фильтрации осталось 2784 записей
 2025-08-31 18:17:18,262 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
@@ -371,12 +371,12 @@
 2025-08-31 18:17:18,266 - __main__ - INFO - Успешно обработано 11 записей об изменениях цен
 2025-08-31 18:17:18,277 - __main__ - INFO - Анализ данных успешно завершен
 2025-08-31 18:17:20,916 - __main__ - INFO - Запрос на анализ данных для района Palm Jumeirah с 2025-08-01 по 2025-08-31
-2025-08-31 18:17:20,916 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:17:21,192 - __main__ - INFO - Успешно загружено 4354 записей из /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:17:21,192 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:17:21,344 - __main__ - INFO - Успешно загружено 2379 записей из /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:17:21,345 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Palm_Jumeirah--.xlsx
-2025-08-31 18:17:21,357 - __main__ - INFO - Успешно загружено 158 записей из /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Palm_Jumeirah--.xlsx
+2025-08-31 18:17:20,916 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:17:21,192 - __main__ - INFO - Успешно загружено 4354 записей из ./excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:17:21,192 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/new_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:17:21,344 - __main__ - INFO - Успешно загружено 2379 записей из ./excel_analytics/new_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:17:21,345 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/price_changes--Palm_Jumeirah--.xlsx
+2025-08-31 18:17:21,357 - __main__ - INFO - Успешно загружено 158 записей из ./excel_analytics/price_changes--Palm_Jumeirah--.xlsx
 2025-08-31 18:17:21,357 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
 2025-08-31 18:17:21,359 - __main__ - INFO - После фильтрации осталось 2784 записей
 2025-08-31 18:17:21,359 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
@@ -388,12 +388,12 @@
 2025-08-31 18:17:21,363 - __main__ - INFO - Успешно обработано 11 записей об изменениях цен
 2025-08-31 18:17:21,374 - __main__ - INFO - Анализ данных успешно завершен
 2025-08-31 18:18:03,975 - __main__ - INFO - Запрос на анализ данных для района Palm Jumeirah с 2025-08-01 по 2025-08-31
-2025-08-31 18:18:03,975 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:18:04,224 - __main__ - INFO - Успешно загружено 4354 записей из /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:18:04,224 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:18:04,373 - __main__ - INFO - Успешно загружено 2379 записей из /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:18:04,373 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Palm_Jumeirah--.xlsx
-2025-08-31 18:18:04,385 - __main__ - INFO - Успешно загружено 158 записей из /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Palm_Jumeirah--.xlsx
+2025-08-31 18:18:03,975 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:18:04,224 - __main__ - INFO - Успешно загружено 4354 записей из ./excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:18:04,224 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/new_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:18:04,373 - __main__ - INFO - Успешно загружено 2379 записей из ./excel_analytics/new_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:18:04,373 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/price_changes--Palm_Jumeirah--.xlsx
+2025-08-31 18:18:04,385 - __main__ - INFO - Успешно загружено 158 записей из ./excel_analytics/price_changes--Palm_Jumeirah--.xlsx
 2025-08-31 18:18:04,385 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
 2025-08-31 18:18:04,388 - __main__ - INFO - После фильтрации осталось 2784 записей
 2025-08-31 18:18:04,388 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
@@ -405,12 +405,12 @@
 2025-08-31 18:18:04,392 - __main__ - INFO - Успешно обработано 11 записей об изменениях цен
 2025-08-31 18:18:04,403 - __main__ - INFO - Анализ данных успешно завершен
 2025-08-31 18:18:21,934 - __main__ - INFO - Запрос на анализ данных для района Palm Jumeirah с 2025-08-01 по 2025-08-31
-2025-08-31 18:18:21,935 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:18:22,195 - __main__ - INFO - Успешно загружено 4354 записей из /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:18:22,195 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:18:22,319 - __main__ - INFO - Успешно загружено 2379 записей из /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:18:22,319 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Palm_Jumeirah--.xlsx
-2025-08-31 18:18:22,331 - __main__ - INFO - Успешно загружено 158 записей из /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Palm_Jumeirah--.xlsx
+2025-08-31 18:18:21,935 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:18:22,195 - __main__ - INFO - Успешно загружено 4354 записей из ./excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:18:22,195 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/new_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:18:22,319 - __main__ - INFO - Успешно загружено 2379 записей из ./excel_analytics/new_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:18:22,319 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/price_changes--Palm_Jumeirah--.xlsx
+2025-08-31 18:18:22,331 - __main__ - INFO - Успешно загружено 158 записей из ./excel_analytics/price_changes--Palm_Jumeirah--.xlsx
 2025-08-31 18:18:22,331 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
 2025-08-31 18:18:22,334 - __main__ - INFO - После фильтрации осталось 2784 записей
 2025-08-31 18:18:22,334 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
@@ -422,12 +422,12 @@
 2025-08-31 18:18:22,338 - __main__ - INFO - Успешно обработано 11 записей об изменениях цен
 2025-08-31 18:18:22,349 - __main__ - INFO - Анализ данных успешно завершен
 2025-08-31 18:19:46,522 - __main__ - INFO - Запрос на анализ данных для района Palm Jumeirah с 2025-08-01 по 2025-08-31
-2025-08-31 18:19:46,522 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:19:46,777 - __main__ - INFO - Успешно загружено 4354 записей из /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:19:46,777 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:19:46,925 - __main__ - INFO - Успешно загружено 2379 записей из /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:19:46,925 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Palm_Jumeirah--.xlsx
-2025-08-31 18:19:46,937 - __main__ - INFO - Успешно загружено 158 записей из /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Palm_Jumeirah--.xlsx
+2025-08-31 18:19:46,522 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:19:46,777 - __main__ - INFO - Успешно загружено 4354 записей из ./excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:19:46,777 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/new_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:19:46,925 - __main__ - INFO - Успешно загружено 2379 записей из ./excel_analytics/new_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:19:46,925 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/price_changes--Palm_Jumeirah--.xlsx
+2025-08-31 18:19:46,937 - __main__ - INFO - Успешно загружено 158 записей из ./excel_analytics/price_changes--Palm_Jumeirah--.xlsx
 2025-08-31 18:19:46,937 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
 2025-08-31 18:19:46,940 - __main__ - INFO - После фильтрации осталось 2784 записей
 2025-08-31 18:19:46,940 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
@@ -439,12 +439,12 @@
 2025-08-31 18:19:46,944 - __main__ - INFO - Успешно обработано 11 записей об изменениях цен
 2025-08-31 18:19:46,955 - __main__ - INFO - Анализ данных успешно завершен
 2025-08-31 18:21:43,707 - __main__ - INFO - Запрос на анализ данных для района Palm Jumeirah с 2025-08-01 по 2025-08-31
-2025-08-31 18:21:43,707 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:21:43,972 - __main__ - INFO - Успешно загружено 4354 записей из /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:21:43,973 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:21:44,097 - __main__ - INFO - Успешно загружено 2379 записей из /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:21:44,097 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Palm_Jumeirah--.xlsx
-2025-08-31 18:21:44,109 - __main__ - INFO - Успешно загружено 158 записей из /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Palm_Jumeirah--.xlsx
+2025-08-31 18:21:43,707 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:21:43,972 - __main__ - INFO - Успешно загружено 4354 записей из ./excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:21:43,973 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/new_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:21:44,097 - __main__ - INFO - Успешно загружено 2379 записей из ./excel_analytics/new_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:21:44,097 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/price_changes--Palm_Jumeirah--.xlsx
+2025-08-31 18:21:44,109 - __main__ - INFO - Успешно загружено 158 записей из ./excel_analytics/price_changes--Palm_Jumeirah--.xlsx
 2025-08-31 18:21:44,109 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
 2025-08-31 18:21:44,112 - __main__ - INFO - После фильтрации осталось 2784 записей
 2025-08-31 18:21:44,112 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
@@ -456,12 +456,12 @@
 2025-08-31 18:21:44,117 - __main__ - INFO - Успешно обработано 11 записей об изменениях цен
 2025-08-31 18:21:44,127 - __main__ - INFO - Анализ данных успешно завершен
 2025-08-31 18:21:55,412 - __main__ - INFO - Запрос на анализ данных для района Palm Jumeirah с 2025-08-01 по 2025-08-31
-2025-08-31 18:21:55,412 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:21:55,693 - __main__ - INFO - Успешно загружено 4354 записей из /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:21:55,693 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:21:55,841 - __main__ - INFO - Успешно загружено 2379 записей из /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:21:55,841 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Palm_Jumeirah--.xlsx
-2025-08-31 18:21:55,852 - __main__ - INFO - Успешно загружено 158 записей из /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Palm_Jumeirah--.xlsx
+2025-08-31 18:21:55,412 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:21:55,693 - __main__ - INFO - Успешно загружено 4354 записей из ./excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:21:55,693 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/new_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:21:55,841 - __main__ - INFO - Успешно загружено 2379 записей из ./excel_analytics/new_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:21:55,841 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/price_changes--Palm_Jumeirah--.xlsx
+2025-08-31 18:21:55,852 - __main__ - INFO - Успешно загружено 158 записей из ./excel_analytics/price_changes--Palm_Jumeirah--.xlsx
 2025-08-31 18:21:55,853 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
 2025-08-31 18:21:55,855 - __main__ - INFO - После фильтрации осталось 2784 записей
 2025-08-31 18:21:55,855 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
@@ -473,12 +473,12 @@
 2025-08-31 18:21:55,859 - __main__ - INFO - Успешно обработано 11 записей об изменениях цен
 2025-08-31 18:21:55,870 - __main__ - INFO - Анализ данных успешно завершен
 2025-08-31 18:22:40,283 - __main__ - INFO - Запрос на анализ данных для района Palm Jumeirah с 2025-08-01 по 2025-08-31
-2025-08-31 18:22:40,284 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:22:40,559 - __main__ - INFO - Успешно загружено 4354 записей из /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:22:40,559 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:22:40,682 - __main__ - INFO - Успешно загружено 2379 записей из /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:22:40,682 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Palm_Jumeirah--.xlsx
-2025-08-31 18:22:40,694 - __main__ - INFO - Успешно загружено 158 записей из /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Palm_Jumeirah--.xlsx
+2025-08-31 18:22:40,284 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:22:40,559 - __main__ - INFO - Успешно загружено 4354 записей из ./excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:22:40,559 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/new_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:22:40,682 - __main__ - INFO - Успешно загружено 2379 записей из ./excel_analytics/new_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:22:40,682 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/price_changes--Palm_Jumeirah--.xlsx
+2025-08-31 18:22:40,694 - __main__ - INFO - Успешно загружено 158 записей из ./excel_analytics/price_changes--Palm_Jumeirah--.xlsx
 2025-08-31 18:22:40,694 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
 2025-08-31 18:22:40,697 - __main__ - INFO - После фильтрации осталось 2784 записей
 2025-08-31 18:22:40,697 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
@@ -490,12 +490,12 @@
 2025-08-31 18:22:40,701 - __main__ - INFO - Успешно обработано 11 записей об изменениях цен
 2025-08-31 18:22:40,712 - __main__ - INFO - Анализ данных успешно завершен
 2025-08-31 18:23:07,398 - __main__ - INFO - Запрос на анализ данных для района Palm Jumeirah с 2025-08-01 по 2025-08-31
-2025-08-31 18:23:07,398 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:23:07,670 - __main__ - INFO - Успешно загружено 4354 записей из /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:23:07,670 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:23:07,793 - __main__ - INFO - Успешно загружено 2379 записей из /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:23:07,793 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Palm_Jumeirah--.xlsx
-2025-08-31 18:23:07,829 - __main__ - INFO - Успешно загружено 158 записей из /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Palm_Jumeirah--.xlsx
+2025-08-31 18:23:07,398 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:23:07,670 - __main__ - INFO - Успешно загружено 4354 записей из ./excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:23:07,670 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/new_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:23:07,793 - __main__ - INFO - Успешно загружено 2379 записей из ./excel_analytics/new_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:23:07,793 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/price_changes--Palm_Jumeirah--.xlsx
+2025-08-31 18:23:07,829 - __main__ - INFO - Успешно загружено 158 записей из ./excel_analytics/price_changes--Palm_Jumeirah--.xlsx
 2025-08-31 18:23:07,829 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
 2025-08-31 18:23:07,832 - __main__ - INFO - После фильтрации осталось 2784 записей
 2025-08-31 18:23:07,832 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
@@ -507,12 +507,12 @@
 2025-08-31 18:23:07,836 - __main__ - INFO - Успешно обработано 11 записей об изменениях цен
 2025-08-31 18:23:07,847 - __main__ - INFO - Анализ данных успешно завершен
 2025-08-31 18:23:24,429 - __main__ - INFO - Запрос на анализ данных для района Palm Jumeirah с 2025-08-01 по 2025-08-31
-2025-08-31 18:23:24,429 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:23:24,660 - __main__ - INFO - Успешно загружено 4354 записей из /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:23:24,660 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:23:24,811 - __main__ - INFO - Успешно загружено 2379 записей из /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:23:24,811 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Palm_Jumeirah--.xlsx
-2025-08-31 18:23:24,823 - __main__ - INFO - Успешно загружено 158 записей из /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Palm_Jumeirah--.xlsx
+2025-08-31 18:23:24,429 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:23:24,660 - __main__ - INFO - Успешно загружено 4354 записей из ./excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:23:24,660 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/new_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:23:24,811 - __main__ - INFO - Успешно загружено 2379 записей из ./excel_analytics/new_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:23:24,811 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/price_changes--Palm_Jumeirah--.xlsx
+2025-08-31 18:23:24,823 - __main__ - INFO - Успешно загружено 158 записей из ./excel_analytics/price_changes--Palm_Jumeirah--.xlsx
 2025-08-31 18:23:24,824 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
 2025-08-31 18:23:24,826 - __main__ - INFO - После фильтрации осталось 2784 записей
 2025-08-31 18:23:24,826 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
@@ -524,12 +524,12 @@
 2025-08-31 18:23:24,830 - __main__ - INFO - Успешно обработано 11 записей об изменениях цен
 2025-08-31 18:23:24,841 - __main__ - INFO - Анализ данных успешно завершен
 2025-08-31 18:26:26,035 - __main__ - INFO - Запрос на анализ данных для района Palm Jumeirah с 2025-08-01 по 2025-08-31
-2025-08-31 18:26:26,035 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:26:26,296 - __main__ - INFO - Успешно загружено 4354 записей из /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:26:26,296 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:26:26,420 - __main__ - INFO - Успешно загружено 2379 записей из /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:26:26,420 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Palm_Jumeirah--.xlsx
-2025-08-31 18:26:26,432 - __main__ - INFO - Успешно загружено 158 записей из /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Palm_Jumeirah--.xlsx
+2025-08-31 18:26:26,035 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:26:26,296 - __main__ - INFO - Успешно загружено 4354 записей из ./excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:26:26,296 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/new_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:26:26,420 - __main__ - INFO - Успешно загружено 2379 записей из ./excel_analytics/new_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:26:26,420 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/price_changes--Palm_Jumeirah--.xlsx
+2025-08-31 18:26:26,432 - __main__ - INFO - Успешно загружено 158 записей из ./excel_analytics/price_changes--Palm_Jumeirah--.xlsx
 2025-08-31 18:26:26,432 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
 2025-08-31 18:26:26,434 - __main__ - INFO - После фильтрации осталось 2784 записей
 2025-08-31 18:26:26,435 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
@@ -541,12 +541,12 @@
 2025-08-31 18:26:26,439 - __main__ - INFO - Успешно обработано 11 записей об изменениях цен
 2025-08-31 18:26:26,449 - __main__ - INFO - Анализ данных успешно завершен
 2025-08-31 18:26:56,920 - __main__ - INFO - Запрос на анализ данных для района Palm Jumeirah с 2025-08-01 по 2025-08-31
-2025-08-31 18:26:56,920 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:26:57,170 - __main__ - INFO - Успешно загружено 4354 записей из /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:26:57,170 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:26:57,322 - __main__ - INFO - Успешно загружено 2379 записей из /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:26:57,322 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Palm_Jumeirah--.xlsx
-2025-08-31 18:26:57,334 - __main__ - INFO - Успешно загружено 158 записей из /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Palm_Jumeirah--.xlsx
+2025-08-31 18:26:56,920 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:26:57,170 - __main__ - INFO - Успешно загружено 4354 записей из ./excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:26:57,170 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/new_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:26:57,322 - __main__ - INFO - Успешно загружено 2379 записей из ./excel_analytics/new_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:26:57,322 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/price_changes--Palm_Jumeirah--.xlsx
+2025-08-31 18:26:57,334 - __main__ - INFO - Успешно загружено 158 записей из ./excel_analytics/price_changes--Palm_Jumeirah--.xlsx
 2025-08-31 18:26:57,334 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
 2025-08-31 18:26:57,337 - __main__ - INFO - После фильтрации осталось 2784 записей
 2025-08-31 18:26:57,337 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
@@ -558,12 +558,12 @@
 2025-08-31 18:26:57,341 - __main__ - INFO - Успешно обработано 11 записей об изменениях цен
 2025-08-31 18:26:57,352 - __main__ - INFO - Анализ данных успешно завершен
 2025-08-31 18:27:14,861 - __main__ - INFO - Запрос на анализ данных для района Palm Jumeirah с 2025-08-01 по 2025-08-31
-2025-08-31 18:27:14,861 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:27:15,125 - __main__ - INFO - Успешно загружено 4354 записей из /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:27:15,125 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:27:15,248 - __main__ - INFO - Успешно загружено 2379 записей из /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:27:15,248 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Palm_Jumeirah--.xlsx
-2025-08-31 18:27:15,260 - __main__ - INFO - Успешно загружено 158 записей из /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Palm_Jumeirah--.xlsx
+2025-08-31 18:27:14,861 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:27:15,125 - __main__ - INFO - Успешно загружено 4354 записей из ./excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:27:15,125 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/new_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:27:15,248 - __main__ - INFO - Успешно загружено 2379 записей из ./excel_analytics/new_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:27:15,248 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/price_changes--Palm_Jumeirah--.xlsx
+2025-08-31 18:27:15,260 - __main__ - INFO - Успешно загружено 158 записей из ./excel_analytics/price_changes--Palm_Jumeirah--.xlsx
 2025-08-31 18:27:15,260 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
 2025-08-31 18:27:15,263 - __main__ - INFO - После фильтрации осталось 2784 записей
 2025-08-31 18:27:15,263 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
@@ -575,12 +575,12 @@
 2025-08-31 18:27:15,267 - __main__ - INFO - Успешно обработано 11 записей об изменениях цен
 2025-08-31 18:27:15,277 - __main__ - INFO - Анализ данных успешно завершен
 2025-08-31 18:27:33,749 - __main__ - INFO - Запрос на анализ данных для района Palm Jumeirah с 2025-08-01 по 2025-08-31
-2025-08-31 18:27:33,749 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:27:34,008 - __main__ - INFO - Успешно загружено 4354 записей из /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:27:34,009 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:27:34,159 - __main__ - INFO - Успешно загружено 2379 записей из /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:27:34,160 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Palm_Jumeirah--.xlsx
-2025-08-31 18:27:34,171 - __main__ - INFO - Успешно загружено 158 записей из /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Palm_Jumeirah--.xlsx
+2025-08-31 18:27:33,749 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:27:34,008 - __main__ - INFO - Успешно загружено 4354 записей из ./excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:27:34,009 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/new_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:27:34,159 - __main__ - INFO - Успешно загружено 2379 записей из ./excel_analytics/new_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:27:34,160 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/price_changes--Palm_Jumeirah--.xlsx
+2025-08-31 18:27:34,171 - __main__ - INFO - Успешно загружено 158 записей из ./excel_analytics/price_changes--Palm_Jumeirah--.xlsx
 2025-08-31 18:27:34,171 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
 2025-08-31 18:27:34,174 - __main__ - INFO - После фильтрации осталось 2784 записей
 2025-08-31 18:27:34,174 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
@@ -592,12 +592,12 @@
 2025-08-31 18:27:34,178 - __main__ - INFO - Успешно обработано 11 записей об изменениях цен
 2025-08-31 18:27:34,189 - __main__ - INFO - Анализ данных успешно завершен
 2025-08-31 18:27:55,549 - __main__ - INFO - Запрос на анализ данных для района Palm Jumeirah с 2025-08-01 по 2025-08-31
-2025-08-31 18:27:55,549 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:27:55,785 - __main__ - INFO - Успешно загружено 4354 записей из /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:27:55,785 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:27:55,935 - __main__ - INFO - Успешно загружено 2379 записей из /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:27:55,935 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Palm_Jumeirah--.xlsx
-2025-08-31 18:27:55,947 - __main__ - INFO - Успешно загружено 158 записей из /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Palm_Jumeirah--.xlsx
+2025-08-31 18:27:55,549 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:27:55,785 - __main__ - INFO - Успешно загружено 4354 записей из ./excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:27:55,785 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/new_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:27:55,935 - __main__ - INFO - Успешно загружено 2379 записей из ./excel_analytics/new_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:27:55,935 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/price_changes--Palm_Jumeirah--.xlsx
+2025-08-31 18:27:55,947 - __main__ - INFO - Успешно загружено 158 записей из ./excel_analytics/price_changes--Palm_Jumeirah--.xlsx
 2025-08-31 18:27:55,948 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
 2025-08-31 18:27:55,950 - __main__ - INFO - После фильтрации осталось 2784 записей
 2025-08-31 18:27:55,950 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
@@ -609,12 +609,12 @@
 2025-08-31 18:27:55,954 - __main__ - INFO - Успешно обработано 11 записей об изменениях цен
 2025-08-31 18:27:55,965 - __main__ - INFO - Анализ данных успешно завершен
 2025-08-31 18:29:59,353 - __main__ - INFO - Запрос на анализ данных для района Palm Jumeirah с 2025-08-01 по 2025-08-31
-2025-08-31 18:29:59,354 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:29:59,611 - __main__ - INFO - Успешно загружено 4354 записей из /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:29:59,611 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:29:59,735 - __main__ - INFO - Успешно загружено 2379 записей из /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:29:59,735 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Palm_Jumeirah--.xlsx
-2025-08-31 18:29:59,747 - __main__ - INFO - Успешно загружено 158 записей из /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Palm_Jumeirah--.xlsx
+2025-08-31 18:29:59,354 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:29:59,611 - __main__ - INFO - Успешно загружено 4354 записей из ./excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:29:59,611 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/new_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:29:59,735 - __main__ - INFO - Успешно загружено 2379 записей из ./excel_analytics/new_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:29:59,735 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/price_changes--Palm_Jumeirah--.xlsx
+2025-08-31 18:29:59,747 - __main__ - INFO - Успешно загружено 158 записей из ./excel_analytics/price_changes--Palm_Jumeirah--.xlsx
 2025-08-31 18:29:59,747 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
 2025-08-31 18:29:59,749 - __main__ - INFO - После фильтрации осталось 2784 записей
 2025-08-31 18:29:59,749 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
@@ -626,12 +626,12 @@
 2025-08-31 18:29:59,753 - __main__ - INFO - Успешно обработано 11 записей об изменениях цен
 2025-08-31 18:29:59,764 - __main__ - INFO - Анализ данных успешно завершен
 2025-08-31 18:30:19,430 - __main__ - INFO - Запрос на анализ данных для района Palm Jumeirah с 2025-08-01 по 2025-08-31
-2025-08-31 18:30:19,430 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:30:19,688 - __main__ - INFO - Успешно загружено 4354 записей из /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:30:19,689 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:30:19,840 - __main__ - INFO - Успешно загружено 2379 записей из /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:30:19,840 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Palm_Jumeirah--.xlsx
-2025-08-31 18:30:19,852 - __main__ - INFO - Успешно загружено 158 записей из /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Palm_Jumeirah--.xlsx
+2025-08-31 18:30:19,430 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:30:19,688 - __main__ - INFO - Успешно загружено 4354 записей из ./excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:30:19,689 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/new_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:30:19,840 - __main__ - INFO - Успешно загружено 2379 записей из ./excel_analytics/new_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:30:19,840 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/price_changes--Palm_Jumeirah--.xlsx
+2025-08-31 18:30:19,852 - __main__ - INFO - Успешно загружено 158 записей из ./excel_analytics/price_changes--Palm_Jumeirah--.xlsx
 2025-08-31 18:30:19,852 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
 2025-08-31 18:30:19,854 - __main__ - INFO - После фильтрации осталось 2784 записей
 2025-08-31 18:30:19,855 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
@@ -643,12 +643,12 @@
 2025-08-31 18:30:19,859 - __main__ - INFO - Успешно обработано 11 записей об изменениях цен
 2025-08-31 18:30:19,869 - __main__ - INFO - Анализ данных успешно завершен
 2025-08-31 18:30:25,097 - __main__ - INFO - Запрос на анализ данных для района Palm Jumeirah с 2025-08-01 по 2025-08-31
-2025-08-31 18:30:25,098 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:30:25,360 - __main__ - INFO - Успешно загружено 4354 записей из /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:30:25,360 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:30:25,485 - __main__ - INFO - Успешно загружено 2379 записей из /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:30:25,485 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Palm_Jumeirah--.xlsx
-2025-08-31 18:30:25,497 - __main__ - INFO - Успешно загружено 158 записей из /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Palm_Jumeirah--.xlsx
+2025-08-31 18:30:25,098 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:30:25,360 - __main__ - INFO - Успешно загружено 4354 записей из ./excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:30:25,360 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/new_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:30:25,485 - __main__ - INFO - Успешно загружено 2379 записей из ./excel_analytics/new_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:30:25,485 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/price_changes--Palm_Jumeirah--.xlsx
+2025-08-31 18:30:25,497 - __main__ - INFO - Успешно загружено 158 записей из ./excel_analytics/price_changes--Palm_Jumeirah--.xlsx
 2025-08-31 18:30:25,497 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
 2025-08-31 18:30:25,500 - __main__ - INFO - После фильтрации осталось 2784 записей
 2025-08-31 18:30:25,500 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
@@ -660,12 +660,12 @@
 2025-08-31 18:30:25,504 - __main__ - INFO - Успешно обработано 11 записей об изменениях цен
 2025-08-31 18:30:25,515 - __main__ - INFO - Анализ данных успешно завершен
 2025-08-31 18:30:52,571 - __main__ - INFO - Запрос на анализ данных для района Palm Jumeirah с 2025-08-01 по 2025-08-31
-2025-08-31 18:30:52,572 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:30:52,834 - __main__ - INFO - Успешно загружено 4354 записей из /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:30:52,834 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:30:52,984 - __main__ - INFO - Успешно загружено 2379 записей из /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:30:52,984 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Palm_Jumeirah--.xlsx
-2025-08-31 18:30:52,996 - __main__ - INFO - Успешно загружено 158 записей из /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Palm_Jumeirah--.xlsx
+2025-08-31 18:30:52,572 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:30:52,834 - __main__ - INFO - Успешно загружено 4354 записей из ./excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:30:52,834 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/new_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:30:52,984 - __main__ - INFO - Успешно загружено 2379 записей из ./excel_analytics/new_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:30:52,984 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/price_changes--Palm_Jumeirah--.xlsx
+2025-08-31 18:30:52,996 - __main__ - INFO - Успешно загружено 158 записей из ./excel_analytics/price_changes--Palm_Jumeirah--.xlsx
 2025-08-31 18:30:52,996 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
 2025-08-31 18:30:52,998 - __main__ - INFO - После фильтрации осталось 2784 записей
 2025-08-31 18:30:52,998 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
@@ -677,12 +677,12 @@
 2025-08-31 18:30:53,003 - __main__ - INFO - Успешно обработано 11 записей об изменениях цен
 2025-08-31 18:30:53,013 - __main__ - INFO - Анализ данных успешно завершен
 2025-08-31 18:32:22,758 - __main__ - INFO - Запрос на анализ данных для района Palm Jumeirah с 2025-08-01 по 2025-08-31
-2025-08-31 18:32:22,759 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:32:23,025 - __main__ - INFO - Успешно загружено 4354 записей из /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:32:23,025 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:32:23,148 - __main__ - INFO - Успешно загружено 2379 записей из /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:32:23,148 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Palm_Jumeirah--.xlsx
-2025-08-31 18:32:23,160 - __main__ - INFO - Успешно загружено 158 записей из /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Palm_Jumeirah--.xlsx
+2025-08-31 18:32:22,759 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:32:23,025 - __main__ - INFO - Успешно загружено 4354 записей из ./excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:32:23,025 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/new_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:32:23,148 - __main__ - INFO - Успешно загружено 2379 записей из ./excel_analytics/new_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:32:23,148 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/price_changes--Palm_Jumeirah--.xlsx
+2025-08-31 18:32:23,160 - __main__ - INFO - Успешно загружено 158 записей из ./excel_analytics/price_changes--Palm_Jumeirah--.xlsx
 2025-08-31 18:32:23,160 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
 2025-08-31 18:32:23,163 - __main__ - INFO - После фильтрации осталось 2784 записей
 2025-08-31 18:32:23,163 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
@@ -694,12 +694,12 @@
 2025-08-31 18:32:23,167 - __main__ - INFO - Успешно обработано 11 записей об изменениях цен
 2025-08-31 18:32:23,177 - __main__ - INFO - Анализ данных успешно завершен
 2025-08-31 18:32:36,800 - __main__ - INFO - Запрос на анализ данных для района Palm Jumeirah с 2025-08-01 по 2025-08-31
-2025-08-31 18:32:36,800 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:32:37,063 - __main__ - INFO - Успешно загружено 4354 записей из /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:32:37,064 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:32:37,215 - __main__ - INFO - Успешно загружено 2379 записей из /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:32:37,216 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Palm_Jumeirah--.xlsx
-2025-08-31 18:32:37,227 - __main__ - INFO - Успешно загружено 158 записей из /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Palm_Jumeirah--.xlsx
+2025-08-31 18:32:36,800 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:32:37,063 - __main__ - INFO - Успешно загружено 4354 записей из ./excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:32:37,064 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/new_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:32:37,215 - __main__ - INFO - Успешно загружено 2379 записей из ./excel_analytics/new_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:32:37,216 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/price_changes--Palm_Jumeirah--.xlsx
+2025-08-31 18:32:37,227 - __main__ - INFO - Успешно загружено 158 записей из ./excel_analytics/price_changes--Palm_Jumeirah--.xlsx
 2025-08-31 18:32:37,228 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
 2025-08-31 18:32:37,230 - __main__ - INFO - После фильтрации осталось 2784 записей
 2025-08-31 18:32:37,230 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
@@ -711,12 +711,12 @@
 2025-08-31 18:32:37,234 - __main__ - INFO - Успешно обработано 11 записей об изменениях цен
 2025-08-31 18:32:37,245 - __main__ - INFO - Анализ данных успешно завершен
 2025-08-31 18:34:17,223 - __main__ - INFO - Запрос на анализ данных для района Palm Jumeirah с 2025-08-01 по 2025-08-31
-2025-08-31 18:34:17,223 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:34:17,464 - __main__ - INFO - Успешно загружено 4354 записей из /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:34:17,465 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:34:17,617 - __main__ - INFO - Успешно загружено 2379 записей из /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:34:17,617 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Palm_Jumeirah--.xlsx
-2025-08-31 18:34:17,629 - __main__ - INFO - Успешно загружено 158 записей из /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Palm_Jumeirah--.xlsx
+2025-08-31 18:34:17,223 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:34:17,464 - __main__ - INFO - Успешно загружено 4354 записей из ./excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:34:17,465 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/new_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:34:17,617 - __main__ - INFO - Успешно загружено 2379 записей из ./excel_analytics/new_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:34:17,617 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/price_changes--Palm_Jumeirah--.xlsx
+2025-08-31 18:34:17,629 - __main__ - INFO - Успешно загружено 158 записей из ./excel_analytics/price_changes--Palm_Jumeirah--.xlsx
 2025-08-31 18:34:17,629 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
 2025-08-31 18:34:17,632 - __main__ - INFO - После фильтрации осталось 2784 записей
 2025-08-31 18:34:17,632 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
@@ -728,12 +728,12 @@
 2025-08-31 18:34:17,636 - __main__ - INFO - Успешно обработано 11 записей об изменениях цен
 2025-08-31 18:34:17,647 - __main__ - INFO - Анализ данных успешно завершен
 2025-08-31 18:37:19,484 - __main__ - INFO - Запрос на анализ данных для района Palm Jumeirah с 2025-08-01 по 2025-08-31
-2025-08-31 18:37:19,484 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:37:19,749 - __main__ - INFO - Успешно загружено 4354 записей из /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:37:19,749 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:37:19,873 - __main__ - INFO - Успешно загружено 2379 записей из /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:37:19,873 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Palm_Jumeirah--.xlsx
-2025-08-31 18:37:19,885 - __main__ - INFO - Успешно загружено 158 записей из /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Palm_Jumeirah--.xlsx
+2025-08-31 18:37:19,484 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:37:19,749 - __main__ - INFO - Успешно загружено 4354 записей из ./excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:37:19,749 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/new_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:37:19,873 - __main__ - INFO - Успешно загружено 2379 записей из ./excel_analytics/new_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:37:19,873 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/price_changes--Palm_Jumeirah--.xlsx
+2025-08-31 18:37:19,885 - __main__ - INFO - Успешно загружено 158 записей из ./excel_analytics/price_changes--Palm_Jumeirah--.xlsx
 2025-08-31 18:37:19,885 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
 2025-08-31 18:37:19,887 - __main__ - INFO - После фильтрации осталось 2784 записей
 2025-08-31 18:37:19,888 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
@@ -745,12 +745,12 @@
 2025-08-31 18:37:19,892 - __main__ - INFO - Успешно обработано 11 записей об изменениях цен
 2025-08-31 18:37:19,902 - __main__ - INFO - Анализ данных успешно завершен
 2025-08-31 18:37:24,384 - __main__ - INFO - Запрос на анализ данных для района Palm Jumeirah с 2025-08-01 по 2025-08-31
-2025-08-31 18:37:24,384 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:37:24,646 - __main__ - INFO - Успешно загружено 4354 записей из /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:37:24,647 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:37:24,802 - __main__ - INFO - Успешно загружено 2379 записей из /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:37:24,802 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Palm_Jumeirah--.xlsx
-2025-08-31 18:37:24,815 - __main__ - INFO - Успешно загружено 158 записей из /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Palm_Jumeirah--.xlsx
+2025-08-31 18:37:24,384 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:37:24,646 - __main__ - INFO - Успешно загружено 4354 записей из ./excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:37:24,647 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/new_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:37:24,802 - __main__ - INFO - Успешно загружено 2379 записей из ./excel_analytics/new_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:37:24,802 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/price_changes--Palm_Jumeirah--.xlsx
+2025-08-31 18:37:24,815 - __main__ - INFO - Успешно загружено 158 записей из ./excel_analytics/price_changes--Palm_Jumeirah--.xlsx
 2025-08-31 18:37:24,815 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
 2025-08-31 18:37:24,818 - __main__ - INFO - После фильтрации осталось 2784 записей
 2025-08-31 18:37:24,818 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
@@ -762,12 +762,12 @@
 2025-08-31 18:37:24,822 - __main__ - INFO - Успешно обработано 11 записей об изменениях цен
 2025-08-31 18:37:24,834 - __main__ - INFO - Анализ данных успешно завершен
 2025-08-31 18:37:25,725 - __main__ - INFO - Запрос на анализ данных для района Palm Jumeirah с 2025-08-01 по 2025-08-31
-2025-08-31 18:37:25,725 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:37:25,988 - __main__ - INFO - Успешно загружено 4354 записей из /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:37:25,988 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:37:26,112 - __main__ - INFO - Успешно загружено 2379 записей из /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:37:26,112 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Palm_Jumeirah--.xlsx
-2025-08-31 18:37:26,124 - __main__ - INFO - Успешно загружено 158 записей из /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Palm_Jumeirah--.xlsx
+2025-08-31 18:37:25,725 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:37:25,988 - __main__ - INFO - Успешно загружено 4354 записей из ./excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:37:25,988 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/new_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:37:26,112 - __main__ - INFO - Успешно загружено 2379 записей из ./excel_analytics/new_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:37:26,112 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/price_changes--Palm_Jumeirah--.xlsx
+2025-08-31 18:37:26,124 - __main__ - INFO - Успешно загружено 158 записей из ./excel_analytics/price_changes--Palm_Jumeirah--.xlsx
 2025-08-31 18:37:26,124 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
 2025-08-31 18:37:26,126 - __main__ - INFO - После фильтрации осталось 2784 записей
 2025-08-31 18:37:26,127 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
@@ -779,12 +779,12 @@
 2025-08-31 18:37:26,131 - __main__ - INFO - Успешно обработано 11 записей об изменениях цен
 2025-08-31 18:37:26,141 - __main__ - INFO - Анализ данных успешно завершен
 2025-08-31 18:37:47,758 - __main__ - INFO - Запрос на анализ данных для района Palm Jumeirah с 2025-08-01 по 2025-08-31
-2025-08-31 18:37:47,758 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:37:48,021 - __main__ - INFO - Успешно загружено 4354 записей из /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:37:48,021 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:37:48,173 - __main__ - INFO - Успешно загружено 2379 записей из /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:37:48,173 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Palm_Jumeirah--.xlsx
-2025-08-31 18:37:48,185 - __main__ - INFO - Успешно загружено 158 записей из /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Palm_Jumeirah--.xlsx
+2025-08-31 18:37:47,758 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:37:48,021 - __main__ - INFO - Успешно загружено 4354 записей из ./excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:37:48,021 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/new_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:37:48,173 - __main__ - INFO - Успешно загружено 2379 записей из ./excel_analytics/new_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:37:48,173 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/price_changes--Palm_Jumeirah--.xlsx
+2025-08-31 18:37:48,185 - __main__ - INFO - Успешно загружено 158 записей из ./excel_analytics/price_changes--Palm_Jumeirah--.xlsx
 2025-08-31 18:37:48,185 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
 2025-08-31 18:37:48,187 - __main__ - INFO - После фильтрации осталось 2784 записей
 2025-08-31 18:37:48,188 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
@@ -796,12 +796,12 @@
 2025-08-31 18:37:48,191 - __main__ - INFO - Успешно обработано 11 записей об изменениях цен
 2025-08-31 18:37:48,202 - __main__ - INFO - Анализ данных успешно завершен
 2025-08-31 18:42:03,912 - __main__ - INFO - Запрос на анализ данных для района Palm Jumeirah с 2025-08-01 по 2025-08-31
-2025-08-31 18:42:03,912 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:42:04,174 - __main__ - INFO - Успешно загружено 4354 записей из /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:42:04,174 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:42:04,297 - __main__ - INFO - Успешно загружено 2379 записей из /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:42:04,297 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Palm_Jumeirah--.xlsx
-2025-08-31 18:42:04,309 - __main__ - INFO - Успешно загружено 158 записей из /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Palm_Jumeirah--.xlsx
+2025-08-31 18:42:03,912 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:42:04,174 - __main__ - INFO - Успешно загружено 4354 записей из ./excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:42:04,174 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/new_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:42:04,297 - __main__ - INFO - Успешно загружено 2379 записей из ./excel_analytics/new_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:42:04,297 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/price_changes--Palm_Jumeirah--.xlsx
+2025-08-31 18:42:04,309 - __main__ - INFO - Успешно загружено 158 записей из ./excel_analytics/price_changes--Palm_Jumeirah--.xlsx
 2025-08-31 18:42:04,310 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
 2025-08-31 18:42:04,312 - __main__ - INFO - После фильтрации осталось 2784 записей
 2025-08-31 18:42:04,312 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
@@ -813,12 +813,12 @@
 2025-08-31 18:42:04,316 - __main__ - INFO - Успешно обработано 11 записей об изменениях цен
 2025-08-31 18:42:04,327 - __main__ - INFO - Анализ данных успешно завершен
 2025-08-31 18:42:31,865 - __main__ - INFO - Запрос на анализ данных для района Palm Jumeirah с 2025-08-01 по 2025-08-31
-2025-08-31 18:42:31,866 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:42:32,123 - __main__ - INFO - Успешно загружено 4354 записей из /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:42:32,124 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:42:32,247 - __main__ - INFO - Успешно загружено 2379 записей из /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:42:32,247 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Palm_Jumeirah--.xlsx
-2025-08-31 18:42:32,284 - __main__ - INFO - Успешно загружено 158 записей из /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Palm_Jumeirah--.xlsx
+2025-08-31 18:42:31,866 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:42:32,123 - __main__ - INFO - Успешно загружено 4354 записей из ./excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:42:32,124 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/new_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:42:32,247 - __main__ - INFO - Успешно загружено 2379 записей из ./excel_analytics/new_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:42:32,247 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/price_changes--Palm_Jumeirah--.xlsx
+2025-08-31 18:42:32,284 - __main__ - INFO - Успешно загружено 158 записей из ./excel_analytics/price_changes--Palm_Jumeirah--.xlsx
 2025-08-31 18:42:32,284 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
 2025-08-31 18:42:32,286 - __main__ - INFO - После фильтрации осталось 2784 записей
 2025-08-31 18:42:32,286 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
@@ -830,12 +830,12 @@
 2025-08-31 18:42:32,290 - __main__ - INFO - Успешно обработано 11 записей об изменениях цен
 2025-08-31 18:42:32,301 - __main__ - INFO - Анализ данных успешно завершен
 2025-08-31 18:43:06,289 - __main__ - INFO - Запрос на анализ данных для района Palm Jumeirah с 2025-08-01 по 2025-08-31
-2025-08-31 18:43:06,290 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:43:06,521 - __main__ - INFO - Успешно загружено 4354 записей из /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:43:06,521 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:43:06,670 - __main__ - INFO - Успешно загружено 2379 записей из /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:43:06,671 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Palm_Jumeirah--.xlsx
-2025-08-31 18:43:06,682 - __main__ - INFO - Успешно загружено 158 записей из /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Palm_Jumeirah--.xlsx
+2025-08-31 18:43:06,290 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:43:06,521 - __main__ - INFO - Успешно загружено 4354 записей из ./excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:43:06,521 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/new_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:43:06,670 - __main__ - INFO - Успешно загружено 2379 записей из ./excel_analytics/new_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:43:06,671 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/price_changes--Palm_Jumeirah--.xlsx
+2025-08-31 18:43:06,682 - __main__ - INFO - Успешно загружено 158 записей из ./excel_analytics/price_changes--Palm_Jumeirah--.xlsx
 2025-08-31 18:43:06,682 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
 2025-08-31 18:43:06,685 - __main__ - INFO - После фильтрации осталось 2784 записей
 2025-08-31 18:43:06,685 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
@@ -847,12 +847,12 @@
 2025-08-31 18:43:06,689 - __main__ - INFO - Успешно обработано 11 записей об изменениях цен
 2025-08-31 18:43:06,700 - __main__ - INFO - Анализ данных успешно завершен
 2025-08-31 18:43:17,480 - __main__ - INFO - Запрос на анализ данных для района Palm Jumeirah с 2025-08-01 по 2025-08-31
-2025-08-31 18:43:17,480 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:43:17,743 - __main__ - INFO - Успешно загружено 4354 записей из /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:43:17,744 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:43:17,867 - __main__ - INFO - Успешно загружено 2379 записей из /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:43:17,867 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Palm_Jumeirah--.xlsx
-2025-08-31 18:43:17,879 - __main__ - INFO - Успешно загружено 158 записей из /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Palm_Jumeirah--.xlsx
+2025-08-31 18:43:17,480 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:43:17,743 - __main__ - INFO - Успешно загружено 4354 записей из ./excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:43:17,744 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/new_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:43:17,867 - __main__ - INFO - Успешно загружено 2379 записей из ./excel_analytics/new_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:43:17,867 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/price_changes--Palm_Jumeirah--.xlsx
+2025-08-31 18:43:17,879 - __main__ - INFO - Успешно загружено 158 записей из ./excel_analytics/price_changes--Palm_Jumeirah--.xlsx
 2025-08-31 18:43:17,879 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
 2025-08-31 18:43:17,882 - __main__ - INFO - После фильтрации осталось 2784 записей
 2025-08-31 18:43:17,882 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
@@ -864,12 +864,12 @@
 2025-08-31 18:43:17,886 - __main__ - INFO - Успешно обработано 11 записей об изменениях цен
 2025-08-31 18:43:17,896 - __main__ - INFO - Анализ данных успешно завершен
 2025-08-31 18:43:47,908 - __main__ - INFO - Запрос на анализ данных для района Palm Jumeirah с 2025-08-01 по 2025-08-31
-2025-08-31 18:43:47,908 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:43:48,164 - __main__ - INFO - Успешно загружено 4354 записей из /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:43:48,164 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:43:48,314 - __main__ - INFO - Успешно загружено 2379 записей из /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:43:48,315 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Palm_Jumeirah--.xlsx
-2025-08-31 18:43:48,327 - __main__ - INFO - Успешно загружено 158 записей из /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Palm_Jumeirah--.xlsx
+2025-08-31 18:43:47,908 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:43:48,164 - __main__ - INFO - Успешно загружено 4354 записей из ./excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:43:48,164 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/new_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:43:48,314 - __main__ - INFO - Успешно загружено 2379 записей из ./excel_analytics/new_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:43:48,315 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/price_changes--Palm_Jumeirah--.xlsx
+2025-08-31 18:43:48,327 - __main__ - INFO - Успешно загружено 158 записей из ./excel_analytics/price_changes--Palm_Jumeirah--.xlsx
 2025-08-31 18:43:48,327 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
 2025-08-31 18:43:48,329 - __main__ - INFO - После фильтрации осталось 2784 записей
 2025-08-31 18:43:48,329 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
@@ -881,12 +881,12 @@
 2025-08-31 18:43:48,334 - __main__ - INFO - Успешно обработано 11 записей об изменениях цен
 2025-08-31 18:43:48,344 - __main__ - INFO - Анализ данных успешно завершен
 2025-08-31 18:44:18,713 - __main__ - INFO - Запрос на анализ данных для района Palm Jumeirah с 2025-08-01 по 2025-08-31
-2025-08-31 18:44:18,714 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:44:18,964 - __main__ - INFO - Успешно загружено 4354 записей из /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:44:18,964 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:44:19,086 - __main__ - INFO - Успешно загружено 2379 записей из /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:44:19,086 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Palm_Jumeirah--.xlsx
-2025-08-31 18:44:19,098 - __main__ - INFO - Успешно загружено 158 записей из /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Palm_Jumeirah--.xlsx
+2025-08-31 18:44:18,714 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:44:18,964 - __main__ - INFO - Успешно загружено 4354 записей из ./excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:44:18,964 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/new_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:44:19,086 - __main__ - INFO - Успешно загружено 2379 записей из ./excel_analytics/new_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:44:19,086 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/price_changes--Palm_Jumeirah--.xlsx
+2025-08-31 18:44:19,098 - __main__ - INFO - Успешно загружено 158 записей из ./excel_analytics/price_changes--Palm_Jumeirah--.xlsx
 2025-08-31 18:44:19,098 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
 2025-08-31 18:44:19,101 - __main__ - INFO - После фильтрации осталось 2784 записей
 2025-08-31 18:44:19,101 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
@@ -898,12 +898,12 @@
 2025-08-31 18:44:19,105 - __main__ - INFO - Успешно обработано 11 записей об изменениях цен
 2025-08-31 18:44:19,115 - __main__ - INFO - Анализ данных успешно завершен
 2025-08-31 18:44:51,538 - __main__ - INFO - Запрос на анализ данных для района Palm Jumeirah с 2025-08-01 по 2025-08-31
-2025-08-31 18:44:51,538 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:44:51,805 - __main__ - INFO - Успешно загружено 4354 записей из /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:44:51,805 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:44:51,956 - __main__ - INFO - Успешно загружено 2379 записей из /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:44:51,956 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Palm_Jumeirah--.xlsx
-2025-08-31 18:44:51,968 - __main__ - INFO - Успешно загружено 158 записей из /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Palm_Jumeirah--.xlsx
+2025-08-31 18:44:51,538 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:44:51,805 - __main__ - INFO - Успешно загружено 4354 записей из ./excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:44:51,805 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/new_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:44:51,956 - __main__ - INFO - Успешно загружено 2379 записей из ./excel_analytics/new_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:44:51,956 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/price_changes--Palm_Jumeirah--.xlsx
+2025-08-31 18:44:51,968 - __main__ - INFO - Успешно загружено 158 записей из ./excel_analytics/price_changes--Palm_Jumeirah--.xlsx
 2025-08-31 18:44:51,968 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
 2025-08-31 18:44:51,971 - __main__ - INFO - После фильтрации осталось 2784 записей
 2025-08-31 18:44:51,971 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
@@ -915,12 +915,12 @@
 2025-08-31 18:44:51,975 - __main__ - INFO - Успешно обработано 11 записей об изменениях цен
 2025-08-31 18:44:51,985 - __main__ - INFO - Анализ данных успешно завершен
 2025-08-31 18:45:12,083 - __main__ - INFO - Запрос на анализ данных для района Palm Jumeirah с 2025-08-01 по 2025-08-31
-2025-08-31 18:45:12,084 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:45:12,320 - __main__ - INFO - Успешно загружено 4354 записей из /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:45:12,320 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:45:12,470 - __main__ - INFO - Успешно загружено 2379 записей из /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:45:12,470 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Palm_Jumeirah--.xlsx
-2025-08-31 18:45:12,482 - __main__ - INFO - Успешно загружено 158 записей из /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Palm_Jumeirah--.xlsx
+2025-08-31 18:45:12,084 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:45:12,320 - __main__ - INFO - Успешно загружено 4354 записей из ./excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:45:12,320 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/new_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:45:12,470 - __main__ - INFO - Успешно загружено 2379 записей из ./excel_analytics/new_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:45:12,470 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/price_changes--Palm_Jumeirah--.xlsx
+2025-08-31 18:45:12,482 - __main__ - INFO - Успешно загружено 158 записей из ./excel_analytics/price_changes--Palm_Jumeirah--.xlsx
 2025-08-31 18:45:12,482 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
 2025-08-31 18:45:12,485 - __main__ - INFO - После фильтрации осталось 2784 записей
 2025-08-31 18:45:12,485 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
@@ -932,12 +932,12 @@
 2025-08-31 18:45:12,489 - __main__ - INFO - Успешно обработано 11 записей об изменениях цен
 2025-08-31 18:45:12,499 - __main__ - INFO - Анализ данных успешно завершен
 2025-08-31 18:45:46,860 - __main__ - INFO - Запрос на анализ данных для района Palm Jumeirah с 2025-08-01 по 2025-08-31
-2025-08-31 18:45:46,861 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:45:47,120 - __main__ - INFO - Успешно загружено 4354 записей из /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:45:47,120 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:45:47,245 - __main__ - INFO - Успешно загружено 2379 записей из /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Palm_Jumeirah--.xlsx
-2025-08-31 18:45:47,245 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Palm_Jumeirah--.xlsx
-2025-08-31 18:45:47,258 - __main__ - INFO - Успешно загружено 158 записей из /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Palm_Jumeirah--.xlsx
+2025-08-31 18:45:46,861 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:45:47,120 - __main__ - INFO - Успешно загружено 4354 записей из ./excel_analytics/disappeared_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:45:47,120 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/new_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:45:47,245 - __main__ - INFO - Успешно загружено 2379 записей из ./excel_analytics/new_ads--Palm_Jumeirah--.xlsx
+2025-08-31 18:45:47,245 - __main__ - INFO - Загрузка данных из файла: ./excel_analytics/price_changes--Palm_Jumeirah--.xlsx
+2025-08-31 18:45:47,258 - __main__ - INFO - Успешно загружено 158 записей из ./excel_analytics/price_changes--Palm_Jumeirah--.xlsx
 2025-08-31 18:45:47,258 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
 2025-08-31 18:45:47,260 - __main__ - INFO - После фильтрации осталось 2784 записей
 2025-08-31 18:45:47,260 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
@@ -954,298 +954,9 @@
 2025-08-31 19:04:35,640 - __main__ - INFO - Загружено 4720 районов из JSON файла
 2025-08-31 19:04:35,648 - __main__ - INFO - Инициализировано 4720 районов
 2025-08-31 19:04:35,651 - __main__ - INFO - Запуск объединенного сервера FastAPI
-2025-08-31 19:27:16,782 - __main__ - INFO - Запрос на анализ данных для района Zabeel с 2025-06-01 по 2025-08-31
-2025-08-31 19:27:16,783 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Zabeel--.xlsx
-2025-08-31 19:27:16,949 - __main__ - INFO - Успешно загружено 1019 записей из /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Zabeel--.xlsx
-2025-08-31 19:27:16,950 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Zabeel--.xlsx
-2025-08-31 19:27:17,001 - __main__ - INFO - Успешно загружено 676 записей из /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Zabeel--.xlsx
-2025-08-31 19:27:17,001 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Zabeel--.xlsx
-2025-08-31 19:27:17,008 - __main__ - INFO - Успешно загружено 52 записей из /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Zabeel--.xlsx
-2025-08-31 19:27:17,008 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-06-01 до 2025-08-31
-2025-08-31 19:27:17,011 - __main__ - INFO - После фильтрации осталось 1019 записей
-2025-08-31 19:27:17,011 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-06-01 до 2025-08-31
-2025-08-31 19:27:17,013 - __main__ - INFO - После фильтрации осталось 676 записей
-2025-08-31 19:27:17,013 - __main__ - INFO - Фильтрация данных по дате (колонка: Changes) от 2025-06-01 до 2025-08-31
-2025-08-31 19:27:17,013 - __main__ - INFO - Обработка колонки Changes для фильтрации по дате
-2025-08-31 19:27:17,015 - __main__ - INFO - После фильтрации осталось 52 записей
-2025-08-31 19:27:17,016 - __main__ - INFO - Начало обработки 52 записей об изменениях цен
-2025-08-31 19:27:17,016 - __main__ - INFO - Успешно обработано 52 записей об изменениях цен
-2025-08-31 19:27:17,023 - __main__ - INFO - Анализ данных успешно завершен
-2025-08-31 19:30:25,572 - __main__ - INFO - Запрос на анализ данных для района Jebel Ali Hills с 2025-08-01 по 2025-08-31
-2025-08-31 19:30:25,572 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Jebel_Ali_Hills--.xlsx
-2025-08-31 19:30:25,613 - __main__ - INFO - Успешно загружено 275 записей из /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Jebel_Ali_Hills--.xlsx
-2025-08-31 19:30:25,613 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Jebel_Ali_Hills--.xlsx
-2025-08-31 19:30:25,626 - __main__ - INFO - Успешно загружено 159 записей из /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Jebel_Ali_Hills--.xlsx
-2025-08-31 19:30:25,626 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Jebel_Ali_Hills--.xlsx
-2025-08-31 19:30:25,630 - __main__ - INFO - Успешно загружено 9 записей из /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Jebel_Ali_Hills--.xlsx
-2025-08-31 19:30:25,631 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
-2025-08-31 19:30:25,632 - __main__ - INFO - После фильтрации осталось 181 записей
-2025-08-31 19:30:25,632 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
-2025-08-31 19:30:25,633 - __main__ - INFO - После фильтрации осталось 48 записей
-2025-08-31 19:30:25,633 - __main__ - INFO - Фильтрация данных по дате (колонка: Changes) от 2025-08-01 до 2025-08-31
-2025-08-31 19:30:25,633 - __main__ - INFO - Обработка колонки Changes для фильтрации по дате
-2025-08-31 19:30:25,635 - __main__ - INFO - После фильтрации осталось 2 записей
-2025-08-31 19:30:25,635 - __main__ - INFO - Начало обработки 2 записей об изменениях цен
-2025-08-31 19:30:25,635 - __main__ - INFO - Успешно обработано 2 записей об изменениях цен
-2025-08-31 19:30:25,637 - __main__ - INFO - Анализ данных успешно завершен
-2025-08-31 19:30:38,992 - __main__ - INFO - Запрос на анализ данных для района Jebel Ali Hills с 2025-06-01 по 2025-08-31
-2025-08-31 19:30:38,993 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Jebel_Ali_Hills--.xlsx
-2025-08-31 19:30:39,024 - __main__ - INFO - Успешно загружено 275 записей из /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Jebel_Ali_Hills--.xlsx
-2025-08-31 19:30:39,024 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Jebel_Ali_Hills--.xlsx
-2025-08-31 19:30:39,036 - __main__ - INFO - Успешно загружено 159 записей из /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Jebel_Ali_Hills--.xlsx
-2025-08-31 19:30:39,036 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Jebel_Ali_Hills--.xlsx
-2025-08-31 19:30:39,040 - __main__ - INFO - Успешно загружено 9 записей из /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Jebel_Ali_Hills--.xlsx
-2025-08-31 19:30:39,040 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-06-01 до 2025-08-31
-2025-08-31 19:30:39,041 - __main__ - INFO - После фильтрации осталось 275 записей
-2025-08-31 19:30:39,041 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-06-01 до 2025-08-31
-2025-08-31 19:30:39,042 - __main__ - INFO - После фильтрации осталось 159 записей
-2025-08-31 19:30:39,042 - __main__ - INFO - Фильтрация данных по дате (колонка: Changes) от 2025-06-01 до 2025-08-31
-2025-08-31 19:30:39,042 - __main__ - INFO - Обработка колонки Changes для фильтрации по дате
-2025-08-31 19:30:39,044 - __main__ - INFO - После фильтрации осталось 9 записей
-2025-08-31 19:30:39,044 - __main__ - INFO - Начало обработки 9 записей об изменениях цен
-2025-08-31 19:30:39,044 - __main__ - INFO - Успешно обработано 9 записей об изменениях цен
-2025-08-31 19:30:39,047 - __main__ - INFO - Анализ данных успешно завершен
-2025-08-31 19:30:52,413 - __main__ - INFO - Запрос на анализ данных для района Dubai Land с 2025-06-01 по 2025-08-31
-2025-08-31 19:30:52,414 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Dubai_Land--.xlsx
-2025-08-31 19:30:53,461 - __main__ - INFO - Успешно загружено 17177 записей из /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Dubai_Land--.xlsx
-2025-08-31 19:30:53,461 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Dubai_Land--.xlsx
-2025-08-31 19:30:54,251 - __main__ - INFO - Успешно загружено 12479 записей из /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Dubai_Land--.xlsx
-2025-08-31 19:30:54,251 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Dubai_Land--.xlsx
-2025-08-31 19:30:54,298 - __main__ - INFO - Успешно загружено 566 записей из /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Dubai_Land--.xlsx
-2025-08-31 19:30:54,298 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-06-01 до 2025-08-31
-2025-08-31 19:30:54,307 - __main__ - INFO - После фильтрации осталось 17177 записей
-2025-08-31 19:30:54,307 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-06-01 до 2025-08-31
-2025-08-31 19:30:54,313 - __main__ - INFO - После фильтрации осталось 12479 записей
-2025-08-31 19:30:54,313 - __main__ - INFO - Фильтрация данных по дате (колонка: Changes) от 2025-06-01 до 2025-08-31
-2025-08-31 19:30:54,313 - __main__ - INFO - Обработка колонки Changes для фильтрации по дате
-2025-08-31 19:30:54,316 - __main__ - INFO - После фильтрации осталось 566 записей
-2025-08-31 19:30:54,319 - __main__ - INFO - Начало обработки 566 записей об изменениях цен
-2025-08-31 19:30:54,324 - __main__ - INFO - Успешно обработано 566 записей об изменениях цен
-2025-08-31 19:30:54,417 - __main__ - INFO - Анализ данных успешно завершен
-2025-08-31 19:32:27,068 - __main__ - INFO - Запрос на анализ данных для района Dubai Land с 2025-08-01 по 2025-08-31
-2025-08-31 19:32:27,068 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Dubai_Land--.xlsx
-2025-08-31 19:32:28,078 - __main__ - INFO - Успешно загружено 17177 записей из /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Dubai_Land--.xlsx
-2025-08-31 19:32:28,078 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Dubai_Land--.xlsx
-2025-08-31 19:32:28,797 - __main__ - INFO - Успешно загружено 12479 записей из /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Dubai_Land--.xlsx
-2025-08-31 19:32:28,797 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Dubai_Land--.xlsx
-2025-08-31 19:32:28,832 - __main__ - INFO - Успешно загружено 566 записей из /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Dubai_Land--.xlsx
-2025-08-31 19:32:28,832 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
-2025-08-31 19:32:28,839 - __main__ - INFO - После фильтрации осталось 8051 записей
-2025-08-31 19:32:28,839 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
-2025-08-31 19:32:28,843 - __main__ - INFO - После фильтрации осталось 3922 записей
-2025-08-31 19:32:28,844 - __main__ - INFO - Фильтрация данных по дате (колонка: Changes) от 2025-08-01 до 2025-08-31
-2025-08-31 19:32:28,844 - __main__ - INFO - Обработка колонки Changes для фильтрации по дате
-2025-08-31 19:32:28,846 - __main__ - INFO - После фильтрации осталось 131 записей
-2025-08-31 19:32:28,848 - __main__ - INFO - Начало обработки 131 записей об изменениях цен
-2025-08-31 19:32:28,848 - __main__ - INFO - Успешно обработано 131 записей об изменениях цен
-2025-08-31 19:32:28,889 - __main__ - INFO - Анализ данных успешно завершен
-2025-08-31 22:27:38,772 - __main__ - INFO - Загружено 4720 районов из JSON файла
-2025-08-31 22:27:38,780 - __main__ - INFO - Инициализировано 4720 районов
-2025-08-31 22:27:38,783 - __main__ - INFO - Запуск объединенного сервера FastAPI
-2025-08-31 22:31:41,589 - __main__ - INFO - Загружено 4720 районов из JSON файла
-2025-08-31 22:31:41,597 - __main__ - INFO - Инициализировано 4720 районов
-2025-08-31 22:31:41,602 - __main__ - INFO - Запуск объединенного сервера FastAPI
-2025-08-31 22:32:45,171 - __main__ - INFO - Запрос на анализ данных для района Jebel Ali Hills с 2025-08-01 по 2025-08-31
-2025-08-31 22:32:45,172 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Jebel_Ali_Hills--.xlsx
-2025-08-31 22:32:45,261 - __main__ - INFO - Успешно загружено 275 записей из /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Jebel_Ali_Hills--.xlsx
-2025-08-31 22:32:45,262 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Jebel_Ali_Hills--.xlsx
-2025-08-31 22:32:45,274 - __main__ - INFO - Успешно загружено 159 записей из /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Jebel_Ali_Hills--.xlsx
-2025-08-31 22:32:45,274 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Jebel_Ali_Hills--.xlsx
-2025-08-31 22:32:45,304 - __main__ - INFO - Успешно загружено 9 записей из /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Jebel_Ali_Hills--.xlsx
-2025-08-31 22:32:45,304 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
-2025-08-31 22:32:45,307 - __main__ - INFO - После фильтрации осталось 181 записей
-2025-08-31 22:32:45,307 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
-2025-08-31 22:32:45,308 - __main__ - INFO - После фильтрации осталось 48 записей
-2025-08-31 22:32:45,308 - __main__ - INFO - Фильтрация данных по дате (колонка: Changes) от 2025-08-01 до 2025-08-31
-2025-08-31 22:32:45,308 - __main__ - INFO - Обработка колонки Changes для фильтрации по дате
-2025-08-31 22:32:45,310 - __main__ - INFO - После фильтрации осталось 2 записей
-2025-08-31 22:32:45,311 - __main__ - INFO - Начало обработки 2 записей об изменениях цен
-2025-08-31 22:32:45,311 - __main__ - INFO - Успешно обработано 2 записей об изменениях цен
-2025-08-31 22:32:45,313 - __main__ - INFO - Анализ данных успешно завершен
-2025-08-31 22:33:12,248 - __main__ - INFO - Запрос на анализ данных для района Dubai Land с 2025-08-01 по 2025-08-31
-2025-08-31 22:33:12,249 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Dubai_Land--.xlsx
-2025-08-31 22:33:13,257 - __main__ - INFO - Успешно загружено 17177 записей из /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Dubai_Land--.xlsx
-2025-08-31 22:33:13,257 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Dubai_Land--.xlsx
-2025-08-31 22:33:13,964 - __main__ - INFO - Успешно загружено 12479 записей из /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Dubai_Land--.xlsx
-2025-08-31 22:33:13,965 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Dubai_Land--.xlsx
-2025-08-31 22:33:13,999 - __main__ - INFO - Успешно загружено 566 записей из /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Dubai_Land--.xlsx
-2025-08-31 22:33:14,000 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
-2025-08-31 22:33:14,005 - __main__ - INFO - После фильтрации осталось 8051 записей
-2025-08-31 22:33:14,006 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
-2025-08-31 22:33:14,010 - __main__ - INFO - После фильтрации осталось 3922 записей
-2025-08-31 22:33:14,010 - __main__ - INFO - Фильтрация данных по дате (колонка: Changes) от 2025-08-01 до 2025-08-31
-2025-08-31 22:33:14,010 - __main__ - INFO - Обработка колонки Changes для фильтрации по дате
-2025-08-31 22:33:14,013 - __main__ - INFO - После фильтрации осталось 131 записей
-2025-08-31 22:33:14,014 - __main__ - INFO - Начало обработки 131 записей об изменениях цен
-2025-08-31 22:33:14,015 - __main__ - INFO - Успешно обработано 131 записей об изменениях цен
-2025-08-31 22:33:14,054 - __main__ - INFO - Анализ данных успешно завершен
-2025-08-31 22:33:46,375 - __main__ - INFO - Запрос на анализ данных для района Dubai Land с 2025-08-01 по 2025-08-31
-2025-08-31 22:33:46,376 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Dubai_Land--.xlsx
-2025-08-31 22:33:47,381 - __main__ - INFO - Успешно загружено 17177 записей из /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Dubai_Land--.xlsx
-2025-08-31 22:33:47,381 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Dubai_Land--.xlsx
-2025-08-31 22:33:48,150 - __main__ - INFO - Успешно загружено 12479 записей из /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Dubai_Land--.xlsx
-2025-08-31 22:33:48,150 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Dubai_Land--.xlsx
-2025-08-31 22:33:48,185 - __main__ - INFO - Успешно загружено 566 записей из /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Dubai_Land--.xlsx
-2025-08-31 22:33:48,185 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
-2025-08-31 22:33:48,191 - __main__ - INFO - После фильтрации осталось 8051 записей
-2025-08-31 22:33:48,191 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
-2025-08-31 22:33:48,196 - __main__ - INFO - После фильтрации осталось 3922 записей
-2025-08-31 22:33:48,196 - __main__ - INFO - Фильтрация данных по дате (колонка: Changes) от 2025-08-01 до 2025-08-31
-2025-08-31 22:33:48,196 - __main__ - INFO - Обработка колонки Changes для фильтрации по дате
-2025-08-31 22:33:48,199 - __main__ - INFO - После фильтрации осталось 131 записей
-2025-08-31 22:33:48,200 - __main__ - INFO - Начало обработки 131 записей об изменениях цен
-2025-08-31 22:33:48,200 - __main__ - INFO - Успешно обработано 131 записей об изменениях цен
-2025-08-31 22:33:48,240 - __main__ - INFO - Анализ данных успешно завершен
-2025-08-31 22:33:48,410 - __main__ - INFO - Запрос на анализ данных для района Dubai Land с 2025-08-01 по 2025-08-31
-2025-08-31 22:33:48,410 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Dubai_Land--.xlsx
-2025-08-31 22:33:49,415 - __main__ - INFO - Успешно загружено 17177 записей из /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Dubai_Land--.xlsx
-2025-08-31 22:33:49,415 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Dubai_Land--.xlsx
-2025-08-31 22:33:50,163 - __main__ - INFO - Успешно загружено 12479 записей из /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Dubai_Land--.xlsx
-2025-08-31 22:33:50,163 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Dubai_Land--.xlsx
-2025-08-31 22:33:50,199 - __main__ - INFO - Успешно загружено 566 записей из /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Dubai_Land--.xlsx
-2025-08-31 22:33:50,199 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
-2025-08-31 22:33:50,205 - __main__ - INFO - После фильтрации осталось 8051 записей
-2025-08-31 22:33:50,205 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
-2025-08-31 22:33:50,209 - __main__ - INFO - После фильтрации осталось 3922 записей
-2025-08-31 22:33:50,209 - __main__ - INFO - Фильтрация данных по дате (колонка: Changes) от 2025-08-01 до 2025-08-31
-2025-08-31 22:33:50,209 - __main__ - INFO - Обработка колонки Changes для фильтрации по дате
-2025-08-31 22:33:50,212 - __main__ - INFO - После фильтрации осталось 131 записей
-2025-08-31 22:33:50,213 - __main__ - INFO - Начало обработки 131 записей об изменениях цен
-2025-08-31 22:33:50,214 - __main__ - INFO - Успешно обработано 131 записей об изменениях цен
-2025-08-31 22:33:50,252 - __main__ - INFO - Анализ данных успешно завершен
-2025-08-31 22:34:08,487 - __main__ - INFO - Запрос на анализ данных для района Dubai Land с 2025-08-01 по 2025-08-31
-2025-08-31 22:34:08,488 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Dubai_Land--.xlsx
-2025-08-31 22:34:09,499 - __main__ - INFO - Успешно загружено 17177 записей из /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Dubai_Land--.xlsx
-2025-08-31 22:34:09,499 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Dubai_Land--.xlsx
-2025-08-31 22:34:10,210 - __main__ - INFO - Успешно загружено 12479 записей из /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Dubai_Land--.xlsx
-2025-08-31 22:34:10,210 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Dubai_Land--.xlsx
-2025-08-31 22:34:10,246 - __main__ - INFO - Успешно загружено 566 записей из /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Dubai_Land--.xlsx
-2025-08-31 22:34:10,246 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
-2025-08-31 22:34:10,252 - __main__ - INFO - После фильтрации осталось 8051 записей
-2025-08-31 22:34:10,252 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
-2025-08-31 22:34:10,256 - __main__ - INFO - После фильтрации осталось 3922 записей
-2025-08-31 22:34:10,256 - __main__ - INFO - Фильтрация данных по дате (колонка: Changes) от 2025-08-01 до 2025-08-31
-2025-08-31 22:34:10,257 - __main__ - INFO - Обработка колонки Changes для фильтрации по дате
-2025-08-31 22:34:10,259 - __main__ - INFO - После фильтрации осталось 131 записей
-2025-08-31 22:34:10,260 - __main__ - INFO - Начало обработки 131 записей об изменениях цен
-2025-08-31 22:34:10,261 - __main__ - INFO - Успешно обработано 131 записей об изменениях цен
-2025-08-31 22:34:10,299 - __main__ - INFO - Анализ данных успешно завершен
-2025-08-31 22:34:32,363 - __main__ - INFO - Запрос на анализ данных для района Al Faris Arjan с 2025-08-01 по 2025-08-31
-2025-08-31 22:34:32,363 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Al_Faris_Arjan--.xlsx
-2025-08-31 22:34:32,386 - __main__ - INFO - Успешно загружено 1 записей из /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Al_Faris_Arjan--.xlsx
-2025-08-31 22:34:32,386 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Al_Faris_Arjan--.xlsx
-2025-08-31 22:34:32,394 - __main__ - INFO - Успешно загружено 0 записей из /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Al_Faris_Arjan--.xlsx
-2025-08-31 22:34:32,394 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Al_Faris_Arjan--.xlsx
-2025-08-31 22:34:32,399 - __main__ - INFO - Успешно загружено 0 записей из /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Al_Faris_Arjan--.xlsx
-2025-08-31 22:34:32,399 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
-2025-08-31 22:34:32,400 - __main__ - INFO - После фильтрации осталось 0 записей
-2025-08-31 22:34:32,400 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
-2025-08-31 22:34:32,400 - __main__ - INFO - После фильтрации осталось 0 записей
-2025-08-31 22:34:32,400 - __main__ - INFO - Фильтрация данных по дате (колонка: Changes) от 2025-08-01 до 2025-08-31
-2025-08-31 22:34:32,400 - __main__ - INFO - Обработка колонки Changes для фильтрации по дате
-2025-08-31 22:34:32,402 - __main__ - INFO - После фильтрации осталось 0 записей
-2025-08-31 22:34:32,402 - __main__ - INFO - Начало обработки 0 записей об изменениях цен
-2025-08-31 22:34:32,402 - __main__ - INFO - Успешно обработано 0 записей об изменениях цен
-2025-08-31 22:34:32,403 - __main__ - INFO - Анализ данных успешно завершен
-2025-08-31 22:34:37,611 - __main__ - INFO - Запрос на анализ данных для района Al Faris Arjan с 2025-06-01 по 2025-08-31
-2025-08-31 22:34:37,611 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Al_Faris_Arjan--.xlsx
-2025-08-31 22:34:37,623 - __main__ - INFO - Успешно загружено 1 записей из /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Al_Faris_Arjan--.xlsx
-2025-08-31 22:34:37,624 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Al_Faris_Arjan--.xlsx
-2025-08-31 22:34:37,630 - __main__ - INFO - Успешно загружено 0 записей из /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Al_Faris_Arjan--.xlsx
-2025-08-31 22:34:37,630 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Al_Faris_Arjan--.xlsx
-2025-08-31 22:34:37,633 - __main__ - INFO - Успешно загружено 0 записей из /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Al_Faris_Arjan--.xlsx
-2025-08-31 22:34:37,633 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-06-01 до 2025-08-31
-2025-08-31 22:34:37,634 - __main__ - INFO - После фильтрации осталось 1 записей
-2025-08-31 22:34:37,634 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-06-01 до 2025-08-31
-2025-08-31 22:34:37,635 - __main__ - INFO - После фильтрации осталось 0 записей
-2025-08-31 22:34:37,635 - __main__ - INFO - Фильтрация данных по дате (колонка: Changes) от 2025-06-01 до 2025-08-31
-2025-08-31 22:34:37,635 - __main__ - INFO - Обработка колонки Changes для фильтрации по дате
-2025-08-31 22:34:37,636 - __main__ - INFO - После фильтрации осталось 0 записей
-2025-08-31 22:34:37,637 - __main__ - INFO - Начало обработки 0 записей об изменениях цен
-2025-08-31 22:34:37,637 - __main__ - INFO - Успешно обработано 0 записей об изменениях цен
-2025-08-31 22:34:37,637 - __main__ - INFO - Анализ данных успешно завершен
-2025-08-31 22:34:59,936 - __main__ - INFO - Запрос на анализ данных для района Al Furjan с 2025-06-01 по 2025-08-31
-2025-08-31 22:34:59,936 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Al_Furjan--.xlsx
-2025-08-31 22:35:00,275 - __main__ - INFO - Успешно загружено 4882 записей из /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Al_Furjan--.xlsx
-2025-08-31 22:35:00,275 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Al_Furjan--.xlsx
-2025-08-31 22:35:00,511 - __main__ - INFO - Успешно загружено 3691 записей из /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Al_Furjan--.xlsx
-2025-08-31 22:35:00,511 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Al_Furjan--.xlsx
-2025-08-31 22:35:00,530 - __main__ - INFO - Успешно загружено 273 записей из /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Al_Furjan--.xlsx
-2025-08-31 22:35:00,530 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-06-01 до 2025-08-31
-2025-08-31 22:35:00,533 - __main__ - INFO - После фильтрации осталось 4882 записей
-2025-08-31 22:35:00,533 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-06-01 до 2025-08-31
-2025-08-31 22:35:00,536 - __main__ - INFO - После фильтрации осталось 3691 записей
-2025-08-31 22:35:00,536 - __main__ - INFO - Фильтрация данных по дате (колонка: Changes) от 2025-06-01 до 2025-08-31
-2025-08-31 22:35:00,536 - __main__ - INFO - Обработка колонки Changes для фильтрации по дате
-2025-08-31 22:35:00,538 - __main__ - INFO - После фильтрации осталось 273 записей
-2025-08-31 22:35:00,540 - __main__ - INFO - Начало обработки 273 записей об изменениях цен
-2025-08-31 22:35:00,542 - __main__ - INFO - Успешно обработано 273 записей об изменениях цен
-2025-08-31 22:35:00,569 - __main__ - INFO - Анализ данных успешно завершен
-2025-08-31 22:35:13,955 - __main__ - INFO - Запрос на анализ данных для района Al Furjan с 2025-08-01 по 2025-08-31
-2025-08-31 22:35:13,955 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Al_Furjan--.xlsx
-2025-08-31 22:35:14,246 - __main__ - INFO - Успешно загружено 4882 записей из /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Al_Furjan--.xlsx
-2025-08-31 22:35:14,247 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Al_Furjan--.xlsx
-2025-08-31 22:35:14,463 - __main__ - INFO - Успешно загружено 3691 записей из /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Al_Furjan--.xlsx
-2025-08-31 22:35:14,464 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Al_Furjan--.xlsx
-2025-08-31 22:35:14,482 - __main__ - INFO - Успешно загружено 273 записей из /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Al_Furjan--.xlsx
-2025-08-31 22:35:14,482 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
-2025-08-31 22:35:14,484 - __main__ - INFO - После фильтрации осталось 2480 записей
-2025-08-31 22:35:14,485 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
-2025-08-31 22:35:14,487 - __main__ - INFO - После фильтрации осталось 1332 записей
-2025-08-31 22:35:14,487 - __main__ - INFO - Фильтрация данных по дате (колонка: Changes) от 2025-08-01 до 2025-08-31
-2025-08-31 22:35:14,487 - __main__ - INFO - Обработка колонки Changes для фильтрации по дате
-2025-08-31 22:35:14,489 - __main__ - INFO - После фильтрации осталось 60 записей
-2025-08-31 22:35:14,490 - __main__ - INFO - Начало обработки 60 записей об изменениях цен
-2025-08-31 22:35:14,490 - __main__ - INFO - Успешно обработано 60 записей об изменениях цен
-2025-08-31 22:35:14,503 - __main__ - INFO - Анализ данных успешно завершен
-2025-08-31 22:35:20,567 - __main__ - INFO - Запрос на анализ данных для района Al Furjan с 2025-08-01 по 2025-08-31
-2025-08-31 22:35:20,568 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Al_Furjan--.xlsx
-2025-08-31 22:35:20,860 - __main__ - INFO - Успешно загружено 4882 записей из /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Al_Furjan--.xlsx
-2025-08-31 22:35:20,860 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Al_Furjan--.xlsx
-2025-08-31 22:35:21,083 - __main__ - INFO - Успешно загружено 3691 записей из /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Al_Furjan--.xlsx
-2025-08-31 22:35:21,083 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Al_Furjan--.xlsx
-2025-08-31 22:35:21,102 - __main__ - INFO - Успешно загружено 273 записей из /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Al_Furjan--.xlsx
-2025-08-31 22:35:21,102 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
-2025-08-31 22:35:21,104 - __main__ - INFO - После фильтрации осталось 2480 записей
-2025-08-31 22:35:21,105 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
-2025-08-31 22:35:21,107 - __main__ - INFO - После фильтрации осталось 1332 записей
-2025-08-31 22:35:21,107 - __main__ - INFO - Фильтрация данных по дате (колонка: Changes) от 2025-08-01 до 2025-08-31
-2025-08-31 22:35:21,107 - __main__ - INFO - Обработка колонки Changes для фильтрации по дате
-2025-08-31 22:35:21,109 - __main__ - INFO - После фильтрации осталось 60 записей
-2025-08-31 22:35:21,110 - __main__ - INFO - Начало обработки 60 записей об изменениях цен
-2025-08-31 22:35:21,110 - __main__ - INFO - Успешно обработано 60 записей об изменениях цен
-2025-08-31 22:35:21,123 - __main__ - INFO - Анализ данных успешно завершен
-2025-08-31 22:35:57,002 - __main__ - INFO - Запрос на анализ данных для района Damac City с 2025-08-01 по 2025-08-31
-2025-08-31 22:35:57,002 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Damac_City--.xlsx
-2025-08-31 22:35:57,032 - __main__ - INFO - Успешно загружено 67 записей из /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Damac_City--.xlsx
-2025-08-31 22:35:57,032 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Damac_City--.xlsx
-2025-08-31 22:35:57,038 - __main__ - INFO - Успешно загружено 38 записей из /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Damac_City--.xlsx
-2025-08-31 22:35:57,038 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Damac_City--.xlsx
-2025-08-31 22:35:57,042 - __main__ - INFO - Успешно загружено 2 записей из /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Damac_City--.xlsx
-2025-08-31 22:35:57,042 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
-2025-08-31 22:35:57,043 - __main__ - INFO - После фильтрации осталось 45 записей
-2025-08-31 22:35:57,043 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
-2025-08-31 22:35:57,044 - __main__ - INFO - После фильтрации осталось 5 записей
-2025-08-31 22:35:57,044 - __main__ - INFO - Фильтрация данных по дате (колонка: Changes) от 2025-08-01 до 2025-08-31
-2025-08-31 22:35:57,044 - __main__ - INFO - Обработка колонки Changes для фильтрации по дате
-2025-08-31 22:35:57,046 - __main__ - INFO - После фильтрации осталось 1 записей
-2025-08-31 22:35:57,046 - __main__ - INFO - Начало обработки 1 записей об изменениях цен
-2025-08-31 22:35:57,046 - __main__ - INFO - Успешно обработано 1 записей об изменениях цен
-2025-08-31 22:35:57,047 - __main__ - INFO - Анализ данных успешно завершен
-2025-08-31 22:36:13,224 - __main__ - INFO - Запрос на анализ данных для района Damac Bay с 2025-08-01 по 2025-08-31
-2025-08-31 22:36:13,224 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Damac_Bay--.xlsx
-2025-08-31 22:36:13,277 - __main__ - INFO - Успешно загружено 445 записей из /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Damac_Bay--.xlsx
-2025-08-31 22:36:13,277 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Damac_Bay--.xlsx
-2025-08-31 22:36:13,295 - __main__ - INFO - Успешно загружено 258 записей из /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Damac_Bay--.xlsx
-2025-08-31 22:36:13,295 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Damac_Bay--.xlsx
-2025-08-31 22:36:13,300 - __main__ - INFO - Успешно загружено 22 записей из /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Damac_Bay--.xlsx
-2025-08-31 22:36:13,300 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
-2025-08-31 22:36:13,302 - __main__ - INFO - После фильтрации осталось 302 записей
-2025-08-31 22:36:13,302 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
-2025-08-31 22:36:13,304 - __main__ - INFO - После фильтрации осталось 42 записей
-2025-08-31 22:36:13,304 - __main__ - INFO - Фильтрация данных по дате (колонка: Changes) от 2025-08-01 до 2025-08-31
-2025-08-31 22:36:13,304 - __main__ - INFO - Обработка колонки Changes для фильтрации по дате
-2025-08-31 22:36:13,305 - __main__ - INFO - После фильтрации осталось 3 записей
-2025-08-31 22:36:13,306 - __main__ - INFO - Начало обработки 3 записей об изменениях цен
-2025-08-31 22:36:13,306 - __main__ - INFO - Успешно обработано 3 записей об изменениях цен
-2025-08-31 22:36:13,308 - __main__ - INFO - Анализ данных успешно завершен
+2025-08-31 22:49:00,719 - __main__ - ERROR - JSON файл с районами не найден: ./districts_data.json
+2025-08-31 22:49:00,720 - __main__ - INFO - Инициализировано 0 районов
+2025-08-31 22:49:00,724 - __main__ - INFO - Запуск объединенного сервера FastAPI
+2025-08-31 22:50:00,006 - __main__ - INFO - Загружено 4720 районов из JSON файла
+2025-08-31 22:50:00,019 - __main__ - INFO - Инициализировано 4720 районов
+2025-08-31 22:50:00,024 - __main__ - INFO - Запуск объединенного сервера FastAPI

@@ -47,10 +47,10 @@
       "icon": "fas fa-images",
       "type": "gallery",
       "items": [
-        "/home/t2g/Codes/work/qas_property/photos/palm-jumeirah1.jpg",
-        "/home/t2g/Codes/work/qas_property/photos/palm-jumeirah2.jpg",
-        "/home/t2g/Codes/work/qas_property/photos/palm-jumeirah3.jpg",
-        "/home/t2g/Codes/work/qas_property/photos/palm-jumeirah4.jpg"
+        "./photos/palm-jumeirah1.jpg",
+        "./photos/palm-jumeirah2.jpg",
+        "./photos/palm-jumeirah3.jpg",
+        "./photos/palm-jumeirah4.jpg"
       ]
     }
   ]
