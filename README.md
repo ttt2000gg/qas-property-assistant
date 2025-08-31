@@ -14,3 +14,10 @@ cp qas-backend.service /etc/systemd/system/
 systemctl daemon-reload
 systemctl enable qas-backend.service
 systemctl start qas-backend.service
+
+# Обновление кода на сервере
+ssh 44.236.73.58
+sudo -i
+cd /var/qas
+git pull
+systemctl restart qas-backend.service
