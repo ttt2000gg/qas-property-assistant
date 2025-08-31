@@ -12,37 +12,33 @@
     /* ========================
        Design System Variables
        ======================== */
-    :root {
-      --primary: #5b7cfa;         /* base brand */
-      --primary-600: #4a67e8;
-      --primary-700: #3e56c9;
-      --secondary: #8a5cf6;
-      --accent: #22c1c3;
-
-      --bg: #0f1222;              /* app background (used in dark) */
-      --surface: #ffffff;
-      --surface-2: #f7f8fc;
-      --surface-3: #eef1f8;
-      --text: #1b1e2b;
-      --muted: #5f6783;
-      --border: #e7e9f3;
-      --success: #1db954;
-      --danger: #ef4444;
-
-      --radius: 14px;
-      --radius-sm: 10px;
-      --radius-lg: 20px;
-      --shadow-sm: 0 6px 16px rgba(17, 24, 39, .06);
-      --shadow-md: 0 12px 30px rgba(17, 24, 39, .10);
-      --shadow-lg: 0 20px 50px rgba(17, 24, 39, .15);
-      --ring: 0 0 0 8px rgb(91 124 250 / 15%);
-
-      --glass: rgba(255,255,255,.6);
-      --glass-border: rgba(255,255,255,.35);
-
-      --transition-fast: 160ms cubic-bezier(.2,.7,.3,1);
-      --transition: 280ms cubic-bezier(.2,.7,.3,1);
-    }
+       :root {
+        --primary: #5b7cfa;
+        --primary-600: #4a67e8;
+        --primary-700: #3e56c9;
+        --secondary: #8a5cf6;
+        --accent: #22c1c3;
+        --bg: #0f1222;
+        --surface: #ffffff;
+        --surface-2: #f7f8fc;
+        --surface-3: #eef1f8;
+        --text: #1b1e2b;
+        --muted: #5f6783;
+        --border: #e7e9f3;
+        --success: #1db954;
+        --danger: #ef4444;
+        --radius: 14px;
+        --radius-sm: 10px;
+        --radius-lg: 20px;
+        --shadow-sm: 0 6px 16px rgba(17, 24, 39, .06);
+        --shadow-md: 0 12px 30px rgba(17, 24, 39, .10);
+        --shadow-lg: 0 20px 50px rgba(17, 24, 39, .15);
+        --ring: 0 0 0 8px rgb(91 124 250 / 15%);
+        --glass: rgba(255,255,255,.6);
+        --glass-border: rgba(255,255,255,.35);
+        --transition-fast: 160ms cubic-bezier(.2,.7,.3,1);
+        --transition: 280ms cubic-bezier(.2,.7,.3,1);
+      }
 
     /* Auto-dark baseline */
     @media (prefers-color-scheme: dark) {
@@ -77,6 +73,35 @@
     [data-theme="dark"] body, html[data-theme="dark"] body { 
       background: radial-gradient(1200px 800px at 10% -10%, #1b1e36 0%, #0e1022 45%, #070816 100%);
     }
+
+    [data-theme="light"] body::before {
+        background: radial-gradient(1200px 800px at 10% -10%, 
+          #f9f7ff 0%, 
+          #eef2ff 40%, 
+          #e6fcff 70%, 
+          #fdfcff 100%);
+        position: fixed;
+        content: "";
+        inset: 0;
+        z-index: -2;
+      }
+
+      [data-theme="light"] {
+        --primary: #8b5cf6;
+        --secondary: #0ea5e9;
+        --accent: #06b6d4;
+        --surface: #ffffff;
+        --surface-2: #f3f4f6;
+        --surface-3: #e5e7eb;
+        --text: #1e1b4b;
+        --muted: #6b7280;
+        --border: #ddd6fe;
+        --glass: rgba(255, 255, 255, 0.88);
+        --glass-border: rgba(216, 180, 254, 0.5);
+        --shadow-sm: 0 4px 12px rgba(139, 92, 246, 0.08);
+        --shadow-md: 0 10px 28px rgba(14, 165, 233, 0.12);
+        --shadow-lg: 0 20px 48px rgba(139, 92, 246, 0.18);
+      }
 
     /* Subtle noise overlay for depth */
     .noise {
@@ -372,6 +397,29 @@
       transform: scale(1.2);
     }
     
+    .btn {
+        display: inline-block;
+        padding: 12px 150px;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        color: white;
+        text-decoration: none;
+        border-radius: var(--radius);
+        border: none;
+        cursor: pointer;
+        font-size: 16px;
+        font-weight: 600;
+        transition: var(--transition-fast);
+        box-shadow: var(--shadow-sm);
+        margin: 10px;
+    }
+    .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-md);
+    }
+    .btn:active {
+        transform: translateY(0);
+    }
+
     /* Autocomplete */
     .autoComplete_wrapper {
       display: block;
@@ -398,7 +446,8 @@
       z-index: 1000;
       margin-top: -1px;
     }
-    
+
+
     .autoComplete_result {
       padding: 12px 15px;
       cursor: pointer;
@@ -1042,16 +1091,17 @@
   <div class="orb o2"></div>
 
   <!-- Проверка URL в самом начале -->
-
-
   <div class="header">
     <div class="actions">
       <button class="icon-btn theme-toggle" id="theme-toggle" title="Переключить тему">🌓 Тема</button>
-      <button class="icon-btn" id="scrollTopBtn" title="Наверх" style="display:none;">⬆️ Наверх</button>
+    <!--  <button class="icon-btn" id="scrollTopBtn" title="Наверх" style="display:none;">⬆️ Наверх</button> -->
     </div>
     <h1>QAS Property Analysis</h1>
     <p>Инновационные решения для анализа недвижимости</p>
+    <a href="/analyst" class="btn">Аналитика районов</a>
+
   </div>
+ 
   
   <div id="app">
     <div id="search-bar">
@@ -1431,9 +1481,9 @@
       const nameRaw = input.value.trim();
       if (!nameRaw) return;
       
-      // Нормализуем поисковый запрос
+      // Нормализуем поисковый запрос (должно быть так же, как в карте)
       const normalizedQuery = nameRaw.toLowerCase().replace(/\s+/g, '-').replace(/[^\w-]/g, '');
-      
+          
       // Ищем совпадение с разными вариантами написания
       let match = districtLayers.find(dl => {
         if (!dl.data || !dl.data.name) return false;
@@ -1634,7 +1684,7 @@
 
 
             // В popup кнопка всегда ведёт на /district/{lowercase-name}
-            const safeUrlName = encodeURIComponent(String(d.name).toLowerCase());
+            const safeUrlName = String(d.name).toLowerCase().replace(/\s+/g, '-').replace(/[^\w-]/g, '');
             polygon.bindPopup(`
               <div style="font-weight: 600; margin-bottom: 5px;">${d.name}</div>
               <button style="
@@ -1707,8 +1757,8 @@
 
       // Проверяем, если путь начинается с /district/
       if (path.startsWith('/district/')) {
-        const districtName = path.replace('/district/', '').trim();
-
+        let districtName = path.replace('/district/', '').trim();
+        districtName = districtName.replace(/\s+/g, '-').replace(/[^\w-]/g, '');
         if (districtName) {
         // Загружаем JSON для района
         
@@ -1755,17 +1805,17 @@
             section.items.map(item => `<li>${item}</li>`).join('')
           }</ul>`;
         } else if (section.type === "gallery") {
-          sectionHTML += `<div class="image-gallery">${
-            section.items.map(photo => `
-              <div class="gallery-item" onclick="openModal('/${photo}')">
-                <div class="gallery-item-img-container">
-                  <div class="gallery-item-blur-bg" style="background-image:url('/${photo}')"></div>
-                  <img src="/${photo}" alt="${data.name}" 
-                      onload="this.parentNode.querySelector('.gallery-item-blur-bg').style.opacity='1'">
+            sectionHTML += `<div class="image-gallery">${
+              section.items.map(photo => `
+                <div class="gallery-item" onclick="openModal('/photos/${photo}')">
+                  <div class="gallery-item-img-container">
+                    <div class="gallery-item-blur-bg" style="background-image:url('/photos/${photo}')"></div>
+                    <img src="/photos/${photo}" alt="${data.name}" 
+                        onload="this.parentNode.querySelector('.gallery-item-blur-bg').style.opacity='1'">
+                  </div>
                 </div>
-              </div>
-            `).join('')
-          }</div>`;
+              `).join('')
+            }</div>`;
         } else if (section.items && Array.isArray(section.items)) {
           sectionHTML += `<div class="info-grid">${
             section.items.map(item => `

@@ -1,15 +1,18 @@
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, Request, HTTPException
+from fastapi.staticfiles import StaticFiles
+from fastapi.responses import FileResponse, JSONResponse
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from datetime import date
 import pandas as pd
 import os
-from fastapi.staticfiles import StaticFiles
 import logging
-from typing import List, Dict, Any, Optional
+import json
 import re
-from fastapi.responses import FileResponse, JSONResponse
+from typing import List, Dict, Any, Optional
+from pathlib import Path
 
+# Настройка логирования
 logging.basicConfig(
     level=logging.INFO,
     format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
@@ -22,6 +25,7 @@ logger = logging.getLogger(__name__)
 
 app = FastAPI()
 
+# CORS middleware
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
@@ -30,68 +34,63 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Список всех районов (без нижних подчеркиваний для отображения)
-PALM_KEYWORDS_DISPLAY = [
-    'Academic City', 'Al Badaa', 'Al Barari', 'Al Barsha', 'Al Furjan', 'Al Garhoud', 
-    'Al Jaddaf', 'Al Jafiliya', 'Al Karama', 'Al Khawaneej', 'Al Manara', 'Al Mizhar', 
-    'Al Muhaisnah', 'Al Nahda', 'Al Quoz', 'Al Qusais', 'Al Rashidiya', 'Al Safa', 
-    'Al Satwa', 'Al Sufouh', 'Al Twar', "Al Warqa'a", 'Al Warsan', 'Al Wasl', 
-    'Al Yelayiss 1', 'Al Yelayiss 2', 'Arabian Ranches', 'Arabian Ranches 2', 
-    'Arabian Ranches 3', 'Arjan', 'Barsha Heights (Tecom)', 'Bluewaters', 'Bukadra', 
-    'Bur Dubai', 'Business Bay', 'City Walk', 'City of Arabia', 'Culture Village', 
-    'DAMAC Hills', 'DIFC', 'Damac Hills 2', 'Damac Lagoons', 'Deira', 'Discovery Gardens', 
-    'Downtown Dubai', 'Downtown Jebel Ali', 'DuBiotech', 'Dubai Creek Harbour (The Lagoons)', 
-    'Dubai Design District', 'Dubai Festival City', 'Dubai Harbour', 'Dubai Hills Estate', 
-    'Dubai Industrial City', 'Dubai Internet City', 'Dubai Investment Park (DIP)', 
-    'Dubai Land', 'Dubai Land Residence Complex', 'Dubai Marina', 'Dubai Media City', 
-    'Dubai Production City (IMPZ)', 'Dubai Science Park', 'Dubai Silicon Oasis', 
-    'Dubai South (Dubai World Central)', 'Dubai Sports City', 'Dubai Studio City', 
-    'Dubai Waterfront', 'Emirates Hills', 'Emirates Hills 2', 'Expo City', 
-    'Falcon City of Wonders', 'Golf City', 'Greens', 'International City', 'Jebel Ali', 
-    'Jumeirah', 'Jumeirah Beach Residence', 'Jumeirah Golf Estates', 'Jumeirah Islands', 
-    'Jumeirah Lake Towers', 'Jumeirah Park', 'Jumeirah Village Circle', 
-    'Jumeirah Village Triangle', 'Living Legends', 'Maritime City', 'Meadows', 'Meydan', 
-    'Mina Rashid', 'Mirdif', 'Mohammad Bin Rashid Gardens', 'Mohammed Bin Rashid City', 
-    'Motor City', 'Mudon', 'Nad Al Sheba', 'Nadd Al Hammar', 'Old Town', 'Palm Jebel Ali', 
-    'Palm Jumeirah', 'Ras Al Khor', 'Reem', 'Sheikh Zayed Road', 'The Hills', 'The Lakes', 
-    'The Oasis by Emaar', 'The Springs', 'The Sustainable City', 'The Valley', 'The Views', 
-    'The Villa', 'The World Islands', 'Tilal Al Ghaf', 'Town Square', 'Umm Al Sheif', 
-    'Umm Suqeim', 'Wadi Al Safa 2', 'Wadi Al Safa 3', 'Wadi Al Safa 5', 'Wadi Al Safa 7', 
-    'Wasl Gate', 'World Trade Center', 'Zabeel'
-]
+# Пути к файлам
+DISTRICTS_JSON_PATH = "/home/t2g/Codes/work/qas_property/districts_data.json"
+BASE_ANALYTICS_PATH = "/home/t2g/Codes/work/qas_property/excel_analytics"
+PHOTOS_DIR = "/home/t2g/Codes/work/qas_property/photos"
 
-# Список всех районов в формате файлов (с нижними подчеркиваниями)
-PALM_KEYWORDS_FILE = [
-    'Academic_City', 'Al_Badaa', 'Al_Barari', 'Al_Barsha', 'Al_Furjan', 'Al_Garhoud', 
-    'Al_Jaddaf', 'Al_Jafiliya', 'Al_Karama', 'Al_Khawaneej', 'Al_Manara', 'Al_Mizhar', 
-    'Al_Muhaisnah', 'Al_Nahda', 'Al_Quoz', 'Al_Qusais', 'Al_Rashidiya', 'Al_Safa', 
-    'Al_Satwa', 'Al_Sufouh', 'Al_Twar', "Al_Warqa'a", 'Al_Warsan', 'Al_Wasl', 
-    'Al_Yelayiss_1', 'Al_Yelayiss_2', 'Arabian_Ranches', 'Arabian_Ranches_2', 
-    'Arabian_Ranches_3', 'Arjan', 'Barsha_Heights_(Tecom)', 'Bluewaters', 'Bukadra', 
-    'Bur_Dubai', 'Business_Bay', 'City_Walk', 'City_of_Arabia', 'Culture_Village', 
-    'DAMAC_Hills', 'DIFC', 'Damac_Hills_2', 'Damac_Lagoons', 'Deira', 'Discovery_Gardens', 
-    'Downtown_Dubai', 'Downtown_Jebel_Ali', 'DuBiotech', 'Dubai_Creek_Harbour_(The_Lagoons)', 
-    'Dubai_Design_District', 'Dubai_Festival_City', 'Dubai_Harbour', 'Dubai_Hills_Estate', 
-    'Dubai_Industrial_City', 'Dubai_Internet_City', 'Dubai_Investment_Park_(DIP)', 
-    'Dubai_Land', 'Dubai_Land_Residence_Complex', 'Dubai_Marina', 'Dubai_Media_City', 
-    'Dubai_Production_City_(IMPZ)', 'Dubai_Science_Park', 'Dubai_Silicon_Oasis', 
-    'Dubai_South_(Dubai_World_Central)', 'Dubai_Sports_City', 'Dubai_Studio_City', 
-    'Dubai_Waterfront', 'Emirates_Hills', 'Emirates_Hills_2', 'Expo_City', 
-    'Falcon_City_of_Wonders', 'Golf_City', 'Greens', 'International_City', 'Jebel_Ali', 
-    'Jumeirah', 'Jumeirah_Beach_Residence', 'Jumeirah_Golf_Estates', 'Jumeirah_Islands', 
-    'Jumeirah_Lake_Towers', 'Jumeirah_Park', 'Jumeirah_Village_Circle', 
-    'Jumeirah_Village_Triangle', 'Living_Legends', 'Maritime_City', 'Meadows', 'Meydan', 
-    'Mina_Rashid', 'Mirdif', 'Mohammad_Bin_Rashid_Gardens', 'Mohammed_Bin_Rashid_City', 
-    'Motor_City', 'Mudon', 'Nad_Al_Sheba', 'Nadd_Al_Hammar', 'Old_Town', 'Palm_Jebel_Ali', 
-    'Palm_Jumeirah', 'Ras_Al_Khor', 'Reem', 'Sheikh_Zayed_Road', 'The_Hills', 'The_Lakes', 
-    'The_Oasis_by_Emaar', 'The_Springs', 'The_Sustainable_City', 'The_Valley', 'The_Views', 
-    'The_Villa', 'The_World_Islands', 'Tilal_Al_Ghaf', 'Town_Square', 'Umm_Al_Sheif', 
-    'Umm_Suqeim', 'Wadi_Al_Safa_2', 'Wadi_Al_Safa_3', 'Wadi_Al_Safa_5', 'Wadi_Al_Safa_7', 
-    'Wasl_Gate', 'World_Trade_Center', 'Zabeel'
-]
+# Монтирование статических файлов
+app.mount("/static", StaticFiles(directory="."), name="static")
+app.mount("/photos", StaticFiles(directory=PHOTOS_DIR), name="photos")
 
-# Словарь для преобразования отображаемых названий в файловые
-DISPLAY_TO_FILE_MAPPING = {display: file for display, file in zip(PALM_KEYWORDS_DISPLAY, PALM_KEYWORDS_FILE)}
+# Глобальные переменные для районов
+PALM_KEYWORDS_DISPLAY = []
+PALM_KEYWORDS_FILE = []
+DISPLAY_TO_FILE_MAPPING = {}
+
+def load_districts_from_json():
+    """Загружает список районов из JSON файла"""
+    try:
+        if not os.path.exists(DISTRICTS_JSON_PATH):
+            logger.error(f"JSON файл с районами не найден: {DISTRICTS_JSON_PATH}")
+            return []
+        
+        with open(DISTRICTS_JSON_PATH, 'r', encoding='utf-8') as f:
+            districts = json.load(f)
+        
+        logger.info(f"Загружено {len(districts)} районов из JSON файла")
+        return districts
+        
+    except Exception as e:
+        logger.error(f"Ошибка при загрузке районов из JSON: {str(e)}")
+        return []
+
+def get_districts():
+    """Возвращает списки районов для отображения и для файлов"""
+    districts_display = load_districts_from_json()
+    
+    # Создаем файловые названия (заменяем пробелы и специальные символы на подчеркивания)
+    districts_file = []
+    for district in districts_display:
+        # Заменяем пробелы и не-ASCII символы на подчеркивания
+        file_name = re.sub(r'[^\w]', '_', district)
+        # Убираем множественные подчеркивания
+        file_name = re.sub(r'_+', '_', file_name)
+        # Убираем подчеркивания в начале и конце
+        file_name = file_name.strip('_')
+        districts_file.append(file_name)
+    
+    return districts_display, districts_file
+
+def initialize_districts():
+    """Инициализирует глобальные переменные районов"""
+    global PALM_KEYWORDS_DISPLAY, PALM_KEYWORDS_FILE, DISPLAY_TO_FILE_MAPPING
+    PALM_KEYWORDS_DISPLAY, PALM_KEYWORDS_FILE = get_districts()
+    DISPLAY_TO_FILE_MAPPING = {display: file for display, file in zip(PALM_KEYWORDS_DISPLAY, PALM_KEYWORDS_FILE)}
+    logger.info(f"Инициализировано {len(PALM_KEYWORDS_DISPLAY)} районов")
+
+# Инициализация при старте
+initialize_districts()
 
 class DateRange(BaseModel):
     start_date: date
@@ -102,21 +101,21 @@ class DateRange(BaseModel):
 
 def get_district_file_path(district: str, file_type: str) -> str:
     """Получает путь к файлу для указанного района и типа данных"""
-    base_path = "/home/t2g/Codes/work/qas_property/excel_analytics"
-    
     # Преобразуем отображаемое название в файловое
     if district in DISPLAY_TO_FILE_MAPPING:
         file_district = DISPLAY_TO_FILE_MAPPING[district]
     else:
-        # Если название не найдено, пытаемся преобразовать пробелы в подчеркивания
-        file_district = district.replace(' ', '_')
+        # Если название не найдено, пытаемся преобразовать пробелы и специальные символы в подчеркивания
+        file_district = re.sub(r'[^\w]', '_', district)
+        file_district = re.sub(r'_+', '_', file_district)
+        file_district = file_district.strip('_')
     
     file_map = {
         "disappeared": f"disappeared_ads--{file_district}--.xlsx",
         "new": f"new_ads--{file_district}--.xlsx",
         "changes": f"price_changes--{file_district}--.xlsx"
     }
-    return os.path.join(base_path, file_map[file_type])
+    return os.path.join(BASE_ANALYTICS_PATH, file_map[file_type])
 
 def load_excel_data(path: str) -> pd.DataFrame:
     try:
@@ -165,6 +164,20 @@ def paginate_data(data: List[Any], page: int, per_page: int) -> Dict[str, Any]:
         "total_pages": total_pages
     }
 
+# Маршруты для HTML страниц
+@app.get("/")
+async def serve_main_page():
+    """Главная страница"""
+    return FileResponse("index.html")
+
+
+
+@app.get("/analyst")
+async def serve_analyst_page():
+    """Альтернативный путь к странице анализа"""
+    return FileResponse("/home/t2g/Codes/work/qas_property/analyst.html")
+
+# API маршруты
 @app.post("/api/analyze")
 async def analyze_data(date_range: DateRange) -> Dict[str, Any]:
     try:
@@ -207,16 +220,67 @@ async def analyze_data(date_range: DateRange) -> Dict[str, Any]:
         raise HTTPException(status_code=500, detail=str(e))
 
 @app.get("/api/districts")
-async def search_districts(query: str = ""):
-    """Поиск районов по запросу пользователя"""
+async def search_districts(query: str = "", limit: int = 0):
+    """Поиск районов по запросу пользователя с сортировкой по релевантности"""
     if not query:
-        return JSONResponse(content=PALM_KEYWORDS_DISPLAY[:10])
+        # Если запрос пустой, возвращаем все районы или пустой список
+        if limit > 0:
+            return JSONResponse(content=PALM_KEYWORDS_DISPLAY[:limit])
+        return JSONResponse(content=PALM_KEYWORDS_DISPLAY)
     
     query = query.lower().replace('_', ' ')  # Преобразуем подчеркивания в пробелы для поиска
-    matched = [district for district in PALM_KEYWORDS_DISPLAY if query in district.lower()]
-    return JSONResponse(content=matched[:10])
+    
+    # Создаем список с информацией о релевантности
+    scored_districts = []
+    
+    for district in PALM_KEYWORDS_DISPLAY:
+        district_lower = district.lower()
+        query_lower = query.lower()
+        
+        # Вычисляем оценку релевантности
+        score = 0
+        
+        # Полное совпадение - максимальный приоритет
+        if district_lower == query_lower:
+            score = 1000
+        # Начинается с запроса - высокий приоритет
+        elif district_lower.startswith(query_lower):
+            score = 900 - len(district)  # Более короткие названия получают чуть более высокий приоритет
+        # Содержит запрос - средний приоритет
+        elif query_lower in district_lower:
+            # Чем меньше "лишних" символов, тем выше приоритет
+            extra_chars = len(district) - len(query)
+            score = 800 - extra_chars
+        # Частичное совпадение (по словам) - низкий приоритет
+        else:
+            query_words = query_lower.split()
+            district_words = district_lower.split()
+            matched_words = sum(1 for q_word in query_words if any(d_word.startswith(q_word) for d_word in district_words))
+            if matched_words > 0:
+                score = 700 + (matched_words * 10) - len(district)
+        
+        if score > 0:
+            scored_districts.append((district, score))
+    
+    # Сортируем по убыванию релевантности, затем по алфавиту
+    scored_districts.sort(key=lambda x: (-x[1], x[0]))
+    
+    # Извлекаем только названия районов
+    matched = [district for district, score in scored_districts]
+    
+    # Если limit = 0, возвращаем все результаты
+    if limit == 0:
+        return JSONResponse(content=matched)
+    
+    # Иначе возвращаем ограниченное количество
+    return JSONResponse(content=matched[:limit])
 
-# Остальные функции остаются без изменений
+@app.get("/api/districts/all")
+async def get_all_districts():
+    """Получить все районы"""
+    return JSONResponse(content=PALM_KEYWORDS_DISPLAY)
+
+# Вспомогательные функции
 def process_price_changes(price_changes: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
     processed = []
     logger.info(f"Начало обработки {len(price_changes)} записей об изменениях цен")
@@ -309,11 +373,14 @@ def extract_price_value(price_str: str) -> Optional[float]:
     except Exception:
         return None
 
-@app.get("/")
-async def get_index():
-    return FileResponse("/home/t2g/Codes/work/qas_property/project_folder/index.html")
+# Fallback маршрут для SPA (должен быть последним)
+@app.get("/{full_path:path}")
+async def serve_spa(request: Request, full_path: str):
+    if os.path.exists(full_path) and full_path != "main.py":
+        return FileResponse(full_path)
+    return FileResponse("index.html")
 
 if __name__ == "__main__":
-    logger.info("Запуск сервера FastAPI")
+    logger.info("Запуск объединенного сервера FastAPI")
     import uvicorn
     uvicorn.run(app, host="0.0.0.0", port=8000, log_level="info")

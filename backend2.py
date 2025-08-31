@@ -32,7 +32,7 @@ app.add_middleware(
 )
 
 # Путь к JSON файлу с районами
-DISTRICTS_JSON_PATH = "/home/t2g/Codes/work/qas_property/project_folder/districts_data.json"
+DISTRICTS_JSON_PATH = "/home/t2g/Codes/work/qas_property/districts_data.json"
 
 def load_districts_from_json():
     """Загружает список районов из JSON файла"""
@@ -343,7 +343,7 @@ def extract_price_value(price_str: str) -> Optional[float]:
 
 @app.get("/")
 async def get_index():
-    return FileResponse("/home/t2g/Codes/work/qas_property/project_folder/index.html")
+    return FileResponse("/home/t2g/Codes/work/qas_property/analyst.html")
 
 if __name__ == "__main__":
     logger.info("Запуск сервера FastAPI")

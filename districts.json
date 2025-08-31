@@ -233606,7 +233606,7 @@
   },
   {
     "id": 4,
-    "name": "1 JBR, Jumeirah Beach Residence, Dubai",
+    "name": "1 JBR",
     "center": [
       25.083879,
       55.138892
@@ -233673,7 +233673,7 @@
   },
   {
     "id": 5,
-    "name": "1 Residences - 1, Al Kifaf, Zabeel, Dubai",
+    "name": "1 Residences - 1",
     "center": [
       25.2321585,
       55.2954312
@@ -233820,7 +233820,7 @@
   },
   {
     "id": 6,
-    "name": "1 Residences - 2, Al Kifaf, Zabeel, Dubai",
+    "name": "1 Residences - 2",
     "center": [
       25.2321585,
       55.2954312
@@ -233967,7 +233967,7 @@
   },
   {
     "id": 8,
-    "name": "10 Oxford, Jumeirah Village Circle, Dubai",
+    "name": "10 Oxford",
     "center": [
       25.0566193,
       55.2015221
@@ -234002,7 +234002,7 @@
   },
   {
     "id": 9,
-    "name": "105 Residences, Jumeirah Village Circle, Dubai",
+    "name": "105 Residences",
     "center": [
       25.0556292,
       55.2199409
@@ -234037,7 +234037,7 @@
   },
   {
     "id": 20,
-    "name": "23 Marina, Dubai Marina, Dubai",
+    "name": "23 Marina",
     "center": [
       25.0897473,
       55.1507172
@@ -234076,7 +234076,7 @@
   },
   {
     "id": 26,
-    "name": "29 Burj Boulevard, Downtown Dubai, Dubai",
+    "name": "29 Burj Boulevard",
     "center": [
       25.1941523,
       55.2858959
@@ -234165,7 +234165,7 @@
   },
   {
     "id": 42,
-    "name": "5th Avenue, Al Furjan, Dubai",
+    "name": "5th Avenue",
     "center": [
       25.0267099,
       55.1469903
@@ -234440,7 +234440,7 @@
   },
   {
     "id": 51,
-    "name": "A99, Dubai Land, Dubai",
+    "name": "A99",
     "center": [
       25.0776752,
       55.3661413
@@ -234715,7 +234715,7 @@
   },
   {
     "id": 58,
-    "name": "AG Residence, Jumeirah Village Circle, Dubai",
+    "name": "AG Residence",
     "center": [
       25.0653615,
       55.2117448
@@ -234750,7 +234750,7 @@
   },
   {
     "id": 60,
-    "name": "AG Tower, Business Bay, Dubai",
+    "name": "AG Tower",
     "center": [
       25.1797276,
       55.2691507
@@ -234801,7 +234801,7 @@
   },
   {
     "id": 62,
-    "name": "AL KHAIL HEIGHTS 1A-1B, Al Quoz 4, Al Quoz, Dubai",
+    "name": "AL KHAIL HEIGHTS 1A-1B",
     "center": [
       25.1572497,
       55.2541129
@@ -235100,7 +235100,7 @@
   },
   {
     "id": 63,
-    "name": "AL KHAIL HEIGHTS 3A-3B, Al Quoz 4, Al Quoz, Dubai",
+    "name": "AL KHAIL HEIGHTS 3A-3B",
     "center": [
       25.1548144,
       55.2532417
@@ -235379,7 +235379,7 @@
   },
   {
     "id": 71,
-    "name": "AURA by Grovy, Jumeirah Village Circle, Dubai",
+    "name": "AURA by Grovy",
     "center": [
       25.0503989,
       55.2061437
@@ -235414,7 +235414,7 @@
   },
   {
     "id": 73,
-    "name": "AZIZI Berton, Al Furjan, Dubai",
+    "name": "AZIZI Berton",
     "center": [
       25.0201279,
       55.1501782
@@ -235489,7 +235489,7 @@
   },
   {
     "id": 115,
-    "name": "Abu Hail, Deira, Dubai",
+    "name": "Abu Hail",
     "center": [
       25.2860287,
       55.328865
@@ -235660,7 +235660,7 @@
   },
   {
     "id": 118,
-    "name": "Acacia Avenues, Al Sufouh, Dubai",
+    "name": "Acacia Avenues",
     "center": [
       25.1109034,
       55.1768869
@@ -235883,7 +235883,7 @@
   },
   {
     "id": 178,
-    "name": "Al Arta, Greens, Dubai",
+    "name": "Al Arta",
     "center": [
       25.090478,
       55.1736485
@@ -235908,7 +235908,7 @@
   },
   {
     "id": 180,
-    "name": "Al Badia Hillside Village, Dubai Festival City, Dubai",
+    "name": "Al Badia Hillside Village",
     "center": [
       25.2204043,
       55.3629418
@@ -235959,7 +235959,7 @@
   },
   {
     "id": 184,
-    "name": "Al Barari, Dubai",
+    "name": "Al Barari",
     "center": [
       25.118865,
       55.3209685
@@ -236622,7 +236622,7 @@
   },
   {
     "id": 186,
-    "name": "Al Barsha 1, Al Barsha, Dubai",
+    "name": "Al Barsha 1",
     "center": [
       25.1162402,
       55.1940311
@@ -236669,7 +236669,7 @@
   },
   {
     "id": 188,
-    "name": "Al Barsha 2, Al Barsha, Dubai",
+    "name": "Al Barsha 2",
     "center": [
       25.105896,
       55.2054963
@@ -236754,7 +236754,7 @@
   },
   {
     "id": 190,
-    "name": "Al Barsha 3, Al Barsha, Dubai",
+    "name": "Al Barsha 3",
     "center": [
       25.0893997,
       55.2005851
@@ -236769,7 +236769,7 @@
   },
   {
     "id": 191,
-    "name": "Al Barsha South 1, Al Barsha South, Al Barsha, Dubai",
+    "name": "Al Barsha South 1",
     "center": [
       25.0907435,
       55.237969
@@ -236784,7 +236784,7 @@
   },
   {
     "id": 192,
-    "name": "Al Barsha South 2, Al Barsha South, Al Barsha, Dubai",
+    "name": "Al Barsha South 2",
     "center": [
       25.0698614,
       55.2441573
@@ -236799,7 +236799,7 @@
   },
   {
     "id": 193,
-    "name": "Al Barsha South 3, Al Barsha South, Al Barsha, Dubai",
+    "name": "Al Barsha South 3",
     "center": [
       25.0747157,
       55.2320479
@@ -236898,7 +236898,7 @@
   },
   {
     "id": 194,
-    "name": "Al Barsha South 4, Al Barsha South, Al Barsha, Dubai",
+    "name": "Al Barsha South 4",
     "center": [
       25.0777599,
       55.2137338
@@ -236977,7 +236977,7 @@
   },
   {
     "id": 195,
-    "name": "Al Barsha South 5, Al Barsha South, Al Barsha, Dubai",
+    "name": "Al Barsha South 5",
     "center": [
       25.0747157,
       55.2320479
@@ -237076,7 +237076,7 @@
   },
   {
     "id": 197,
-    "name": "Al Barsha South, Al Barsha, Dubai",
+    "name": "Al Barsha South",
     "center": [
       25.0747157,
       55.2320479
@@ -237175,7 +237175,7 @@
   },
   {
     "id": 198,
-    "name": "Al Barsha, Dubai",
+    "name": "Al Barsha",
     "center": [
       25.096326,
       55.1984022
@@ -238390,7 +238390,7 @@
   },
   {
     "id": 201,
-    "name": "Al Burj Street, Naif, Deira, Dubai",
+    "name": "Al Burj Street",
     "center": [
       25.2735028,
       55.3125596
@@ -238405,7 +238405,7 @@
   },
   {
     "id": 206,
-    "name": "Al Dar tower, Dubai Marina, Dubai",
+    "name": "Al Dar tower",
     "center": [
       25.0836104,
       55.1421539
@@ -238440,7 +238440,7 @@
   },
   {
     "id": 213,
-    "name": "Al Fahidi Street, Al Souk Al Kabeer, Bur Dubai, Dubai",
+    "name": "Al Fahidi Street",
     "center": [
       25.2625163,
       55.2958482
@@ -238673,7 +238673,7 @@
   },
   {
     "id": 215,
-    "name": "Al Falak Residence, Dubai Silicon Oasis, Dubai",
+    "name": "Al Falak Residence",
     "center": [
       25.1191289,
       55.3964283
@@ -238708,7 +238708,7 @@
   },
   {
     "id": 218,
-    "name": "Al Fattan Marine Towers, Jumeirah Beach Residence, Dubai",
+    "name": "Al Fattan Marine Towers",
     "center": [
       25.0793633,
       55.1363427
@@ -238873,7 +238873,7 @@
   },
   {
     "id": 219,
-    "name": "Al Fouad Building, Al Furjan, Dubai",
+    "name": "Al Fouad Building",
     "center": [
       25.0200402,
       55.1491181
@@ -238912,7 +238912,7 @@
   },
   {
     "id": 221,
-    "name": "Al Furjan West, Al Furjan, Dubai",
+    "name": "Al Furjan West",
     "center": [
       25.0220452,
       55.130265
@@ -239007,7 +239007,7 @@
   },
   {
     "id": 222,
-    "name": "Al Furjan, Dubai",
+    "name": "Al Furjan",
     "center": [
       25.0304736,
       55.1522307
@@ -239022,7 +239022,7 @@
   },
   {
     "id": 223,
-    "name": "Al Garhoud, Dubai",
+    "name": "Al Garhoud",
     "center": [
       25.1786104,
       55.2694092
@@ -239061,7 +239061,7 @@
   },
   {
     "id": 233,
-    "name": "Al Habtoor City, Business Bay, Dubai",
+    "name": "Al Habtoor City",
     "center": [
       25.1831798,
       55.2558165
@@ -239104,7 +239104,7 @@
   },
   {
     "id": 242,
-    "name": "Al Haseen Residences, Dubai Industrial City, Dubai",
+    "name": "Al Haseen Residences",
     "center": [
       24.8763546,
       55.0496142
@@ -239179,7 +239179,7 @@
   },
   {
     "id": 250,
-    "name": "Al Jaddaf, Dubai",
+    "name": "Al Jaddaf",
     "center": [
       25.2142937,
       55.324569
@@ -241986,7 +241986,7 @@
   },
   {
     "id": 253,
-    "name": "Al Jawzaa, International City, Dubai",
+    "name": "Al Jawzaa",
     "center": [
       25.1482874,
       55.4055273
@@ -242025,7 +242025,7 @@
   },
   {
     "id": 259,
-    "name": "Al Karama, Dubai",
+    "name": "Al Karama",
     "center": [
       25.2482136,
       55.3050609
@@ -242240,7 +242240,7 @@
   },
   {
     "id": 260,
-    "name": "Al Khail Heights 2A-2B, Al Quoz 4, Al Quoz, Dubai",
+    "name": "Al Khail Heights 2A-2B",
     "center": [
       25.1559485,
       55.253984
@@ -242511,7 +242511,7 @@
   },
   {
     "id": 265,
-    "name": "Al Khail Heights, Al Quoz, Dubai",
+    "name": "Al Khail Heights",
     "center": [
       25.1572497,
       55.2541129
@@ -242810,7 +242810,7 @@
   },
   {
     "id": 266,
-    "name": "Al Khawaneej 1, Al Khawaneej, Dubai",
+    "name": "Al Khawaneej 1",
     "center": [
       25.2441518,
       55.4882254
@@ -243177,7 +243177,7 @@
   },
   {
     "id": 267,
-    "name": "Al Khawaneej, Dubai",
+    "name": "Al Khawaneej",
     "center": [
       25.2407108,
       55.4890201
@@ -246316,7 +246316,7 @@
   },
   {
     "id": 270,
-    "name": "Al Liwan Building, Dubai Silicon Oasis, Dubai",
+    "name": "Al Liwan Building",
     "center": [
       25.1156959,
       55.3881937
@@ -246351,7 +246351,7 @@
   },
   {
     "id": 271,
-    "name": "Al Maali Complex, Jumeirah Village Circle, Dubai",
+    "name": "Al Maali Complex",
     "center": [
       25.0479021,
       55.2021319
@@ -246486,7 +246486,7 @@
   },
   {
     "id": 277,
-    "name": "Al Mamzar, Deira, Dubai",
+    "name": "Al Mamzar",
     "center": [
       25.2744209,
       55.3020119
@@ -246501,7 +246501,7 @@
   },
   {
     "id": 282,
-    "name": "Al Manara, Dubai",
+    "name": "Al Manara",
     "center": [
       25.1448185,
       55.2144527
@@ -246584,7 +246584,7 @@
   },
   {
     "id": 288,
-    "name": "Al Mizhar 1, Al Mizhar, Dubai",
+    "name": "Al Mizhar 1",
     "center": [
       25.2453456,
       55.4401969
@@ -246599,7 +246599,7 @@
   },
   {
     "id": 289,
-    "name": "Al Mizhar 2, Al Mizhar, Dubai",
+    "name": "Al Mizhar 2",
     "center": [
       25.2433423,
       55.460553
@@ -246894,7 +246894,7 @@
   },
   {
     "id": 291,
-    "name": "Al Muhaisnah 1, Al Muhaisnah, Dubai",
+    "name": "Al Muhaisnah 1",
     "center": [
       25.2453543,
       55.4174686
@@ -247061,7 +247061,7 @@
   },
   {
     "id": 296,
-    "name": "Al Muteena, Deira, Dubai",
+    "name": "Al Muteena",
     "center": [
       25.2741549,
       55.3225565
@@ -247232,7 +247232,7 @@
   },
   {
     "id": 302,
-    "name": "Al Qudra 3, Town Square, Dubai",
+    "name": "Al Qudra 3",
     "center": [
       25.0018166,
       55.2887991
@@ -247339,7 +247339,7 @@
   },
   {
     "id": 304,
-    "name": "Al Quoz 1, Al Quoz, Dubai",
+    "name": "Al Quoz 1",
     "center": [
       25.1687523,
       55.2562974
@@ -247390,7 +247390,7 @@
   },
   {
     "id": 305,
-    "name": "Al Quoz, Dubai",
+    "name": "Al Quoz",
     "center": [
       25.1626708,
       55.2534456
@@ -247449,7 +247449,7 @@
   },
   {
     "id": 306,
-    "name": "Al Qusais Industrial Area 4, Al Qusais Industrial Area, Al Qusais, Dubai",
+    "name": "Al Qusais Industrial Area 4",
     "center": [
       25.2975365,
       55.3929346
@@ -247464,7 +247464,7 @@
   },
   {
     "id": 307,
-    "name": "Al Qusais Industrial Area 5, Al Qusais Industrial Area, Al Qusais, Dubai",
+    "name": "Al Qusais Industrial Area 5",
     "center": [
       25.2890126,
       55.4023019
@@ -247535,7 +247535,7 @@
   },
   {
     "id": 308,
-    "name": "Al Qusais, Dubai",
+    "name": "Al Qusais",
     "center": [
       25.2673436,
       55.3876601
@@ -247898,7 +247898,7 @@
   },
   {
     "id": 310,
-    "name": "Al Raffa, Bur Dubai, Dubai",
+    "name": "Al Raffa",
     "center": [
       25.2626692,
       55.2898715
@@ -247951,7 +247951,7 @@
   },
   {
     "id": 336,
-    "name": "Al Rashidiya, Dubai",
+    "name": "Al Rashidiya",
     "center": [
       25.222025,
       55.3910064
@@ -248294,7 +248294,7 @@
   },
   {
     "id": 337,
-    "name": "Al Reem 1, Al Reem, Arabian Ranches, Dubai",
+    "name": "Al Reem 1",
     "center": [
       25.0586298,
       55.2902456
@@ -248439,7 +248439,7 @@
   },
   {
     "id": 338,
-    "name": "Al Reem 2, Al Reem, Arabian Ranches, Dubai",
+    "name": "Al Reem 2",
     "center": [
       25.0586298,
       55.2902456
@@ -248584,7 +248584,7 @@
   },
   {
     "id": 339,
-    "name": "Al Reem 3, Al Reem, Arabian Ranches, Dubai",
+    "name": "Al Reem 3",
     "center": [
       25.0590024,
       55.2886179
@@ -248627,7 +248627,7 @@
   },
   {
     "id": 342,
-    "name": "Al Safa, Dubai",
+    "name": "Al Safa",
     "center": [
       25.15563,
       55.2285156
@@ -248642,7 +248642,7 @@
   },
   {
     "id": 347,
-    "name": "Al Salam, Mudon, Dubai",
+    "name": "Al Salam",
     "center": [
       25.0281989,
       55.2679494
@@ -248689,7 +248689,7 @@
   },
   {
     "id": 353,
-    "name": "Al Satwa, Dubai",
+    "name": "Al Satwa",
     "center": [
       25.2208602,
       55.2737617
@@ -248992,7 +248992,7 @@
   },
   {
     "id": 357,
-    "name": "Al Seef Tower, Dubai Marina, Dubai",
+    "name": "Al Seef Tower",
     "center": [
       25.090167,
       55.1499259
@@ -249031,7 +249031,7 @@
   },
   {
     "id": 366,
-    "name": "Al Sufouh 1, Al Sufouh, Dubai",
+    "name": "Al Sufouh 1",
     "center": [
       25.1077976,
       55.1651761
@@ -249046,7 +249046,7 @@
   },
   {
     "id": 368,
-    "name": "Al Sufouh, Dubai",
+    "name": "Al Sufouh",
     "center": [
       25.1095362,
       55.1722137
@@ -249665,7 +249665,7 @@
   },
   {
     "id": 401,
-    "name": "Al Thanya, Umm Suqeim 2, Umm Suqeim, Dubai",
+    "name": "Al Thanya",
     "center": [
       25.146352,
       55.1956583
@@ -249706,7 +249706,7 @@
   },
   {
     "id": 408,
-    "name": "Al Twar 3, Al Twar, Dubai",
+    "name": "Al Twar 3",
     "center": [
       25.2484314,
       55.3960523
@@ -249929,7 +249929,7 @@
   },
   {
     "id": 413,
-    "name": "Al Waleed Garden, Al Jaddaf, Dubai",
+    "name": "Al Waleed Garden",
     "center": [
       25.2119485,
       55.3189161
@@ -249976,7 +249976,7 @@
   },
   {
     "id": 416,
-    "name": "Al Warqa'a 2, Al Warqa'a, Dubai",
+    "name": "Al Warqa'a 2",
     "center": [
       25.1890201,
       55.4308318
@@ -249991,7 +249991,7 @@
   },
   {
     "id": 417,
-    "name": "Al Warqa'a 3, Al Warqa'a, Dubai",
+    "name": "Al Warqa'a 3",
     "center": [
       25.190661,
       55.4227554
@@ -250310,7 +250310,7 @@
   },
   {
     "id": 418,
-    "name": "Al Warsan 1, Al Warsan, Dubai",
+    "name": "Al Warsan 1",
     "center": [
       25.176589,
       55.413324
@@ -250325,7 +250325,7 @@
   },
   {
     "id": 421,
-    "name": "Al Warsan, Dubai",
+    "name": "Al Warsan",
     "center": [
       25.1575113,
       55.414915
@@ -251342,7 +251342,7 @@
   },
   {
     "id": 422,
-    "name": "Al Wasl Road, Al Wasl, Dubai",
+    "name": "Al Wasl Road",
     "center": [
       25.1897718,
       55.2418614
@@ -251367,7 +251367,7 @@
   },
   {
     "id": 424,
-    "name": "Al Wasl, Dubai",
+    "name": "Al Wasl",
     "center": [
       25.1959326,
       55.2557371
@@ -251746,7 +251746,7 @@
   },
   {
     "id": 425,
-    "name": "Al Wuheida, Deira, Dubai",
+    "name": "Al Wuheida",
     "center": [
       25.2903648,
       55.3303478
@@ -251761,7 +251761,7 @@
   },
   {
     "id": 439,
-    "name": "Albizia, Damac Hills 2, Dubai",
+    "name": "Albizia",
     "center": [
       24.9850104,
       55.3778957
@@ -251970,7 +251970,7 @@
   },
   {
     "id": 461,
-    "name": "Alvorada 1, Alvorada, Arabian Ranches, Dubai",
+    "name": "Alvorada 1",
     "center": [
       25.0429685,
       55.2575357
@@ -252005,7 +252005,7 @@
   },
   {
     "id": 462,
-    "name": "Alvorada 2, Alvorada, Arabian Ranches, Dubai",
+    "name": "Alvorada 2",
     "center": [
       25.043276,
       55.2577825
@@ -252040,7 +252040,7 @@
   },
   {
     "id": 463,
-    "name": "Alvorada 3, Alvorada, Arabian Ranches, Dubai",
+    "name": "Alvorada 3",
     "center": [
       25.0436866,
       55.2577422
@@ -252075,7 +252075,7 @@
   },
   {
     "id": 464,
-    "name": "Alvorada 4, Alvorada, Arabian Ranches, Dubai",
+    "name": "Alvorada 4",
     "center": [
       25.043372,
       55.2575974
@@ -252110,7 +252110,7 @@
   },
   {
     "id": 471,
-    "name": "Amargo, Damac Hills 2, Dubai",
+    "name": "Amargo",
     "center": [
       24.9850835,
       55.3779917
@@ -252319,7 +252319,7 @@
   },
   {
     "id": 474,
-    "name": "Amazonia, Damac Hills 2, Dubai",
+    "name": "Amazonia",
     "center": [
       24.9913413,
       55.3737658
@@ -252472,7 +252472,7 @@
   },
   {
     "id": 492,
-    "name": "Aquamarine, Tiara Residences, Palm Jumeirah, Dubai",
+    "name": "Aquamarine",
     "center": [
       25.1170306,
       55.1416934
@@ -252507,7 +252507,7 @@
   },
   {
     "id": 494,
-    "name": "Arabella Townhouses 1, Arabella Townhouses, Mudon, Dubai",
+    "name": "Arabella Townhouses 1",
     "center": [
       25.0116051,
       55.2654845
@@ -252540,7 +252540,7 @@
   },
   {
     "id": 495,
-    "name": "Arabella Townhouses 2, Arabella Townhouses, Mudon, Dubai",
+    "name": "Arabella Townhouses 2",
     "center": [
       25.0116051,
       55.2654845
@@ -252573,7 +252573,7 @@
   },
   {
     "id": 496,
-    "name": "Arabella Townhouses 3, Arabella Townhouses, Mudon, Dubai",
+    "name": "Arabella Townhouses 3",
     "center": [
       25.0109054,
       55.2617934
@@ -252606,7 +252606,7 @@
   },
   {
     "id": 497,
-    "name": "Arabella Townhouses, Mudon, Dubai",
+    "name": "Arabella Townhouses",
     "center": [
       25.0130262,
       55.2665399
@@ -252861,7 +252861,7 @@
   },
   {
     "id": 500,
-    "name": "Arabian Ranches 2, Dubai",
+    "name": "Arabian Ranches 2",
     "center": [
       25.0348347,
       55.2719219
@@ -253204,7 +253204,7 @@
   },
   {
     "id": 501,
-    "name": "Arabian Ranches 3, Dubai",
+    "name": "Arabian Ranches 3",
     "center": [
       25.065163,
       55.3227864
@@ -253303,7 +253303,7 @@
   },
   {
     "id": 502,
-    "name": "Arabian Ranches, Dubai",
+    "name": "Arabian Ranches",
     "center": [
       25.048762,
       55.2672753
@@ -253822,7 +253822,7 @@
   },
   {
     "id": 518,
-    "name": "Arjan, Dubai",
+    "name": "Arjan",
     "center": [
       25.0627549,
       55.2392983
@@ -254213,7 +254213,7 @@
   },
   {
     "id": 542,
-    "name": "Aseel, Arabian Ranches, Dubai",
+    "name": "Aseel",
     "center": [
       25.0466454,
       55.2726904
@@ -254276,7 +254276,7 @@
   },
   {
     "id": 548,
-    "name": "Ashjar, Al Barari, Dubai",
+    "name": "Ashjar",
     "center": [
       25.0998565,
       55.3158181
@@ -254323,7 +254323,7 @@
   },
   {
     "id": 552,
-    "name": "Astoria Residence, Jumeirah Village Circle, Dubai",
+    "name": "Astoria Residence",
     "center": [
       25.0653615,
       55.2117448
@@ -254358,7 +254358,7 @@
   },
   {
     "id": 577,
-    "name": "Avani Palm View Hotel & Suites, Dubai Media City, Dubai",
+    "name": "Avani Palm View Hotel & Suites",
     "center": [
       25.0987845,
       55.1567694
@@ -254433,7 +254433,7 @@
   },
   {
     "id": 595,
-    "name": "Avenue Residence, Al Furjan, Dubai",
+    "name": "Avenue Residence",
     "center": [
       25.0337309,
       55.1464715
@@ -254468,7 +254468,7 @@
   },
   {
     "id": 613,
-    "name": "Aykon City, Business Bay, Dubai",
+    "name": "Aykon City",
     "center": [
       25.1813807,
       55.2526065
@@ -254511,7 +254511,7 @@
   },
   {
     "id": 614,
-    "name": "Azalea, Arabian Ranches 2, Dubai",
+    "name": "Azalea",
     "center": [
       25.0309216,
       55.2734259
@@ -254544,7 +254544,7 @@
   },
   {
     "id": 615,
-    "name": "Azizi Aliyah, Al Jaddaf, Dubai",
+    "name": "Azizi Aliyah",
     "center": [
       25.2130265,
       55.3197258
@@ -254583,7 +254583,7 @@
   },
   {
     "id": 633,
-    "name": "Azizi Mina, Palm Jumeirah, Dubai",
+    "name": "Azizi Mina",
     "center": [
       25.1271058,
       55.1535653
@@ -254774,7 +254774,7 @@
   },
   {
     "id": 636,
-    "name": "Azizi Orchid, Al Furjan, Dubai",
+    "name": "Azizi Orchid",
     "center": [
       25.0317049,
       55.1493847
@@ -254813,7 +254813,7 @@
   },
   {
     "id": 637,
-    "name": "Azizi Park Avenue, Meydan, Dubai",
+    "name": "Azizi Park Avenue",
     "center": [
       25.1538101,
       55.2888711
@@ -254848,7 +254848,7 @@
   },
   {
     "id": 657,
-    "name": "Azizi Riviera 63, Meydan, Dubai",
+    "name": "Azizi Riviera 63",
     "center": [
       25.1733508,
       55.3142043
@@ -254887,7 +254887,7 @@
   },
   {
     "id": 667,
-    "name": "Azizi Tulip, Al Furjan, Dubai",
+    "name": "Azizi Tulip",
     "center": [
       25.0286933,
       55.1534919
@@ -254922,7 +254922,7 @@
   },
   {
     "id": 689,
-    "name": "Azure Residences, Palm Jumeirah, Dubai",
+    "name": "Azure Residences",
     "center": [
       25.1066192,
       55.1526777
@@ -254985,7 +254985,7 @@
   },
   {
     "id": 690,
-    "name": "Azure, Dubai Marina, Dubai",
+    "name": "Azure",
     "center": [
       25.072829,
       55.1373931
@@ -255028,7 +255028,7 @@
   },
   {
     "id": 696,
-    "name": "BLVD Crescent, Downtown Dubai, Dubai",
+    "name": "BLVD Crescent",
     "center": [
       25.1915897,
       55.2706729
@@ -255087,7 +255087,7 @@
   },
   {
     "id": 700,
-    "name": "BLVD Heights, Downtown Dubai, Dubai",
+    "name": "BLVD Heights",
     "center": [
       25.1926055,
       55.2699979
@@ -255174,7 +255174,7 @@
   },
   {
     "id": 709,
-    "name": "Bahar 6, Bahar, Jumeirah Beach Residence, Dubai",
+    "name": "Bahar 6",
     "center": [
       25.078503,
       55.1362761
@@ -255209,7 +255209,7 @@
   },
   {
     "id": 710,
-    "name": "Bahwan Tower Downtown, Downtown Dubai, Dubai",
+    "name": "Bahwan Tower Downtown",
     "center": [
       25.1903999,
       55.2708621
@@ -255252,7 +255252,7 @@
   },
   {
     "id": 721,
-    "name": "Barsha Heights (Tecom), Dubai",
+    "name": "Barsha Heights (Tecom)",
     "center": [
       25.0982842,
       55.1757823
@@ -255267,7 +255267,7 @@
   },
   {
     "id": 737,
-    "name": "Bay Square, Business Bay, Dubai",
+    "name": "Bay Square",
     "center": [
       25.185517,
       55.2805444
@@ -255366,7 +255366,7 @@
   },
   {
     "id": 739,
-    "name": "Bay's Edge, Business Bay, Dubai",
+    "name": "Bay's Edge",
     "center": [
       25.1877948,
       55.2700028
@@ -255453,7 +255453,7 @@
   },
   {
     "id": 742,
-    "name": "Bayside Residence, Dubai Marina, Dubai",
+    "name": "Bayside Residence",
     "center": [
       25.0814057,
       55.1449555
@@ -255528,7 +255528,7 @@
   },
   {
     "id": 787,
-    "name": "Bermuda Views, Dubai Sports City, Dubai",
+    "name": "Bermuda Views",
     "center": [
       25.0315171,
       55.2236369
@@ -255563,7 +255563,7 @@
   },
   {
     "id": 803,
-    "name": "Binghatti Canal, Business Bay, Dubai",
+    "name": "Binghatti Canal",
     "center": [
       25.1861089,
       55.2861562
@@ -255598,7 +255598,7 @@
   },
   {
     "id": 807,
-    "name": "Binghatti Crest, Jumeirah Village Circle, Dubai",
+    "name": "Binghatti Crest",
     "center": [
       25.0489411,
       55.2067517
@@ -255641,7 +255641,7 @@
   },
   {
     "id": 808,
-    "name": "Binghatti Crystals, Dubai Silicon Oasis, Dubai",
+    "name": "Binghatti Crystals",
     "center": [
       25.1075301,
       55.3786992
@@ -255684,7 +255684,7 @@
   },
   {
     "id": 816,
-    "name": "Binghatti Gate, Jumeirah Village Circle, Dubai",
+    "name": "Binghatti Gate",
     "center": [
       25.0626362,
       55.1991357
@@ -255751,7 +255751,7 @@
   },
   {
     "id": 831,
-    "name": "Binghatti Mercedes Benz, Downtown Dubai, Dubai",
+    "name": "Binghatti Mercedes Benz",
     "center": [
       25.1884221,
       55.280002
@@ -255786,7 +255786,7 @@
   },
   {
     "id": 838,
-    "name": "Binghatti Point, Dubai Silicon Oasis, Dubai",
+    "name": "Binghatti Point",
     "center": [
       25.1216465,
       55.3732406
@@ -255825,7 +255825,7 @@
   },
   {
     "id": 850,
-    "name": "Binghatti Stars, Dubai Silicon Oasis, Dubai",
+    "name": "Binghatti Stars",
     "center": [
       25.1125363,
       55.3761017
@@ -255868,7 +255868,7 @@
   },
   {
     "id": 854,
-    "name": "Binghatti Views, Dubai Silicon Oasis, Dubai",
+    "name": "Binghatti Views",
     "center": [
       25.1230447,
       55.3762567
@@ -255931,7 +255931,7 @@
   },
   {
     "id": 856,
-    "name": "Blakely Tower, Park Island, Dubai Marina, Dubai",
+    "name": "Blakely Tower",
     "center": [
       25.0825605,
       55.1421842
@@ -256014,7 +256014,7 @@
   },
   {
     "id": 862,
-    "name": "Block 8, Academic City, Dubai",
+    "name": "Block 8",
     "center": [
       25.1325418,
       55.4354666
@@ -256029,7 +256029,7 @@
   },
   {
     "id": 865,
-    "name": "Bloom Heights, Jumeirah Village Circle, Dubai",
+    "name": "Bloom Heights",
     "center": [
       25.0563797,
       55.2039644
@@ -256072,7 +256072,7 @@
   },
   {
     "id": 868,
-    "name": "Bloom Towers, Jumeirah Village Circle, Dubai",
+    "name": "Bloom Towers",
     "center": [
       25.0670558,
       55.2036459
@@ -256143,7 +256143,7 @@
   },
   {
     "id": 877,
-    "name": "Bluewaters Residences, Bluewaters, Dubai",
+    "name": "Bluewaters Residences",
     "center": [
       25.0805804,
       55.1216481
@@ -256210,7 +256210,7 @@
   },
   {
     "id": 884,
-    "name": "Botanica Tower, Dubai Marina, Dubai",
+    "name": "Botanica Tower",
     "center": [
       25.0853027,
       55.1423842
@@ -256253,7 +256253,7 @@
   },
   {
     "id": 892,
-    "name": "Boulevard Point, Downtown Dubai, Dubai",
+    "name": "Boulevard Point",
     "center": [
       25.1934843,
       55.280974
@@ -256292,7 +256292,7 @@
   },
   {
     "id": 894,
-    "name": "Boutique 7, Barsha Heights (Tecom), Dubai",
+    "name": "Boutique 7",
     "center": [
       25.0981764,
       55.1728964
@@ -256327,7 +256327,7 @@
   },
   {
     "id": 932,
-    "name": "Bukadra, Dubai",
+    "name": "Bukadra",
     "center": [
       25.1768604,
       55.3261997
@@ -256598,7 +256598,7 @@
   },
   {
     "id": 939,
-    "name": "Bur Dubai, Dubai",
+    "name": "Bur Dubai",
     "center": [
       25.2355905,
       55.2967203
@@ -267801,7 +267801,7 @@
   },
   {
     "id": 942,
-    "name": "Burj Binghatti Jacob & Co, Business Bay, Dubai",
+    "name": "Burj Binghatti Jacob & Co",
     "center": [
       25.1868639,
       55.2930092
@@ -267844,7 +267844,7 @@
   },
   {
     "id": 952,
-    "name": "Burj Royale, Downtown Dubai, Dubai",
+    "name": "Burj Royale",
     "center": [
       25.1916441,
       55.280266
@@ -267879,7 +267879,7 @@
   },
   {
     "id": 960,
-    "name": "Burj Vista, Downtown Dubai, Dubai",
+    "name": "Burj Vista",
     "center": [
       25.1984084,
       55.2704686
@@ -268022,7 +268022,7 @@
   },
   {
     "id": 961,
-    "name": "Business Bay, Dubai",
+    "name": "Business Bay",
     "center": [
       25.1894266,
       55.264819
@@ -268261,7 +268261,7 @@
   },
   {
     "id": 973,
-    "name": "Camelia 1, Camelia, Arabian Ranches 2, Dubai",
+    "name": "Camelia 1",
     "center": [
       25.0346543,
       55.2768761
@@ -268282,7 +268282,7 @@
   },
   {
     "id": 974,
-    "name": "Camelia 2, Camelia, Arabian Ranches 2, Dubai",
+    "name": "Camelia 2",
     "center": [
       25.0370802,
       55.2755047
@@ -268343,7 +268343,7 @@
   },
   {
     "id": 1001,
-    "name": "Canal Residence, Dubai Sports City, Dubai",
+    "name": "Canal Residence",
     "center": [
       25.0369422,
       55.2238432
@@ -268386,7 +268386,7 @@
   },
   {
     "id": 1013,
-    "name": "Carmen, Victory Heights, Dubai Sports City, Dubai",
+    "name": "Carmen",
     "center": [
       25.0380023,
       55.2140382
@@ -268475,7 +268475,7 @@
   },
   {
     "id": 1027,
-    "name": "Casa, Arabian Ranches 2, Dubai",
+    "name": "Casa",
     "center": [
       25.0349923,
       55.2672942
@@ -268516,7 +268516,7 @@
   },
   {
     "id": 1048,
-    "name": "Cayan Tower, Dubai Marina, Dubai",
+    "name": "Cayan Tower",
     "center": [
       25.0868457,
       55.1451708
@@ -268551,7 +268551,7 @@
   },
   {
     "id": 1050,
-    "name": "Cedre Villas, Dubai Silicon Oasis, Dubai",
+    "name": "Cedre Villas",
     "center": [
       25.119487,
       55.3948768
@@ -268588,7 +268588,7 @@
   },
   {
     "id": 1076,
-    "name": "Centurion Onyx, Meydan, Dubai",
+    "name": "Centurion Onyx",
     "center": [
       25.1648226,
       55.3054107
@@ -268623,7 +268623,7 @@
   },
   {
     "id": 1095,
-    "name": "Ciel Tower, Dubai Marina, Dubai",
+    "name": "Ciel Tower",
     "center": [
       25.0873687,
       55.1446505
@@ -268674,7 +268674,7 @@
   },
   {
     "id": 1097,
-    "name": "Circle Villas, Jumeirah Village Circle, Dubai",
+    "name": "Circle Villas",
     "center": [
       25.0559446,
       55.207465
@@ -269991,7 +269991,7 @@
   },
   {
     "id": 1102,
-    "name": "City Walk, Dubai",
+    "name": "City Walk",
     "center": [
       25.2081589,
       55.2618737
@@ -270058,7 +270058,7 @@
   },
   {
     "id": 1103,
-    "name": "City of Arabia, Dubai",
+    "name": "City of Arabia",
     "center": [
       25.0924395,
       55.336933
@@ -270497,7 +270497,7 @@
   },
   {
     "id": 1112,
-    "name": "Clayton Residency, Business Bay, Dubai",
+    "name": "Clayton Residency",
     "center": [
       25.1828564,
       55.2826217
@@ -270556,7 +270556,7 @@
   },
   {
     "id": 1119,
-    "name": "Club Vista Mare, Palm Jumeirah, Dubai",
+    "name": "Club Vista Mare",
     "center": [
       25.1150235,
       55.1420639
@@ -270691,7 +270691,7 @@
   },
   {
     "id": 1150,
-    "name": "Como Residences, Palm Jumeirah, Dubai",
+    "name": "Como Residences",
     "center": [
       25.1111743,
       55.145426
@@ -270746,7 +270746,7 @@
   },
   {
     "id": 1156,
-    "name": "Continental Tower, Dubai Marina, Dubai",
+    "name": "Continental Tower",
     "center": [
       25.0797172,
       55.1392358
@@ -270781,7 +270781,7 @@
   },
   {
     "id": 1158,
-    "name": "Coral Residence, Dubai Silicon Oasis, Dubai",
+    "name": "Coral Residence",
     "center": [
       25.1089435,
       55.3796664
@@ -270842,7 +270842,7 @@
   },
   {
     "id": 1160,
-    "name": "Cordoba Palace, Dubai Silicon Oasis, Dubai",
+    "name": "Cordoba Palace",
     "center": [
       25.108096,
       55.3780528
@@ -270877,7 +270877,7 @@
   },
   {
     "id": 1161,
-    "name": "Corporate Bay, Business Bay, Dubai",
+    "name": "Corporate Bay",
     "center": [
       25.184421,
       55.259949
@@ -270892,7 +270892,7 @@
   },
   {
     "id": 1212,
-    "name": "Crystal Residence, Jumeirah Village Circle, Dubai",
+    "name": "Crystal Residence",
     "center": [
       25.0664881,
       55.2149226
@@ -270955,7 +270955,7 @@
   },
   {
     "id": 1216,
-    "name": "D1 Tower, Culture Village, Dubai",
+    "name": "D1 Tower",
     "center": [
       25.2269536,
       55.3434702
@@ -271046,7 +271046,7 @@
   },
   {
     "id": 1219,
-    "name": "DAMAC Hills, Dubai",
+    "name": "DAMAC Hills",
     "center": [
       25.0264384,
       55.251228
@@ -271061,7 +271061,7 @@
   },
   {
     "id": 1222,
-    "name": "DAMAC Maison Canal Views, Business Bay, Dubai",
+    "name": "DAMAC Maison Canal Views",
     "center": [
       25.187643,
       55.2841134
@@ -271096,7 +271096,7 @@
   },
   {
     "id": 1225,
-    "name": "DAMAC Majestine, Business Bay, Dubai",
+    "name": "DAMAC Majestine",
     "center": [
       25.1864988,
       55.28198
@@ -271183,7 +271183,7 @@
   },
   {
     "id": 1233,
-    "name": "DG1, Business Bay, Dubai",
+    "name": "DG1",
     "center": [
       25.1894266,
       55.264819
@@ -271422,7 +271422,7 @@
   },
   {
     "id": 1237,
-    "name": "DIFC, Dubai",
+    "name": "DIFC",
     "center": [
       25.2128259,
       55.2776348
@@ -271569,7 +271569,7 @@
   },
   {
     "id": 1239,
-    "name": "DT1, Downtown Dubai, Dubai",
+    "name": "DT1",
     "center": [
       25.1947581,
       55.2780591
@@ -271884,7 +271884,7 @@
   },
   {
     "id": 1250,
-    "name": "Damac Heights, Dubai Marina, Dubai",
+    "name": "Damac Heights",
     "center": [
       25.0873871,
       55.1455552
@@ -271919,7 +271919,7 @@
   },
   {
     "id": 1251,
-    "name": "Damac Hills 2, Dubai",
+    "name": "Damac Hills 2",
     "center": [
       24.9875615,
       55.3867909
@@ -272118,7 +272118,7 @@
   },
   {
     "id": 1256,
-    "name": "Damac Maison Cour Jardin, Business Bay, Dubai",
+    "name": "Damac Maison Cour Jardin",
     "center": [
       25.1876091,
       55.2674575
@@ -272177,7 +272177,7 @@
   },
   {
     "id": 1270,
-    "name": "Deema 1, Deema, The Lakes, Dubai",
+    "name": "Deema 1",
     "center": [
       25.0763232,
       55.1678171
@@ -272328,7 +272328,7 @@
   },
   {
     "id": 1271,
-    "name": "Deema 2, Deema, The Lakes, Dubai",
+    "name": "Deema 2",
     "center": [
       25.0767039,
       55.1711806
@@ -272475,7 +272475,7 @@
   },
   {
     "id": 1272,
-    "name": "Deema 3, Deema, The Lakes, Dubai",
+    "name": "Deema 3",
     "center": [
       25.077023,
       55.1742729
@@ -272686,7 +272686,7 @@
   },
   {
     "id": 1273,
-    "name": "Deema 4, Deema, The Lakes, Dubai",
+    "name": "Deema 4",
     "center": [
       25.0783251,
       55.1770482
@@ -272885,7 +272885,7 @@
   },
   {
     "id": 1274,
-    "name": "Deira, Dubai",
+    "name": "Deira",
     "center": [
       25.2727936,
       55.305334
@@ -272900,7 +272900,7 @@
   },
   {
     "id": 1293,
-    "name": "Diamond Views, Jumeirah Village Circle, Dubai",
+    "name": "Diamond Views",
     "center": [
       25.0528943,
       55.2028826
@@ -272935,7 +272935,7 @@
   },
   {
     "id": 1294,
-    "name": "Diamond, Tiara Residences, Palm Jumeirah, Dubai",
+    "name": "Diamond",
     "center": [
       25.1174404,
       55.1420187
@@ -272970,7 +272970,7 @@
   },
   {
     "id": 1300,
-    "name": "Discovery Gardens, Dubai",
+    "name": "Discovery Gardens",
     "center": [
       25.0352571,
       55.1454134
@@ -272985,7 +272985,7 @@
   },
   {
     "id": 1301,
-    "name": "District 10, Jumeirah Village Circle, Dubai",
+    "name": "District 10",
     "center": [
       25.0640588,
       55.2054196
@@ -273260,7 +273260,7 @@
   },
   {
     "id": 1302,
-    "name": "District 11, Jumeirah Village Circle, Dubai",
+    "name": "District 11",
     "center": [
       25.0635143,
       55.2143908
@@ -273595,7 +273595,7 @@
   },
   {
     "id": 1303,
-    "name": "District 11, Mohammed Bin Rashid City, Dubai",
+    "name": "District 11",
     "center": [
       25.1630505,
       55.2743293
@@ -273668,7 +273668,7 @@
   },
   {
     "id": 1304,
-    "name": "District 12, Jumeirah Village Circle, Dubai",
+    "name": "District 12",
     "center": [
       25.0542489,
       55.215901
@@ -273963,7 +273963,7 @@
   },
   {
     "id": 1305,
-    "name": "District 12H, Jumeirah Village Circle, Dubai",
+    "name": "District 12H",
     "center": [
       25.0557827,
       55.192223
@@ -274026,7 +274026,7 @@
   },
   {
     "id": 1306,
-    "name": "District 12K, Jumeirah Village Circle, Dubai",
+    "name": "District 12K",
     "center": [
       25.0537783,
       55.2167308
@@ -274051,7 +274051,7 @@
   },
   {
     "id": 1307,
-    "name": "District 12T, Jumeirah Village Circle, Dubai",
+    "name": "District 12T",
     "center": [
       25.0557827,
       55.192223
@@ -274114,7 +274114,7 @@
   },
   {
     "id": 1308,
-    "name": "District 13, Jumeirah Village Circle, Dubai",
+    "name": "District 13",
     "center": [
       25.0508995,
       55.2109273
@@ -274329,7 +274329,7 @@
   },
   {
     "id": 1309,
-    "name": "District 14, Jumeirah Village Circle, Dubai",
+    "name": "District 14",
     "center": [
       25.0505768,
       55.2019799
@@ -274596,7 +274596,7 @@
   },
   {
     "id": 1310,
-    "name": "District 15, Jumeirah Village Circle, Dubai",
+    "name": "District 15",
     "center": [
       25.0589241,
       55.2012806
@@ -274831,7 +274831,7 @@
   },
   {
     "id": 1311,
-    "name": "District 16, Jumeirah Village Circle, Dubai",
+    "name": "District 16",
     "center": [
       25.0711638,
       55.2108894
@@ -274970,7 +274970,7 @@
   },
   {
     "id": 1312,
-    "name": "District 16A, Jumeirah Village Circle, Dubai",
+    "name": "District 16A",
     "center": [
       25.0557827,
       55.192223
@@ -275033,7 +275033,7 @@
   },
   {
     "id": 1313,
-    "name": "District 16C, Jumeirah Village Circle, Dubai",
+    "name": "District 16C",
     "center": [
       25.0557827,
       55.192223
@@ -275096,7 +275096,7 @@
   },
   {
     "id": 1314,
-    "name": "District 16J, Jumeirah Village Circle, Dubai",
+    "name": "District 16J",
     "center": [
       25.0557827,
       55.192223
@@ -275159,7 +275159,7 @@
   },
   {
     "id": 1315,
-    "name": "District 16M, Jumeirah Village Circle, Dubai",
+    "name": "District 16M",
     "center": [
       25.0557827,
       55.192223
@@ -275222,7 +275222,7 @@
   },
   {
     "id": 1316,
-    "name": "District 18, Jumeirah Village Circle, Dubai",
+    "name": "District 18",
     "center": [
       25.0531716,
       55.1995185
@@ -275385,7 +275385,7 @@
   },
   {
     "id": 1317,
-    "name": "District 19, Jumeirah Village Circle, Dubai",
+    "name": "District 19",
     "center": [
       25.0559446,
       55.207465
@@ -276702,7 +276702,7 @@
   },
   {
     "id": 1318,
-    "name": "District 1A, Jumeirah Village Triangle, Dubai",
+    "name": "District 1A",
     "center": [
       25.0482379,
       55.1930513
@@ -276739,7 +276739,7 @@
   },
   {
     "id": 1319,
-    "name": "District 2, Jumeirah Village Triangle, Dubai",
+    "name": "District 2",
     "center": [
       25.0482379,
       55.1930513
@@ -276776,7 +276776,7 @@
   },
   {
     "id": 1320,
-    "name": "District 2B, Jumeirah Village Triangle, Dubai",
+    "name": "District 2B",
     "center": [
       25.0482379,
       55.1930513
@@ -276813,7 +276813,7 @@
   },
   {
     "id": 1321,
-    "name": "District 2C, Jumeirah Village Triangle, Dubai",
+    "name": "District 2C",
     "center": [
       25.0482379,
       55.1930513
@@ -276850,7 +276850,7 @@
   },
   {
     "id": 1322,
-    "name": "District 2D, Jumeirah Village Triangle, Dubai",
+    "name": "District 2D",
     "center": [
       25.0482379,
       55.1930513
@@ -276887,7 +276887,7 @@
   },
   {
     "id": 1323,
-    "name": "District 2G, Jumeirah Village Triangle, Dubai",
+    "name": "District 2G",
     "center": [
       25.0482379,
       55.1930513
@@ -276924,7 +276924,7 @@
   },
   {
     "id": 1324,
-    "name": "District 3A, Jumeirah Village Triangle, Dubai",
+    "name": "District 3A",
     "center": [
       25.0482379,
       55.1930513
@@ -276961,7 +276961,7 @@
   },
   {
     "id": 1325,
-    "name": "District 3B, Jumeirah Village Triangle, Dubai",
+    "name": "District 3B",
     "center": [
       25.0482379,
       55.1930513
@@ -276998,7 +276998,7 @@
   },
   {
     "id": 1326,
-    "name": "District 3C, Jumeirah Village Triangle, Dubai",
+    "name": "District 3C",
     "center": [
       25.0482379,
       55.1930513
@@ -277035,7 +277035,7 @@
   },
   {
     "id": 1327,
-    "name": "District 4E, Jumeirah Village Triangle, Dubai",
+    "name": "District 4E",
     "center": [
       25.0482379,
       55.1930513
@@ -277072,7 +277072,7 @@
   },
   {
     "id": 1328,
-    "name": "District 5A, Jumeirah Village Triangle, Dubai",
+    "name": "District 5A",
     "center": [
       25.0482379,
       55.1930513
@@ -277109,7 +277109,7 @@
   },
   {
     "id": 1329,
-    "name": "District 5B, Jumeirah Village Triangle, Dubai",
+    "name": "District 5B",
     "center": [
       25.0482379,
       55.1930513
@@ -277146,7 +277146,7 @@
   },
   {
     "id": 1330,
-    "name": "District 5C, Jumeirah Village Triangle, Dubai",
+    "name": "District 5C",
     "center": [
       25.0482379,
       55.1930513
@@ -277183,7 +277183,7 @@
   },
   {
     "id": 1331,
-    "name": "District 5D, Jumeirah Village Triangle, Dubai",
+    "name": "District 5D",
     "center": [
       25.0482379,
       55.1930513
@@ -277220,7 +277220,7 @@
   },
   {
     "id": 1332,
-    "name": "District 5F, Jumeirah Village Triangle, Dubai",
+    "name": "District 5F",
     "center": [
       25.049019,
       55.1922415
@@ -277245,7 +277245,7 @@
   },
   {
     "id": 1333,
-    "name": "District 6, Jumeirah Village Circle, Dubai",
+    "name": "District 6",
     "center": [
       25.0521281,
       55.1926534
@@ -277492,7 +277492,7 @@
   },
   {
     "id": 1334,
-    "name": "District 7, Mohammed Bin Rashid City, Dubai",
+    "name": "District 7",
     "center": [
       25.1630505,
       55.2743293
@@ -277565,7 +277565,7 @@
   },
   {
     "id": 1335,
-    "name": "District 7A, Jumeirah Village Triangle, Dubai",
+    "name": "District 7A",
     "center": [
       25.0482379,
       55.1930513
@@ -277602,7 +277602,7 @@
   },
   {
     "id": 1336,
-    "name": "District 7B, Jumeirah Village Triangle, Dubai",
+    "name": "District 7B",
     "center": [
       25.0482379,
       55.1930513
@@ -277639,7 +277639,7 @@
   },
   {
     "id": 1337,
-    "name": "District 8A, Jumeirah Village Triangle, Dubai",
+    "name": "District 8A",
     "center": [
       25.0482379,
       55.1930513
@@ -277676,7 +277676,7 @@
   },
   {
     "id": 1338,
-    "name": "District 8B, Jumeirah Village Triangle, Dubai",
+    "name": "District 8B",
     "center": [
       25.0482379,
       55.1930513
@@ -277713,7 +277713,7 @@
   },
   {
     "id": 1339,
-    "name": "District 8C, Jumeirah Village Triangle, Dubai",
+    "name": "District 8C",
     "center": [
       25.0482379,
       55.1930513
@@ -277750,7 +277750,7 @@
   },
   {
     "id": 1340,
-    "name": "District 8N, Jumeirah Village Triangle, Dubai",
+    "name": "District 8N",
     "center": [
       25.0482379,
       55.1930513
@@ -277787,7 +277787,7 @@
   },
   {
     "id": 1341,
-    "name": "District 9A, Jumeirah Village Triangle, Dubai",
+    "name": "District 9A",
     "center": [
       25.0482379,
       55.1930513
@@ -277824,7 +277824,7 @@
   },
   {
     "id": 1342,
-    "name": "District 9B, Jumeirah Village Triangle, Dubai",
+    "name": "District 9B",
     "center": [
       25.0482379,
       55.1930513
@@ -277861,7 +277861,7 @@
   },
   {
     "id": 1343,
-    "name": "District 9D, Jumeirah Village Triangle, Dubai",
+    "name": "District 9D",
     "center": [
       25.0482379,
       55.1930513
@@ -277898,7 +277898,7 @@
   },
   {
     "id": 1344,
-    "name": "District 9E, Jumeirah Village Triangle, Dubai",
+    "name": "District 9E",
     "center": [
       25.0482379,
       55.1930513
@@ -277935,7 +277935,7 @@
   },
   {
     "id": 1345,
-    "name": "District 9I, Jumeirah Village Triangle, Dubai",
+    "name": "District 9I",
     "center": [
       25.0482379,
       55.1930513
@@ -277972,7 +277972,7 @@
   },
   {
     "id": 1346,
-    "name": "District 9L, Jumeirah Village Triangle, Dubai",
+    "name": "District 9L",
     "center": [
       25.0482379,
       55.1930513
@@ -278009,7 +278009,7 @@
   },
   {
     "id": 1347,
-    "name": "District 9M, Jumeirah Village Triangle, Dubai",
+    "name": "District 9M",
     "center": [
       25.0482379,
       55.1930513
@@ -278046,7 +278046,7 @@
   },
   {
     "id": 1353,
-    "name": "District One, Mohammed Bin Rashid City, Dubai",
+    "name": "District One",
     "center": [
       25.1630505,
       55.2743293
@@ -278119,7 +278119,7 @@
   },
   {
     "id": 1358,
-    "name": "Dolphin Tower, Business Bay, Dubai",
+    "name": "Dolphin Tower",
     "center": [
       25.1830858,
       55.2830632
@@ -278170,7 +278170,7 @@
   },
   {
     "id": 1359,
-    "name": "Dorchester Collection Dubai, Business Bay, Dubai",
+    "name": "Dorchester Collection Dubai",
     "center": [
       25.1880252,
       55.2883069
@@ -278229,7 +278229,7 @@
   },
   {
     "id": 1360,
-    "name": "Dorra Bay, Dubai Marina, Dubai",
+    "name": "Dorra Bay",
     "center": [
       25.0714511,
       55.1286099
@@ -278332,7 +278332,7 @@
   },
   {
     "id": 1361,
-    "name": "DoubleTree by Hilton Dubai Jumeirah Beach, Jumeirah Beach Residence, Dubai",
+    "name": "DoubleTree by Hilton Dubai Jumeirah Beach",
     "center": [
       25.0725043,
       55.1279647
@@ -278367,7 +278367,7 @@
   },
   {
     "id": 1362,
-    "name": "Downtown Dubai, Dubai",
+    "name": "Downtown Dubai",
     "center": [
       25.1947581,
       55.2780591
@@ -278682,7 +278682,7 @@
   },
   {
     "id": 1363,
-    "name": "Downtown Jebel Ali, Dubai",
+    "name": "Downtown Jebel Ali",
     "center": [
       24.9545176,
       55.0778298
@@ -279085,7 +279085,7 @@
   },
   {
     "id": 1369,
-    "name": "Downtown Views, Zabeel 2, Zabeel, Dubai",
+    "name": "Downtown Views",
     "center": [
       25.202148,
       55.2806325
@@ -279164,7 +279164,7 @@
   },
   {
     "id": 1373,
-    "name": "Dream Tower, Dubai Marina, Dubai",
+    "name": "Dream Tower",
     "center": [
       25.0704264,
       55.1358446
@@ -279199,7 +279199,7 @@
   },
   {
     "id": 1382,
-    "name": "Dubai Design District, Dubai",
+    "name": "Dubai Design District",
     "center": [
       25.1883374,
       55.2974839
@@ -279454,7 +279454,7 @@
   },
   {
     "id": 1386,
-    "name": "Dubai Harbour, Dubai",
+    "name": "Dubai Harbour",
     "center": [
       25.0956188,
       55.1380009
@@ -280517,7 +280517,7 @@
   },
   {
     "id": 1387,
-    "name": "Dubai Hills Estate, Dubai",
+    "name": "Dubai Hills Estate",
     "center": [
       25.1269944,
       55.2712906
@@ -280680,7 +280680,7 @@
   },
   {
     "id": 1390,
-    "name": "Dubai Hills, Dubai Hills Estate, Dubai",
+    "name": "Dubai Hills",
     "center": [
       25.1213955,
       55.2643363
@@ -280695,7 +280695,7 @@
   },
   {
     "id": 1391,
-    "name": "Dubai Industrial City, Dubai",
+    "name": "Dubai Industrial City",
     "center": [
       24.8399006,
       55.0662934
@@ -280710,7 +280710,7 @@
   },
   {
     "id": 1395,
-    "name": "Dubai Islands, Deira, Dubai",
+    "name": "Dubai Islands",
     "center": [
       25.2875909,
       55.2921644
@@ -280953,7 +280953,7 @@
   },
   {
     "id": 1396,
-    "name": "Dubai Land Residence Complex, Dubai",
+    "name": "Dubai Land Residence Complex",
     "center": [
       25.0853591,
       55.382978
@@ -280968,7 +280968,7 @@
   },
   {
     "id": 1397,
-    "name": "Dubai Land, Dubai",
+    "name": "Dubai Land",
     "center": [
       25.0776752,
       55.3661413
@@ -281243,7 +281243,7 @@
   },
   {
     "id": 1398,
-    "name": "Dubai Marina, Dubai",
+    "name": "Dubai Marina",
     "center": [
       25.0786415,
       55.1352524
@@ -286292,7 +286292,7 @@
   },
   {
     "id": 1400,
-    "name": "Dubai Science Park, Dubai",
+    "name": "Dubai Science Park",
     "center": [
       25.0686837,
       55.2456774
@@ -286369,7 +286369,7 @@
   },
   {
     "id": 1401,
-    "name": "Dubai Silicon Oasis, Dubai",
+    "name": "Dubai Silicon Oasis",
     "center": [
       25.1205792,
       55.3886553
@@ -286524,7 +286524,7 @@
   },
   {
     "id": 1403,
-    "name": "Dubai Sports City, Dubai",
+    "name": "Dubai Sports City",
     "center": [
       25.0321379,
       55.219353
@@ -286539,7 +286539,7 @@
   },
   {
     "id": 1405,
-    "name": "Dubai Studio City, Dubai",
+    "name": "Dubai Studio City",
     "center": [
       25.0415641,
       55.2522587
@@ -286554,7 +286554,7 @@
   },
   {
     "id": 1410,
-    "name": "Dukes The Palm, Palm Jumeirah, Dubai",
+    "name": "Dukes The Palm",
     "center": [
       25.1127315,
       55.138117
@@ -286569,7 +286569,7 @@
   },
   {
     "id": 1414,
-    "name": "Durrat Al Marsa, Dubai Marina, Dubai",
+    "name": "Durrat Al Marsa",
     "center": [
       25.0714661,
       55.1293965
@@ -286640,7 +286640,7 @@
   },
   {
     "id": 1423,
-    "name": "Eagle Heights, Dubai Sports City, Dubai",
+    "name": "Eagle Heights",
     "center": [
       25.0365134,
       55.2209114
@@ -286675,7 +286675,7 @@
   },
   {
     "id": 1424,
-    "name": "East 40, Al Furjan, Dubai",
+    "name": "East 40",
     "center": [
       25.02109,
       55.1403949
@@ -286710,7 +286710,7 @@
   },
   {
     "id": 1430,
-    "name": "Easton Court, Motor City, Dubai",
+    "name": "Easton Court",
     "center": [
       25.0469485,
       55.2499999
@@ -286749,7 +286749,7 @@
   },
   {
     "id": 1433,
-    "name": "Eaton Place, Jumeirah Village Circle, Dubai",
+    "name": "Eaton Place",
     "center": [
       25.0604636,
       55.19993
@@ -286824,7 +286824,7 @@
   },
   {
     "id": 1464,
-    "name": "Elite Downtown Residence, Downtown Dubai, Dubai",
+    "name": "Elite Downtown Residence",
     "center": [
       25.1857132,
       55.2779938
@@ -286871,7 +286871,7 @@
   },
   {
     "id": 1465,
-    "name": "Elite Residence, Dubai Marina, Dubai",
+    "name": "Elite Residence",
     "center": [
       25.0895189,
       55.1478965
@@ -286906,7 +286906,7 @@
   },
   {
     "id": 1476,
-    "name": "Elite Sports Residence, Dubai Sports City, Dubai",
+    "name": "Elite Sports Residence",
     "center": [
       25.0373457,
       55.2212573
@@ -286949,7 +286949,7 @@
   },
   {
     "id": 1498,
-    "name": "Emaar Towers, Deira, Dubai",
+    "name": "Emaar Towers",
     "center": [
       25.2577777,
       55.324696
@@ -287016,7 +287016,7 @@
   },
   {
     "id": 1502,
-    "name": "Emerald Residence, Dubai Marina, Dubai",
+    "name": "Emerald Residence",
     "center": [
       25.0713217,
       55.1357449
@@ -287031,7 +287031,7 @@
   },
   {
     "id": 1504,
-    "name": "Emerald, Tiara Residences, Palm Jumeirah, Dubai",
+    "name": "Emerald",
     "center": [
       25.116211,
       55.1410429
@@ -287066,7 +287066,7 @@
   },
   {
     "id": 1506,
-    "name": "Emirates Crown, Dubai Marina, Dubai",
+    "name": "Emirates Crown",
     "center": [
       25.08826,
       55.1465068
@@ -287101,7 +287101,7 @@
   },
   {
     "id": 1507,
-    "name": "Emirates Gardens 1, Jumeirah Village Circle, Dubai",
+    "name": "Emirates Gardens 1",
     "center": [
       25.052079,
       55.2150025
@@ -287136,7 +287136,7 @@
   },
   {
     "id": 1508,
-    "name": "Emirates Gardens 2, Jumeirah Village Circle, Dubai",
+    "name": "Emirates Gardens 2",
     "center": [
       25.050509,
       55.2056842
@@ -287171,7 +287171,7 @@
   },
   {
     "id": 1509,
-    "name": "Emirates Hills, Dubai",
+    "name": "Emirates Hills",
     "center": [
       25.0639869,
       55.1645849
@@ -288058,7 +288058,7 @@
   },
   {
     "id": 1531,
-    "name": "Erantis, Jumeirah Village Circle, Dubai",
+    "name": "Erantis",
     "center": [
       25.0523501,
       55.2163485
@@ -288101,7 +288101,7 @@
   },
   {
     "id": 1533,
-    "name": "Escan Tower, Dubai Marina, Dubai",
+    "name": "Escan Tower",
     "center": [
       25.0682526,
       55.1331614
@@ -288136,7 +288136,7 @@
   },
   {
     "id": 1563,
-    "name": "Executive Towers, Business Bay, Dubai",
+    "name": "Executive Towers",
     "center": [
       25.1922535,
       55.2656745
@@ -288203,7 +288203,7 @@
   },
   {
     "id": 1568,
-    "name": "Expo City, Dubai",
+    "name": "Expo City",
     "center": [
       24.9634934,
       55.1460846
@@ -288218,7 +288218,7 @@
   },
   {
     "id": 1578,
-    "name": "FIVE Palm Jumeirah, Palm Jumeirah, Dubai",
+    "name": "FIVE Palm Jumeirah",
     "center": [
       25.1041064,
       55.1484715
@@ -288261,7 +288261,7 @@
   },
   {
     "id": 1589,
-    "name": "Falcon City of Wonders, Dubai",
+    "name": "Falcon City of Wonders",
     "center": [
       25.0955281,
       55.3393384
@@ -288572,7 +288572,7 @@
   },
   {
     "id": 1608,
-    "name": "Five Luxe JBR, Jumeirah Beach Residence, Dubai",
+    "name": "Five Luxe JBR",
     "center": [
       25.0808895,
       55.1367742
@@ -288587,7 +288587,7 @@
   },
   {
     "id": 1620,
-    "name": "Forat, The Lakes, Dubai",
+    "name": "Forat",
     "center": [
       25.078,
       55.1678705
@@ -288616,7 +288616,7 @@
   },
   {
     "id": 1626,
-    "name": "Forte, Downtown Dubai, Dubai",
+    "name": "Forte",
     "center": [
       25.1954525,
       55.2692586
@@ -288699,7 +288699,7 @@
   },
   {
     "id": 1628,
-    "name": "Fortunato, Jumeirah Village Circle, Dubai",
+    "name": "Fortunato",
     "center": [
       25.0654816,
       55.2128395
@@ -288734,7 +288734,7 @@
   },
   {
     "id": 1664,
-    "name": "G24, Jumeirah Village Circle, Dubai",
+    "name": "G24",
     "center": [
       25.0677891,
       55.2151451
@@ -288769,7 +288769,7 @@
   },
   {
     "id": 1694,
-    "name": "Gardenia Townhomes, Wasl Gate, Dubai",
+    "name": "Gardenia Townhomes",
     "center": [
       25.0241594,
       55.1115394
@@ -288784,7 +288784,7 @@
   },
   {
     "id": 1703,
-    "name": "Ghadeer 1, Ghadeer, The Lakes, Dubai",
+    "name": "Ghadeer 1",
     "center": [
       25.0824747,
       55.1722887
@@ -288893,7 +288893,7 @@
   },
   {
     "id": 1704,
-    "name": "Ghadeer 2, Ghadeer, The Lakes, Dubai",
+    "name": "Ghadeer 2",
     "center": [
       25.0797902,
       55.1754153
@@ -288962,7 +288962,7 @@
   },
   {
     "id": 1707,
-    "name": "Ghalia, District 18, Jumeirah Village Circle, Dubai",
+    "name": "Ghalia",
     "center": [
       25.0530084,
       55.1991096
@@ -288997,7 +288997,7 @@
   },
   {
     "id": 1710,
-    "name": "Giovanni Boutique Suites, Dubai Sports City, Dubai",
+    "name": "Giovanni Boutique Suites",
     "center": [
       25.0319852,
       55.2229928
@@ -289032,7 +289032,7 @@
   },
   {
     "id": 1716,
-    "name": "Glitz, Dubai Studio City, Dubai",
+    "name": "Glitz",
     "center": [
       25.0406832,
       55.2450496
@@ -289067,7 +289067,7 @@
   },
   {
     "id": 1718,
-    "name": "Global Green View, International City, Dubai",
+    "name": "Global Green View",
     "center": [
       25.1638921,
       55.4070027
@@ -289130,7 +289130,7 @@
   },
   {
     "id": 1749,
-    "name": "Golf Grove, Dubai Hills Estate, Dubai",
+    "name": "Golf Grove",
     "center": [
       25.1144509,
       55.2742836
@@ -289145,7 +289145,7 @@
   },
   {
     "id": 1795,
-    "name": "Grand Heights Hotel Apartments, Barsha Heights (Tecom), Dubai",
+    "name": "Grand Heights Hotel Apartments",
     "center": [
       25.0977734,
       55.1788251
@@ -289208,7 +289208,7 @@
   },
   {
     "id": 1802,
-    "name": "Grandeur Residences, Palm Jumeirah, Dubai",
+    "name": "Grandeur Residences",
     "center": [
       25.098726,
       55.1212777
@@ -289359,7 +289359,7 @@
   },
   {
     "id": 1803,
-    "name": "Greece Cluster, International City, Dubai",
+    "name": "Greece Cluster",
     "center": [
       25.1567432,
       55.4073214
@@ -289410,7 +289410,7 @@
   },
   {
     "id": 1832,
-    "name": "Habtoor Grand Residences, Dubai Marina, Dubai",
+    "name": "Habtoor Grand Residences",
     "center": [
       25.0876593,
       55.1397802
@@ -289453,7 +289453,7 @@
   },
   {
     "id": 1833,
-    "name": "Hacienda, The Villa, Dubai",
+    "name": "Hacienda",
     "center": [
       25.0875655,
       55.3618393
@@ -289640,7 +289640,7 @@
   },
   {
     "id": 1862,
-    "name": "Hattan 1, Hattan, The Lakes, Dubai",
+    "name": "Hattan 1",
     "center": [
       25.0775262,
       55.1650287
@@ -289749,7 +289749,7 @@
   },
   {
     "id": 1863,
-    "name": "Hattan 2, Hattan, The Lakes, Dubai",
+    "name": "Hattan 2",
     "center": [
       25.0821132,
       55.1667091
@@ -289810,7 +289810,7 @@
   },
   {
     "id": 1864,
-    "name": "Hattan, Arabian Ranches, Dubai",
+    "name": "Hattan",
     "center": [
       25.047173,
       55.2671279
@@ -289963,7 +289963,7 @@
   },
   {
     "id": 1873,
-    "name": "Haven Villas at the Sanctuary, Jumeirah Village Circle, Dubai",
+    "name": "Haven Villas at the Sanctuary",
     "center": [
       25.064087,
       55.2054393
@@ -289998,7 +289998,7 @@
   },
   {
     "id": 1879,
-    "name": "Hayat Boulevard, Town Square, Dubai",
+    "name": "Hayat Boulevard",
     "center": [
       25.0040358,
       55.2971494
@@ -290051,7 +290051,7 @@
   },
   {
     "id": 1888,
-    "name": "Heilbronn Villas, Jumeirah Village Circle, Dubai",
+    "name": "Heilbronn Villas",
     "center": [
       25.051597,
       55.201086
@@ -290086,7 +290086,7 @@
   },
   {
     "id": 1890,
-    "name": "Hera Tower, Dubai Sports City, Dubai",
+    "name": "Hera Tower",
     "center": [
       25.0404976,
       55.2224223
@@ -290125,7 +290125,7 @@
   },
   {
     "id": 1906,
-    "name": "Hor Al Anz Street, Hor Al Anz, Deira, Dubai",
+    "name": "Hor Al Anz Street",
     "center": [
       25.2804669,
       55.3339649
@@ -290158,7 +290158,7 @@
   },
   {
     "id": 1907,
-    "name": "Hor Al Anz, Deira, Dubai",
+    "name": "Hor Al Anz",
     "center": [
       25.2772633,
       55.3384455
@@ -290173,7 +290173,7 @@
   },
   {
     "id": 1908,
-    "name": "Horizon Tower, Dubai Marina, Dubai",
+    "name": "Horizon Tower",
     "center": [
       25.0718474,
       55.1369178
@@ -290264,7 +290264,7 @@
   },
   {
     "id": 1942,
-    "name": "Imperial Avenue, Downtown Dubai, Dubai",
+    "name": "Imperial Avenue",
     "center": [
       25.1882475,
       55.2740503
@@ -290331,7 +290331,7 @@
   },
   {
     "id": 1956,
-    "name": "Injazzat Residence, Meydan Avenue, Meydan, Dubai",
+    "name": "Injazzat Residence",
     "center": [
       25.1582377,
       55.2951019
@@ -290382,7 +290382,7 @@
   },
   {
     "id": 1957,
-    "name": "Injazzat Residence, Nad Al Sheba 1, Nad Al Sheba, Dubai",
+    "name": "Injazzat Residence",
     "center": [
       25.1582377,
       55.2951019
@@ -290433,7 +290433,7 @@
   },
   {
     "id": 1958,
-    "name": "International City, Dubai",
+    "name": "International City",
     "center": [
       25.1753252,
       55.4125661
@@ -290448,7 +290448,7 @@
   },
   {
     "id": 1961,
-    "name": "Iris Blue, Dubai Marina, Dubai",
+    "name": "Iris Blue",
     "center": [
       25.085344,
       55.1448008
@@ -290487,7 +290487,7 @@
   },
   {
     "id": 1962,
-    "name": "Iris Park, Jumeirah Village Circle, Dubai",
+    "name": "Iris Park",
     "center": [
       25.0601855,
       55.2007769
@@ -290522,7 +290522,7 @@
   },
   {
     "id": 1971,
-    "name": "J ONE, Business Bay, Dubai",
+    "name": "J ONE",
     "center": [
       25.186098,
       55.2834023
@@ -290573,7 +290573,7 @@
   },
   {
     "id": 1975,
-    "name": "J5, Al Sufouh 1, Al Sufouh, Dubai",
+    "name": "J5",
     "center": [
       25.1089479,
       55.1776208
@@ -290608,7 +290608,7 @@
   },
   {
     "id": 1976,
-    "name": "J8, Al Sufouh 1, Al Sufouh, Dubai",
+    "name": "J8",
     "center": [
       25.1086669,
       55.1779448
@@ -290651,7 +290651,7 @@
   },
   {
     "id": 1982,
-    "name": "JW Marriott Marquis Hotel, Business Bay, Dubai",
+    "name": "JW Marriott Marquis Hotel",
     "center": [
       25.1856856,
       55.2580874
@@ -290770,7 +290770,7 @@
   },
   {
     "id": 1983,
-    "name": "Jade Residence, Dubai Silicon Oasis, Dubai",
+    "name": "Jade Residence",
     "center": [
       25.1099813,
       55.381489
@@ -290809,7 +290809,7 @@
   },
   {
     "id": 2006,
-    "name": "Jebel Ali Hills, Jebel Ali, Dubai",
+    "name": "Jebel Ali Hills",
     "center": [
       24.9146428,
       54.9736314
@@ -290942,7 +290942,7 @@
   },
   {
     "id": 2007,
-    "name": "Jebel Ali Industrial 1, Jebel Ali Industrial, Jebel Ali, Dubai",
+    "name": "Jebel Ali Industrial 1",
     "center": [
       25.0025948,
       55.1265421
@@ -290989,7 +290989,7 @@
   },
   {
     "id": 2008,
-    "name": "Jebel Ali Industrial 2, Jebel Ali Industrial, Jebel Ali, Dubai",
+    "name": "Jebel Ali Industrial 2",
     "center": [
       24.9775987,
       55.0910742
@@ -291004,7 +291004,7 @@
   },
   {
     "id": 2009,
-    "name": "Jebel Ali Village Phase 3, Jebel Ali, Dubai",
+    "name": "Jebel Ali Village Phase 3",
     "center": [
       25.0301767,
       55.1126987
@@ -291491,7 +291491,7 @@
   },
   {
     "id": 2013,
-    "name": "Jebel Ali Village, Jebel Ali, Dubai",
+    "name": "Jebel Ali Village",
     "center": [
       25.0301767,
       55.1126987
@@ -291978,7 +291978,7 @@
   },
   {
     "id": 2014,
-    "name": "Jebel Ali, Dubai",
+    "name": "Jebel Ali",
     "center": [
       24.9775987,
       55.0910742
@@ -291993,7 +291993,7 @@
   },
   {
     "id": 2015,
-    "name": "Jeewar, Jumeirah Village Circle, Dubai",
+    "name": "Jeewar",
     "center": [
       25.0591776,
       55.2095107
@@ -292032,7 +292032,7 @@
   },
   {
     "id": 2035,
-    "name": "Jude Residence, Nad Al Sheba 1, Nad Al Sheba, Dubai",
+    "name": "Jude Residence",
     "center": [
       25.1645152,
       55.3054032
@@ -292083,7 +292083,7 @@
   },
   {
     "id": 2037,
-    "name": "Jumeirah 1, Jumeirah, Dubai",
+    "name": "Jumeirah 1",
     "center": [
       25.219343,
       55.2578183
@@ -292098,7 +292098,7 @@
   },
   {
     "id": 2042,
-    "name": "Jumeirah Bay Island, Jumeirah, Dubai",
+    "name": "Jumeirah Bay Island",
     "center": [
       25.215549,
       55.2361969
@@ -293705,7 +293705,7 @@
   },
   {
     "id": 2048,
-    "name": "Jumeirah Golf Estates, Dubai",
+    "name": "Jumeirah Golf Estates",
     "center": [
       25.0177925,
       55.1633352
@@ -293720,7 +293720,7 @@
   },
   {
     "id": 2049,
-    "name": "Jumeirah Heights, Jumeirah Islands, Dubai",
+    "name": "Jumeirah Heights",
     "center": [
       25.0643491,
       55.1467983
@@ -293771,7 +293771,7 @@
   },
   {
     "id": 2051,
-    "name": "Jumeirah Islands, Dubai",
+    "name": "Jumeirah Islands",
     "center": [
       25.0570585,
       55.1561456
@@ -294258,7 +294258,7 @@
   },
   {
     "id": 2052,
-    "name": "Jumeirah Lake Towers, Dubai",
+    "name": "Jumeirah Lake Towers",
     "center": [
       25.0690625,
       55.1411656
@@ -294397,7 +294397,7 @@
   },
   {
     "id": 2058,
-    "name": "Jumeirah Park, Dubai",
+    "name": "Jumeirah Park",
     "center": [
       25.0469412,
       55.1548178
@@ -295036,7 +295036,7 @@
   },
   {
     "id": 2059,
-    "name": "Jumeirah Village Circle, Dubai",
+    "name": "Jumeirah Village Circle",
     "center": [
       25.0527521,
       55.2057663
@@ -295691,7 +295691,7 @@
   },
   {
     "id": 2060,
-    "name": "Jumeirah Village Triangle, Dubai",
+    "name": "Jumeirah Village Triangle",
     "center": [
       25.0498433,
       55.1907008
@@ -295706,7 +295706,7 @@
   },
   {
     "id": 2063,
-    "name": "Jumeirah, Dubai",
+    "name": "Jumeirah",
     "center": [
       25.1806855,
       55.2282258
@@ -300299,7 +300299,7 @@
   },
   {
     "id": 2073,
-    "name": "KG Tower, Dubai Marina, Dubai",
+    "name": "KG Tower",
     "center": [
       25.0694726,
       55.127517
@@ -300346,7 +300346,7 @@
   },
   {
     "id": 2107,
-    "name": "LIV Marina, Dubai Marina, Dubai",
+    "name": "LIV Marina",
     "center": [
       25.0810319,
       55.1407089
@@ -300393,7 +300393,7 @@
   },
   {
     "id": 2109,
-    "name": "LIV Residence, Dubai Marina, Dubai",
+    "name": "LIV Residence",
     "center": [
       25.0810319,
       55.1407089
@@ -300440,7 +300440,7 @@
   },
   {
     "id": 2122,
-    "name": "La Fontana, Arjan, Dubai",
+    "name": "La Fontana",
     "center": [
       25.0633949,
       55.2358925
@@ -300567,7 +300567,7 @@
   },
   {
     "id": 2125,
-    "name": "La Mer, Jumeirah, Dubai",
+    "name": "La Mer",
     "center": [
       25.2270926,
       55.256325
@@ -300758,7 +300758,7 @@
   },
   {
     "id": 2130,
-    "name": "La Residencia Del Mar, Dubai Marina, Dubai",
+    "name": "La Residencia Del Mar",
     "center": [
       25.0715328,
       55.1310367
@@ -300793,7 +300793,7 @@
   },
   {
     "id": 2131,
-    "name": "La Residencia Del Sol, Jumeirah Village Circle, Dubai",
+    "name": "La Residencia Del Sol",
     "center": [
       25.0674294,
       55.2046844
@@ -300828,7 +300828,7 @@
   },
   {
     "id": 2141,
-    "name": "La Riviera Estate, Jumeirah Village Circle, Dubai",
+    "name": "La Riviera Estate",
     "center": [
       25.0632086,
       55.2030478
@@ -300887,7 +300887,7 @@
   },
   {
     "id": 2142,
-    "name": "La Riviera, Dubai Marina, Dubai",
+    "name": "La Riviera",
     "center": [
       25.0733732,
       55.1385453
@@ -300930,7 +300930,7 @@
   },
   {
     "id": 2154,
-    "name": "La Vie, Jumeirah Beach Residence, Dubai",
+    "name": "La Vie",
     "center": [
       25.0797349,
       55.1343655
@@ -300965,7 +300965,7 @@
   },
   {
     "id": 2205,
-    "name": "Las Casas, Jumeirah Village Circle, Dubai",
+    "name": "Las Casas",
     "center": [
       25.0546307,
       55.2198298
@@ -301000,7 +301000,7 @@
   },
   {
     "id": 2229,
-    "name": "Le Reve, Dubai Marina, Dubai",
+    "name": "Le Reve",
     "center": [
       25.0891377,
       55.1474642
@@ -301039,7 +301039,7 @@
   },
   {
     "id": 2236,
-    "name": "Les Castelets, Jumeirah Village Circle, Dubai",
+    "name": "Les Castelets",
     "center": [
       25.0662091,
       55.2065053
@@ -301074,7 +301074,7 @@
   },
   {
     "id": 2237,
-    "name": "Les Maisonettes, Jumeirah Village Circle, Dubai",
+    "name": "Les Maisonettes",
     "center": [
       25.067156,
       55.2056791
@@ -301109,7 +301109,7 @@
   },
   {
     "id": 2241,
-    "name": "Lila, Arabian Ranches 2, Dubai",
+    "name": "Lila",
     "center": [
       25.0387683,
       55.2735545
@@ -301130,7 +301130,7 @@
   },
   {
     "id": 2242,
-    "name": "Lilac Park, Jumeirah Village Circle, Dubai",
+    "name": "Lilac Park",
     "center": [
       25.0516515,
       55.218289
@@ -301169,7 +301169,7 @@
   },
   {
     "id": 2248,
-    "name": "Limestone House, DIFC, Dubai",
+    "name": "Limestone House",
     "center": [
       25.2126896,
       55.279103
@@ -301300,7 +301300,7 @@
   },
   {
     "id": 2254,
-    "name": "Lincoln Park, Arjan, Dubai",
+    "name": "Lincoln Park",
     "center": [
       25.0607241,
       55.2373314
@@ -301359,7 +301359,7 @@
   },
   {
     "id": 2259,
-    "name": "Living Legends, Dubai",
+    "name": "Living Legends",
     "center": [
       25.0850789,
       55.2981217
@@ -301374,7 +301374,7 @@
   },
   {
     "id": 2262,
-    "name": "Lolena residence, Jumeirah Village Circle, Dubai",
+    "name": "Lolena residence",
     "center": [
       25.0572069,
       55.2138857
@@ -301425,7 +301425,7 @@
   },
   {
     "id": 2270,
-    "name": "Lotus Park, Jumeirah Village Circle, Dubai",
+    "name": "Lotus Park",
     "center": [
       25.0610019,
       55.1997618
@@ -301460,7 +301460,7 @@
   },
   {
     "id": 2300,
-    "name": "MAG 218, Dubai Marina, Dubai",
+    "name": "MAG 218",
     "center": [
       25.0881871,
       55.1490054
@@ -301499,7 +301499,7 @@
   },
   {
     "id": 2316,
-    "name": "MAG 777, Dubai Sports City, Dubai",
+    "name": "MAG 777",
     "center": [
       25.0321379,
       55.219353
@@ -301514,7 +301514,7 @@
   },
   {
     "id": 2346,
-    "name": "Madison Residency, Barsha Heights (Tecom), Dubai",
+    "name": "Madison Residency",
     "center": [
       25.1003089,
       55.1751101
@@ -301549,7 +301549,7 @@
   },
   {
     "id": 2347,
-    "name": "Maeen 1, Maeen, The Lakes, Dubai",
+    "name": "Maeen 1",
     "center": [
       25.0805452,
       55.1680862
@@ -301614,7 +301614,7 @@
   },
   {
     "id": 2348,
-    "name": "Maeen 2, Maeen, The Lakes, Dubai",
+    "name": "Maeen 2",
     "center": [
       25.0820895,
       55.1680286
@@ -301667,7 +301667,7 @@
   },
   {
     "id": 2349,
-    "name": "Maeen 4, Maeen, The Lakes, Dubai",
+    "name": "Maeen 4",
     "center": [
       25.0831888,
       55.1699279
@@ -301704,7 +301704,7 @@
   },
   {
     "id": 2350,
-    "name": "Maeen 5, Maeen, The Lakes, Dubai",
+    "name": "Maeen 5",
     "center": [
       25.0822266,
       55.1706932
@@ -301737,7 +301737,7 @@
   },
   {
     "id": 2355,
-    "name": "Magnolia 2, Emirates Gardens 2, Jumeirah Village Circle, Dubai",
+    "name": "Magnolia 2",
     "center": [
       25.050509,
       55.2056842
@@ -301772,7 +301772,7 @@
   },
   {
     "id": 2381,
-    "name": "Manazel Al Khor, Culture Village, Dubai",
+    "name": "Manazel Al Khor",
     "center": [
       25.2307245,
       55.337429
@@ -301879,7 +301879,7 @@
   },
   {
     "id": 2382,
-    "name": "Manazel Meydan, Meydan Avenue, Meydan, Dubai",
+    "name": "Manazel Meydan",
     "center": [
       25.1545445,
       55.292777
@@ -301926,7 +301926,7 @@
   },
   {
     "id": 2384,
-    "name": "Manchester Tower, Dubai Marina, Dubai",
+    "name": "Manchester Tower",
     "center": [
       25.0679611,
       55.1320553
@@ -301961,7 +301961,7 @@
   },
   {
     "id": 2386,
-    "name": "Mankhool, Bur Dubai, Dubai",
+    "name": "Mankhool",
     "center": [
       25.251801,
       55.2977755
@@ -302000,7 +302000,7 @@
   },
   {
     "id": 2400,
-    "name": "Marasi Business Bay, Business Bay, Dubai",
+    "name": "Marasi Business Bay",
     "center": [
       25.1824121,
       55.2707948
@@ -302021,7 +302021,7 @@
   },
   {
     "id": 2406,
-    "name": "Marina 101, Dubai Marina, Dubai",
+    "name": "Marina 101",
     "center": [
       25.0763848,
       55.1406217
@@ -302036,7 +302036,7 @@
   },
   {
     "id": 2407,
-    "name": "Marina Arcade Tower, Dubai Marina, Dubai",
+    "name": "Marina Arcade Tower",
     "center": [
       25.0884323,
       55.1493679
@@ -302071,7 +302071,7 @@
   },
   {
     "id": 2409,
-    "name": "Marina Crown, Dubai Marina, Dubai",
+    "name": "Marina Crown",
     "center": [
       25.0899294,
       55.1483111
@@ -302106,7 +302106,7 @@
   },
   {
     "id": 2419,
-    "name": "Marina Heights, Dubai Marina, Dubai",
+    "name": "Marina Heights",
     "center": [
       25.0872345,
       55.1484176
@@ -302157,7 +302157,7 @@
   },
   {
     "id": 2421,
-    "name": "Marina Living, Dubai Marina, Dubai",
+    "name": "Marina Living",
     "center": [
       25.0875891,
       55.1471081
@@ -302172,7 +302172,7 @@
   },
   {
     "id": 2422,
-    "name": "Marina Mansions, Dubai Marina, Dubai",
+    "name": "Marina Mansions",
     "center": [
       25.0736434,
       55.1386221
@@ -302235,7 +302235,7 @@
   },
   {
     "id": 2423,
-    "name": "Marina Park, Dubai Marina, Dubai",
+    "name": "Marina Park",
     "center": [
       25.0688576,
       55.1334052
@@ -302270,7 +302270,7 @@
   },
   {
     "id": 2424,
-    "name": "Marina Pearl, Dubai Marina, Dubai",
+    "name": "Marina Pearl",
     "center": [
       25.0696534,
       55.1341737
@@ -302305,7 +302305,7 @@
   },
   {
     "id": 2425,
-    "name": "Marina Pinnacle, Dubai Marina, Dubai",
+    "name": "Marina Pinnacle",
     "center": [
       25.0886311,
       55.1482457
@@ -302352,7 +302352,7 @@
   },
   {
     "id": 2439,
-    "name": "Marina Sail, Dubai Marina, Dubai",
+    "name": "Marina Sail",
     "center": [
       25.0717778,
       55.1353659
@@ -302399,7 +302399,7 @@
   },
   {
     "id": 2441,
-    "name": "Marina Star, Dubai Marina, Dubai",
+    "name": "Marina Star",
     "center": [
       25.0686348,
       55.1314749
@@ -302458,7 +302458,7 @@
   },
   {
     "id": 2442,
-    "name": "Marina Terrace, Dubai Marina, Dubai",
+    "name": "Marina Terrace",
     "center": [
       25.0849451,
       55.145309
@@ -302487,7 +302487,7 @@
   },
   {
     "id": 2443,
-    "name": "Marina Tower, Dubai Marina, Dubai",
+    "name": "Marina Tower",
     "center": [
       25.0702217,
       55.1271744
@@ -302522,7 +302522,7 @@
   },
   {
     "id": 2457,
-    "name": "Maritime City, Dubai",
+    "name": "Maritime City",
     "center": [
       25.262151,
       55.2653704
@@ -302573,7 +302573,7 @@
   },
   {
     "id": 2464,
-    "name": "Marquise Square Tower, Business Bay, Dubai",
+    "name": "Marquise Square Tower",
     "center": [
       25.1852665,
       55.2762442
@@ -302640,7 +302640,7 @@
   },
   {
     "id": 2471,
-    "name": "Marsa Plaza, Dubai Festival City, Dubai",
+    "name": "Marsa Plaza",
     "center": [
       25.2318417,
       55.3470064
@@ -302737,7 +302737,7 @@
   },
   {
     "id": 2473,
-    "name": "Marwa Homes 2, Jumeirah Village Circle, Dubai",
+    "name": "Marwa Homes 2",
     "center": [
       25.0526328,
       55.2189437
@@ -302772,7 +302772,7 @@
   },
   {
     "id": 2474,
-    "name": "Marwa Homes 3, Jumeirah Village Circle, Dubai",
+    "name": "Marwa Homes 3",
     "center": [
       25.0526328,
       55.2189437
@@ -302807,7 +302807,7 @@
   },
   {
     "id": 2475,
-    "name": "Marwa Homes 4, Jumeirah Village Circle, Dubai",
+    "name": "Marwa Homes 4",
     "center": [
       25.0526328,
       55.2189437
@@ -302842,7 +302842,7 @@
   },
   {
     "id": 2487,
-    "name": "Maya 5, Jumeirah Village Triangle, Dubai",
+    "name": "Maya 5",
     "center": [
       25.0428423,
       55.1920161
@@ -302877,7 +302877,7 @@
   },
   {
     "id": 2492,
-    "name": "Mayfair Residency, Business Bay, Dubai",
+    "name": "Mayfair Residency",
     "center": [
       25.1817694,
       55.2776768
@@ -302892,7 +302892,7 @@
   },
   {
     "id": 2523,
-    "name": "Meadows 1, Meadows, Dubai",
+    "name": "Meadows 1",
     "center": [
       25.0761685,
       55.1580972
@@ -302937,7 +302937,7 @@
   },
   {
     "id": 2524,
-    "name": "Meadows 2, Meadows, Dubai",
+    "name": "Meadows 2",
     "center": [
       25.0680209,
       55.1546166
@@ -302982,7 +302982,7 @@
   },
   {
     "id": 2525,
-    "name": "Meadows 4, Meadows, Dubai",
+    "name": "Meadows 4",
     "center": [
       25.068767,
       55.1557402
@@ -303143,7 +303143,7 @@
   },
   {
     "id": 2526,
-    "name": "Meadows 5, Meadows, Dubai",
+    "name": "Meadows 5",
     "center": [
       25.0597513,
       55.1634517
@@ -303180,7 +303180,7 @@
   },
   {
     "id": 2527,
-    "name": "Meadows 6, Meadows, Dubai",
+    "name": "Meadows 6",
     "center": [
       25.0566961,
       55.1704382
@@ -303245,7 +303245,7 @@
   },
   {
     "id": 2567,
-    "name": "Meydan Avenue C, Meydan Avenue, Meydan, Dubai",
+    "name": "Meydan Avenue C",
     "center": [
       25.1555083,
       55.2897792
@@ -303310,7 +303310,7 @@
   },
   {
     "id": 2568,
-    "name": "Meydan Avenue, Meydan, Dubai",
+    "name": "Meydan Avenue",
     "center": [
       25.1578699,
       55.2946868
@@ -303353,7 +303353,7 @@
   },
   {
     "id": 2570,
-    "name": "Meydan Gated Community, Meydan, Dubai",
+    "name": "Meydan Gated Community",
     "center": [
       25.1457282,
       55.2926486
@@ -303536,7 +303536,7 @@
   },
   {
     "id": 2571,
-    "name": "Meydan One, Meydan, Dubai",
+    "name": "Meydan One",
     "center": [
       25.1576344,
       55.3031944
@@ -304329,7 +304329,7 @@
   },
   {
     "id": 2573,
-    "name": "Meydan, Dubai",
+    "name": "Meydan",
     "center": [
       25.1568672,
       55.3063977
@@ -305168,7 +305168,7 @@
   },
   {
     "id": 2577,
-    "name": "Millennium Atria Business Bay, Business Bay, Dubai",
+    "name": "Millennium Atria Business Bay",
     "center": [
       25.1800609,
       55.2641296
@@ -305219,7 +305219,7 @@
   },
   {
     "id": 2584,
-    "name": "Mina Rashid, Dubai",
+    "name": "Mina Rashid",
     "center": [
       25.2709307,
       55.265831
@@ -307478,7 +307478,7 @@
   },
   {
     "id": 2587,
-    "name": "Mira 1, Mira, Reem, Dubai",
+    "name": "Mira 1",
     "center": [
       25.0051451,
       55.3039622
@@ -307507,7 +307507,7 @@
   },
   {
     "id": 2588,
-    "name": "Mira 2, Mira, Reem, Dubai",
+    "name": "Mira 2",
     "center": [
       25.0037225,
       55.3064297
@@ -307540,7 +307540,7 @@
   },
   {
     "id": 2589,
-    "name": "Mira 3, Mira, Reem, Dubai",
+    "name": "Mira 3",
     "center": [
       25.0063822,
       55.3090785
@@ -307573,7 +307573,7 @@
   },
   {
     "id": 2590,
-    "name": "Mira 4, Mira, Reem, Dubai",
+    "name": "Mira 4",
     "center": [
       25.0085371,
       55.3032476
@@ -307626,7 +307626,7 @@
   },
   {
     "id": 2591,
-    "name": "Mira 5, Mira, Reem, Dubai",
+    "name": "Mira 5",
     "center": [
       25.0094863,
       55.3058767
@@ -307663,7 +307663,7 @@
   },
   {
     "id": 2605,
-    "name": "Mirador, Arabian Ranches, Dubai",
+    "name": "Mirador",
     "center": [
       25.045716,
       55.2568335
@@ -307814,7 +307814,7 @@
   },
   {
     "id": 2606,
-    "name": "Mirdif Hills, Mirdif, Dubai",
+    "name": "Mirdif Hills",
     "center": [
       25.225598,
       55.441552
@@ -307901,7 +307901,7 @@
   },
   {
     "id": 2609,
-    "name": "Mirdif, Dubai",
+    "name": "Mirdif",
     "center": [
       25.2211708,
       55.4224204
@@ -308068,7 +308068,7 @@
   },
   {
     "id": 2616,
-    "name": "Mogul Cluster, Discovery Gardens, Dubai",
+    "name": "Mogul Cluster",
     "center": [
       25.034641,
       55.1498464
@@ -308083,7 +308083,7 @@
   },
   {
     "id": 2617,
-    "name": "Mohammed Bin Rashid City, Dubai",
+    "name": "Mohammed Bin Rashid City",
     "center": [
       25.1640592,
       55.2856612
@@ -308562,7 +308562,7 @@
   },
   {
     "id": 2618,
-    "name": "Mon Reve, Downtown Dubai, Dubai",
+    "name": "Mon Reve",
     "center": [
       25.1940172,
       55.2827547
@@ -308597,7 +308597,7 @@
   },
   {
     "id": 2625,
-    "name": "Montrell, Al Furjan, Dubai",
+    "name": "Montrell",
     "center": [
       25.0180376,
       55.1295077
@@ -308636,7 +308636,7 @@
   },
   {
     "id": 2629,
-    "name": "Moon Tower, Business Bay, Dubai",
+    "name": "Moon Tower",
     "center": [
       25.1841921,
       55.2847192
@@ -308687,7 +308687,7 @@
   },
   {
     "id": 2634,
-    "name": "Morocco Cluster, International City, Dubai",
+    "name": "Morocco Cluster",
     "center": [
       25.1604302,
       55.4200772
@@ -308734,7 +308734,7 @@
   },
   {
     "id": 2639,
-    "name": "Motor City, Dubai",
+    "name": "Motor City",
     "center": [
       25.0476902,
       55.2382095
@@ -308957,7 +308957,7 @@
   },
   {
     "id": 2652,
-    "name": "Mudon, Dubai",
+    "name": "Mudon",
     "center": [
       25.0204108,
       55.2679936
@@ -308972,7 +308972,7 @@
   },
   {
     "id": 2659,
-    "name": "Mulberry Park, Jumeirah Village Circle, Dubai",
+    "name": "Mulberry Park",
     "center": [
       25.059683,
       55.1991877
@@ -309015,7 +309015,7 @@
   },
   {
     "id": 2669,
-    "name": "Murjan, Jumeirah Beach Residence, Dubai",
+    "name": "Murjan",
     "center": [
       25.0815216,
       55.1388688
@@ -309030,7 +309030,7 @@
   },
   {
     "id": 2673,
-    "name": "Mushrif Village, Mirdif, Dubai",
+    "name": "Mushrif Village",
     "center": [
       25.2313424,
       55.439984
@@ -309105,7 +309105,7 @@
   },
   {
     "id": 2683,
-    "name": "NH Collection Dubai The Palm, Palm Jumeirah, Dubai",
+    "name": "NH Collection Dubai The Palm",
     "center": [
       25.1113458,
       55.138386
@@ -309120,7 +309120,7 @@
   },
   {
     "id": 2685,
-    "name": "Nad Al Sheba 1, Nad Al Sheba, Dubai",
+    "name": "Nad Al Sheba 1",
     "center": [
       25.1558403,
       55.3128322
@@ -309475,7 +309475,7 @@
   },
   {
     "id": 2686,
-    "name": "Nad Al Sheba 2, Nad Al Sheba, Dubai",
+    "name": "Nad Al Sheba 2",
     "center": [
       25.156015,
       55.3324945
@@ -309490,7 +309490,7 @@
   },
   {
     "id": 2687,
-    "name": "Nad Al Sheba 3, Nad Al Sheba, Dubai",
+    "name": "Nad Al Sheba 3",
     "center": [
       25.156015,
       55.3324945
@@ -309505,7 +309505,7 @@
   },
   {
     "id": 2688,
-    "name": "Nad Al Sheba 4, Nad Al Sheba, Dubai",
+    "name": "Nad Al Sheba 4",
     "center": [
       25.156015,
       55.3324945
@@ -309520,7 +309520,7 @@
   },
   {
     "id": 2691,
-    "name": "Nad Al Sheba Villas, Nad Al Sheba 3, Nad Al Sheba, Dubai",
+    "name": "Nad Al Sheba Villas",
     "center": [
       25.159705,
       55.3701442
@@ -309583,7 +309583,7 @@
   },
   {
     "id": 2692,
-    "name": "Nad Al Sheba, Dubai",
+    "name": "Nad Al Sheba",
     "center": [
       25.1597355,
       55.3436278
@@ -310294,7 +310294,7 @@
   },
   {
     "id": 2703,
-    "name": "Naseem, Mudon, Dubai",
+    "name": "Naseem",
     "center": [
       25.0191043,
       55.275789
@@ -310383,7 +310383,7 @@
   },
   {
     "id": 2723,
-    "name": "Nicholas Residence, Jumeirah Village Circle, Dubai",
+    "name": "Nicholas Residence",
     "center": [
       25.0551508,
       55.2114382
@@ -310426,7 +310426,7 @@
   },
   {
     "id": 2728,
-    "name": "No.9, Dubai Marina, Dubai",
+    "name": "No.9",
     "center": [
       25.0834311,
       55.1448255
@@ -310469,7 +310469,7 @@
   },
   {
     "id": 2729,
-    "name": "Nobles Tower, Business Bay, Dubai",
+    "name": "Nobles Tower",
     "center": [
       25.1846238,
       55.2903297
@@ -310544,7 +310544,7 @@
   },
   {
     "id": 2752,
-    "name": "O10, Al Jaddaf, Dubai",
+    "name": "O10",
     "center": [
       25.2142937,
       55.324569
@@ -313351,7 +313351,7 @@
   },
   {
     "id": 2754,
-    "name": "O2 Tower, Jumeirah Village Circle, Dubai",
+    "name": "O2 Tower",
     "center": [
       25.0466135,
       55.2052723
@@ -313386,7 +313386,7 @@
   },
   {
     "id": 2761,
-    "name": "Oasis High Park, Dubai Silicon Oasis, Dubai",
+    "name": "Oasis High Park",
     "center": [
       25.1145087,
       55.3871854
@@ -313429,7 +313429,7 @@
   },
   {
     "id": 2767,
-    "name": "Ocean Heights, Dubai Marina, Dubai",
+    "name": "Ocean Heights",
     "center": [
       25.0906661,
       55.1487774
@@ -313464,7 +313464,7 @@
   },
   {
     "id": 2780,
-    "name": "Oceana, Palm Jumeirah, Dubai",
+    "name": "Oceana",
     "center": [
       25.1111044,
       55.1369263
@@ -313567,7 +313567,7 @@
   },
   {
     "id": 2787,
-    "name": "Oia Residence, Motor City, Dubai",
+    "name": "Oia Residence",
     "center": [
       25.0429954,
       55.2431651
@@ -313622,7 +313622,7 @@
   },
   {
     "id": 2792,
-    "name": "Olive Residence, Jumeirah Village Circle, Dubai",
+    "name": "Olive Residence",
     "center": [
       25.0666188,
       55.2165617
@@ -313665,7 +313665,7 @@
   },
   {
     "id": 2817,
-    "name": "One Za'abeel Tower, Zabeel 1, Zabeel, Dubai",
+    "name": "One Za'abeel Tower",
     "center": [
       25.227316,
       55.2925426
@@ -313700,7 +313700,7 @@
   },
   {
     "id": 2818,
-    "name": "One at Palm Jumeirah, Palm Jumeirah, Dubai",
+    "name": "One at Palm Jumeirah",
     "center": [
       25.1034109,
       55.1497757
@@ -313775,7 +313775,7 @@
   },
   {
     "id": 2820,
-    "name": "Ontario Tower, Business Bay, Dubai",
+    "name": "Ontario Tower",
     "center": [
       25.1858918,
       55.2620934
@@ -313994,7 +313994,7 @@
   },
   {
     "id": 2822,
-    "name": "Opal Tower Marina, Dubai Marina, Dubai",
+    "name": "Opal Tower Marina",
     "center": [
       25.0681106,
       55.1325952
@@ -314029,7 +314029,7 @@
   },
   {
     "id": 2832,
-    "name": "Orchid Park, Jumeirah Village Circle, Dubai",
+    "name": "Orchid Park",
     "center": [
       25.0596486,
       55.1983802
@@ -314072,7 +314072,7 @@
   },
   {
     "id": 2844,
-    "name": "Orla by Omniyat, Palm Jumeirah, Dubai",
+    "name": "Orla by Omniyat",
     "center": [
       25.1232557,
       55.1124336
@@ -314107,7 +314107,7 @@
   },
   {
     "id": 2846,
-    "name": "Orra Marina, Dubai Marina, Dubai",
+    "name": "Orra Marina",
     "center": [
       25.0706165,
       55.1330901
@@ -314178,7 +314178,7 @@
   },
   {
     "id": 2849,
-    "name": "Oxford 212, Jumeirah Village Circle, Dubai",
+    "name": "Oxford 212",
     "center": [
       25.0566193,
       55.2015221
@@ -314213,7 +314213,7 @@
   },
   {
     "id": 2856,
-    "name": "Oxford Villas, Jumeirah Village Circle, Dubai",
+    "name": "Oxford Villas",
     "center": [
       25.0566193,
       55.2015221
@@ -314248,7 +314248,7 @@
   },
   {
     "id": 2863,
-    "name": "P14, France Cluster, International City, Dubai",
+    "name": "P14",
     "center": [
       25.1604953,
       55.4057518
@@ -314299,7 +314299,7 @@
   },
   {
     "id": 2876,
-    "name": "Palace Estates, Jumeirah Village Circle, Dubai",
+    "name": "Palace Estates",
     "center": [
       25.0465446,
       55.2011795
@@ -314334,7 +314334,7 @@
   },
   {
     "id": 2884,
-    "name": "Palazzo Versace, Culture Village, Dubai",
+    "name": "Palazzo Versace",
     "center": [
       25.2274397,
       55.3419042
@@ -314581,7 +314581,7 @@
   },
   {
     "id": 2888,
-    "name": "Palm Beach Towers, Palm Jumeirah, Dubai",
+    "name": "Palm Beach Towers",
     "center": [
       25.1006445,
       55.1551759
@@ -314632,7 +314632,7 @@
   },
   {
     "id": 2900,
-    "name": "Palm Jebel Ali, Dubai",
+    "name": "Palm Jebel Ali",
     "center": [
       24.9848141,
       55.0057904
@@ -314647,7 +314647,7 @@
   },
   {
     "id": 2902,
-    "name": "Palm Jumeirah, Dubai",
+    "name": "Palm Jumeirah",
     "center": [
       25.1180879,
       55.1342009
@@ -314902,7 +314902,7 @@
   },
   {
     "id": 2903,
-    "name": "Palm View, Dubai Media City, Dubai",
+    "name": "Palm View",
     "center": [
       25.0987845,
       55.1567694
@@ -314977,7 +314977,7 @@
   },
   {
     "id": 2906,
-    "name": "Palma Residences, Palm Jumeirah, Dubai",
+    "name": "Palma Residences",
     "center": [
       25.1127644,
       55.1471695
@@ -315268,7 +315268,7 @@
   },
   {
     "id": 2907,
-    "name": "Palma, Arabian Ranches 2, Dubai",
+    "name": "Palma",
     "center": [
       25.0383821,
       55.2716325
@@ -315301,7 +315301,7 @@
   },
   {
     "id": 2919,
-    "name": "Panoramic Tower, Dubai Marina, Dubai",
+    "name": "Panoramic Tower",
     "center": [
       25.0699999,
       55.1278527
@@ -315344,7 +315344,7 @@
   },
   {
     "id": 2920,
-    "name": "Pantheon Boulevard, Jumeirah Village Circle, Dubai",
+    "name": "Pantheon Boulevard",
     "center": [
       25.0547102,
       55.210433
@@ -315409,7 +315409,7 @@
   },
   {
     "id": 2941,
-    "name": "Park Gate Residences, Al Kifaf, Zabeel, Dubai",
+    "name": "Park Gate Residences",
     "center": [
       25.2336069,
       55.2945034
@@ -315424,7 +315424,7 @@
   },
   {
     "id": 2952,
-    "name": "Park Island, Dubai Marina, Dubai",
+    "name": "Park Island",
     "center": [
       25.0820822,
       55.1419329
@@ -315623,7 +315623,7 @@
   },
   {
     "id": 2953,
-    "name": "Park Lane Tower, Business Bay, Dubai",
+    "name": "Park Lane Tower",
     "center": [
       25.1853604,
       55.2618728
@@ -315750,7 +315750,7 @@
   },
   {
     "id": 2966,
-    "name": "Park Terrace, Dubai Silicon Oasis, Dubai",
+    "name": "Park Terrace",
     "center": [
       25.1123117,
       55.3838588
@@ -315793,7 +315793,7 @@
   },
   {
     "id": 2970,
-    "name": "Park View Tower, Jumeirah Village Circle, Dubai",
+    "name": "Park View Tower",
     "center": [
       25.0541597,
       55.2029874
@@ -315828,7 +315828,7 @@
   },
   {
     "id": 2974,
-    "name": "Park Villas, Jumeirah Village Circle, Dubai",
+    "name": "Park Villas",
     "center": [
       25.0687787,
       55.2056041
@@ -315871,7 +315871,7 @@
   },
   {
     "id": 2994,
-    "name": "Pearl Jumeirah, Jumeirah, Dubai",
+    "name": "Pearl Jumeirah",
     "center": [
       25.244474,
       55.2589597
@@ -316286,7 +316286,7 @@
   },
   {
     "id": 3010,
-    "name": "Phase 2, Al Furjan, Dubai",
+    "name": "Phase 2",
     "center": [
       25.0222097,
       55.1442755
@@ -316341,7 +316341,7 @@
   },
   {
     "id": 3012,
-    "name": "Phase 3, Al Furjan, Dubai",
+    "name": "Phase 3",
     "center": [
       25.0222796,
       55.1442756
@@ -316396,7 +316396,7 @@
   },
   {
     "id": 3021,
-    "name": "Platinum One, Arjan, Dubai",
+    "name": "Platinum One",
     "center": [
       25.066645,
       55.2456903
@@ -316503,7 +316503,7 @@
   },
   {
     "id": 3022,
-    "name": "Platinum Residence, Jumeirah Village Circle, Dubai",
+    "name": "Platinum Residence",
     "center": [
       25.0546488,
       55.2119796
@@ -316558,7 +316558,7 @@
   },
   {
     "id": 3036,
-    "name": "Polo Homes, Arabian Ranches, Dubai",
+    "name": "Polo Homes",
     "center": [
       25.0367452,
       55.2530326
@@ -316673,7 +316673,7 @@
   },
   {
     "id": 3038,
-    "name": "Ponderosa, The Villa, Dubai",
+    "name": "Ponderosa",
     "center": [
       25.0805059,
       55.3489599
@@ -316776,7 +316776,7 @@
   },
   {
     "id": 3039,
-    "name": "Port Saeed, Deira, Dubai",
+    "name": "Port Saeed",
     "center": [
       25.2531578,
       55.3317832
@@ -317965,7 +317965,7 @@
   },
   {
     "id": 3054,
-    "name": "Princess Tower, Dubai Marina, Dubai",
+    "name": "Princess Tower",
     "center": [
       25.0887093,
       55.1467275
@@ -318000,7 +318000,7 @@
   },
   {
     "id": 3087,
-    "name": "RP Heights, Downtown Dubai, Dubai",
+    "name": "RP Heights",
     "center": [
       25.194674,
       55.284209
@@ -318047,7 +318047,7 @@
   },
   {
     "id": 3095,
-    "name": "Rahat, Mudon, Dubai",
+    "name": "Rahat",
     "center": [
       25.0214808,
       55.2731865
@@ -318154,7 +318154,7 @@
   },
   {
     "id": 3099,
-    "name": "Ras Al Khor Industrial 1, Ras Al Khor Industrial, Ras Al Khor, Dubai",
+    "name": "Ras Al Khor Industrial 1",
     "center": [
       25.1790137,
       55.379422
@@ -318293,7 +318293,7 @@
   },
   {
     "id": 3100,
-    "name": "Ras Al Khor, Dubai",
+    "name": "Ras Al Khor",
     "center": [
       25.1939625,
       55.3392449
@@ -318308,7 +318308,7 @@
   },
   {
     "id": 3101,
-    "name": "Rasha, Arabian Ranches 2, Dubai",
+    "name": "Rasha",
     "center": [
       25.0354815,
       55.2697657
@@ -318345,7 +318345,7 @@
   },
   {
     "id": 3105,
-    "name": "Rawda Apartments, Town Square, Dubai",
+    "name": "Rawda Apartments",
     "center": [
       25.0030172,
       55.2912902
@@ -318392,7 +318392,7 @@
   },
   {
     "id": 3126,
-    "name": "Regalia By Deyaar, Business Bay, Dubai",
+    "name": "Regalia By Deyaar",
     "center": [
       25.1846547,
       55.2928334
@@ -318439,7 +318439,7 @@
   },
   {
     "id": 3131,
-    "name": "Regina Tower, Jumeirah Village Circle, Dubai",
+    "name": "Regina Tower",
     "center": [
       25.0569679,
       55.2123349
@@ -318500,7 +318500,7 @@
   },
   {
     "id": 3136,
-    "name": "Residence 110, Business Bay, Dubai",
+    "name": "Residence 110",
     "center": [
       25.1778945,
       55.2700054
@@ -318535,7 +318535,7 @@
   },
   {
     "id": 3138,
-    "name": "Residence Inn by Marriott, Sheikh Zayed Road, Dubai",
+    "name": "Residence Inn by Marriott",
     "center": [
       25.2094854,
       55.2751527
@@ -318570,7 +318570,7 @@
   },
   {
     "id": 3161,
-    "name": "Riah Towers, Culture Village, Dubai",
+    "name": "Riah Towers",
     "center": [
       25.2241161,
       55.3398046
@@ -318621,7 +318621,7 @@
   },
   {
     "id": 3162,
-    "name": "Richmond, DAMAC Hills, Dubai",
+    "name": "Richmond",
     "center": [
       25.0218657,
       55.2624599
@@ -318666,7 +318666,7 @@
   },
   {
     "id": 3170,
-    "name": "Rimal, Jumeirah Beach Residence, Dubai",
+    "name": "Rimal",
     "center": [
       25.0764169,
       55.1339645
@@ -318781,7 +318781,7 @@
   },
   {
     "id": 3194,
-    "name": "Rochester, DAMAC Hills, Dubai",
+    "name": "Rochester",
     "center": [
       25.0150187,
       55.2582545
@@ -318938,7 +318938,7 @@
   },
   {
     "id": 3195,
-    "name": "Rockwood, DAMAC Hills, Dubai",
+    "name": "Rockwood",
     "center": [
       25.0187042,
       55.2608383
@@ -319003,7 +319003,7 @@
   },
   {
     "id": 3202,
-    "name": "Rosa, Arabian Ranches 2, Dubai",
+    "name": "Rosa",
     "center": [
       25.0365383,
       55.2751062
@@ -319044,7 +319044,7 @@
   },
   {
     "id": 3209,
-    "name": "Rosebay Living, Meydan Avenue, Meydan, Dubai",
+    "name": "Rosebay Living",
     "center": [
       25.1550141,
       55.2904339
@@ -319087,7 +319087,7 @@
   },
   {
     "id": 3214,
-    "name": "Rove City Walk, City Walk, Dubai",
+    "name": "Rove City Walk",
     "center": [
       25.2054431,
       55.2680031
@@ -319102,7 +319102,7 @@
   },
   {
     "id": 3225,
-    "name": "Royal Bay, Palm Jumeirah, Dubai",
+    "name": "Royal Bay",
     "center": [
       25.1253962,
       55.1531201
@@ -319317,7 +319317,7 @@
   },
   {
     "id": 3227,
-    "name": "Royal Park South, Jumeirah Village Circle, Dubai",
+    "name": "Royal Park South",
     "center": [
       25.0622319,
       55.214415
@@ -319352,7 +319352,7 @@
   },
   {
     "id": 3233,
-    "name": "Royal Residence, Dubai Sports City, Dubai",
+    "name": "Royal Residence",
     "center": [
       25.032657,
       55.2222894
@@ -319403,7 +319403,7 @@
   },
   {
     "id": 3235,
-    "name": "Ruby Residence, Dubai Silicon Oasis, Dubai",
+    "name": "Ruby Residence",
     "center": [
       25.1148394,
       55.3903883
@@ -319438,7 +319438,7 @@
   },
   {
     "id": 3236,
-    "name": "Ruby, Tiara Residences, Palm Jumeirah, Dubai",
+    "name": "Ruby",
     "center": [
       25.1166208,
       55.1413682
@@ -319473,7 +319473,7 @@
   },
   {
     "id": 3259,
-    "name": "SAFI 1A, Town Square, Dubai",
+    "name": "SAFI 1A",
     "center": [
       25.011089,
       55.2879938
@@ -319524,7 +319524,7 @@
   },
   {
     "id": 3260,
-    "name": "SAFI 1B, Town Square, Dubai",
+    "name": "SAFI 1B",
     "center": [
       25.0108514,
       55.2888763
@@ -319575,7 +319575,7 @@
   },
   {
     "id": 3262,
-    "name": "SLS Dubai Hotel & Residences, Business Bay, Dubai",
+    "name": "SLS Dubai Hotel & Residences",
     "center": [
       25.1845912,
       55.2922866
@@ -319622,7 +319622,7 @@
   },
   {
     "id": 3276,
-    "name": "Sadaf 8, Sadaf, Jumeirah Beach Residence, Dubai",
+    "name": "Sadaf 8",
     "center": [
       25.080842,
       55.139064
@@ -319657,7 +319657,7 @@
   },
   {
     "id": 3277,
-    "name": "Safa Gate, Al Wasl, Dubai",
+    "name": "Safa Gate",
     "center": [
       25.178421,
       55.2473537
@@ -319672,7 +319672,7 @@
   },
   {
     "id": 3279,
-    "name": "Safa one, Al Wasl, Dubai",
+    "name": "Safa one",
     "center": [
       25.2099192,
       55.26106
@@ -319693,7 +319693,7 @@
   },
   {
     "id": 3284,
-    "name": "Safi, Town Square, Dubai",
+    "name": "Safi",
     "center": [
       25.0116726,
       55.2887754
@@ -319758,7 +319758,7 @@
   },
   {
     "id": 3291,
-    "name": "Saheel, Arabian Ranches, Dubai",
+    "name": "Saheel",
     "center": [
       25.0520505,
       55.2548913
@@ -319895,7 +319895,7 @@
   },
   {
     "id": 3292,
-    "name": "Saih Shuaib 1, Jebel Ali, Dubai",
+    "name": "Saih Shuaib 1",
     "center": [
       24.9240916,
       55.0144569
@@ -319920,7 +319920,7 @@
   },
   {
     "id": 3293,
-    "name": "Saih Shuaib 2, Dubai Industrial City, Dubai",
+    "name": "Saih Shuaib 2",
     "center": [
       24.8951033,
       55.0711597
@@ -319935,7 +319935,7 @@
   },
   {
     "id": 3333,
-    "name": "Samara, Arabian Ranches 2, Dubai",
+    "name": "Samara",
     "center": [
       25.0327496,
       55.2691554
@@ -319956,7 +319956,7 @@
   },
   {
     "id": 3339,
-    "name": "Sandoval Gardens, Jumeirah Village Circle, Dubai",
+    "name": "Sandoval Gardens",
     "center": [
       25.0492773,
       55.1992155
@@ -320003,7 +320003,7 @@
   },
   {
     "id": 3340,
-    "name": "Sandoval Lane, Jumeirah Village Circle, Dubai",
+    "name": "Sandoval Lane",
     "center": [
       25.0534431,
       55.2042604
@@ -320038,7 +320038,7 @@
   },
   {
     "id": 3348,
-    "name": "Satwa Road, Al Satwa, Dubai",
+    "name": "Satwa Road",
     "center": [
       25.2150358,
       55.2649741
@@ -320053,7 +320053,7 @@
   },
   {
     "id": 3352,
-    "name": "Scala Tower, Business Bay, Dubai",
+    "name": "Scala Tower",
     "center": [
       25.1852267,
       55.2856386
@@ -320096,7 +320096,7 @@
   },
   {
     "id": 3383,
-    "name": "Serenia Living, Palm Jumeirah, Dubai",
+    "name": "Serenia Living",
     "center": [
       25.1241377,
       55.112293
@@ -320143,7 +320143,7 @@
   },
   {
     "id": 3404,
-    "name": "Shaikh Hamdan Colony, Al Karama, Dubai",
+    "name": "Shaikh Hamdan Colony",
     "center": [
       25.2488582,
       55.3051579
@@ -320294,7 +320294,7 @@
   },
   {
     "id": 3405,
-    "name": "Shaista Azizi, Al Furjan, Dubai",
+    "name": "Shaista Azizi",
     "center": [
       25.0303272,
       55.1402608
@@ -320329,7 +320329,7 @@
   },
   {
     "id": 3413,
-    "name": "Shamal Terraces, Jumeirah Village Circle, Dubai",
+    "name": "Shamal Terraces",
     "center": [
       25.0505815,
       55.1997144
@@ -320380,7 +320380,7 @@
   },
   {
     "id": 3421,
-    "name": "Sheikh Zayed Road, Dubai",
+    "name": "Sheikh Zayed Road",
     "center": [
       25.2176229,
       55.2782831
@@ -320759,7 +320759,7 @@
   },
   {
     "id": 3432,
-    "name": "Sidra Villas I, Sidra Villas, Dubai Hills Estate, Dubai",
+    "name": "Sidra Villas I",
     "center": [
       25.1017478,
       55.2501205
@@ -320820,7 +320820,7 @@
   },
   {
     "id": 3433,
-    "name": "Sidra Villas II, Sidra Villas, Dubai Hills Estate, Dubai",
+    "name": "Sidra Villas II",
     "center": [
       25.1017478,
       55.2501205
@@ -320881,7 +320881,7 @@
   },
   {
     "id": 3435,
-    "name": "Sidra Villas, Dubai Hills Estate, Dubai",
+    "name": "Sidra Villas",
     "center": [
       25.1017478,
       55.2501205
@@ -320942,7 +320942,7 @@
   },
   {
     "id": 3460,
-    "name": "Silicon Arch, Dubai Silicon Oasis, Dubai",
+    "name": "Silicon Arch",
     "center": [
       25.1100338,
       55.3837772
@@ -321029,7 +321029,7 @@
   },
   {
     "id": 3467,
-    "name": "Silicon Heights, Dubai Silicon Oasis, Dubai",
+    "name": "Silicon Heights",
     "center": [
       25.1199405,
       55.3975886
@@ -321104,7 +321104,7 @@
   },
   {
     "id": 3468,
-    "name": "Silicon Star 2, Dubai Silicon Oasis, Dubai",
+    "name": "Silicon Star 2",
     "center": [
       25.1208316,
       55.3970147
@@ -321151,7 +321151,7 @@
   },
   {
     "id": 3469,
-    "name": "Silicon Star, Dubai Silicon Oasis, Dubai",
+    "name": "Silicon Star",
     "center": [
       25.107998,
       55.3794768
@@ -321206,7 +321206,7 @@
   },
   {
     "id": 3480,
-    "name": "Siraj Tower, Arjan, Dubai",
+    "name": "Siraj Tower",
     "center": [
       25.0567785,
       55.2363745
@@ -321261,7 +321261,7 @@
   },
   {
     "id": 3481,
-    "name": "Six Senses Residences, Dubai Marina, Dubai",
+    "name": "Six Senses Residences",
     "center": [
       25.0893313,
       55.1503245
@@ -321296,7 +321296,7 @@
   },
   {
     "id": 3482,
-    "name": "Six Senses Residences, Palm Jumeirah, Dubai",
+    "name": "Six Senses Residences",
     "center": [
       25.1006978,
       55.116865
@@ -321347,7 +321347,7 @@
   },
   {
     "id": 3518,
-    "name": "Sobha Daffodil, Jumeirah Village Circle, Dubai",
+    "name": "Sobha Daffodil",
     "center": [
       25.0471916,
       55.2064645
@@ -321398,7 +321398,7 @@
   },
   {
     "id": 3539,
-    "name": "Sobha Seahaven, Dubai Harbour, Dubai",
+    "name": "Sobha Seahaven",
     "center": [
       25.0897061,
       55.1439977
@@ -321433,7 +321433,7 @@
   },
   {
     "id": 3548,
-    "name": "Sofitel Hotel, Downtown Dubai, Dubai",
+    "name": "Sofitel Hotel",
     "center": [
       25.1998371,
       55.2687209
@@ -321508,7 +321508,7 @@
   },
   {
     "id": 3554,
-    "name": "Somerset Mews, Jumeirah Village Circle, Dubai",
+    "name": "Somerset Mews",
     "center": [
       25.0634335,
       55.2074998
@@ -321563,7 +321563,7 @@
   },
   {
     "id": 3601,
-    "name": "Springs 1, The Springs, Dubai",
+    "name": "Springs 1",
     "center": [
       25.0605417,
       55.1603401
@@ -321588,7 +321588,7 @@
   },
   {
     "id": 3607,
-    "name": "Springs 2, The Springs, Dubai",
+    "name": "Springs 2",
     "center": [
       25.0566995,
       55.1646323
@@ -321673,7 +321673,7 @@
   },
   {
     "id": 3608,
-    "name": "Springs 3, The Springs, Dubai",
+    "name": "Springs 3",
     "center": [
       25.0570891,
       55.1753991
@@ -321710,7 +321710,7 @@
   },
   {
     "id": 3609,
-    "name": "Springs 4, The Springs, Dubai",
+    "name": "Springs 4",
     "center": [
       25.0601773,
       55.181962
@@ -321747,7 +321747,7 @@
   },
   {
     "id": 3610,
-    "name": "Springs 5, The Springs, Dubai",
+    "name": "Springs 5",
     "center": [
       25.0633142,
       55.187728
@@ -321796,7 +321796,7 @@
   },
   {
     "id": 3625,
-    "name": "Stella Maris, Dubai Marina, Dubai",
+    "name": "Stella Maris",
     "center": [
       25.0700621,
       55.1325619
@@ -321843,7 +321843,7 @@
   },
   {
     "id": 3628,
-    "name": "Studio One, Dubai Marina, Dubai",
+    "name": "Studio One",
     "center": [
       25.0685772,
       55.128802
@@ -321878,7 +321878,7 @@
   },
   {
     "id": 3649,
-    "name": "Sunset Gardens, Jumeirah Village Circle, Dubai",
+    "name": "Sunset Gardens",
     "center": [
       25.0619737,
       55.2109922
@@ -321917,7 +321917,7 @@
   },
   {
     "id": 3651,
-    "name": "Sunshine Residence, Dubai Silicon Oasis, Dubai",
+    "name": "Sunshine Residence",
     "center": [
       25.1229439,
       55.3750162
@@ -321964,7 +321964,7 @@
   },
   {
     "id": 3655,
-    "name": "Syann Park 1, Arjan, Dubai",
+    "name": "Syann Park 1",
     "center": [
       25.0560067,
       55.2370979
@@ -322035,7 +322035,7 @@
   },
   {
     "id": 3656,
-    "name": "Syann Park, Arjan, Dubai",
+    "name": "Syann Park",
     "center": [
       25.0560067,
       55.2370979
@@ -322106,7 +322106,7 @@
   },
   {
     "id": 3681,
-    "name": "Tanzanite, Tiara Residences, Palm Jumeirah, Dubai",
+    "name": "Tanzanite",
     "center": [
       25.1158332,
       55.1425313
@@ -322141,7 +322141,7 @@
   },
   {
     "id": 3683,
-    "name": "Taraf 2 Residence, Jumeirah Village Triangle, Dubai",
+    "name": "Taraf 2 Residence",
     "center": [
       25.0490822,
       55.1944383
@@ -322184,7 +322184,7 @@
   },
   {
     "id": 3687,
-    "name": "Taya Residences, Al Furjan, Dubai",
+    "name": "Taya Residences",
     "center": [
       25.0186625,
       55.1429547
@@ -322223,7 +322223,7 @@
   },
   {
     "id": 3698,
-    "name": "Terraced Apartments, Green Community Motor City, Motor City, Dubai",
+    "name": "Terraced Apartments",
     "center": [
       25.0403675,
       55.2300856
@@ -322282,7 +322282,7 @@
   },
   {
     "id": 3709,
-    "name": "The Address Dubai Mall, Downtown Dubai, Dubai",
+    "name": "The Address Dubai Mall",
     "center": [
       25.1996523,
       55.2775723
@@ -322397,7 +322397,7 @@
   },
   {
     "id": 3724,
-    "name": "The Aldea, The Villa, Dubai",
+    "name": "The Aldea",
     "center": [
       25.0832372,
       55.3585501
@@ -322616,7 +322616,7 @@
   },
   {
     "id": 3726,
-    "name": "The Atlantic, Dubai Marina, Dubai",
+    "name": "The Atlantic",
     "center": [
       25.0785097,
       55.1403539
@@ -322711,7 +322711,7 @@
   },
   {
     "id": 3741,
-    "name": "The Centro, The Villa, Dubai",
+    "name": "The Centro",
     "center": [
       25.0912889,
       55.3698995
@@ -322846,7 +322846,7 @@
   },
   {
     "id": 3752,
-    "name": "The Court, Business Bay, Dubai",
+    "name": "The Court",
     "center": [
       25.1846961,
       55.2586819
@@ -322893,7 +322893,7 @@
   },
   {
     "id": 3805,
-    "name": "The Fairways, The Views, Dubai",
+    "name": "The Fairways",
     "center": [
       25.0890368,
       55.1711132
@@ -322928,7 +322928,7 @@
   },
   {
     "id": 3812,
-    "name": "The Galleries at Meydan Avenue, Meydan Avenue, Meydan, Dubai",
+    "name": "The Galleries at Meydan Avenue",
     "center": [
       25.1578699,
       55.2946868
@@ -322971,7 +322971,7 @@
   },
   {
     "id": 3836,
-    "name": "The Jewels, Dubai Marina, Dubai",
+    "name": "The Jewels",
     "center": [
       25.0713622,
       55.1304948
@@ -323010,7 +323010,7 @@
   },
   {
     "id": 3840,
-    "name": "The Lana, Business Bay, Dubai",
+    "name": "The Lana",
     "center": [
       25.1880252,
       55.2883069
@@ -323069,7 +323069,7 @@
   },
   {
     "id": 3849,
-    "name": "The Lofts, Downtown Dubai, Dubai",
+    "name": "The Lofts",
     "center": [
       25.1965427,
       55.2694854
@@ -323148,7 +323148,7 @@
   },
   {
     "id": 3853,
-    "name": "The Matrix, Dubai Sports City, Dubai",
+    "name": "The Matrix",
     "center": [
       25.0392014,
       55.2207445
@@ -323183,7 +323183,7 @@
   },
   {
     "id": 3858,
-    "name": "The Nest, Al Barari, Dubai",
+    "name": "The Nest",
     "center": [
       25.1008078,
       55.3024613
@@ -323406,7 +323406,7 @@
   },
   {
     "id": 3869,
-    "name": "The One at Jumeirah Village Circle, Jumeirah Village Circle, Dubai",
+    "name": "The One at Jumeirah Village Circle",
     "center": [
       25.0592485,
       55.1949682
@@ -323441,7 +323441,7 @@
   },
   {
     "id": 3872,
-    "name": "The Opus, Business Bay, Dubai",
+    "name": "The Opus",
     "center": [
       25.1886072,
       55.2669473
@@ -323508,7 +323508,7 @@
   },
   {
     "id": 3874,
-    "name": "The Pad, Business Bay, Dubai",
+    "name": "The Pad",
     "center": [
       25.1846775,
       55.2819585
@@ -323543,7 +323543,7 @@
   },
   {
     "id": 3877,
-    "name": "The Palm Tower, Palm Jumeirah, Dubai",
+    "name": "The Palm Tower",
     "center": [
       25.1138702,
       55.1399715
@@ -323578,7 +323578,7 @@
   },
   {
     "id": 3882,
-    "name": "The Pearl, Al Jaddaf, Dubai",
+    "name": "The Pearl",
     "center": [
       25.2284269,
       55.336338
@@ -323673,7 +323673,7 @@
   },
   {
     "id": 3885,
-    "name": "The Point, Dubai Marina, Dubai",
+    "name": "The Point",
     "center": [
       25.0731976,
       55.1328932
@@ -323708,7 +323708,7 @@
   },
   {
     "id": 3909,
-    "name": "The Residence 4, Jumeirah Village Circle, Dubai",
+    "name": "The Residence 4",
     "center": [
       25.0532302,
       55.1998441
@@ -323743,7 +323743,7 @@
   },
   {
     "id": 3926,
-    "name": "The Residences, Downtown Dubai, Dubai",
+    "name": "The Residences",
     "center": [
       25.1924593,
       55.2738448
@@ -323870,7 +323870,7 @@
   },
   {
     "id": 3940,
-    "name": "The Springs, Dubai",
+    "name": "The Springs",
     "center": [
       25.0599713,
       55.1824048
@@ -324537,7 +324537,7 @@
   },
   {
     "id": 3947,
-    "name": "The Sustainable City, Dubai",
+    "name": "The Sustainable City",
     "center": [
       25.0293196,
       55.2799536
@@ -324572,7 +324572,7 @@
   },
   {
     "id": 3949,
-    "name": "The Torch, Dubai Marina, Dubai",
+    "name": "The Torch",
     "center": [
       25.0879614,
       55.1474359
@@ -324607,7 +324607,7 @@
   },
   {
     "id": 3954,
-    "name": "The Views 2, The Views, Dubai",
+    "name": "The Views 2",
     "center": [
       25.0932032,
       55.167312
@@ -324666,7 +324666,7 @@
   },
   {
     "id": 3955,
-    "name": "The Villa, Dubai",
+    "name": "The Villa",
     "center": [
       25.0843891,
       55.3611964
@@ -324813,7 +324813,7 @@
   },
   {
     "id": 3964,
-    "name": "The Wings, Arjan, Dubai",
+    "name": "The Wings",
     "center": [
       25.0598399,
       55.2414145
@@ -324828,7 +324828,7 @@
   },
   {
     "id": 3974,
-    "name": "Tilal Al Ghaf, Dubai",
+    "name": "Tilal Al Ghaf",
     "center": [
       25.0242942,
       55.2238436
@@ -324947,7 +324947,7 @@
   },
   {
     "id": 3983,
-    "name": "Topanga, DAMAC Hills, Dubai",
+    "name": "Topanga",
     "center": [
       25.0235961,
       55.2623537
@@ -325000,7 +325000,7 @@
   },
   {
     "id": 3984,
-    "name": "Topaz Avenue, Al Furjan, Dubai",
+    "name": "Topaz Avenue",
     "center": [
       25.0196822,
       55.140434
@@ -325043,7 +325043,7 @@
   },
   {
     "id": 3990,
-    "name": "Tower 108, Jumeirah Village Circle, Dubai",
+    "name": "Tower 108",
     "center": [
       25.0567785,
       55.2363745
@@ -325098,7 +325098,7 @@
   },
   {
     "id": 4017,
-    "name": "Tria By Deyaar, Dubai Silicon Oasis, Dubai",
+    "name": "Tria By Deyaar",
     "center": [
       25.1241554,
       55.3734597
@@ -325133,7 +325133,7 @@
   },
   {
     "id": 4019,
-    "name": "Trident Grand Residence, Dubai Marina, Dubai",
+    "name": "Trident Grand Residence",
     "center": [
       25.0836788,
       55.1410811
@@ -325232,7 +325232,7 @@
   },
   {
     "id": 4020,
-    "name": "Trident Marinascape, Dubai Marina, Dubai",
+    "name": "Trident Marinascape",
     "center": [
       25.0824852,
       55.1466668
@@ -325315,7 +325315,7 @@
   },
   {
     "id": 4021,
-    "name": "Trident Waterfront, Dubai Marina, Dubai",
+    "name": "Trident Waterfront",
     "center": [
       25.0676417,
       55.1315206
@@ -325362,7 +325362,7 @@
   },
   {
     "id": 4032,
-    "name": "Tryp by Wyndham, Barsha Heights (Tecom), Dubai",
+    "name": "Tryp by Wyndham",
     "center": [
       25.0974296,
       55.1750053
@@ -325437,7 +325437,7 @@
   },
   {
     "id": 4045,
-    "name": "UNA Apartments, Town Square, Dubai",
+    "name": "UNA Apartments",
     "center": [
       25.0041492,
       55.2862345
@@ -325508,7 +325508,7 @@
   },
   {
     "id": 4046,
-    "name": "UPSIDE Living, Business Bay, Dubai",
+    "name": "UPSIDE Living",
     "center": [
       25.1849251,
       55.289649
@@ -325599,7 +325599,7 @@
   },
   {
     "id": 4050,
-    "name": "Umm Al Sheif, Dubai",
+    "name": "Umm Al Sheif",
     "center": [
       25.1266839,
       55.2079196
@@ -325614,7 +325614,7 @@
   },
   {
     "id": 4052,
-    "name": "Umm Suqeim 1, Umm Suqeim, Dubai",
+    "name": "Umm Suqeim 1",
     "center": [
       25.1738662,
       55.2187829
@@ -325629,7 +325629,7 @@
   },
   {
     "id": 4054,
-    "name": "Umm Suqeim 2, Umm Suqeim, Dubai",
+    "name": "Umm Suqeim 2",
     "center": [
       25.1500937,
       55.2057455
@@ -325644,7 +325644,7 @@
   },
   {
     "id": 4056,
-    "name": "Umm Suqeim 3, Umm Suqeim, Dubai",
+    "name": "Umm Suqeim 3",
     "center": [
       25.1738662,
       55.2187829
@@ -325659,7 +325659,7 @@
   },
   {
     "id": 4057,
-    "name": "Umm Suqeim 4, Umm Suqeim, Dubai",
+    "name": "Umm Suqeim 4",
     "center": [
       25.1539087,
       55.2075004
@@ -325674,7 +325674,7 @@
   },
   {
     "id": 4061,
-    "name": "Uniestate Millennium Tower, Dubai Silicon Oasis, Dubai",
+    "name": "Uniestate Millennium Tower",
     "center": [
       25.1212925,
       55.3727899
@@ -325713,7 +325713,7 @@
   },
   {
     "id": 4064,
-    "name": "University View, Dubai Silicon Oasis, Dubai",
+    "name": "University View",
     "center": [
       25.1264001,
       55.405169
@@ -325880,7 +325880,7 @@
   },
   {
     "id": 4065,
-    "name": "Upper Crest, Downtown Dubai, Dubai",
+    "name": "Upper Crest",
     "center": [
       25.193471,
       55.284588
@@ -325915,7 +325915,7 @@
   },
   {
     "id": 4071,
-    "name": "Uptown Mirdif, Mirdif, Dubai",
+    "name": "Uptown Mirdif",
     "center": [
       25.2224534,
       55.4271357
@@ -325978,7 +325978,7 @@
   },
   {
     "id": 4092,
-    "name": "V2, Dubai Sports City, Dubai",
+    "name": "V2",
     "center": [
       25.0321379,
       55.219353
@@ -325993,7 +325993,7 @@
   },
   {
     "id": 4100,
-    "name": "Vardon, Damac Hills 2, Dubai",
+    "name": "Vardon",
     "center": [
       24.9885573,
       55.376591
@@ -326106,7 +326106,7 @@
   },
   {
     "id": 4112,
-    "name": "Veneto, Dubai Waterfront, Dubai",
+    "name": "Veneto",
     "center": [
       24.9603434,
       55.0117065
@@ -326157,7 +326157,7 @@
   },
   {
     "id": 4135,
-    "name": "Victoria Residency, Al Furjan, Dubai",
+    "name": "Victoria Residency",
     "center": [
       25.0283964,
       55.153903
@@ -326192,7 +326192,7 @@
   },
   {
     "id": 4139,
-    "name": "Vida Residence 1, Vida Residence, The Hills, Dubai",
+    "name": "Vida Residence 1",
     "center": [
       25.0797589,
       55.1570824
@@ -326239,7 +326239,7 @@
   },
   {
     "id": 4141,
-    "name": "Vida Residence 3, Vida Residence, The Hills, Dubai",
+    "name": "Vida Residence 3",
     "center": [
       25.0779889,
       55.159344
@@ -326306,7 +326306,7 @@
   },
   {
     "id": 4142,
-    "name": "Vida Residence 4, Vida Residence, The Hills, Dubai",
+    "name": "Vida Residence 4",
     "center": [
       25.0777262,
       55.1598905
@@ -326373,7 +326373,7 @@
   },
   {
     "id": 4143,
-    "name": "Vida Residence Downtown, Downtown Dubai, Dubai",
+    "name": "Vida Residence Downtown",
     "center": [
       25.1902967,
       55.2730849
@@ -326432,7 +326432,7 @@
   },
   {
     "id": 4160,
-    "name": "Villa Myra, Jumeirah Village Circle, Dubai",
+    "name": "Villa Myra",
     "center": [
       25.0583133,
       55.1992748
@@ -326483,7 +326483,7 @@
   },
   {
     "id": 4164,
-    "name": "Villanova, Dubai Land, Dubai",
+    "name": "Villanova",
     "center": [
       25.0750041,
       55.3595389
@@ -326678,7 +326678,7 @@
   },
   {
     "id": 4197,
-    "name": "Volante, Business Bay, Dubai",
+    "name": "Volante",
     "center": [
       25.18252,
       55.2716403
@@ -326713,7 +326713,7 @@
   },
   {
     "id": 4202,
-    "name": "W Residences Downtown, Downtown Dubai, Dubai",
+    "name": "W Residences Downtown",
     "center": [
       25.1894759,
       55.2805863
@@ -326748,7 +326748,7 @@
   },
   {
     "id": 4205,
-    "name": "W Residences, Palm Jumeirah, Dubai",
+    "name": "W Residences",
     "center": [
       25.0984544,
       55.1259853
@@ -326803,7 +326803,7 @@
   },
   {
     "id": 4209,
-    "name": "Wadi Al Safa 2, Dubai",
+    "name": "Wadi Al Safa 2",
     "center": [
       25.0987935,
       55.3514017
@@ -327178,7 +327178,7 @@
   },
   {
     "id": 4210,
-    "name": "Wadi Al Safa 3, Dubai",
+    "name": "Wadi Al Safa 3",
     "center": [
       25.1057127,
       55.3165353
@@ -327765,7 +327765,7 @@
   },
   {
     "id": 4211,
-    "name": "Wadi Al Safa 5, Dubai",
+    "name": "Wadi Al Safa 5",
     "center": [
       25.0842543,
       55.3729759
@@ -327960,7 +327960,7 @@
   },
   {
     "id": 4212,
-    "name": "Wadi Al Safa 7, Dubai",
+    "name": "Wadi Al Safa 7",
     "center": [
       25.0352976,
       55.2826859
@@ -328287,7 +328287,7 @@
   },
   {
     "id": 4213,
-    "name": "Wadi Tower, City of Arabia, Dubai",
+    "name": "Wadi Tower",
     "center": [
       25.0818439,
       55.3276622
@@ -328346,7 +328346,7 @@
   },
   {
     "id": 4219,
-    "name": "Warda Apartments, Town Square, Dubai",
+    "name": "Warda Apartments",
     "center": [
       25.0044916,
       55.2930609
@@ -328397,7 +328397,7 @@
   },
   {
     "id": 4222,
-    "name": "Wasl Gate, Dubai",
+    "name": "Wasl Gate",
     "center": [
       25.0258041,
       55.1075536
@@ -328484,7 +328484,7 @@
   },
   {
     "id": 4228,
-    "name": "Waves Tower, Business Bay, Dubai",
+    "name": "Waves Tower",
     "center": [
       25.1835219,
       55.284022
@@ -328535,7 +328535,7 @@
   },
   {
     "id": 4234,
-    "name": "West Avenue Tower, Dubai Marina, Dubai",
+    "name": "West Avenue Tower",
     "center": [
       25.0742823,
       55.1389269
@@ -328578,7 +328578,7 @@
   },
   {
     "id": 4244,
-    "name": "Westar Casablanca, Jumeirah Village Circle, Dubai",
+    "name": "Westar Casablanca",
     "center": [
       25.0576694,
       55.217891
@@ -328613,7 +328613,7 @@
   },
   {
     "id": 4246,
-    "name": "Westar Constellation, Jumeirah Village Circle, Dubai",
+    "name": "Westar Constellation",
     "center": [
       25.0621822,
       55.2156907
@@ -328648,7 +328648,7 @@
   },
   {
     "id": 4248,
-    "name": "Westar Les Castelets, Jumeirah Village Circle, Dubai",
+    "name": "Westar Les Castelets",
     "center": [
       25.0662091,
       55.2065053
@@ -328683,7 +328683,7 @@
   },
   {
     "id": 4251,
-    "name": "Westar Vista, Jumeirah Village Circle, Dubai",
+    "name": "Westar Vista",
     "center": [
       25.0482869,
       55.2120102
@@ -328718,7 +328718,7 @@
   },
   {
     "id": 4256,
-    "name": "Westside Marina, Dubai Marina, Dubai",
+    "name": "Westside Marina",
     "center": [
       25.0698761,
       55.1334667
@@ -328753,7 +328753,7 @@
   },
   {
     "id": 4286,
-    "name": "Wyndham Dubai Marina, Dubai Marina, Dubai",
+    "name": "Wyndham Dubai Marina",
     "center": [
       25.0721967,
       55.1296184
@@ -328768,7 +328768,7 @@
   },
   {
     "id": 4291,
-    "name": "XXII Carat, Palm Jumeirah, Dubai",
+    "name": "XXII Carat",
     "center": [
       25.09887,
       55.1307693
@@ -328803,7 +328803,7 @@
   },
   {
     "id": 4301,
-    "name": "Yacht Bay, Dubai Marina, Dubai",
+    "name": "Yacht Bay",
     "center": [
       25.0714395,
       55.1368021
@@ -328838,7 +328838,7 @@
   },
   {
     "id": 4311,
-    "name": "Yasmin, Arabian Ranches 2, Dubai",
+    "name": "Yasmin",
     "center": [
       25.0324975,
       55.2745988
@@ -328871,7 +328871,7 @@
   },
   {
     "id": 4318,
-    "name": "Zabeel 1, Zabeel, Dubai",
+    "name": "Zabeel 1",
     "center": [
       25.2170094,
       55.2797628
@@ -328886,7 +328886,7 @@
   },
   {
     "id": 4324,
-    "name": "Zahra Apartments, Town Square, Dubai",
+    "name": "Zahra Apartments",
     "center": [
       25.0059711,
       55.2956311
@@ -328925,7 +328925,7 @@
   },
   {
     "id": 4347,
-    "name": "Zulal 1, Zulal, The Lakes, Dubai",
+    "name": "Zulal 1",
     "center": [
       25.0792593,
       55.1744319
@@ -328940,7 +328940,7 @@
   },
   {
     "id": 4348,
-    "name": "Zulal 2, Zulal, The Lakes, Dubai",
+    "name": "Zulal 2",
     "center": [
       25.0794074,
       55.1706577
@@ -329049,7 +329049,7 @@
   },
   {
     "id": 4349,
-    "name": "Zulal 3, Zulal, The Lakes, Dubai",
+    "name": "Zulal 3",
     "center": [
       25.0793585,
       55.1742532
@@ -329064,7 +329064,7 @@
   },
   {
     "id": 4350,
-    "name": "Zumurud Tower, Dubai Marina, Dubai",
+    "name": "Zumurud Tower",
     "center": [
       25.0702183,
       55.1338308

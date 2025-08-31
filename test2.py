@@ -1,32 +1,30 @@
-import pandas as pd
+import json
 
-def extract_districts(file_path):
-    # Читаем Excel файл
-    df = pd.read_excel(file_path)
+def process_json_name_field(json_data):
+    """
+    Обрабатывает JSON данные, оставляя только первую часть в поле "name" до запятой
+    """
+    for item in json_data:
+        if 'name' in item and item['name']:
+            # Разделяем строку по запятым и берем первую часть
+            name_parts = item['name'].split(',', 1)
+            if len(name_parts) > 1:
+                # Если есть запятые, берем первую часть и убираем лишние пробелы
+                item['name'] = name_parts[0].strip()
+            # Если запятых нет, оставляем как есть
     
-    # Проверяем, есть ли столбец 'Location' в таблице
-    if 'Location' not in df.columns:
-        print("Столбец 'Location' не найден в таблице.")
-        return
-    
-    districts = set()
-    
-    for location in df['Location']:
-        if pd.isna(location):
-            continue
-        
-        parts = [part.strip() for part in str(location).split(',')]
-        # Добавляем все части
-        for district in parts:
-            if district:  # Проверяем, что строка не пустая
-                districts.add(district)
-    
-    unique_districts = sorted(districts)
-    
-    print("Уникальные названия районов:")
-    for i, district in enumerate(unique_districts, 1):
-        print(f"{i}. {district}")
+    return json_data
 
-# Укажите путь к вашему Excel-файлу
-excel_file = "/home/t2g/Codes/work/qas_property/disappeared_ads.xlsx"
-extract_districts(excel_file)
+# Пример использования:
+# Загрузка вашего JSON
+with open('/home/t2g/Codes/work/qas_property/jsons/dubai_districts_final.json', 'r', encoding='utf-8') as file:
+    data = json.load(file)
+
+# Обработка данных
+processed_data = process_json_name_field(data)
+
+# Сохранение обработанного JSON
+with open('/home/t2g/Codes/work/qas_property/jsons/dubai_districts_final.json', 'w', encoding='utf-8') as file:
+    json.dump(processed_data, file, ensure_ascii=False, indent=2)
+
+print("Обработка завершена!")
