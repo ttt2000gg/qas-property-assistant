@@ -954,3 +954,298 @@
 2025-08-31 19:04:35,640 - __main__ - INFO - Загружено 4720 районов из JSON файла
 2025-08-31 19:04:35,648 - __main__ - INFO - Инициализировано 4720 районов
 2025-08-31 19:04:35,651 - __main__ - INFO - Запуск объединенного сервера FastAPI
+2025-08-31 19:27:16,782 - __main__ - INFO - Запрос на анализ данных для района Zabeel с 2025-06-01 по 2025-08-31
+2025-08-31 19:27:16,783 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Zabeel--.xlsx
+2025-08-31 19:27:16,949 - __main__ - INFO - Успешно загружено 1019 записей из /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Zabeel--.xlsx
+2025-08-31 19:27:16,950 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Zabeel--.xlsx
+2025-08-31 19:27:17,001 - __main__ - INFO - Успешно загружено 676 записей из /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Zabeel--.xlsx
+2025-08-31 19:27:17,001 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Zabeel--.xlsx
+2025-08-31 19:27:17,008 - __main__ - INFO - Успешно загружено 52 записей из /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Zabeel--.xlsx
+2025-08-31 19:27:17,008 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-06-01 до 2025-08-31
+2025-08-31 19:27:17,011 - __main__ - INFO - После фильтрации осталось 1019 записей
+2025-08-31 19:27:17,011 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-06-01 до 2025-08-31
+2025-08-31 19:27:17,013 - __main__ - INFO - После фильтрации осталось 676 записей
+2025-08-31 19:27:17,013 - __main__ - INFO - Фильтрация данных по дате (колонка: Changes) от 2025-06-01 до 2025-08-31
+2025-08-31 19:27:17,013 - __main__ - INFO - Обработка колонки Changes для фильтрации по дате
+2025-08-31 19:27:17,015 - __main__ - INFO - После фильтрации осталось 52 записей
+2025-08-31 19:27:17,016 - __main__ - INFO - Начало обработки 52 записей об изменениях цен
+2025-08-31 19:27:17,016 - __main__ - INFO - Успешно обработано 52 записей об изменениях цен
+2025-08-31 19:27:17,023 - __main__ - INFO - Анализ данных успешно завершен
+2025-08-31 19:30:25,572 - __main__ - INFO - Запрос на анализ данных для района Jebel Ali Hills с 2025-08-01 по 2025-08-31
+2025-08-31 19:30:25,572 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Jebel_Ali_Hills--.xlsx
+2025-08-31 19:30:25,613 - __main__ - INFO - Успешно загружено 275 записей из /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Jebel_Ali_Hills--.xlsx
+2025-08-31 19:30:25,613 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Jebel_Ali_Hills--.xlsx
+2025-08-31 19:30:25,626 - __main__ - INFO - Успешно загружено 159 записей из /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Jebel_Ali_Hills--.xlsx
+2025-08-31 19:30:25,626 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Jebel_Ali_Hills--.xlsx
+2025-08-31 19:30:25,630 - __main__ - INFO - Успешно загружено 9 записей из /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Jebel_Ali_Hills--.xlsx
+2025-08-31 19:30:25,631 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
+2025-08-31 19:30:25,632 - __main__ - INFO - После фильтрации осталось 181 записей
+2025-08-31 19:30:25,632 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
+2025-08-31 19:30:25,633 - __main__ - INFO - После фильтрации осталось 48 записей
+2025-08-31 19:30:25,633 - __main__ - INFO - Фильтрация данных по дате (колонка: Changes) от 2025-08-01 до 2025-08-31
+2025-08-31 19:30:25,633 - __main__ - INFO - Обработка колонки Changes для фильтрации по дате
+2025-08-31 19:30:25,635 - __main__ - INFO - После фильтрации осталось 2 записей
+2025-08-31 19:30:25,635 - __main__ - INFO - Начало обработки 2 записей об изменениях цен
+2025-08-31 19:30:25,635 - __main__ - INFO - Успешно обработано 2 записей об изменениях цен
+2025-08-31 19:30:25,637 - __main__ - INFO - Анализ данных успешно завершен
+2025-08-31 19:30:38,992 - __main__ - INFO - Запрос на анализ данных для района Jebel Ali Hills с 2025-06-01 по 2025-08-31
+2025-08-31 19:30:38,993 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Jebel_Ali_Hills--.xlsx
+2025-08-31 19:30:39,024 - __main__ - INFO - Успешно загружено 275 записей из /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Jebel_Ali_Hills--.xlsx
+2025-08-31 19:30:39,024 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Jebel_Ali_Hills--.xlsx
+2025-08-31 19:30:39,036 - __main__ - INFO - Успешно загружено 159 записей из /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Jebel_Ali_Hills--.xlsx
+2025-08-31 19:30:39,036 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Jebel_Ali_Hills--.xlsx
+2025-08-31 19:30:39,040 - __main__ - INFO - Успешно загружено 9 записей из /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Jebel_Ali_Hills--.xlsx
+2025-08-31 19:30:39,040 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-06-01 до 2025-08-31
+2025-08-31 19:30:39,041 - __main__ - INFO - После фильтрации осталось 275 записей
+2025-08-31 19:30:39,041 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-06-01 до 2025-08-31
+2025-08-31 19:30:39,042 - __main__ - INFO - После фильтрации осталось 159 записей
+2025-08-31 19:30:39,042 - __main__ - INFO - Фильтрация данных по дате (колонка: Changes) от 2025-06-01 до 2025-08-31
+2025-08-31 19:30:39,042 - __main__ - INFO - Обработка колонки Changes для фильтрации по дате
+2025-08-31 19:30:39,044 - __main__ - INFO - После фильтрации осталось 9 записей
+2025-08-31 19:30:39,044 - __main__ - INFO - Начало обработки 9 записей об изменениях цен
+2025-08-31 19:30:39,044 - __main__ - INFO - Успешно обработано 9 записей об изменениях цен
+2025-08-31 19:30:39,047 - __main__ - INFO - Анализ данных успешно завершен
+2025-08-31 19:30:52,413 - __main__ - INFO - Запрос на анализ данных для района Dubai Land с 2025-06-01 по 2025-08-31
+2025-08-31 19:30:52,414 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Dubai_Land--.xlsx
+2025-08-31 19:30:53,461 - __main__ - INFO - Успешно загружено 17177 записей из /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Dubai_Land--.xlsx
+2025-08-31 19:30:53,461 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Dubai_Land--.xlsx
+2025-08-31 19:30:54,251 - __main__ - INFO - Успешно загружено 12479 записей из /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Dubai_Land--.xlsx
+2025-08-31 19:30:54,251 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Dubai_Land--.xlsx
+2025-08-31 19:30:54,298 - __main__ - INFO - Успешно загружено 566 записей из /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Dubai_Land--.xlsx
+2025-08-31 19:30:54,298 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-06-01 до 2025-08-31
+2025-08-31 19:30:54,307 - __main__ - INFO - После фильтрации осталось 17177 записей
+2025-08-31 19:30:54,307 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-06-01 до 2025-08-31
+2025-08-31 19:30:54,313 - __main__ - INFO - После фильтрации осталось 12479 записей
+2025-08-31 19:30:54,313 - __main__ - INFO - Фильтрация данных по дате (колонка: Changes) от 2025-06-01 до 2025-08-31
+2025-08-31 19:30:54,313 - __main__ - INFO - Обработка колонки Changes для фильтрации по дате
+2025-08-31 19:30:54,316 - __main__ - INFO - После фильтрации осталось 566 записей
+2025-08-31 19:30:54,319 - __main__ - INFO - Начало обработки 566 записей об изменениях цен
+2025-08-31 19:30:54,324 - __main__ - INFO - Успешно обработано 566 записей об изменениях цен
+2025-08-31 19:30:54,417 - __main__ - INFO - Анализ данных успешно завершен
+2025-08-31 19:32:27,068 - __main__ - INFO - Запрос на анализ данных для района Dubai Land с 2025-08-01 по 2025-08-31
+2025-08-31 19:32:27,068 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Dubai_Land--.xlsx
+2025-08-31 19:32:28,078 - __main__ - INFO - Успешно загружено 17177 записей из /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Dubai_Land--.xlsx
+2025-08-31 19:32:28,078 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Dubai_Land--.xlsx
+2025-08-31 19:32:28,797 - __main__ - INFO - Успешно загружено 12479 записей из /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Dubai_Land--.xlsx
+2025-08-31 19:32:28,797 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Dubai_Land--.xlsx
+2025-08-31 19:32:28,832 - __main__ - INFO - Успешно загружено 566 записей из /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Dubai_Land--.xlsx
+2025-08-31 19:32:28,832 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
+2025-08-31 19:32:28,839 - __main__ - INFO - После фильтрации осталось 8051 записей
+2025-08-31 19:32:28,839 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
+2025-08-31 19:32:28,843 - __main__ - INFO - После фильтрации осталось 3922 записей
+2025-08-31 19:32:28,844 - __main__ - INFO - Фильтрация данных по дате (колонка: Changes) от 2025-08-01 до 2025-08-31
+2025-08-31 19:32:28,844 - __main__ - INFO - Обработка колонки Changes для фильтрации по дате
+2025-08-31 19:32:28,846 - __main__ - INFO - После фильтрации осталось 131 записей
+2025-08-31 19:32:28,848 - __main__ - INFO - Начало обработки 131 записей об изменениях цен
+2025-08-31 19:32:28,848 - __main__ - INFO - Успешно обработано 131 записей об изменениях цен
+2025-08-31 19:32:28,889 - __main__ - INFO - Анализ данных успешно завершен
+2025-08-31 22:27:38,772 - __main__ - INFO - Загружено 4720 районов из JSON файла
+2025-08-31 22:27:38,780 - __main__ - INFO - Инициализировано 4720 районов
+2025-08-31 22:27:38,783 - __main__ - INFO - Запуск объединенного сервера FastAPI
+2025-08-31 22:31:41,589 - __main__ - INFO - Загружено 4720 районов из JSON файла
+2025-08-31 22:31:41,597 - __main__ - INFO - Инициализировано 4720 районов
+2025-08-31 22:31:41,602 - __main__ - INFO - Запуск объединенного сервера FastAPI
+2025-08-31 22:32:45,171 - __main__ - INFO - Запрос на анализ данных для района Jebel Ali Hills с 2025-08-01 по 2025-08-31
+2025-08-31 22:32:45,172 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Jebel_Ali_Hills--.xlsx
+2025-08-31 22:32:45,261 - __main__ - INFO - Успешно загружено 275 записей из /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Jebel_Ali_Hills--.xlsx
+2025-08-31 22:32:45,262 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Jebel_Ali_Hills--.xlsx
+2025-08-31 22:32:45,274 - __main__ - INFO - Успешно загружено 159 записей из /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Jebel_Ali_Hills--.xlsx
+2025-08-31 22:32:45,274 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Jebel_Ali_Hills--.xlsx
+2025-08-31 22:32:45,304 - __main__ - INFO - Успешно загружено 9 записей из /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Jebel_Ali_Hills--.xlsx
+2025-08-31 22:32:45,304 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
+2025-08-31 22:32:45,307 - __main__ - INFO - После фильтрации осталось 181 записей
+2025-08-31 22:32:45,307 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
+2025-08-31 22:32:45,308 - __main__ - INFO - После фильтрации осталось 48 записей
+2025-08-31 22:32:45,308 - __main__ - INFO - Фильтрация данных по дате (колонка: Changes) от 2025-08-01 до 2025-08-31
+2025-08-31 22:32:45,308 - __main__ - INFO - Обработка колонки Changes для фильтрации по дате
+2025-08-31 22:32:45,310 - __main__ - INFO - После фильтрации осталось 2 записей
+2025-08-31 22:32:45,311 - __main__ - INFO - Начало обработки 2 записей об изменениях цен
+2025-08-31 22:32:45,311 - __main__ - INFO - Успешно обработано 2 записей об изменениях цен
+2025-08-31 22:32:45,313 - __main__ - INFO - Анализ данных успешно завершен
+2025-08-31 22:33:12,248 - __main__ - INFO - Запрос на анализ данных для района Dubai Land с 2025-08-01 по 2025-08-31
+2025-08-31 22:33:12,249 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Dubai_Land--.xlsx
+2025-08-31 22:33:13,257 - __main__ - INFO - Успешно загружено 17177 записей из /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Dubai_Land--.xlsx
+2025-08-31 22:33:13,257 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Dubai_Land--.xlsx
+2025-08-31 22:33:13,964 - __main__ - INFO - Успешно загружено 12479 записей из /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Dubai_Land--.xlsx
+2025-08-31 22:33:13,965 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Dubai_Land--.xlsx
+2025-08-31 22:33:13,999 - __main__ - INFO - Успешно загружено 566 записей из /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Dubai_Land--.xlsx
+2025-08-31 22:33:14,000 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
+2025-08-31 22:33:14,005 - __main__ - INFO - После фильтрации осталось 8051 записей
+2025-08-31 22:33:14,006 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
+2025-08-31 22:33:14,010 - __main__ - INFO - После фильтрации осталось 3922 записей
+2025-08-31 22:33:14,010 - __main__ - INFO - Фильтрация данных по дате (колонка: Changes) от 2025-08-01 до 2025-08-31
+2025-08-31 22:33:14,010 - __main__ - INFO - Обработка колонки Changes для фильтрации по дате
+2025-08-31 22:33:14,013 - __main__ - INFO - После фильтрации осталось 131 записей
+2025-08-31 22:33:14,014 - __main__ - INFO - Начало обработки 131 записей об изменениях цен
+2025-08-31 22:33:14,015 - __main__ - INFO - Успешно обработано 131 записей об изменениях цен
+2025-08-31 22:33:14,054 - __main__ - INFO - Анализ данных успешно завершен
+2025-08-31 22:33:46,375 - __main__ - INFO - Запрос на анализ данных для района Dubai Land с 2025-08-01 по 2025-08-31
+2025-08-31 22:33:46,376 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Dubai_Land--.xlsx
+2025-08-31 22:33:47,381 - __main__ - INFO - Успешно загружено 17177 записей из /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Dubai_Land--.xlsx
+2025-08-31 22:33:47,381 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Dubai_Land--.xlsx
+2025-08-31 22:33:48,150 - __main__ - INFO - Успешно загружено 12479 записей из /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Dubai_Land--.xlsx
+2025-08-31 22:33:48,150 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Dubai_Land--.xlsx
+2025-08-31 22:33:48,185 - __main__ - INFO - Успешно загружено 566 записей из /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Dubai_Land--.xlsx
+2025-08-31 22:33:48,185 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
+2025-08-31 22:33:48,191 - __main__ - INFO - После фильтрации осталось 8051 записей
+2025-08-31 22:33:48,191 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
+2025-08-31 22:33:48,196 - __main__ - INFO - После фильтрации осталось 3922 записей
+2025-08-31 22:33:48,196 - __main__ - INFO - Фильтрация данных по дате (колонка: Changes) от 2025-08-01 до 2025-08-31
+2025-08-31 22:33:48,196 - __main__ - INFO - Обработка колонки Changes для фильтрации по дате
+2025-08-31 22:33:48,199 - __main__ - INFO - После фильтрации осталось 131 записей
+2025-08-31 22:33:48,200 - __main__ - INFO - Начало обработки 131 записей об изменениях цен
+2025-08-31 22:33:48,200 - __main__ - INFO - Успешно обработано 131 записей об изменениях цен
+2025-08-31 22:33:48,240 - __main__ - INFO - Анализ данных успешно завершен
+2025-08-31 22:33:48,410 - __main__ - INFO - Запрос на анализ данных для района Dubai Land с 2025-08-01 по 2025-08-31
+2025-08-31 22:33:48,410 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Dubai_Land--.xlsx
+2025-08-31 22:33:49,415 - __main__ - INFO - Успешно загружено 17177 записей из /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Dubai_Land--.xlsx
+2025-08-31 22:33:49,415 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Dubai_Land--.xlsx
+2025-08-31 22:33:50,163 - __main__ - INFO - Успешно загружено 12479 записей из /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Dubai_Land--.xlsx
+2025-08-31 22:33:50,163 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Dubai_Land--.xlsx
+2025-08-31 22:33:50,199 - __main__ - INFO - Успешно загружено 566 записей из /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Dubai_Land--.xlsx
+2025-08-31 22:33:50,199 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
+2025-08-31 22:33:50,205 - __main__ - INFO - После фильтрации осталось 8051 записей
+2025-08-31 22:33:50,205 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
+2025-08-31 22:33:50,209 - __main__ - INFO - После фильтрации осталось 3922 записей
+2025-08-31 22:33:50,209 - __main__ - INFO - Фильтрация данных по дате (колонка: Changes) от 2025-08-01 до 2025-08-31
+2025-08-31 22:33:50,209 - __main__ - INFO - Обработка колонки Changes для фильтрации по дате
+2025-08-31 22:33:50,212 - __main__ - INFO - После фильтрации осталось 131 записей
+2025-08-31 22:33:50,213 - __main__ - INFO - Начало обработки 131 записей об изменениях цен
+2025-08-31 22:33:50,214 - __main__ - INFO - Успешно обработано 131 записей об изменениях цен
+2025-08-31 22:33:50,252 - __main__ - INFO - Анализ данных успешно завершен
+2025-08-31 22:34:08,487 - __main__ - INFO - Запрос на анализ данных для района Dubai Land с 2025-08-01 по 2025-08-31
+2025-08-31 22:34:08,488 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Dubai_Land--.xlsx
+2025-08-31 22:34:09,499 - __main__ - INFO - Успешно загружено 17177 записей из /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Dubai_Land--.xlsx
+2025-08-31 22:34:09,499 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Dubai_Land--.xlsx
+2025-08-31 22:34:10,210 - __main__ - INFO - Успешно загружено 12479 записей из /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Dubai_Land--.xlsx
+2025-08-31 22:34:10,210 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Dubai_Land--.xlsx
+2025-08-31 22:34:10,246 - __main__ - INFO - Успешно загружено 566 записей из /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Dubai_Land--.xlsx
+2025-08-31 22:34:10,246 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
+2025-08-31 22:34:10,252 - __main__ - INFO - После фильтрации осталось 8051 записей
+2025-08-31 22:34:10,252 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
+2025-08-31 22:34:10,256 - __main__ - INFO - После фильтрации осталось 3922 записей
+2025-08-31 22:34:10,256 - __main__ - INFO - Фильтрация данных по дате (колонка: Changes) от 2025-08-01 до 2025-08-31
+2025-08-31 22:34:10,257 - __main__ - INFO - Обработка колонки Changes для фильтрации по дате
+2025-08-31 22:34:10,259 - __main__ - INFO - После фильтрации осталось 131 записей
+2025-08-31 22:34:10,260 - __main__ - INFO - Начало обработки 131 записей об изменениях цен
+2025-08-31 22:34:10,261 - __main__ - INFO - Успешно обработано 131 записей об изменениях цен
+2025-08-31 22:34:10,299 - __main__ - INFO - Анализ данных успешно завершен
+2025-08-31 22:34:32,363 - __main__ - INFO - Запрос на анализ данных для района Al Faris Arjan с 2025-08-01 по 2025-08-31
+2025-08-31 22:34:32,363 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Al_Faris_Arjan--.xlsx
+2025-08-31 22:34:32,386 - __main__ - INFO - Успешно загружено 1 записей из /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Al_Faris_Arjan--.xlsx
+2025-08-31 22:34:32,386 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Al_Faris_Arjan--.xlsx
+2025-08-31 22:34:32,394 - __main__ - INFO - Успешно загружено 0 записей из /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Al_Faris_Arjan--.xlsx
+2025-08-31 22:34:32,394 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Al_Faris_Arjan--.xlsx
+2025-08-31 22:34:32,399 - __main__ - INFO - Успешно загружено 0 записей из /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Al_Faris_Arjan--.xlsx
+2025-08-31 22:34:32,399 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
+2025-08-31 22:34:32,400 - __main__ - INFO - После фильтрации осталось 0 записей
+2025-08-31 22:34:32,400 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
+2025-08-31 22:34:32,400 - __main__ - INFO - После фильтрации осталось 0 записей
+2025-08-31 22:34:32,400 - __main__ - INFO - Фильтрация данных по дате (колонка: Changes) от 2025-08-01 до 2025-08-31
+2025-08-31 22:34:32,400 - __main__ - INFO - Обработка колонки Changes для фильтрации по дате
+2025-08-31 22:34:32,402 - __main__ - INFO - После фильтрации осталось 0 записей
+2025-08-31 22:34:32,402 - __main__ - INFO - Начало обработки 0 записей об изменениях цен
+2025-08-31 22:34:32,402 - __main__ - INFO - Успешно обработано 0 записей об изменениях цен
+2025-08-31 22:34:32,403 - __main__ - INFO - Анализ данных успешно завершен
+2025-08-31 22:34:37,611 - __main__ - INFO - Запрос на анализ данных для района Al Faris Arjan с 2025-06-01 по 2025-08-31
+2025-08-31 22:34:37,611 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Al_Faris_Arjan--.xlsx
+2025-08-31 22:34:37,623 - __main__ - INFO - Успешно загружено 1 записей из /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Al_Faris_Arjan--.xlsx
+2025-08-31 22:34:37,624 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Al_Faris_Arjan--.xlsx
+2025-08-31 22:34:37,630 - __main__ - INFO - Успешно загружено 0 записей из /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Al_Faris_Arjan--.xlsx
+2025-08-31 22:34:37,630 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Al_Faris_Arjan--.xlsx
+2025-08-31 22:34:37,633 - __main__ - INFO - Успешно загружено 0 записей из /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Al_Faris_Arjan--.xlsx
+2025-08-31 22:34:37,633 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-06-01 до 2025-08-31
+2025-08-31 22:34:37,634 - __main__ - INFO - После фильтрации осталось 1 записей
+2025-08-31 22:34:37,634 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-06-01 до 2025-08-31
+2025-08-31 22:34:37,635 - __main__ - INFO - После фильтрации осталось 0 записей
+2025-08-31 22:34:37,635 - __main__ - INFO - Фильтрация данных по дате (колонка: Changes) от 2025-06-01 до 2025-08-31
+2025-08-31 22:34:37,635 - __main__ - INFO - Обработка колонки Changes для фильтрации по дате
+2025-08-31 22:34:37,636 - __main__ - INFO - После фильтрации осталось 0 записей
+2025-08-31 22:34:37,637 - __main__ - INFO - Начало обработки 0 записей об изменениях цен
+2025-08-31 22:34:37,637 - __main__ - INFO - Успешно обработано 0 записей об изменениях цен
+2025-08-31 22:34:37,637 - __main__ - INFO - Анализ данных успешно завершен
+2025-08-31 22:34:59,936 - __main__ - INFO - Запрос на анализ данных для района Al Furjan с 2025-06-01 по 2025-08-31
+2025-08-31 22:34:59,936 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Al_Furjan--.xlsx
+2025-08-31 22:35:00,275 - __main__ - INFO - Успешно загружено 4882 записей из /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Al_Furjan--.xlsx
+2025-08-31 22:35:00,275 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Al_Furjan--.xlsx
+2025-08-31 22:35:00,511 - __main__ - INFO - Успешно загружено 3691 записей из /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Al_Furjan--.xlsx
+2025-08-31 22:35:00,511 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Al_Furjan--.xlsx
+2025-08-31 22:35:00,530 - __main__ - INFO - Успешно загружено 273 записей из /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Al_Furjan--.xlsx
+2025-08-31 22:35:00,530 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-06-01 до 2025-08-31
+2025-08-31 22:35:00,533 - __main__ - INFO - После фильтрации осталось 4882 записей
+2025-08-31 22:35:00,533 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-06-01 до 2025-08-31
+2025-08-31 22:35:00,536 - __main__ - INFO - После фильтрации осталось 3691 записей
+2025-08-31 22:35:00,536 - __main__ - INFO - Фильтрация данных по дате (колонка: Changes) от 2025-06-01 до 2025-08-31
+2025-08-31 22:35:00,536 - __main__ - INFO - Обработка колонки Changes для фильтрации по дате
+2025-08-31 22:35:00,538 - __main__ - INFO - После фильтрации осталось 273 записей
+2025-08-31 22:35:00,540 - __main__ - INFO - Начало обработки 273 записей об изменениях цен
+2025-08-31 22:35:00,542 - __main__ - INFO - Успешно обработано 273 записей об изменениях цен
+2025-08-31 22:35:00,569 - __main__ - INFO - Анализ данных успешно завершен
+2025-08-31 22:35:13,955 - __main__ - INFO - Запрос на анализ данных для района Al Furjan с 2025-08-01 по 2025-08-31
+2025-08-31 22:35:13,955 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Al_Furjan--.xlsx
+2025-08-31 22:35:14,246 - __main__ - INFO - Успешно загружено 4882 записей из /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Al_Furjan--.xlsx
+2025-08-31 22:35:14,247 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Al_Furjan--.xlsx
+2025-08-31 22:35:14,463 - __main__ - INFO - Успешно загружено 3691 записей из /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Al_Furjan--.xlsx
+2025-08-31 22:35:14,464 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Al_Furjan--.xlsx
+2025-08-31 22:35:14,482 - __main__ - INFO - Успешно загружено 273 записей из /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Al_Furjan--.xlsx
+2025-08-31 22:35:14,482 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
+2025-08-31 22:35:14,484 - __main__ - INFO - После фильтрации осталось 2480 записей
+2025-08-31 22:35:14,485 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
+2025-08-31 22:35:14,487 - __main__ - INFO - После фильтрации осталось 1332 записей
+2025-08-31 22:35:14,487 - __main__ - INFO - Фильтрация данных по дате (колонка: Changes) от 2025-08-01 до 2025-08-31
+2025-08-31 22:35:14,487 - __main__ - INFO - Обработка колонки Changes для фильтрации по дате
+2025-08-31 22:35:14,489 - __main__ - INFO - После фильтрации осталось 60 записей
+2025-08-31 22:35:14,490 - __main__ - INFO - Начало обработки 60 записей об изменениях цен
+2025-08-31 22:35:14,490 - __main__ - INFO - Успешно обработано 60 записей об изменениях цен
+2025-08-31 22:35:14,503 - __main__ - INFO - Анализ данных успешно завершен
+2025-08-31 22:35:20,567 - __main__ - INFO - Запрос на анализ данных для района Al Furjan с 2025-08-01 по 2025-08-31
+2025-08-31 22:35:20,568 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Al_Furjan--.xlsx
+2025-08-31 22:35:20,860 - __main__ - INFO - Успешно загружено 4882 записей из /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Al_Furjan--.xlsx
+2025-08-31 22:35:20,860 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Al_Furjan--.xlsx
+2025-08-31 22:35:21,083 - __main__ - INFO - Успешно загружено 3691 записей из /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Al_Furjan--.xlsx
+2025-08-31 22:35:21,083 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Al_Furjan--.xlsx
+2025-08-31 22:35:21,102 - __main__ - INFO - Успешно загружено 273 записей из /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Al_Furjan--.xlsx
+2025-08-31 22:35:21,102 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
+2025-08-31 22:35:21,104 - __main__ - INFO - После фильтрации осталось 2480 записей
+2025-08-31 22:35:21,105 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
+2025-08-31 22:35:21,107 - __main__ - INFO - После фильтрации осталось 1332 записей
+2025-08-31 22:35:21,107 - __main__ - INFO - Фильтрация данных по дате (колонка: Changes) от 2025-08-01 до 2025-08-31
+2025-08-31 22:35:21,107 - __main__ - INFO - Обработка колонки Changes для фильтрации по дате
+2025-08-31 22:35:21,109 - __main__ - INFO - После фильтрации осталось 60 записей
+2025-08-31 22:35:21,110 - __main__ - INFO - Начало обработки 60 записей об изменениях цен
+2025-08-31 22:35:21,110 - __main__ - INFO - Успешно обработано 60 записей об изменениях цен
+2025-08-31 22:35:21,123 - __main__ - INFO - Анализ данных успешно завершен
+2025-08-31 22:35:57,002 - __main__ - INFO - Запрос на анализ данных для района Damac City с 2025-08-01 по 2025-08-31
+2025-08-31 22:35:57,002 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Damac_City--.xlsx
+2025-08-31 22:35:57,032 - __main__ - INFO - Успешно загружено 67 записей из /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Damac_City--.xlsx
+2025-08-31 22:35:57,032 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Damac_City--.xlsx
+2025-08-31 22:35:57,038 - __main__ - INFO - Успешно загружено 38 записей из /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Damac_City--.xlsx
+2025-08-31 22:35:57,038 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Damac_City--.xlsx
+2025-08-31 22:35:57,042 - __main__ - INFO - Успешно загружено 2 записей из /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Damac_City--.xlsx
+2025-08-31 22:35:57,042 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
+2025-08-31 22:35:57,043 - __main__ - INFO - После фильтрации осталось 45 записей
+2025-08-31 22:35:57,043 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
+2025-08-31 22:35:57,044 - __main__ - INFO - После фильтрации осталось 5 записей
+2025-08-31 22:35:57,044 - __main__ - INFO - Фильтрация данных по дате (колонка: Changes) от 2025-08-01 до 2025-08-31
+2025-08-31 22:35:57,044 - __main__ - INFO - Обработка колонки Changes для фильтрации по дате
+2025-08-31 22:35:57,046 - __main__ - INFO - После фильтрации осталось 1 записей
+2025-08-31 22:35:57,046 - __main__ - INFO - Начало обработки 1 записей об изменениях цен
+2025-08-31 22:35:57,046 - __main__ - INFO - Успешно обработано 1 записей об изменениях цен
+2025-08-31 22:35:57,047 - __main__ - INFO - Анализ данных успешно завершен
+2025-08-31 22:36:13,224 - __main__ - INFO - Запрос на анализ данных для района Damac Bay с 2025-08-01 по 2025-08-31
+2025-08-31 22:36:13,224 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Damac_Bay--.xlsx
+2025-08-31 22:36:13,277 - __main__ - INFO - Успешно загружено 445 записей из /home/t2g/Codes/work/qas_property/excel_analytics/disappeared_ads--Damac_Bay--.xlsx
+2025-08-31 22:36:13,277 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Damac_Bay--.xlsx
+2025-08-31 22:36:13,295 - __main__ - INFO - Успешно загружено 258 записей из /home/t2g/Codes/work/qas_property/excel_analytics/new_ads--Damac_Bay--.xlsx
+2025-08-31 22:36:13,295 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Damac_Bay--.xlsx
+2025-08-31 22:36:13,300 - __main__ - INFO - Успешно загружено 22 записей из /home/t2g/Codes/work/qas_property/excel_analytics/price_changes--Damac_Bay--.xlsx
+2025-08-31 22:36:13,300 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
+2025-08-31 22:36:13,302 - __main__ - INFO - После фильтрации осталось 302 записей
+2025-08-31 22:36:13,302 - __main__ - INFO - Фильтрация данных по дате (колонка: Date Change) от 2025-08-01 до 2025-08-31
+2025-08-31 22:36:13,304 - __main__ - INFO - После фильтрации осталось 42 записей
+2025-08-31 22:36:13,304 - __main__ - INFO - Фильтрация данных по дате (колонка: Changes) от 2025-08-01 до 2025-08-31
+2025-08-31 22:36:13,304 - __main__ - INFO - Обработка колонки Changes для фильтрации по дате
+2025-08-31 22:36:13,305 - __main__ - INFO - После фильтрации осталось 3 записей
+2025-08-31 22:36:13,306 - __main__ - INFO - Начало обработки 3 записей об изменениях цен
+2025-08-31 22:36:13,306 - __main__ - INFO - Успешно обработано 3 записей об изменениях цен
+2025-08-31 22:36:13,308 - __main__ - INFO - Анализ данных успешно завершен

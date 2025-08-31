@@ -44,7 +44,22 @@
     @media (prefers-color-scheme: dark) {
       html:not([data-theme="light"]) { --auto-dark: 1; }
     }
+    /* Альтернативное решение - создаем новый контейнер для фона */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background: radial-gradient(1200px 800px at 10% -10%, #1b1e36 0%, #0e1022 45%, #070816 100%);
+    }
 
+    [data-theme="light"] body::before {
+      background: linear-gradient(120deg, #f7f8ff 0%, #eef2ff 100%);
+    }
+
+    .orb, .noise {
+      z-index: -1;
+    }
     /* Manual dark theme (overrides) */
     [data-theme="dark"] {
       --surface: #121427;
@@ -1481,26 +1496,24 @@
       const nameRaw = input.value.trim();
       if (!nameRaw) return;
       
-      // Нормализуем поисковый запрос (должно быть так же, как в карте)
       const normalizedQuery = nameRaw.toLowerCase().replace(/\s+/g, '-').replace(/[^\w-]/g, '');
-          
-      // Ищем совпадение с разными вариантами написания
+      
       let match = districtLayers.find(dl => {
         if (!dl.data || !dl.data.name) return false;
-        
-        // Нормализуем имя района для сравнения
         const normalizedName = dl.data.name.toLowerCase().replace(/\s+/g, '-').replace(/[^\w-]/g, '');
-        
-        // Проверяем разные варианты совпадения
         return normalizedName === normalizedQuery || 
               normalizedName.includes(normalizedQuery) ||
               normalizedQuery.includes(normalizedName);
       });
 
       if (match) {
-        // Используем оригинальное имя из данных для URL
-        const urlSafeName = match.data.name.toLowerCase().replace(/\s+/g, '-').replace(/[^\w-]/g, '');
-        window.location.href = '/district/' + encodeURIComponent(urlSafeName);
+        // Вместо редиректа показываем район на карте
+        clearHighlights();
+        highlightDistrict(match.polygon);
+        map.fitBounds(match.polygon.getBounds(), { padding: [50, 50] });
+        highlightedDistricts = [match.data];
+        updateSelectedAreasList(highlightedDistricts);
+        clearBtn.disabled = false;
         return;
       }
 
@@ -1652,17 +1665,20 @@
               focus: () => {
                 if (autoCompleteJS.input.value.length) autoCompleteJS.start();
               },
-              // при выборе из списка — редиректим (в нижнем регистре)
               selection: event => {
                 const name = event.detail.selection.value;
                 document.querySelector("#autocomplete").value = name;
-
-                const urlSafeName = name
-                  .toLowerCase()
-                  .replace(/\s+/g, '-')     // пробел → дефис
-                  .replace(/[^\w-]/g, '');  // убираем лишние символы
-
-                window.location.href = '/district/' + encodeURIComponent(urlSafeName);
+                
+                // Ищем район и показываем на карте вместо редиректа
+                const match = districtLayers.find(dl => dl.data.name === name);
+                if (match) {
+                  clearHighlights();
+                  highlightDistrict(match.polygon);
+                  map.fitBounds(match.polygon.getBounds(), { padding: [50, 50] });
+                  highlightedDistricts = [match.data];
+                  updateSelectedAreasList(highlightedDistricts);
+                  clearBtn.disabled = false;
+                }
               }
             }
           }
@@ -1687,19 +1703,20 @@
             const safeUrlName = String(d.name).toLowerCase().replace(/\s+/g, '-').replace(/[^\w-]/g, '');
             polygon.bindPopup(`
               <div style="font-weight: 600; margin-bottom: 5px;">${d.name}</div>
-              <button style="
-                background: linear-gradient(135deg, var(--primary), var(--secondary));
-                color: white; 
-                border: none;
-                padding: 5px 10px;
-                border-radius: 12px;
-                cursor: pointer;
-                margin-top: 5px;
-                width: 100%;
-                transition: var(--transition-fast);
-              " onclick="window.location.href = '/district/${safeUrlName}'">
-                Выбрать этот район
-              </button>
+              <div style="display: flex; gap: 5px; margin-top: 10px;">
+                <button style="
+                  background: linear-gradient(135deg, var(--primary), var(--secondary));
+                  color: white; 
+                  border: none;
+                  padding: 5px 10px;
+                  border-radius: 12px;
+                  cursor: pointer;
+                  flex: 1;
+                  transition: var(--transition-fast);
+                " onclick="window.location.href = '/district/${safeUrlName}'">
+                  Подробнее
+                </button>
+              </div>
             `);
 
             polygon.on('click', () => {
