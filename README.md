@@ -18,6 +18,13 @@ systemctl daemon-reload
 systemctl enable qas-backend.service
 systemctl start qas-backend.service
 
+# Запуск shmurik на пустом сервере (см. запуск бэкенда)
+...
+cp qas-shmurik.service /etc/systemd/system/
+systemctl daemon-reload
+systemctl enable qas-shmurik.service
+systemctl start qas-shmurik.service
+
 # Обновление кода на сервере
 ssh 44.236.73.58
 sudo -i
