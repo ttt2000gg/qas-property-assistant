@@ -43,7 +43,7 @@ def format_percentage_changes(price_history):
     return ", ".join(percentages) if percentages else "No changes"
 
 def analyze_property_data():
-    directory = os.environ['SHMUR_HOME'] + "/excel_data/"
+    directory = "excel_data/"
     try:
         files = os.listdir(directory)
     except FileNotFoundError:

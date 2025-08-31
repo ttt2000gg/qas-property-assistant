@@ -19,5 +19,5 @@ COPY --from=compiler /opt/venv /opt/venv
 
 # Enable venv
 ENV PATH="/opt/venv/bin:$PATH"
-ENV SHMUR_HOME="/qas/"
+
 CMD ["python", "backend.py"]
