@@ -13,8 +13,8 @@ from tqdm import tqdm
 
 current_date_today = datetime.date.today().isoformat()
 current_date_yesterday = (datetime.date.today() - datetime.timedelta(days=1)).isoformat()
-action = input('Please enter your actions (1.parsing, 2.analyst, 3.sort, 4.collums, 5.analyst_2): ')
-target_time = input('Please enter your time: ')
+action = "1345"
+target_time = "02:00"
 start = time.time()
 logging.basicConfig(filename='parser.log', level=logging.ERROR)
 
@@ -468,7 +468,6 @@ while True:
                 analyze_property_data()
         end = time.time()
         print(f'Full elapsed time: {round((end - start) / 60, 1)}min')
-        break
     else:
         print(f'Waiting... Current time: {now}, target time: {target_time}')
         time.sleep(50)
