@@ -4,6 +4,9 @@ sudo docker image build -t qas:0.1 .
 # Запуск сервиса Backend
 sudo docker run --rm --network host --name qas-service --volume ./:/qas --volume /var/log/qas:/var/log/qas qas:0.1
 
+# Запуск сервиса shmurik_full в 02:00 по Дубайскому времени
+sudo docker run --rm --network host --name qas-shmurik --volume ./:/qas --volume /va/log/qas:/var/log/qas qas:0.1 python shmurik_full.py
+
 # Запуск backend на пустом сервере
 sudo -i
 cd /var
@@ -14,6 +17,13 @@ cp qas-backend.service /etc/systemd/system/
 systemctl daemon-reload
 systemctl enable qas-backend.service
 systemctl start qas-backend.service
+
+# Запуск shmurik на пустом сервере (см. запуск бэкенда)
+...
+cp qas-shmurik.service /etc/systemd/system/
+systemctl daemon-reload
+systemctl enable qas-shmurik.service
+systemctl start qas-shmurik.service
 
 # Обновление кода на сервере
 ssh 44.236.73.58

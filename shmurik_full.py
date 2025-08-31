@@ -14,7 +14,7 @@ from tqdm import tqdm
 current_date_today = datetime.date.today().isoformat()
 current_date_yesterday = (datetime.date.today() - datetime.timedelta(days=1)).isoformat()
 action = "1345"
-target_time = "02:00"
+target_time = "01:28"
 start = time.time()
 logging.basicConfig(filename='parser.log', level=logging.ERROR)
 
@@ -49,7 +49,7 @@ def parsing():
         except Exception as e:
             print(f'Error while saving data: {str(e)}')
     while ind < (len(prices) - 1):
-        excel_file = f'/home/t2g/Codes/work/shmur/excel_data/{current_date_today}.xlsx'
+        excel_file = f'{os.environ['SHMUR_HOME']}/excel_data/{current_date_today}.xlsx'
         start_time_page = time.time()
         try:
             current_url = f'https://www.propertyfinder.ae/en/search?page={page}&l=1&c=1&pf={prices[ind]}&pt={prices[ind + 1]}&fu=0&ob=mr'
@@ -121,7 +121,7 @@ def parsing():
 
 def columns():
     print('Start column alignment...')
-    file = [f'/home/t2g/Codes/work/shmur/excel_data/{current_date_today}.xlsx', f'/home/t2g/Codes/work/shmur/excel_data/{current_date_today}--analyzed.xlsx']
+    file = [f'{os.environ['SHMUR_HOME']}/excel_data/{current_date_today}.xlsx', f'{os.environ['SHMUR_HOME']}/excel_data/{current_date_today}--analyzed.xlsx']
     n = 0 
     while n < 2:
         try:
@@ -162,8 +162,8 @@ def sort():
 
 def analyst():
     print('Start of data analysis...')
-    file_14 = f'/home/t2g/Codes/work/shmur/excel_data/{current_date_yesterday}.xlsx'
-    file_15 = f'/home/t2g/Codes/work/shmur/excel_data/{current_date_today}.xlsx'
+    file_14 = f'{os.environ['SHMUR_HOME']}/excel_data/{current_date_yesterday}.xlsx'
+    file_15 = f'{os.environ['SHMUR_HOME']}/excel_data/{current_date_today}.xlsx'
     df_14 = pd.read_excel(file_14)
     df_15 = pd.read_excel(file_15)
     df_14.columns = df_14.columns.str.strip()
@@ -206,7 +206,7 @@ def analyst():
     comparison_df = comparison_df.sort_values(by="Sort Order").drop(columns=["Sort Order"])
     final_columns = key_columns + ["Price:", "Date:", "Changes:"]
     comparison_df = comparison_df[final_columns]
-    output_file = f'/home/t2g/Codes/work/shmur/excel_data/{current_date_today}--analyzed.xlsx'
+    output_file = f'{os.environ['SHMUR_HOME']}/excel_data/{current_date_today}--analyzed.xlsx'
     comparison_df.to_excel(output_file, index=False)
     print('Data analyzed successfully!')
     time.sleep(1)
@@ -251,7 +251,7 @@ def format_percentage_changes(price_history):
     return ", ".join(percentages) if percentages else "No changes"
 
 def analyze_property_data():
-    directory = "/home/t2g/Codes/work/shmur/excel_data/"
+    directory = os.environ['SHMUR_HOME'] + "/excel_data/"
     try:
         files = os.listdir(directory)
     except FileNotFoundError:
@@ -468,6 +468,7 @@ while True:
                 analyze_property_data()
         end = time.time()
         print(f'Full elapsed time: {round((end - start) / 60, 1)}min')
+        break
     else:
         print(f'Waiting... Current time: {now}, target time: {target_time}')
         time.sleep(50)
