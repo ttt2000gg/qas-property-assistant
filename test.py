@@ -12,7 +12,7 @@ def load_keywords_from_json(json_file_path):
     return keywords
 
 # Загрузка ключевых слов из JSON
-palm_keywords = load_keywords_from_json("./project_folder/districts_data.json")
+palm_keywords = load_keywords_from_json("./districts_data.json")
 
 # Загрузка исходных таблиц
 print("Загрузка исходных таблиц...")
