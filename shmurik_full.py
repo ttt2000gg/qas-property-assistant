@@ -14,7 +14,7 @@ from tqdm import tqdm
 current_date_today = datetime.date.today().isoformat()
 current_date_yesterday = (datetime.date.today() - datetime.timedelta(days=1)).isoformat()
 action = "1345"
-target_time = "02:37"
+target_time = "03:00"
 start = time.time()
 logging.basicConfig(filename='parser.log', level=logging.ERROR)
 
