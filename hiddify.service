@@ -1,0 +1,25 @@
+[Unit]
+Description=Hiddify Proxy Service
+
+After=syslog.target network.target
+ConditionPathExists=/var/qas/hiddify/config.json
+
+[Service]
+Type=simple
+
+ExecStart=/var/qas/hiddify/HiddifyCli run -c /var/qas/hiddify/config.json
+
+ExecStop=/usr/bin/kill `/usr/bin/ps aux | /usr/bin/grep Hiddify | /usr/bin/grep -v grep | /usr/bin/awk {'print $2;'}`
+
+Restart=on-failure
+RestartSec=10
+TimeoutStartSec=20
+User=root
+Group=root
+SuccessExitStatus=0
+
+KillMode=process
+
+[Install]
+
+WantedBy=multi-user.target 
