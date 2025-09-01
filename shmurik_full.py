@@ -15,7 +15,7 @@ import json
 current_date_today = datetime.date.today().isoformat()
 current_date_yesterday = (datetime.date.today() - datetime.timedelta(days=1)).isoformat()
 action = "13456"
-target_time = "03:43"
+target_time = "02:00"
 start = time.time()
 logging.basicConfig(filename='parser.log', level=logging.ERROR)
 
