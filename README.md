@@ -36,6 +36,7 @@
 
 #### Настроить cron
 
+`yum install -y cronie`
 `cp etc/crontab /etc/`
 
 #### Обновление кода на сервере
