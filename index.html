@@ -525,6 +525,7 @@
       left: 50%;
       transform: translate(-50%, -50%);
       z-index: 1001;
+      pointer-events: none;
     }
     
     .spinner::after {
@@ -582,7 +583,9 @@
       visibility: visible;
       opacity: 1;
     }
-    
+    #clear-btn {
+      margin-top: 4px; /* можно менять на 2px или 6px по вкусу */
+    }
     /* Scrollbar */
     ::-webkit-scrollbar {
       width: 8px;
@@ -1135,6 +1138,7 @@
         <button class="locate-btn" id="locate-btn" title="Найти мое местоположение">
           <i class="fas fa-location-arrow"></i>
         </button>
+        <div class="spinner" id="spinner"></div>
       </div>
       <div id="sidebar">
         <div>
@@ -1158,7 +1162,6 @@
         </div>
       </div>
     </div>
-    <div class="spinner" id="spinner"></div>
   </div>
 
   <div class="project-info">

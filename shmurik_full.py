@@ -9,12 +9,13 @@ import os
 from openpyxl.utils import get_column_letter
 import datetime
 from tqdm import tqdm
+import json
 
 
 current_date_today = datetime.date.today().isoformat()
 current_date_yesterday = (datetime.date.today() - datetime.timedelta(days=1)).isoformat()
-action = "1345"
-target_time = "03:00"
+action = "13456"
+target_time = "03:43"
 start = time.time()
 logging.basicConfig(filename='parser.log', level=logging.ERROR)
 
@@ -260,7 +261,6 @@ def analyze_property_data():
     except Exception as e:
         print(f"Ошибка при доступе к директории: {e}")
         return
-    
     date_files = []
     for file in files:
         if file.endswith(('.xlsx', '.xls')):
@@ -271,11 +271,9 @@ def analyze_property_data():
                     date_files.append(file)
             except ValueError:
                 continue
-    
     if not date_files:
         print("В директории не найдено файлов с данными в формате YYYY-MM-DD.")
         return
-    
     print("\nДоступные даты для анализа (примерно):")
     print(", ".join(sorted([f.split('.')[0] for f in date_files][:5])) + ", ...")
     
@@ -444,6 +442,77 @@ def analyze_property_data():
     else:
         print("Нет данных для сохранения в файл изменений цен")
 
+def load_keywords_from_json(json_file_path):
+    with open(json_file_path, 'r', encoding='utf-8') as f:
+        keywords = json.load(f)
+    return keywords
+
+def filter_by_keyword(df, keyword):
+    if "Location" not in df.columns:
+        return pd.DataFrame()
+    mask = df["Location"].str.contains(keyword, case=False, na=False, regex=False)
+    return df[mask].copy()
+
+def adjust_column_width(file_path):
+    try:
+        wb = load_workbook(file_path)
+        sheet = wb.active
+        for column in sheet.columns:
+            max_length = 0
+            column_letter = get_column_letter(column[0].column)
+            for cell in column:
+                try:
+                    cell_value = str(cell.value) if cell.value else ""
+                    if len(cell_value) > max_length:
+                        max_length = len(cell_value)
+                except:
+                    pass
+            sheet.column_dimensions[column_letter].width = max_length + 2
+        wb.save(file_path)
+        return True
+    except Exception as e:
+        print(f'Ошибка при обработке файла {file_path}: {e}')
+        return False
+
+def changes():
+    palm_keywords = load_keywords_from_json("./districts_data.json")
+    print("Загрузка исходных таблиц...")
+    df_new = pd.read_excel("./new_ads.xlsx")
+    df_removed = pd.read_excel("./disappeared_ads.xlsx")
+    df_updated = pd.read_excel("./price_changes.xlsx")
+    output_dir = "./excel_analytics"
+    os.makedirs(output_dir, exist_ok=True)
+    print(f"Папка для результатов: {output_dir}")
+    print(f"Начинаем обработку {len(palm_keywords)} ключевых слов...")
+    for keyword in tqdm(palm_keywords, desc="Обработка ключевых слов", unit="keyword"):
+        filtered_new = filter_by_keyword(df_new, keyword)
+        filtered_removed = filter_by_keyword(df_removed, keyword)
+        filtered_updated = filter_by_keyword(df_updated, keyword)
+        file_suffix = keyword.replace(" ", "_").replace("/", "_").replace("\\", "_")
+        new_file = os.path.join(output_dir, f"new_ads--{file_suffix}--.xlsx")
+        removed_file = os.path.join(output_dir, f"disappeared_ads--{file_suffix}--.xlsx")
+        updated_file = os.path.join(output_dir, f"price_changes--{file_suffix}--.xlsx")
+        if not filtered_new.empty:
+            filtered_new.to_excel(new_file, index=False)
+        if not filtered_removed.empty:
+            filtered_removed.to_excel(removed_file, index=False)
+        if not filtered_updated.empty:
+            filtered_updated.to_excel(updated_file, index=False)
+        files = []
+        if not filtered_new.empty:
+            files.append(new_file)
+        if not filtered_removed.empty:
+            files.append(removed_file)
+        if not filtered_updated.empty:
+            files.append(updated_file)
+        for file_path in files:
+            adjust_column_width(file_path)
+
+    print("✅ Фильтрация завершена! Результаты сохранены в отдельные файлы для каждого ключевого слова.")
+    print(f"\n📊 Статистика:")
+    print(f"Всего обработано ключевых слов: {len(palm_keywords)}")
+    print(f"Папка с результатами: {output_dir}")
+
 while True:
     now = datetime.datetime.now().strftime("%H:%M")
     if len(target_time) == 4:
@@ -455,6 +524,7 @@ while True:
             sort()
             columns()
             analyze_property_data()
+            changes
         else:
             if '1' in action:
                 parsing()
@@ -466,6 +536,8 @@ while True:
                 columns()
             if '5' in action:
                 analyze_property_data()
+            if '6' in action:
+                changes()
         end = time.time()
         print(f'Full elapsed time: {round((end - start) / 60, 1)}min')
         break
