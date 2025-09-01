@@ -1,0 +1,1247 @@
+{
+  "log": {
+    "level": "warn"
+  },
+  "dns": {
+    "servers": [
+      {
+        "tag": "dns-remote",
+        "address": "1.1.1.1",
+        "address_resolver": "dns-direct",
+        "detour": "select"
+      },
+      {
+        "tag": "dns-trick-direct",
+        "address": "https://dns.cloudflare.com/dns-query",
+        "address_resolver": "dns-direct",
+        "detour": "direct-fragment §hide§"
+      },
+      {
+        "tag": "dns-direct",
+        "address": "1.1.1.1",
+        "address_resolver": "dns-local",
+        "detour": "direct-fragment §hide§"
+      },
+      {
+        "tag": "dns-local",
+        "address": "local",
+        "detour": "direct §hide§"
+      },
+      {
+        "tag": "dns-block",
+        "address": "rcode://success"
+      }
+    ],
+    "final": "dns-remote",
+    "static_ips": {
+      "api.ip.sb": [
+        "www.speedtest.net",
+        "cloudflare.com"
+      ],
+      "api.my-ip.io": [
+        "api.my-ip.io"
+      ],
+      "dns.cloudflare.com": [
+        "www.speedtest.net",
+        "cloudflare.com"
+      ],
+      "freeipapi.com": [
+        "www.speedtest.net",
+        "cloudflare.com"
+      ],
+      "ip-api.com": [
+        "ip-api.com"
+      ],
+      "ipapi.co": [
+        "www.speedtest.net",
+        "cloudflare.com"
+      ],
+      "ipinfo.io": [
+        "ipinfo.io"
+      ],
+      "ipwho.is": [
+        "ipwho.is"
+      ],
+      "myip.expert": [
+        "myip.expert"
+      ],
+      "reallyfreegeoip.org": [
+        "www.speedtest.net",
+        "cloudflare.com"
+      ],
+      "time.apple.com": [
+        "time.g.aaplimg.com",
+        "time.apple.com"
+      ]
+    }
+  },
+  "ntp": {
+    "enabled": true,
+    "interval": "12h0m0s",
+    "server": "time.apple.com",
+    "server_port": 123,
+    "tls_fragment": {}
+  },
+  "inbounds": [
+    {
+      "type": "mixed",
+      "tag": "mixed-in",
+      "listen": "127.0.0.1",
+      "listen_port": 12334,
+      "sniff": true,
+      "sniff_override_destination": true
+    },
+    {
+      "type": "direct",
+      "tag": "dns-in",
+      "listen": "127.0.0.1",
+      "listen_port": 16450
+    }
+  ],
+  "outbounds": [
+    {
+      "type": "selector",
+      "tag": "select",
+      "outbounds": [
+        "auto",
+        "🇩🇪 Германия VLESS [✅ - 6 days left]",
+        "🇩🇪 Германия 2 VLESS [✅ - 6 days left]",
+        "🇷🇺 🎦Youtube+Discord+Tg ✅",
+        "🇫🇮 Финляндия VLESS [✅ - 6 days left]",
+        "🇫🇮 Финляндия 2 VLESS [✅ - 6 days left]",
+        "🇳🇱 Нидерланды VLESS [✅ - 6 days left]",
+        "🇳🇱 Нидерланды 2 VLESS [✅ - 6 days left]",
+        "🇳🇱 Нидерланды 3 VLESS [✅ - 6 days left]",
+        "🇳🇱 Нидерланды 4 VLESS [✅ - 6 days left]",
+        "🇷🇺 Россия VLESS [✅ - 6 days left]",
+        "🇦🇹 Австрия VLESS [✅ - 6 days left]",
+        "🇦🇱 Албания VLESS [✅ - 6 days left]",
+        "🇦🇷 Аргентина VLESS [✅ - 6 days left]",
+        "🇦🇲 Армения VLESS [✅ - 6 days left]",
+        "🇧🇷 Бразилия VLESS [✅ - 6 days left]",
+        "🇬🇧 Британия VLESS [✅ - 6 days left]",
+        "🇭🇰 Гонконг VLESS [✅ - 6 days left]",
+        "🇬🇷 Греция VLESS [✅ - 6 days left]",
+        "🇪🇸 Испания VLESS [✅ - 6 days left]",
+        "🇮🇹 Италия VLESS [✅ - 6 days left]",
+        "🇨🇦 Канада VLESS [✅ - 6 days left]",
+        "🇱🇻 Латвия VLESS [✅ - 6 days left]",
+        "🇱🇹 Литва VLESS [✅ - 6 days left]",
+        "🇱🇹 Литва 2 VLESS [✅ - 6 days left]",
+        "🇵🇱 Польша VLESS [✅ - 6 days left]",
+        "🇵🇹 Португалия VLESS [✅ - 6 days left]",
+        "🇺🇸 США (no Torrent) VLESS [✅ - 6 days left]",
+        "🇺🇸 США 2 VLESS [✅ - 6 days left]",
+        "🇹🇷 Турция VLESS [✅ - 6 days left]",
+        "🇫🇷 Франция VLESS [✅ - 6 days left]",
+        "🇭🇷 Хорватия VLESS [✅ - 6 days left]",
+        "🇸🇪 Швеция VLESS [✅ - 6 days left]",
+        "🇨🇭 Швейцария VLESS [✅ - 6 days left]",
+        "🇯🇵 Япония VLESS [✅ - 6 days left]",
+        "🇹🇷 Турция VLESS [✅ - 6 days left] (2)",
+        "🇦🇪 ОАЭ VLESS [✅ - 6 days left]",
+        "🇰🇿 Казахстан VLESS [✅ - 6 days left]",
+        "🇭🇰 Гонконг VLESS [✅ - 6 days left] (2)",
+        "🇮🇳 Индия VLESS [✅ - 6 days left]",
+        "direct-fragment"
+      ],
+      "default": "auto",
+      "interrupt_exist_connections": true
+    },
+    {
+      "type": "urltest",
+      "tag": "auto",
+      "outbounds": [
+        "🇩🇪 Германия VLESS [✅ - 6 days left]",
+        "🇩🇪 Германия 2 VLESS [✅ - 6 days left]",
+        "🇷🇺 🎦Youtube+Discord+Tg ✅",
+        "🇫🇮 Финляндия VLESS [✅ - 6 days left]",
+        "🇫🇮 Финляндия 2 VLESS [✅ - 6 days left]",
+        "🇳🇱 Нидерланды VLESS [✅ - 6 days left]",
+        "🇳🇱 Нидерланды 2 VLESS [✅ - 6 days left]",
+        "🇳🇱 Нидерланды 3 VLESS [✅ - 6 days left]",
+        "🇳🇱 Нидерланды 4 VLESS [✅ - 6 days left]",
+        "🇷🇺 Россия VLESS [✅ - 6 days left]",
+        "🇦🇹 Австрия VLESS [✅ - 6 days left]",
+        "🇦🇱 Албания VLESS [✅ - 6 days left]",
+        "🇦🇷 Аргентина VLESS [✅ - 6 days left]",
+        "🇦🇲 Армения VLESS [✅ - 6 days left]",
+        "🇧🇷 Бразилия VLESS [✅ - 6 days left]",
+        "🇬🇧 Британия VLESS [✅ - 6 days left]",
+        "🇭🇰 Гонконг VLESS [✅ - 6 days left]",
+        "🇬🇷 Греция VLESS [✅ - 6 days left]",
+        "🇪🇸 Испания VLESS [✅ - 6 days left]",
+        "🇮🇹 Италия VLESS [✅ - 6 days left]",
+        "🇨🇦 Канада VLESS [✅ - 6 days left]",
+        "🇱🇻 Латвия VLESS [✅ - 6 days left]",
+        "🇱🇹 Литва VLESS [✅ - 6 days left]",
+        "🇱🇹 Литва 2 VLESS [✅ - 6 days left]",
+        "🇵🇱 Польша VLESS [✅ - 6 days left]",
+        "🇵🇹 Португалия VLESS [✅ - 6 days left]",
+        "🇺🇸 США (no Torrent) VLESS [✅ - 6 days left]",
+        "🇺🇸 США 2 VLESS [✅ - 6 days left]",
+        "🇹🇷 Турция VLESS [✅ - 6 days left]",
+        "🇫🇷 Франция VLESS [✅ - 6 days left]",
+        "🇭🇷 Хорватия VLESS [✅ - 6 days left]",
+        "🇸🇪 Швеция VLESS [✅ - 6 days left]",
+        "🇨🇭 Швейцария VLESS [✅ - 6 days left]",
+        "🇯🇵 Япония VLESS [✅ - 6 days left]",
+        "🇹🇷 Турция VLESS [✅ - 6 days left] (2)",
+        "🇦🇪 ОАЭ VLESS [✅ - 6 days left]",
+        "🇰🇿 Казахстан VLESS [✅ - 6 days left]",
+        "🇭🇰 Гонконг VLESS [✅ - 6 days left] (2)",
+        "🇮🇳 Индия VLESS [✅ - 6 days left]",
+        "direct-fragment"
+      ],
+      "url": "http://cp.cloudflare.com/",
+      "urls": [
+        "http://cp.cloudflare.com/",
+        "http://captive.apple.com/generate_204",
+        "https://cp.cloudflare.com",
+        "https://google.com/generate_204"
+      ],
+      "interval": "10m0s",
+      "tolerance": 1,
+      "idle_timeout": "30m0s",
+      "interrupt_exist_connections": true
+    },
+    {
+      "type": "vless",
+      "tag": "🇩🇪 Германия VLESS [✅ - 6 days left]",
+      "server": "138.124.93.143",
+      "server_port": 8080,
+      "uuid": "eae3880a-9ad9-43b1-b3ae-dde8eac82d6b",
+      "flow": "xtls-rprx-vision",
+      "tls": {
+        "enabled": true,
+        "server_name": "yandex.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "iPjWLvXWt7ABJaSRRwzjgLrvlJlwoYQZN8zF-G3D-Qs",
+          "short_id": "27cfa05000c23cc4"
+        }
+      },
+      "multiplex": {
+        "protocol": "h2mux",
+        "max_streams": 8
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "🇩🇪 Германия 2 VLESS [✅ - 6 days left]",
+      "server": "109.172.94.249",
+      "server_port": 8080,
+      "uuid": "eae3880a-9ad9-43b1-b3ae-dde8eac82d6b",
+      "flow": "xtls-rprx-vision",
+      "tls": {
+        "enabled": true,
+        "server_name": "yandex.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "iPjWLvXWt7ABJaSRRwzjgLrvlJlwoYQZN8zF-G3D-Qs",
+          "short_id": "27cfa05000c23cc4"
+        }
+      },
+      "multiplex": {
+        "protocol": "h2mux",
+        "max_streams": 8
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "🇷🇺 🎦Youtube+Discord+Tg ✅",
+      "server": "109.205.56.216",
+      "server_port": 8080,
+      "uuid": "eae3880a-9ad9-43b1-b3ae-dde8eac82d6b",
+      "flow": "xtls-rprx-vision",
+      "tls": {
+        "enabled": true,
+        "server_name": "yandex.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "iPjWLvXWt7ABJaSRRwzjgLrvlJlwoYQZN8zF-G3D-Qs",
+          "short_id": "27cfa05000c23cc4"
+        }
+      },
+      "multiplex": {
+        "protocol": "h2mux",
+        "max_streams": 8
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "🇫🇮 Финляндия VLESS [✅ - 6 days left]",
+      "server": "84.22.150.195",
+      "server_port": 8080,
+      "uuid": "eae3880a-9ad9-43b1-b3ae-dde8eac82d6b",
+      "flow": "xtls-rprx-vision",
+      "tls": {
+        "enabled": true,
+        "server_name": "yandex.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "iPjWLvXWt7ABJaSRRwzjgLrvlJlwoYQZN8zF-G3D-Qs",
+          "short_id": "27cfa05000c23cc4"
+        }
+      },
+      "multiplex": {
+        "protocol": "h2mux",
+        "max_streams": 8
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "🇫🇮 Финляндия 2 VLESS [✅ - 6 days left]",
+      "server": "83.147.252.63",
+      "server_port": 8080,
+      "uuid": "eae3880a-9ad9-43b1-b3ae-dde8eac82d6b",
+      "flow": "xtls-rprx-vision",
+      "tls": {
+        "enabled": true,
+        "server_name": "yandex.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "iPjWLvXWt7ABJaSRRwzjgLrvlJlwoYQZN8zF-G3D-Qs",
+          "short_id": "27cfa05000c23cc4"
+        }
+      },
+      "multiplex": {
+        "protocol": "h2mux",
+        "max_streams": 8
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "🇳🇱 Нидерланды VLESS [✅ - 6 days left]",
+      "server": "194.87.31.155",
+      "server_port": 8080,
+      "uuid": "eae3880a-9ad9-43b1-b3ae-dde8eac82d6b",
+      "flow": "xtls-rprx-vision",
+      "tls": {
+        "enabled": true,
+        "server_name": "yandex.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "iPjWLvXWt7ABJaSRRwzjgLrvlJlwoYQZN8zF-G3D-Qs",
+          "short_id": "27cfa05000c23cc4"
+        }
+      },
+      "multiplex": {
+        "protocol": "h2mux",
+        "max_streams": 8
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "🇳🇱 Нидерланды 2 VLESS [✅ - 6 days left]",
+      "server": "185.157.214.81",
+      "server_port": 8080,
+      "uuid": "eae3880a-9ad9-43b1-b3ae-dde8eac82d6b",
+      "flow": "xtls-rprx-vision",
+      "tls": {
+        "enabled": true,
+        "server_name": "yandex.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "iPjWLvXWt7ABJaSRRwzjgLrvlJlwoYQZN8zF-G3D-Qs",
+          "short_id": "27cfa05000c23cc4"
+        }
+      },
+      "multiplex": {
+        "protocol": "h2mux",
+        "max_streams": 8
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "🇳🇱 Нидерланды 3 VLESS [✅ - 6 days left]",
+      "server": "91.84.106.196",
+      "server_port": 8080,
+      "uuid": "eae3880a-9ad9-43b1-b3ae-dde8eac82d6b",
+      "flow": "xtls-rprx-vision",
+      "tls": {
+        "enabled": true,
+        "server_name": "yandex.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "iPjWLvXWt7ABJaSRRwzjgLrvlJlwoYQZN8zF-G3D-Qs",
+          "short_id": "27cfa05000c23cc4"
+        }
+      },
+      "multiplex": {
+        "protocol": "h2mux",
+        "max_streams": 8
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "🇳🇱 Нидерланды 4 VLESS [✅ - 6 days left]",
+      "server": "77.246.100.169",
+      "server_port": 8080,
+      "uuid": "eae3880a-9ad9-43b1-b3ae-dde8eac82d6b",
+      "flow": "xtls-rprx-vision",
+      "tls": {
+        "enabled": true,
+        "server_name": "yandex.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "iPjWLvXWt7ABJaSRRwzjgLrvlJlwoYQZN8zF-G3D-Qs",
+          "short_id": "27cfa05000c23cc4"
+        }
+      },
+      "multiplex": {
+        "protocol": "h2mux",
+        "max_streams": 8
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "🇷🇺 Россия VLESS [✅ - 6 days left]",
+      "server": "185.174.136.244",
+      "server_port": 8080,
+      "uuid": "eae3880a-9ad9-43b1-b3ae-dde8eac82d6b",
+      "flow": "xtls-rprx-vision",
+      "tls": {
+        "enabled": true,
+        "server_name": "yandex.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "iPjWLvXWt7ABJaSRRwzjgLrvlJlwoYQZN8zF-G3D-Qs",
+          "short_id": "27cfa05000c23cc4"
+        }
+      },
+      "multiplex": {
+        "protocol": "h2mux",
+        "max_streams": 8
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "🇦🇹 Австрия VLESS [✅ - 6 days left]",
+      "server": "94.228.169.221",
+      "server_port": 8080,
+      "uuid": "eae3880a-9ad9-43b1-b3ae-dde8eac82d6b",
+      "flow": "xtls-rprx-vision",
+      "tls": {
+        "enabled": true,
+        "server_name": "yandex.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "iPjWLvXWt7ABJaSRRwzjgLrvlJlwoYQZN8zF-G3D-Qs",
+          "short_id": "27cfa05000c23cc4"
+        }
+      },
+      "multiplex": {
+        "protocol": "h2mux",
+        "max_streams": 8
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "🇦🇱 Албания VLESS [✅ - 6 days left]",
+      "server": "147.45.221.3",
+      "server_port": 8080,
+      "uuid": "eae3880a-9ad9-43b1-b3ae-dde8eac82d6b",
+      "flow": "xtls-rprx-vision",
+      "tls": {
+        "enabled": true,
+        "server_name": "yandex.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "iPjWLvXWt7ABJaSRRwzjgLrvlJlwoYQZN8zF-G3D-Qs",
+          "short_id": "27cfa05000c23cc4"
+        }
+      },
+      "multiplex": {
+        "protocol": "h2mux",
+        "max_streams": 8
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "🇦🇷 Аргентина VLESS [✅ - 6 days left]",
+      "server": "38.180.185.28",
+      "server_port": 8080,
+      "uuid": "eae3880a-9ad9-43b1-b3ae-dde8eac82d6b",
+      "flow": "xtls-rprx-vision",
+      "tls": {
+        "enabled": true,
+        "server_name": "yandex.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "iPjWLvXWt7ABJaSRRwzjgLrvlJlwoYQZN8zF-G3D-Qs",
+          "short_id": "27cfa05000c23cc4"
+        }
+      },
+      "multiplex": {
+        "protocol": "h2mux",
+        "max_streams": 8
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "🇦🇲 Армения VLESS [✅ - 6 days left]",
+      "server": "45.129.185.249",
+      "server_port": 8080,
+      "uuid": "eae3880a-9ad9-43b1-b3ae-dde8eac82d6b",
+      "flow": "xtls-rprx-vision",
+      "tls": {
+        "enabled": true,
+        "server_name": "yandex.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "iPjWLvXWt7ABJaSRRwzjgLrvlJlwoYQZN8zF-G3D-Qs",
+          "short_id": "27cfa05000c23cc4"
+        }
+      },
+      "multiplex": {
+        "protocol": "h2mux",
+        "max_streams": 8
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "🇧🇷 Бразилия VLESS [✅ - 6 days left]",
+      "server": "147.45.116.72",
+      "server_port": 8080,
+      "uuid": "eae3880a-9ad9-43b1-b3ae-dde8eac82d6b",
+      "flow": "xtls-rprx-vision",
+      "tls": {
+        "enabled": true,
+        "server_name": "yandex.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "iPjWLvXWt7ABJaSRRwzjgLrvlJlwoYQZN8zF-G3D-Qs",
+          "short_id": "27cfa05000c23cc4"
+        }
+      },
+      "multiplex": {
+        "protocol": "h2mux",
+        "max_streams": 8
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "🇬🇧 Британия VLESS [✅ - 6 days left]",
+      "server": "89.185.84.64",
+      "server_port": 8080,
+      "uuid": "eae3880a-9ad9-43b1-b3ae-dde8eac82d6b",
+      "flow": "xtls-rprx-vision",
+      "tls": {
+        "enabled": true,
+        "server_name": "yandex.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "iPjWLvXWt7ABJaSRRwzjgLrvlJlwoYQZN8zF-G3D-Qs",
+          "short_id": "27cfa05000c23cc4"
+        }
+      },
+      "multiplex": {
+        "protocol": "h2mux",
+        "max_streams": 8
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "🇭🇰 Гонконг VLESS [✅ - 6 days left]",
+      "server": "62.60.232.40",
+      "server_port": 8080,
+      "uuid": "eae3880a-9ad9-43b1-b3ae-dde8eac82d6b",
+      "flow": "xtls-rprx-vision",
+      "tls": {
+        "enabled": true,
+        "server_name": "yandex.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "iPjWLvXWt7ABJaSRRwzjgLrvlJlwoYQZN8zF-G3D-Qs",
+          "short_id": "27cfa05000c23cc4"
+        }
+      },
+      "multiplex": {
+        "protocol": "h2mux",
+        "max_streams": 8
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "🇬🇷 Греция VLESS [✅ - 6 days left]",
+      "server": "185.39.207.16",
+      "server_port": 8080,
+      "uuid": "eae3880a-9ad9-43b1-b3ae-dde8eac82d6b",
+      "flow": "xtls-rprx-vision",
+      "tls": {
+        "enabled": true,
+        "server_name": "yandex.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "iPjWLvXWt7ABJaSRRwzjgLrvlJlwoYQZN8zF-G3D-Qs",
+          "short_id": "27cfa05000c23cc4"
+        }
+      },
+      "multiplex": {
+        "protocol": "h2mux",
+        "max_streams": 8
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "🇪🇸 Испания VLESS [✅ - 6 days left]",
+      "server": "5.44.42.60",
+      "server_port": 8080,
+      "uuid": "eae3880a-9ad9-43b1-b3ae-dde8eac82d6b",
+      "flow": "xtls-rprx-vision",
+      "tls": {
+        "enabled": true,
+        "server_name": "yandex.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "iPjWLvXWt7ABJaSRRwzjgLrvlJlwoYQZN8zF-G3D-Qs",
+          "short_id": "27cfa05000c23cc4"
+        }
+      },
+      "multiplex": {
+        "protocol": "h2mux",
+        "max_streams": 8
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "🇮🇹 Италия VLESS [✅ - 6 days left]",
+      "server": "147.45.51.28",
+      "server_port": 8080,
+      "uuid": "eae3880a-9ad9-43b1-b3ae-dde8eac82d6b",
+      "flow": "xtls-rprx-vision",
+      "tls": {
+        "enabled": true,
+        "server_name": "yandex.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "iPjWLvXWt7ABJaSRRwzjgLrvlJlwoYQZN8zF-G3D-Qs",
+          "short_id": "27cfa05000c23cc4"
+        }
+      },
+      "multiplex": {
+        "protocol": "h2mux",
+        "max_streams": 8
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "🇨🇦 Канада VLESS [✅ - 6 days left]",
+      "server": "81.19.140.20",
+      "server_port": 8080,
+      "uuid": "eae3880a-9ad9-43b1-b3ae-dde8eac82d6b",
+      "flow": "xtls-rprx-vision",
+      "tls": {
+        "enabled": true,
+        "server_name": "yandex.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "iPjWLvXWt7ABJaSRRwzjgLrvlJlwoYQZN8zF-G3D-Qs",
+          "short_id": "27cfa05000c23cc4"
+        }
+      },
+      "multiplex": {
+        "protocol": "h2mux",
+        "max_streams": 8
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "🇱🇻 Латвия VLESS [✅ - 6 days left]",
+      "server": "62.60.234.157",
+      "server_port": 8080,
+      "uuid": "eae3880a-9ad9-43b1-b3ae-dde8eac82d6b",
+      "flow": "xtls-rprx-vision",
+      "tls": {
+        "enabled": true,
+        "server_name": "yandex.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "iPjWLvXWt7ABJaSRRwzjgLrvlJlwoYQZN8zF-G3D-Qs",
+          "short_id": "27cfa05000c23cc4"
+        }
+      },
+      "multiplex": {
+        "protocol": "h2mux",
+        "max_streams": 8
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "🇱🇹 Литва VLESS [✅ - 6 days left]",
+      "server": "195.66.25.21",
+      "server_port": 8080,
+      "uuid": "eae3880a-9ad9-43b1-b3ae-dde8eac82d6b",
+      "flow": "xtls-rprx-vision",
+      "tls": {
+        "enabled": true,
+        "server_name": "yandex.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "iPjWLvXWt7ABJaSRRwzjgLrvlJlwoYQZN8zF-G3D-Qs",
+          "short_id": "27cfa05000c23cc4"
+        }
+      },
+      "multiplex": {
+        "protocol": "h2mux",
+        "max_streams": 8
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "🇱🇹 Литва 2 VLESS [✅ - 6 days left]",
+      "server": "147.45.217.250",
+      "server_port": 8080,
+      "uuid": "eae3880a-9ad9-43b1-b3ae-dde8eac82d6b",
+      "flow": "xtls-rprx-vision",
+      "tls": {
+        "enabled": true,
+        "server_name": "yandex.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "iPjWLvXWt7ABJaSRRwzjgLrvlJlwoYQZN8zF-G3D-Qs",
+          "short_id": "27cfa05000c23cc4"
+        }
+      },
+      "multiplex": {
+        "protocol": "h2mux",
+        "max_streams": 8
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "🇵🇱 Польша VLESS [✅ - 6 days left]",
+      "server": "45.144.51.23",
+      "server_port": 8080,
+      "uuid": "eae3880a-9ad9-43b1-b3ae-dde8eac82d6b",
+      "flow": "xtls-rprx-vision",
+      "tls": {
+        "enabled": true,
+        "server_name": "yandex.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "iPjWLvXWt7ABJaSRRwzjgLrvlJlwoYQZN8zF-G3D-Qs",
+          "short_id": "27cfa05000c23cc4"
+        }
+      },
+      "multiplex": {
+        "protocol": "h2mux",
+        "max_streams": 8
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "🇵🇹 Португалия VLESS [✅ - 6 days left]",
+      "server": "31.129.22.117",
+      "server_port": 8080,
+      "uuid": "eae3880a-9ad9-43b1-b3ae-dde8eac82d6b",
+      "flow": "xtls-rprx-vision",
+      "tls": {
+        "enabled": true,
+        "server_name": "yandex.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "iPjWLvXWt7ABJaSRRwzjgLrvlJlwoYQZN8zF-G3D-Qs",
+          "short_id": "27cfa05000c23cc4"
+        }
+      },
+      "multiplex": {
+        "protocol": "h2mux",
+        "max_streams": 8
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "🇺🇸 США (no Torrent) VLESS [✅ - 6 days left]",
+      "server": "77.110.114.1",
+      "server_port": 8080,
+      "uuid": "eae3880a-9ad9-43b1-b3ae-dde8eac82d6b",
+      "flow": "xtls-rprx-vision",
+      "tls": {
+        "enabled": true,
+        "server_name": "yandex.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "iPjWLvXWt7ABJaSRRwzjgLrvlJlwoYQZN8zF-G3D-Qs",
+          "short_id": "27cfa05000c23cc4"
+        }
+      },
+      "multiplex": {
+        "protocol": "h2mux",
+        "max_streams": 8
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "🇺🇸 США 2 VLESS [✅ - 6 days left]",
+      "server": "5.181.3.253",
+      "server_port": 8080,
+      "uuid": "eae3880a-9ad9-43b1-b3ae-dde8eac82d6b",
+      "flow": "xtls-rprx-vision",
+      "tls": {
+        "enabled": true,
+        "server_name": "yandex.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "iPjWLvXWt7ABJaSRRwzjgLrvlJlwoYQZN8zF-G3D-Qs",
+          "short_id": "27cfa05000c23cc4"
+        }
+      },
+      "multiplex": {
+        "protocol": "h2mux",
+        "max_streams": 8
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "🇹🇷 Турция VLESS [✅ - 6 days left]",
+      "server": "77.83.245.220",
+      "server_port": 8080,
+      "uuid": "eae3880a-9ad9-43b1-b3ae-dde8eac82d6b",
+      "flow": "xtls-rprx-vision",
+      "tls": {
+        "enabled": true,
+        "server_name": "yandex.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "iPjWLvXWt7ABJaSRRwzjgLrvlJlwoYQZN8zF-G3D-Qs",
+          "short_id": "27cfa05000c23cc4"
+        }
+      },
+      "multiplex": {
+        "protocol": "h2mux",
+        "max_streams": 8
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "🇫🇷 Франция VLESS [✅ - 6 days left]",
+      "server": "45.95.233.8",
+      "server_port": 8080,
+      "uuid": "eae3880a-9ad9-43b1-b3ae-dde8eac82d6b",
+      "flow": "xtls-rprx-vision",
+      "tls": {
+        "enabled": true,
+        "server_name": "yandex.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "iPjWLvXWt7ABJaSRRwzjgLrvlJlwoYQZN8zF-G3D-Qs",
+          "short_id": "27cfa05000c23cc4"
+        }
+      },
+      "multiplex": {
+        "protocol": "h2mux",
+        "max_streams": 8
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "🇭🇷 Хорватия VLESS [✅ - 6 days left]",
+      "server": "5.181.2.51",
+      "server_port": 8080,
+      "uuid": "eae3880a-9ad9-43b1-b3ae-dde8eac82d6b",
+      "flow": "xtls-rprx-vision",
+      "tls": {
+        "enabled": true,
+        "server_name": "yandex.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "iPjWLvXWt7ABJaSRRwzjgLrvlJlwoYQZN8zF-G3D-Qs",
+          "short_id": "27cfa05000c23cc4"
+        }
+      },
+      "multiplex": {
+        "protocol": "h2mux",
+        "max_streams": 8
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "🇸🇪 Швеция VLESS [✅ - 6 days left]",
+      "server": "138.124.116.112",
+      "server_port": 8080,
+      "uuid": "eae3880a-9ad9-43b1-b3ae-dde8eac82d6b",
+      "flow": "xtls-rprx-vision",
+      "tls": {
+        "enabled": true,
+        "server_name": "yandex.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "iPjWLvXWt7ABJaSRRwzjgLrvlJlwoYQZN8zF-G3D-Qs",
+          "short_id": "27cfa05000c23cc4"
+        }
+      },
+      "multiplex": {
+        "protocol": "h2mux",
+        "max_streams": 8
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "🇨🇭 Швейцария VLESS [✅ - 6 days left]",
+      "server": "45.95.232.10",
+      "server_port": 8080,
+      "uuid": "eae3880a-9ad9-43b1-b3ae-dde8eac82d6b",
+      "flow": "xtls-rprx-vision",
+      "tls": {
+        "enabled": true,
+        "server_name": "yandex.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "iPjWLvXWt7ABJaSRRwzjgLrvlJlwoYQZN8zF-G3D-Qs",
+          "short_id": "27cfa05000c23cc4"
+        }
+      },
+      "multiplex": {
+        "protocol": "h2mux",
+        "max_streams": 8
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "🇯🇵 Япония VLESS [✅ - 6 days left]",
+      "server": "147.45.49.17",
+      "server_port": 8080,
+      "uuid": "eae3880a-9ad9-43b1-b3ae-dde8eac82d6b",
+      "flow": "xtls-rprx-vision",
+      "tls": {
+        "enabled": true,
+        "server_name": "yandex.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "iPjWLvXWt7ABJaSRRwzjgLrvlJlwoYQZN8zF-G3D-Qs",
+          "short_id": "27cfa05000c23cc4"
+        }
+      },
+      "multiplex": {
+        "protocol": "h2mux",
+        "max_streams": 8
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "🇹🇷 Турция VLESS [✅ - 6 days left] (2)",
+      "server": "77.83.245.220",
+      "server_port": 8080,
+      "uuid": "eae3880a-9ad9-43b1-b3ae-dde8eac82d6b",
+      "flow": "xtls-rprx-vision",
+      "tls": {
+        "enabled": true,
+        "server_name": "yandex.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "iPjWLvXWt7ABJaSRRwzjgLrvlJlwoYQZN8zF-G3D-Qs",
+          "short_id": "27cfa05000c23cc4"
+        }
+      },
+      "multiplex": {
+        "protocol": "h2mux",
+        "max_streams": 8
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "🇦🇪 ОАЭ VLESS [✅ - 6 days left]",
+      "server": "38.180.27.102",
+      "server_port": 8080,
+      "uuid": "eae3880a-9ad9-43b1-b3ae-dde8eac82d6b",
+      "flow": "xtls-rprx-vision",
+      "tls": {
+        "enabled": true,
+        "server_name": "yandex.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "iPjWLvXWt7ABJaSRRwzjgLrvlJlwoYQZN8zF-G3D-Qs",
+          "short_id": "27cfa05000c23cc4"
+        }
+      },
+      "multiplex": {
+        "protocol": "h2mux",
+        "max_streams": 8
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "🇰🇿 Казахстан VLESS [✅ - 6 days left]",
+      "server": "38.107.234.93",
+      "server_port": 8080,
+      "uuid": "eae3880a-9ad9-43b1-b3ae-dde8eac82d6b",
+      "flow": "xtls-rprx-vision",
+      "tls": {
+        "enabled": true,
+        "server_name": "yandex.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "iPjWLvXWt7ABJaSRRwzjgLrvlJlwoYQZN8zF-G3D-Qs",
+          "short_id": "27cfa05000c23cc4"
+        }
+      },
+      "multiplex": {
+        "protocol": "h2mux",
+        "max_streams": 8
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "🇭🇰 Гонконг VLESS [✅ - 6 days left] (2)",
+      "server": "62.60.232.40",
+      "server_port": 8080,
+      "uuid": "eae3880a-9ad9-43b1-b3ae-dde8eac82d6b",
+      "flow": "xtls-rprx-vision",
+      "tls": {
+        "enabled": true,
+        "server_name": "yandex.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "iPjWLvXWt7ABJaSRRwzjgLrvlJlwoYQZN8zF-G3D-Qs",
+          "short_id": "27cfa05000c23cc4"
+        }
+      },
+      "multiplex": {
+        "protocol": "h2mux",
+        "max_streams": 8
+      }
+    },
+    {
+      "type": "vless",
+      "tag": "🇮🇳 Индия VLESS [✅ - 6 days left]",
+      "server": "109.248.161.82",
+      "server_port": 8080,
+      "uuid": "eae3880a-9ad9-43b1-b3ae-dde8eac82d6b",
+      "flow": "xtls-rprx-vision",
+      "tls": {
+        "enabled": true,
+        "server_name": "yandex.com",
+        "utls": {
+          "enabled": true,
+          "fingerprint": "chrome"
+        },
+        "reality": {
+          "enabled": true,
+          "public_key": "iPjWLvXWt7ABJaSRRwzjgLrvlJlwoYQZN8zF-G3D-Qs",
+          "short_id": "27cfa05000c23cc4"
+        }
+      },
+      "multiplex": {
+        "protocol": "h2mux",
+        "max_streams": 8
+      }
+    },
+    {
+      "type": "direct",
+      "tag": "direct-fragment",
+      "tls_fragment": {
+        "enabled": true,
+        "size": "10-30",
+        "sleep": "2-8"
+      }
+    },
+    {
+      "type": "dns",
+      "tag": "dns-out §hide§"
+    },
+    {
+      "type": "direct",
+      "tag": "direct §hide§"
+    },
+    {
+      "type": "direct",
+      "tag": "direct-fragment §hide§",
+      "tls_fragment": {
+        "enabled": true,
+        "size": "2-4",
+        "sleep": "2-4"
+      }
+    },
+    {
+      "type": "direct",
+      "tag": "bypass §hide§"
+    },
+    {
+      "type": "block",
+      "tag": "block §hide§"
+    }
+  ],
+  "route": {
+    "rules": [
+      {
+        "inbound": "dns-in",
+        "outbound": "dns-out §hide§"
+      },
+      {
+        "port": 53,
+        "outbound": "dns-out §hide§"
+      },
+      {
+        "ip_cidr": "10.10.34.0/24",
+        "outbound": "select"
+      },
+      {
+        "domain": "time.apple.com",
+        "outbound": "direct §hide§"
+      }
+    ],
+    "final": "select",
+    "auto_detect_interface": true,
+    "override_android_vpn": true
+  },
+  "experimental": {
+    "clash_api": {
+      "external_controller": "127.0.0.1:16756",
+      "external_ui": "webui"
+    }
+  }
+}

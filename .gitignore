@@ -1,9 +1,8 @@
 excel_data/
 excel_analytics/
-hiddify/
-data/
-webui/
-cache.db
 price_changes.xlsx
 disappeared_ads.xlsx
 new_ads.xlsx
+hiddify/cache.db
+hiddify/data/*.log*
+hiddify/data/AppSettings.db/*
