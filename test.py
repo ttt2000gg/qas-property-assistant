@@ -5,10 +5,20 @@ import json
 from tqdm import tqdm
 import os
 
+# Загрузка ключевых слов из JSON файла
 def load_keywords_from_json(json_file_path):
     with open(json_file_path, 'r', encoding='utf-8') as f:
         keywords = json.load(f)
     return keywords
+
+# Загрузка ключевых слов из JSON
+palm_keywords = load_keywords_from_json("./districts_data.json")
+
+# Загрузка исходных таблиц
+print("Загрузка исходных таблиц...")
+df_new = pd.read_excel("./new_ads.xlsx")
+df_removed = pd.read_excel("./disappeared_ads.xlsx")
+df_updated = pd.read_excel("./price_changes.xlsx")
 
 def filter_by_keyword(df, keyword):
     if "Location" not in df.columns:
@@ -37,41 +47,53 @@ def adjust_column_width(file_path):
         print(f'Ошибка при обработке файла {file_path}: {e}')
         return False
 
-def changes():
-    palm_keywords = load_keywords_from_json("./districts_data.json")
-    print("Загрузка исходных таблиц...")
-    df_new = pd.read_excel("./new_ads.xlsx")
-    df_removed = pd.read_excel("./disappeared_ads.xlsx")
-    df_updated = pd.read_excel("./price_changes.xlsx")
-    output_dir = "./excel_analytics"
-    os.makedirs(output_dir, exist_ok=True)
-    print(f"Папка для результатов: {output_dir}")
-    print(f"Начинаем обработку {len(palm_keywords)} ключевых слов...")
-    for keyword in tqdm(palm_keywords, desc="Обработка ключевых слов", unit="keyword"):
-        filtered_new = filter_by_keyword(df_new, keyword)
-        filtered_removed = filter_by_keyword(df_removed, keyword)
-        filtered_updated = filter_by_keyword(df_updated, keyword)
-        file_suffix = keyword.replace(" ", "_").replace("/", "_").replace("\\", "_")
-        new_file = os.path.join(output_dir, f"new_ads--{file_suffix}--.xlsx")
-        removed_file = os.path.join(output_dir, f"disappeared_ads--{file_suffix}--.xlsx")
-        updated_file = os.path.join(output_dir, f"price_changes--{file_suffix}--.xlsx")
-        if not filtered_new.empty:
-            filtered_new.to_excel(new_file, index=False)
-        if not filtered_removed.empty:
-            filtered_removed.to_excel(removed_file, index=False)
-        if not filtered_updated.empty:
-            filtered_updated.to_excel(updated_file, index=False)
-        files = []
-        if not filtered_new.empty:
-            files.append(new_file)
-        if not filtered_removed.empty:
-            files.append(removed_file)
-        if not filtered_updated.empty:
-            files.append(updated_file)
-        for file_path in files:
-            adjust_column_width(file_path)
+# ПРАВИЛЬНЫЙ путь к папке для результатов
+output_dir = "./excel_analytics"
 
-    print("✅ Фильтрация завершена! Результаты сохранены в отдельные файлы для каждого ключевого слова.")
-    print(f"\n📊 Статистика:")
-    print(f"Всего обработано ключевых слов: {len(palm_keywords)}")
-    print(f"Папка с результатами: {output_dir}")
+# Создаем папку, если она не существует
+os.makedirs(output_dir, exist_ok=True)
+print(f"Папка для результатов: {output_dir}")
+
+print(f"Начинаем обработку {len(palm_keywords)} ключевых слов...")
+
+# Основной цикл с прогресс-баром
+for keyword in tqdm(palm_keywords, desc="Обработка ключевых слов", unit="keyword"):
+    # Фильтруем каждую таблицу по текущему ключевому слову
+    filtered_new = filter_by_keyword(df_new, keyword)
+    filtered_removed = filter_by_keyword(df_removed, keyword)
+    filtered_updated = filter_by_keyword(df_updated, keyword)
+    
+    # Создаем имя файла, заменяя проблемные символы
+    file_suffix = keyword.replace(" ", "_").replace("/", "_").replace("\\", "_")
+    
+    # ПРАВИЛЬНОЕ формирование путей к файлам
+    new_file = os.path.join(output_dir, f"new_ads--{file_suffix}--.xlsx")
+    removed_file = os.path.join(output_dir, f"disappeared_ads--{file_suffix}--.xlsx")
+    updated_file = os.path.join(output_dir, f"price_changes--{file_suffix}--.xlsx")
+    
+    # Сохраняем только если есть данные
+    if not filtered_new.empty:
+        filtered_new.to_excel(new_file, index=False)
+    if not filtered_removed.empty:
+        filtered_removed.to_excel(removed_file, index=False)
+    if not filtered_updated.empty:
+        filtered_updated.to_excel(updated_file, index=False)
+    
+    # Настраиваем ширину столбцов только для созданных файлов
+    files = []
+    if not filtered_new.empty:
+        files.append(new_file)
+    if not filtered_removed.empty:
+        files.append(removed_file)
+    if not filtered_updated.empty:
+        files.append(updated_file)
+    
+    for file_path in files:
+        adjust_column_width(file_path)
+
+print("✅ Фильтрация завершена! Результаты сохранены в отдельные файлы для каждого ключевого слова.")
+
+# Статистика
+print(f"\n📊 Статистика:")
+print(f"Всего обработано ключевых слов: {len(palm_keywords)}")
+print(f"Папка с результатами: {output_dir}")
