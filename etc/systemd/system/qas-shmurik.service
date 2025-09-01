@@ -4,9 +4,22 @@ Description=QAS Shmurik Service
 After=syslog.target network.target
 ConditionPathExists=/var/qas/requirements.txt
 Requires=docker.service
+Requires=hiddify.service
+After=hiddify.service
 
 [Service]
 Type=simple
+
+Environment="no_proxy=localhost,127.0.0.0/8,::1"
+Environment="NO_PROXY=localhost,127.0.0.0/8,::1"
+Environment="ftp_proxy=http://127.0.0.1:12334/"
+Environment="https_proxy=http://127.0.0.1:12334/"
+Environment="FTP_PROXY=http://127.0.0.1:12334/"
+Environment="HTTPS_PROXY=http://127.0.0.1:12334/"
+Environment="HTTP_PROXY=http://127.0.0.1:12334/"
+Environment="http_proxy=http://127.0.0.1:12334/"
+Environment="ALL_PROXY=socks://127.0.0.1:12334/"
+Environment="all_proxy=socks://127.0.0.1:12334/"
 
 ExecStart=docker run --rm --network host --name qas-shmurik --volume /var/qas/:/qas --volume /var/log/qas:/var/log/qas qas:0.1 python shmurik_full.py
 
