@@ -1,5 +1,9 @@
-excel_data/*
-excel_analytics/*
+excel_data/
+excel_analytics/
+hiddify/
+data/
+webui/
+cache.db
 price_changes.xlsx
 disappeared_ads.xlsx
 new_ads.xlsx
