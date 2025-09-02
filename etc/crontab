@@ -13,7 +13,7 @@ MAILTO=root
 # |  |  |  |  |
 # *  *  *  *  * user-name  command to be executed
 
-50 21 * * * root systemctl start qas-shmurik.service
+50 05 * * * root systemctl start qas-shmurik.service
 
-05 03 * * * root systemctl stop qas-shmurik.service
-10 03 * * * root systemctl stop hiddify.service
+05 10 * * * root systemctl stop qas-shmurik.service
+06 10 * * * root systemctl stop hiddify.service

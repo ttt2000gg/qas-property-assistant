@@ -36,8 +36,19 @@
 
 #### Настроить cron
 
+`...`
 `yum install -y cronie`
 `cp etc/crontab /etc/`
+
+#### Установка Nginx
+
+`...`
+`cd etc/nginx`
+`docker image build -t nginx:qas-stable-alpine-slim .`
+`cp ../systemd/system/nginx.service /etc/systemd/system/`
+`systemctl daemon-reload`
+`systemctl enable nginx.service`
+`systemctl start nginx.service`
 
 #### Обновление кода на сервере
 

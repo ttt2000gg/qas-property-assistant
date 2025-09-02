@@ -1,0 +1,28 @@
+[Unit]
+Description=Nginx Service
+
+After=syslog.target network.target
+ConditionPathExists=/etc/nginx/nginx.conf
+Requires=docker.service
+
+[Service]
+Type=simple
+
+ExecStart=docker run --rm -p 8080:443 --name nginx-service \
+--volume /var/qas/etc/nginx/conf.d:/etc/nginx/conf.d \
+--volume /var/log/nginx:/var/log/nginx nginx:qas-stable-alpine-slim
+
+ExecStop=/usr/bin/docker stop nginx-service
+Restart=on-failure
+RestartSec=30
+TimeoutStartSec=120
+User=root
+Group=root
+SuccessExitStatus=143
+
+KillMode=process
+
+[Install]
+
+WantedBy=multi-user.target 
+
