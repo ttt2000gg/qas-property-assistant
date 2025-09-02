@@ -47,6 +47,7 @@
 `mkdir /var/log/nginx`
 `cp <PATH_TO _.qas-property.me_private_key.key> etc/nginx`
 `docker image build -t nginx:qas-stable-alpine-slim .`
+`rm -f etc/nginx/_.qas-property.me_private_key.key`
 `ln -s /var/qas/etc/systemd/system/nginx.service /etc/systemd/system/nginx.service`
 `systemctl daemon-reload`
 `systemctl enable nginx.service`
