@@ -15,7 +15,7 @@ import json
 current_date_today = datetime.date.today().isoformat()
 current_date_yesterday = (datetime.date.today() - datetime.timedelta(days=1)).isoformat()
 action = "13456"
-target_time = "22:00" # UTC = Dubai UTC+04 = 02:00 Dubai time
+target_time = "15:00" # UTC = Dubai UTC+04 = 02:00 Dubai time
 start = time.time()
 logging.basicConfig(filename='parser.log', level=logging.ERROR)
 
@@ -93,7 +93,7 @@ def parsing():
                         save_data()
                         print(f'Backup-----{page}/{slc}pages')
                     page += 1
-                    time.sleep(0.2)
+                    time.sleep(0.5)
                 except Exception as e:
                     print(f"Error on page {page}: {str(e)}")
                     save_data()
