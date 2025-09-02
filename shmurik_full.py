@@ -17,9 +17,23 @@ current_date_yesterday = (datetime.date.today() - datetime.timedelta(days=1)).is
 action = "13456"
 target_time = "06:00" # UTC = Dubai UTC+04 = 10:00 Dubai time
 start = time.time()
-logging.basicConfig(filename='parser.log', level=logging.ERROR)
+
+def setup_logging():
+    log_filename = f'var/log/qas/parsing_{datetime.now().strftime("%Y-%m-%d")}.log'
+    logging.basicConfig(
+        level=logging.INFO,
+        format='%(asctime)s - %(levelname)s - %(message)s',
+        handlers=[
+            logging.FileHandler(log_filename, encoding='utf-8'),
+            logging.StreamHandler()
+        ]
+    )
+    return logging.getLogger()
+
+logger = setup_logging()
 
 def parsing():
+    logger.info("Starting parsing process...")
     socket.setdefaulttimeout(30)
     start_time = time.time()
     headers = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/58.0.3029.110 Safari/537.3'}
@@ -46,9 +60,9 @@ def parsing():
             df = df.transpose()
             df = df.drop_duplicates()
             df.to_excel(excel_file, index=False)
-            print(f'Data saved to {excel_file}')
+            logger.info(f'Data saved to {excel_file}')
         except Exception as e:
-            print(f'Error while saving data: {str(e)}')
+            logger.error(f'Error while saving data: {str(e)}')
     while ind < (len(prices) - 1):
         excel_file = f'excel_data/{current_date_today}.xlsx'
         start_time_page = time.time()
@@ -59,11 +73,11 @@ def parsing():
             soup = BeautifulSoup(response.text, 'lxml')
             s_lot = soup.find(class_ = "styles_container__KcjEg")
             s_lot_cleaned = s_lot.text
-            print(f'Total {s_lot_cleaned}found!')
+            logger.info(f'Total {s_lot_cleaned}found!')
             s_lot_cleaned = int(s_lot_cleaned.split()[0].replace(",", ""))
             slc = int(s_lot_cleaned / 25) + 2
             lots += s_lot_cleaned
-            print(f'Sum of pages: {slc}')
+            logger.info(f'Sum of pages: {slc}')
             num_lots = 0
             while slc > page:
                 try:
@@ -88,40 +102,40 @@ def parsing():
                     for phone in phones: data_phone.append(phone.get('href'))
                     for link in links: data_link.append(link.get('href'))
                     time_end = time.time()
-                    print(f'{page}.True----------{round(time_end - time_start, 3)}s')
+                    logger.info(f'{page}.True----------{round(time_end - time_start, 3)}s')
                     if page % 20 == 0:
                         save_data()
-                        print(f'Backup-----{page}/{slc}pages')
+                        logger.info(f'Backup-----{page}/{slc}pages')
                     page += 1
                     time.sleep(0.5)
                 except Exception as e:
-                    print(f"Error on page {page}: {str(e)}")
+                    logger.error(f"Error on page {page}: {str(e)}")
                     save_data()
                     if isinstance(e, requests.exceptions.HTTPError) and e.response.status_code == 404:
-                        print(f"Page {page} not found (404), moving to next price range")
+                        logger.error(f"Page {page} not found (404), moving to next price range")
                         break
             save_data()
             end_time_page = time.time()
-            print(f'Elapsed time: {round((end_time_page - start_time_page)/60, 1)}min. Lots: {num_lots}/{s_lot_cleaned}. Pages: {ind + 1}/{len(prices)-1}')
+            logger.info(f'Elapsed time: {round((end_time_page - start_time_page)/60, 1)}min. Lots: {num_lots}/{s_lot_cleaned}. Pages: {ind + 1}/{len(prices)-1}')
             ind += 1
             page = 1
             lots_true += num_lots
         except Exception as e:
-            print(f"Error in price range {prices[ind]}-{prices[ind+1]}: {str(e)}")
+            logger.error(f"Error in price range {prices[ind]}-{prices[ind+1]}: {str(e)}")
             save_data()
             if isinstance(e, requests.exceptions.HTTPError) and e.response.status_code == 404:
-                print(f"Price range not found (404), moving to next range")
+                logger.error(f"Price range not found (404), moving to next range")
             ind += 1
             page = 1
             continue
     save_data()
     end_time = time.time()
-    print(f'Full elapsed time: {round((end_time - start_time)/60, 1)}min. Full lots: {lots_true}/{lots}. Pages: {ind + 1}/{len(prices)-1}')
-    print('Parsing completed!')
+    logger.info(f'Full elapsed time: {round((end_time - start_time)/60, 1)}min. Full lots: {lots_true}/{lots}. Pages: {ind + 1}/{len(prices)-1}')
+    logger.info('Parsing completed!')
     time.sleep(1)
 
 def columns():
-    print('Start column alignment...')
+    logger.info('Start column alignment...')
     file = [f'excel_data/{current_date_today}.xlsx', f'excel_data/{current_date_today}--analyzed.xlsx']
     n = 0 
     while n < 2:
@@ -140,14 +154,14 @@ def columns():
                         pass
                 sheet.column_dimensions[column_letter].width = max_length + 2
             wb.save(file[n])
-            print(f"{n + 1} file saved successfully!")
+            logger.info(f"{n + 1} file saved successfully!")
         except:
-            print(f'File {file[n]} not found!')
+            logger.error(f'File {file[n]} not found!')
         n += 1
         time.sleep(1)
 
 def sort():
-    print('Start sorting data...')
+    logger.info('Start sorting data...')
     input_file = f"excel_data/{current_date_today}.xlsx"
     df = pd.read_excel(input_file)
     df.columns = ['Property type:', 'Location:', 'Price:', 'Area:', 'Phone number:', 'Link:']
@@ -158,11 +172,11 @@ def sort():
     df_sorted['Price:'] = df_sorted['Price:'].apply(lambda x: f"{x:,} AED" if x > 0 else "Ask for price")
     df_sorted = df_sorted.drop('is_ask_price', axis=1)
     df_sorted.to_excel(input_file, index=False)
-    print("The file has been successfully sorted!")
+    logger.info("The file has been successfully sorted!")
     time.sleep(1)
 
 def analyst():
-    print('Start of data analysis...')
+    logger.info('Start of data analysis...')
     file_14 = f'excel_data/{current_date_yesterday}.xlsx'
     file_15 = f'excel_data/{current_date_today}.xlsx'
     df_14 = pd.read_excel(file_14)
@@ -209,7 +223,7 @@ def analyst():
     comparison_df = comparison_df[final_columns]
     output_file = f'excel_data/{current_date_today}--analyzed.xlsx'
     comparison_df.to_excel(output_file, index=False)
-    print('Data analyzed successfully!')
+    logger.info('Data analyzed successfully!')
     time.sleep(1)
 
 def calculate_price_change(old_price, new_price):
@@ -256,10 +270,10 @@ def analyze_property_data():
     try:
         files = os.listdir(directory)
     except FileNotFoundError:
-        print(f"Директория {directory} не найдена.")
+        logger.error(f"Директория {directory} не найдена.")
         return
     except Exception as e:
-        print(f"Ошибка при доступе к директории: {e}")
+        logger.error(f"Ошибка при доступе к директории: {e}")
         return
     date_files = []
     for file in files:
@@ -272,10 +286,10 @@ def analyze_property_data():
             except ValueError:
                 continue
     if not date_files:
-        print("В директории не найдено файлов с данными в формате YYYY-MM-DD.")
+        logger.error("В директории не найдено файлов с данными в формате YYYY-MM-DD.")
         return
-    print("\nДоступные даты для анализа (примерно):")
-    print(", ".join(sorted([f.split('.')[0] for f in date_files][:5])) + ", ...")
+    logger.info("\nДоступные даты для анализа (примерно):")
+    logger.info(", ".join(sorted([f.split('.')[0] for f in date_files][:5])) + ", ...")
     
     while True:
         start_date = "2025-05-10"
@@ -284,11 +298,11 @@ def analyze_property_data():
             start_dt = datetime.datetime.strptime(start_date, "%Y-%m-%d")
             end_dt = datetime.datetime.strptime(end_date, "%Y-%m-%d")
             if start_dt > end_dt:
-                print("Начальная дата должна быть раньше конечной. Попробуйте снова.")
+                logger.info("Начальная дата должна быть раньше конечной. Попробуйте снова.")
                 continue
             break
         except ValueError:
-            print("Неверный формат даты. Используйте формат YYYY-MM-DD.")
+            logger.error("Неверный формат даты. Используйте формат YYYY-MM-DD.")
     
     date_files_sorted = sorted(date_files, key=lambda x: datetime.datetime.strptime(x.split('.')[0], "%Y-%m-%d"))
     filtered_files = []
@@ -299,10 +313,10 @@ def analyze_property_data():
             filtered_files.append(file)
     
     if not filtered_files:
-        print("\nВ указанном диапазоне дат не найдено файлов с данными.")
+        logger.info("\nВ указанном диапазоне дат не найдено файлов с данными.")
         return
     
-    print(f"\nНайдено {len(filtered_files)} файлов для анализа. Обработка...")
+    logger.info(f"\nНайдено {len(filtered_files)} файлов для анализа. Обработка...")
     all_data = {}
     
     for file in tqdm(filtered_files, desc="Обработка файлов"):
@@ -336,7 +350,7 @@ def analyze_property_data():
             continue
     
     if not all_data:
-        print("\nНе удалось загрузить данные.")
+        logger.error("\nНе удалось загрузить данные.")
         return
     
     ads_info = {}
@@ -422,25 +436,25 @@ def analyze_property_data():
         df_new_ads = pd.DataFrame(new_ads_data)
         new_ads_filename = f"new_ads.xlsx"
         df_new_ads.to_excel(new_ads_filename, index=False)
-        print(f"\nФайл с новыми объявлениями сохранен: {new_ads_filename}")
+        logger.info(f"\nФайл с новыми объявлениями сохранен: {new_ads_filename}")
     else:
-        print("\nНет данных для сохранения в файл новых объявлений")
+        logger.info("\nНет данных для сохранения в файл новых объявлений")
     
     if len(disappeared_ads_data) > 0:
         df_disappeared_ads = pd.DataFrame(disappeared_ads_data)
         disappeared_ads_filename = f"disappeared_ads.xlsx"
         df_disappeared_ads.to_excel(disappeared_ads_filename, index=False)
-        print(f"Файл с исчезнувшими объявлениями сохранен: {disappeared_ads_filename}")
+        logger.info(f"Файл с исчезнувшими объявлениями сохранен: {disappeared_ads_filename}")
     else:
-        print("Нет данных для сохранения в файл исчезнувших объявлений")
+        logger.info("Нет данных для сохранения в файл исчезнувших объявлений")
     
     if len(price_changes_data) > 0:
         df_price_changes = pd.DataFrame(price_changes_data)
         price_changes_filename = f"price_changes.xlsx"
         df_price_changes.to_excel(price_changes_filename, index=False)
-        print(f"Файл с изменениями цен сохранен: {price_changes_filename}")
+        logger.info(f"Файл с изменениями цен сохранен: {price_changes_filename}")
     else:
-        print("Нет данных для сохранения в файл изменений цен")
+        logger.info("Нет данных для сохранения в файл изменений цен")
 
 def load_keywords_from_json(json_file_path):
     with open(json_file_path, 'r', encoding='utf-8') as f:
@@ -471,19 +485,19 @@ def adjust_column_width(file_path):
         wb.save(file_path)
         return True
     except Exception as e:
-        print(f'Ошибка при обработке файла {file_path}: {e}')
+        logger.error(f'Ошибка при обработке файла {file_path}: {e}')
         return False
 
 def changes():
     palm_keywords = load_keywords_from_json("./districts_data.json")
-    print("Загрузка исходных таблиц...")
+    logger.info("Загрузка исходных таблиц...")
     df_new = pd.read_excel("./new_ads.xlsx")
     df_removed = pd.read_excel("./disappeared_ads.xlsx")
     df_updated = pd.read_excel("./price_changes.xlsx")
     output_dir = "./excel_analytics"
     os.makedirs(output_dir, exist_ok=True)
-    print(f"Папка для результатов: {output_dir}")
-    print(f"Начинаем обработку {len(palm_keywords)} ключевых слов...")
+    logger.info(f"Папка для результатов: {output_dir}")
+    logger.info(f"Начинаем обработку {len(palm_keywords)} ключевых слов...")
     for keyword in tqdm(palm_keywords, desc="Обработка ключевых слов", unit="keyword"):
         filtered_new = filter_by_keyword(df_new, keyword)
         filtered_removed = filter_by_keyword(df_removed, keyword)
@@ -508,10 +522,10 @@ def changes():
         for file_path in files:
             adjust_column_width(file_path)
 
-    print("✅ Фильтрация завершена! Результаты сохранены в отдельные файлы для каждого ключевого слова.")
-    print(f"\n📊 Статистика:")
-    print(f"Всего обработано ключевых слов: {len(palm_keywords)}")
-    print(f"Папка с результатами: {output_dir}")
+    logger.info("✅ Фильтрация завершена! Результаты сохранены в отдельные файлы для каждого ключевого слова.")
+    logger.info(f"\n📊 Статистика:")
+    logger.info(f"Всего обработано ключевых слов: {len(palm_keywords)}")
+    logger.info(f"Папка с результатами: {output_dir}")
 
 while True:
     now = datetime.datetime.now().strftime("%H:%M")
@@ -524,7 +538,7 @@ while True:
             sort()
             columns()
             analyze_property_data()
-            changes
+            changes()
         else:
             if '1' in action:
                 parsing()
@@ -539,8 +553,10 @@ while True:
             if '6' in action:
                 changes()
         end = time.time()
-        print(f'Full elapsed time: {round((end - start) / 60, 1)}min')
+        logger.info(f'Full elapsed time: {round((end - start) / 60, 1)}min')
         break
     else:
-        print(f'Waiting... Current time: {now}, target time: {target_time}')
+        minute = datetime.datetime.now().minute
+        if minute % 5 == 0:
+            logger.info(f'Waiting... Current time: {now}, target time: {target_time}')
         time.sleep(50)
