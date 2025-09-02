@@ -17,7 +17,7 @@
 `git clone git@github.com:ttt2000gg/qas-property-assistant.git`
 `ln -s qas-property-assistant qas`
 `cd ./qas`
-`cp etc/systemd/system/qas-backend.service /etc/systemd/system/`
+`ln -s /var/qas/etc/systemd/system/qas-backend.service /etc/systemd/system/qas-backend.service`
 `systemctl daemon-reload`
 `systemctl enable qas-backend.service`
 `systemctl start qas-backend.service`
@@ -25,13 +25,13 @@
 #### Запуск shmurik на пустом сервере (см. запуск бэкенда)
 
 `...`
-`cp etc/systemd/system/qas-shmurik.service /etc/systemd/system/`
+`ln -s /var/qas/etc/systemd/system/qas-shmurik.service /etc/systemd/system/qas-shmurik.service`
 `systemctl daemon-reload`
 
 #### Скопировать hiddify proxy сервис (стартует автоматом при старте shmurik)
 
 `...`
-`cp etc/systemd/system/hiddify.service /etc/systemd/system/`
+`ln -s /var/qas/etc/systemd/system/hiddify.service /etc/systemd/system/hiddify.service`
 `systemctl daemon-reload`
 
 #### Настроить cron
@@ -47,7 +47,7 @@
 `mkdir /var/log/nginx`
 `cp <PATH_TO _.qas-property.me_private_key.key> etc/nginx`
 `docker image build -t nginx:qas-stable-alpine-slim .`
-`cp ../systemd/system/nginx.service /etc/systemd/system/`
+`ln -s /var/qas/etc/systemd/system/nginx.service /etc/systemd/system/nginx.service`
 `systemctl daemon-reload`
 `systemctl enable nginx.service`
 `systemctl start nginx.service`
