@@ -19,7 +19,7 @@ target_time = "06:00" # UTC = Dubai UTC+04 = 10:00 Dubai time
 start = time.time()
 
 def setup_logging():
-    log_filename = f'var/log/qas/parsing_{datetime.now().strftime("%Y-%m-%d")}.log'
+    log_filename = f'var/log/qas/parsing_{current_date_today}.log'
     logging.basicConfig(
         level=logging.INFO,
         format='%(asctime)s - %(levelname)s - %(message)s',
