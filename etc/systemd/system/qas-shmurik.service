@@ -10,7 +10,7 @@ After=hiddify.service
 [Service]
 Type=simple
 
-ExecStart=docker start qas-shmurik
+ExecStart=docker start -i qas-shmurik
 
 ExecStartPre=/sbin/sysctl --quiet --write vm.drop_caches=3
 
