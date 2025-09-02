@@ -7,3 +7,4 @@ hiddify/cache.db
 hiddify/data/*.log*
 hiddify/data/AppSettings.db/*
 *.key
+*.xlsx
