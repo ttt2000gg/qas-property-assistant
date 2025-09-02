@@ -44,6 +44,8 @@
 
 `...`
 `cd etc/nginx`
+`mkdir /var/log/nginx`
+`cp <PATH_TO _.qas-property.me_private_key.key> etc/nginx`
 `docker image build -t nginx:qas-stable-alpine-slim .`
 `cp ../systemd/system/nginx.service /etc/systemd/system/`
 `systemctl daemon-reload`
