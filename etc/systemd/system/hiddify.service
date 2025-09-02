@@ -16,7 +16,6 @@ RestartSec=10
 TimeoutStartSec=20
 User=root
 Group=root
-SuccessExitStatus=0
 
 KillMode=process
 
