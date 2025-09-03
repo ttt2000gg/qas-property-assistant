@@ -1,9 +1,10 @@
 [Unit]
 Description=QAS Webside Backend
 
-After=syslog.target network.target
-ConditionPathExists=/var/qas/requirements.txt
 Requires=docker.service
+After=syslog.target network.target docker.service
+
+ConditionPathExists=/var/qas/requirements.txt
 
 [Service]
 Type=simple

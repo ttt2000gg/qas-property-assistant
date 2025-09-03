@@ -31,18 +31,18 @@
 Запустить shmurik один раз как указано ниже.
 Дальше оно само будет работать.
 
-`docker run -e no_proxy="localhost,127.0.0.0/8,::1" \`
-`-e NO_PROXY="localhost,127.0.0.0/8,::1" \`
-`-e ftp_proxy="http://127.0.0.1:12334/" \`
-`-e https_proxy="http://127.0.0.1:12334/" \`
-`-e FTP_PROXY="http://127.0.0.1:12334/" \`
-`-e HTTPS_PROXY="http://127.0.0.1:12334/" \`
-`-e HTTP_PROXY="http://127.0.0.1:12334/" \`
-`-e http_proxy="http://127.0.0.1:12334/" \`
-`-e ALL_PROXY="socks://127.0.0.1:12334/" \`
-`-e all_proxy="socks://127.0.0.1:12334/" \`
-`--network host --name qas-shmurik --volume /var/qas/:/qas \`
-`--volume /var/log/qas:/var/log/qas qas:0.1 python shmurik_full.py`
+docker run -e no_proxy="localhost,127.0.0.0/8,::1" \
+-e NO_PROXY="localhost,127.0.0.0/8,::1" \
+-e ftp_proxy="http://127.0.0.1:12334/" \
+-e https_proxy="http://127.0.0.1:12334/" \
+-e FTP_PROXY="http://127.0.0.1:12334/" \
+-e HTTPS_PROXY="http://127.0.0.1:12334/" \
+-e HTTP_PROXY="http://127.0.0.1:12334/" \
+-e http_proxy="http://127.0.0.1:12334/" \
+-e ALL_PROXY="socks://127.0.0.1:12334/" \
+-e all_proxy="socks://127.0.0.1:12334/" \
+--network host --name qas-shmurik --volume /var/qas/:/qas \
+--volume /var/log/qas:/var/log/qas qas:0.1 python shmurik_full.py
 
 #### Скопировать hiddify proxy сервис (стартует автоматом при старте shmurik)
 

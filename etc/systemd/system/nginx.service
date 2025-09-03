@@ -1,9 +1,10 @@
 [Unit]
 Description=Nginx Service
 
-After=syslog.target network.target
-ConditionPathExists=/var/qas/etc/nginx/conf.d/default.conf
 Requires=docker.service
+After=syslog.target network.target docker.service
+
+ConditionPathExists=/var/qas/etc/nginx/conf.d/default.conf
 
 [Service]
 Type=simple

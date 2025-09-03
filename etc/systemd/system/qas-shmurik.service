@@ -1,16 +1,27 @@
 [Unit]
 Description=QAS Shmurik Service
 
-After=syslog.target network.target
+Requires=docker.service hiddify.service
+
+After=syslog.target network.target docker.service hiddify.service
+
 ConditionPathExists=/var/qas/requirements.txt
-Requires=docker.service
-Requires=hiddify.service
-After=hiddify.service
 
 [Service]
 Type=simple
 
-ExecStart=docker start -i qas-shmurik
+ExecStart=docker run -e no_proxy="localhost,127.0.0.0/8,::1" \
+-e NO_PROXY="localhost,127.0.0.0/8,::1" \
+-e ftp_proxy="http://127.0.0.1:12334/" \
+-e https_proxy="http://127.0.0.1:12334/" \
+-e FTP_PROXY="http://127.0.0.1:12334/" \
+-e HTTPS_PROXY="http://127.0.0.1:12334/" \
+-e HTTP_PROXY="http://127.0.0.1:12334/" \
+-e http_proxy="http://127.0.0.1:12334/" \
+-e ALL_PROXY="socks://127.0.0.1:12334/" \
+-e all_proxy="socks://127.0.0.1:12334/" \
+--network host --name qas-shmurik --volume /var/qas/:/qas \
+--volume /var/log/qas:/var/log/qas qas:0.1 python shmurik_full.py
 
 ExecStartPre=/sbin/sysctl --quiet --write vm.drop_caches=3
 
@@ -20,7 +31,6 @@ RestartSec=30
 TimeoutStartSec=120
 User=root
 Group=root
-SuccessExitStatus=137
 
 KillMode=process
 
