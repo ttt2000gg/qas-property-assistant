@@ -10,7 +10,7 @@ ConditionPathExists=/var/qas/requirements.txt
 [Service]
 Type=simple
 
-ExecStart=docker run -e no_proxy="localhost,127.0.0.0/8,::1" \
+ExecStart=docker run --rm -e no_proxy="localhost,127.0.0.0/8,::1" \
 -e NO_PROXY="localhost,127.0.0.0/8,::1" \
 -e ftp_proxy="http://127.0.0.1:12334/" \
 -e https_proxy="http://127.0.0.1:12334/" \
