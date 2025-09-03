@@ -31,7 +31,7 @@ RestartSec=30
 TimeoutStartSec=120
 User=root
 Group=root
-SuccessExitStatus=137
+SuccessExitStatus=SIGHUP SIGINT SIGTERM SIGPIPE 0 137
 
 KillMode=process
 
