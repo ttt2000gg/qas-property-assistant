@@ -10,6 +10,9 @@ ConditionPathExists=/var/qas/requirements.txt
 [Service]
 Type=simple
 
+ExecStartPre=/sbin/sysctl --quiet --write vm.drop_caches=3
+ExecStartPre=docker rm qas-shmurik
+
 ExecStart=docker run --rm -e no_proxy="localhost,127.0.0.0/8,::1" \
 -e NO_PROXY="localhost,127.0.0.0/8,::1" \
 -e ftp_proxy="http://127.0.0.1:12334/" \
@@ -22,8 +25,6 @@ ExecStart=docker run --rm -e no_proxy="localhost,127.0.0.0/8,::1" \
 -e all_proxy="socks://127.0.0.1:12334/" \
 --network host --name qas-shmurik --volume /var/qas/:/qas \
 --volume /var/log/qas:/var/log/qas qas:0.1 python shmurik_full.py
-
-ExecStartPre=/sbin/sysctl --quiet --write vm.drop_caches=3
 
 ExecStop=/usr/bin/docker stop qas-shmurik
 Restart=on-failure

@@ -9,10 +9,10 @@ ConditionPathExists=/var/qas/requirements.txt
 [Service]
 Type=simple
 
+ExecStartPre=/sbin/sysctl --quiet --write vm.drop_caches=3
+
 ExecStart=docker run --rm --network host --name qas-service \
 --volume /var/qas/:/qas --volume /var/log/qas:/var/log/qas qas:0.1
-
-ExecStartPre=/sbin/sysctl --quiet --write vm.drop_caches=3
 
 ExecStop=/usr/bin/docker stop qas-service
 Restart=on-failure
