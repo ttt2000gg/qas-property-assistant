@@ -22,39 +22,26 @@
 `systemctl enable qas-backend.service`
 `systemctl start qas-backend.service`
 
+#### Настройуа cron
+
+`...`
+`yum install -y cronie`
+`cp etc/crontab /etc/`
+`systemctl reload crond.service`
+
 #### Запуск shmurik на пустом сервере (см. запуск бэкенда)
 
 `...`
 `ln -s /var/qas/etc/systemd/system/qas-shmurik.service /etc/systemd/system/qas-shmurik.service`
 `systemctl daemon-reload`
 
-Запустить shmurik один раз как указано ниже.
-Дальше оно само будет работать.
-
-docker run -e no_proxy="localhost,127.0.0.0/8,::1" \
--e NO_PROXY="localhost,127.0.0.0/8,::1" \
--e ftp_proxy="http://127.0.0.1:12334/" \
--e https_proxy="http://127.0.0.1:12334/" \
--e FTP_PROXY="http://127.0.0.1:12334/" \
--e HTTPS_PROXY="http://127.0.0.1:12334/" \
--e HTTP_PROXY="http://127.0.0.1:12334/" \
--e http_proxy="http://127.0.0.1:12334/" \
--e ALL_PROXY="socks://127.0.0.1:12334/" \
--e all_proxy="socks://127.0.0.1:12334/" \
---network host --name qas-shmurik --volume /var/qas/:/qas \
---volume /var/log/qas:/var/log/qas qas:0.1 python shmurik_full.py
+qas-shmurik запуститься по расписанию в cron
 
 #### Скопировать hiddify proxy сервис (стартует автоматом при старте shmurik)
 
 `...`
 `ln -s /var/qas/etc/systemd/system/hiddify.service /etc/systemd/system/hiddify.service`
 `systemctl daemon-reload`
-
-#### Настроить cron
-
-`...`
-`yum install -y cronie`
-`cp etc/crontab /etc/`
 
 #### Установка Nginx
 
@@ -76,3 +63,25 @@ docker run -e no_proxy="localhost,127.0.0.0/8,::1" \
 `cd /var/qas`
 `git pull`
 `systemctl restart qas-backend.service`
+
+#### Запуск дополнительных утилит для обработки файлов в папке `excel_data`
+
+Внимание!!! Запускать строго в этой последовательности!!!
+
+1. `docker run --network host --name qas-fix-anal --volume /var/qas/:/qas --volume /var/log/qas:/var/log/qas qas:0.1 python shmurik_fix_anal.py`
+2. `docker run --network host --name qas-fix-region --volume /var/qas/:/qas --volume /var/log/qas:/var/log/qas qas:0.1 python shmurik_fix_region.py`
+
+После запуска этих команд докер контейнеры остаются в системе и следующий запуск нужно делать так:
+
+1. `docker start qas-fix-anal`
+1. `docker start qas-fix-region`
+
+Чтобы проверить, есть ли эти контейнеры в списке, выполнить команду:
+
+`docker ps -a`
+`CONTAINER ID   IMAGE                          COMMAND                  CREATED     STATUS          PORTS   NAMES`
+`f01d1c6039aa   qas:0.1                        "python backend.py"      26 minutes ago   Up 26 minutes                       qas-service`
+`9f2923d77143   nginx:qas-stable-alpine-slim   "/docker-entrypoint.…"   26 minutes ago   Up 26 minutes                       nginx-service`
+`2e7d3c925f50   qas:0.1                        "python shmurik_fix_…"   15 hours ago     Exited (0) 15 hours ago             qas-fix-region`
+`4066e9104fd2   qas:0.1                        "python shmurik_fix_…"   15 hours ago     Exited (0) 15 hours ago             qas-fix-anal`
+`
