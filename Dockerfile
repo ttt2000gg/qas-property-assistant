@@ -1,6 +1,6 @@
 FROM python:3.12-slim as compiler
 ENV PYTHONUNBUFFERED=1
-ENV TZ=Asia/Dubai
+#ENV TZ=Asia/Dubai
 
 WORKDIR /qas/
 
@@ -12,7 +12,7 @@ COPY ./requirements.txt /qas/requirements.txt
 RUN pip install -Ur requirements.txt
 
 FROM python:3.12-slim as runner
-ENV TZ=Asia/Dubai
+#ENV TZ=Asia/Dubai
 
 WORKDIR /qas/
 COPY --from=compiler /opt/venv /opt/venv
