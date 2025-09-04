@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
@@ -50,7 +50,7 @@
       position: fixed;
       inset: 0;
       z-index: -2;
-      background: radial-gradient(1200px 800px at 10% -10%, #1b1e36 0%, #0e1022 45%, #070816 100%);
+      background: radial-gradient(1200px 800px at 10% -10%, #f9f7ff 0%, #eef2ff 40%, #e6fcff 70%, #fdfcff 100%);
     }
 
     [data-theme="light"] body::before {
@@ -75,6 +75,10 @@
       --shadow-lg: 0 24px 60px rgba(0,0,0,.55);
     }
 
+    [data-theme="dark"] body::before {
+      background: radial-gradient(1200px 800px at 10% -10%, #1b1e36 0%, #0e1022 45%, #070816 100%);
+    }
+
     /* ========= Reset & Base ========= */
     * { box-sizing: border-box; }
     html, body { height: 100%; }
@@ -82,24 +86,10 @@
       font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
       margin: 0;
       color: var(--text);
-      background: linear-gradient(120deg, #f7f8ff 0%, #eef2ff 100%);
+      background: transparent; /* Важно: прозрачный фон */
       background-attachment: fixed;
     }
-    [data-theme="dark"] body, html[data-theme="dark"] body { 
-      background: radial-gradient(1200px 800px at 10% -10%, #1b1e36 0%, #0e1022 45%, #070816 100%);
-    }
 
-    [data-theme="light"] body::before {
-        background: radial-gradient(1200px 800px at 10% -10%, 
-          #f9f7ff 0%, 
-          #eef2ff 40%, 
-          #e6fcff 70%, 
-          #fdfcff 100%);
-        position: fixed;
-        content: "";
-        inset: 0;
-        z-index: -2;
-      }
 
       [data-theme="light"] {
         --primary: #8b5cf6;
@@ -745,6 +735,11 @@
       border: 1px solid var(--border);
     }
 
+    .gallery-item:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+    }
+
     .gallery-item-img-container {
       position: relative;
       width: 100%;
@@ -1359,9 +1354,7 @@
       <button class="back-button" onclick="window.location.href = '/'">
         <i class="fas fa-arrow-left"></i> Назад к карте
       </button>
-
       <div id="districtContent"></div>
-
       <div id="districtNotFound" style="display:none;">
         <h1>Район не найден</h1>
         <p>К сожалению, информация о данном районе отсутствует.</p>
@@ -1827,10 +1820,10 @@
         } else if (section.type === "gallery") {
             sectionHTML += `<div class="image-gallery">${
               section.items.map(photo => `
-                <div class="gallery-item" onclick="openModal('/photos/${photo}')">
+                <div class="gallery-item" onclick="openModal('/${photo}')">
                   <div class="gallery-item-img-container">
-                    <div class="gallery-item-blur-bg" style="background-image:url('/photos/${photo}')"></div>
-                    <img src="/photos/${photo}" alt="${data.name}" 
+                    <div class="gallery-item-blur-bg" style="background-image:url('/${photo}')"></div>
+                    <img src="/${photo}" alt="${data.name}" 
                         onload="this.parentNode.querySelector('.gallery-item-blur-bg').style.opacity='1'">
                   </div>
                 </div>

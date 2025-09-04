@@ -21,6 +21,7 @@ logging.basicConfig(
         logging.StreamHandler()
     ]
 )
+#/var/log/qas/
 logger = logging.getLogger(__name__)
 
 app = FastAPI()
