@@ -11,7 +11,6 @@ ConditionPathExists=/var/qas/requirements.txt
 Type=simple
 
 ExecStartPre=/sbin/sysctl --quiet --write vm.drop_caches=3
-ExecStartPre=docker rm qas-shmurik
 
 ExecStart=docker run --rm -e no_proxy="localhost,127.0.0.0/8,::1" \
 -e NO_PROXY="localhost,127.0.0.0/8,::1" \
