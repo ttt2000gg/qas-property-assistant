@@ -17,7 +17,7 @@ logging.basicConfig(
     level=logging.INFO,
     format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
     handlers=[
-        logging.FileHandler("/var/log/qas/real_estate_analysis.log"),
+        logging.FileHandler("real_estate_analysis.log"),
         logging.StreamHandler()
     ]
 )
@@ -384,4 +384,4 @@ async def serve_spa(request: Request, full_path: str):
 if __name__ == "__main__":
     logger.info("Запуск объединенного сервера FastAPI")
     import uvicorn
-    uvicorn.run(app, host="0.0.0.0", port=8080, log_level="info")
+    uvicorn.run(app, host="0.0.0.0", port=8000, log_level="info")
