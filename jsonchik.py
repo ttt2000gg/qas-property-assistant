@@ -37,4 +37,4 @@ def merge_districts(file1, file2, output_file):
     print(f"Объединенный файл сохранен как {output_file}, всего районов: {len(merged_districts)}")
     print(f'Первый файл: {num_1}, Второй файл: {num_2}, Уникальные комбинации: {num_unique}')
 # Пример использования
-merge_districts('./merged_districts.json', './jsons/dubai_districts_polygons.json', 'merged_districts2.json')
+merge_districts('./districts_main.json', './dubai_districts_final.json', './districts_main.json')

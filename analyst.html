@@ -547,60 +547,148 @@
       } finally { document.getElementById('loading').style.display = 'none'; }
     }
 
-    function prepareDisplayData(data, startDate, endDate, district) {
-      let totalChangePercent = 0; let changeCount = 0;
-      data.price_changes.data.forEach(item => {
-        if (item.history) item.history.forEach(change => { totalChangePercent += change.change_percent; changeCount++; });
-      });
-      const avgPriceChange = changeCount > 0 ? totalChangePercent / changeCount : 0;
-      const stats = {
-        total_ads: data.new_ads.total + data.disappeared_ads.total + data.price_changes.total,
-        new_ads: data.new_ads.total,
-        disappeared_ads: data.disappeared_ads.total,
-        price_changes: data.price_changes.total,
-        avg_price_change: avgPriceChange
-      };
-      return {
-        period: { start: startDate, end: endDate },
-        district,
-        stats,
-        new_ads: {
-          data: data.new_ads.data.map(item => ({
-            type: item["Property type"] || 'Unknown',
-            district: item["Location"] || 'Unknown',
-            area: item["Area"] || '',
-            phone: item["Phone number"] || '',
-            url: item["Link"] || '#',
-            initial_price: item["Price"] || '',
-            appeared_date: item["Date Change"] || ''
-          })),
-          pagination: { page: data.new_ads.page, per_page: data.new_ads.per_page, total_pages: data.new_ads.total_pages, total: data.new_ads.total }
-        },
-        disappeared_ads: {
-          data: data.disappeared_ads.data.map(item => ({
-            type: item["Property type"] || 'Unknown',
-            district: item["Location"] || 'Unknown',
-            area: item["Area"] || '',
-            phone: item["Phone number"] || '',
-            url: item["Link"] || '#',
-            last_price: item["Price"] || '',
-            disappeared_date: item["Date Change"] || ''
-          })),
-          pagination: { page: data.disappeared_ads.page, per_page: data.disappeared_ads.per_page, total_pages: data.disappeared_ads.total_pages, total: data.disappeared_ads.total }
-        },
-        price_changes: {
-          data: data.price_changes.data.map(item => ({
-            type: item["Property type"] || 'Unknown',
-            district: item["Location"] || 'Unknown',
-            area: item["Area"] || '',
-            phone: item["Phone number"] || '',
-            url: item["Link"] || '#',
-            history: item.history || []
-          })),
-          pagination: { page: data.price_changes.page, per_page: data.price_changes.per_page, total_pages: data.price_changes.total_pages, total: data.price_changes.total }
-        }
-      };
-    }
+    function prepareDisplayData(payload, startDate, endDate, district) {
+        // payload у тебя раньше был data.data — оставляем ту же сигнатуру
+        const data = payload;
+
+        // Вспомогательные функции
+        const formatSizeFromItem = (it) => {
+          if (!it) return '';
+          const candidates = [it.size, it.Size, it.area, it.Area, it['Size'], it['size'], it['Area (sqft)']];
+          for (let v of candidates) {
+            if (v !== undefined && v !== null && String(v).trim() !== '') {
+              let s = String(v).trim();
+              // если это просто число (целое или с точкой) — добавим sqft
+              if (/^\d+(\.\d+)?$/.test(s)) s = `${s} sqft`;
+              return s;
+            }
+          }
+          return '';
+        };
+
+        const formatPriceFromItem = (it) => {
+          if (!it) return '';
+          const val = it.price ?? it.Price ?? it.initial_price ?? it.amount ?? '';
+          const cur = it.currency ?? it.Currency ?? '';
+          if (val === '' || val === null || val === undefined) return '';
+          return `${val} ${cur}`.trim();
+        };
+
+        const attachCurrency = (priceStr, currency) => {
+          if (!priceStr && priceStr !== 0) return '';
+          const s = String(priceStr).trim();
+          if (s === '') return '';
+          // если в строке уже есть буквы (валюта), не добавляем
+          if (/[A-Za-z]/.test(s)) return s;
+          return currency ? `${s} ${currency}` : s;
+        };
+
+        // Собираем статистику avg change как было
+        let totalChangePercent = 0; let changeCount = 0;
+        (data.price_changes?.data || []).forEach(item => {
+          if (item.history) item.history.forEach(change => { 
+            if (typeof change.change_percent === 'number') {
+              totalChangePercent += change.change_percent; 
+              changeCount++;
+            } else {
+              // если поле хранится как строка — попробуем привести
+              const num = parseFloat(change.change_percent);
+              if (!isNaN(num)) { totalChangePercent += num; changeCount++; }
+            }
+          });
+        });
+        const avgPriceChange = changeCount > 0 ? totalChangePercent / changeCount : 0;
+
+        // Общая статистика
+        const stats = {
+          total_ads: (data.new_ads?.total || 0) + (data.disappeared_ads?.total || 0) + (data.price_changes?.total || 0),
+          new_ads: data.new_ads?.total || 0,
+          disappeared_ads: data.disappeared_ads?.total || 0,
+          price_changes: data.price_changes?.total || 0,
+          avg_price_change: avgPriceChange
+        };
+
+        // Маппинг объявлений — ЗАПОЛНЯЕМ И area И size
+        const mapAd = (raw) => {
+          const title = raw.title || raw.Title || raw.name || raw.header || '';
+          const type = raw.property_type || raw['Property type'] || raw.type || '';
+          const location = raw.location || raw.Location || raw.region || '';
+          const areaStr = formatSizeFromItem(raw); // возвращает строку вроде "1234 sqft" или оригинал
+          const bedrooms = raw.bedrooms ?? raw.Bedrooms ?? raw.rooms ?? '';
+          const bathrooms = raw.bathrooms ?? raw.Bathrooms ?? raw.baths ?? '';
+          const url = raw.url || raw.Link || raw.link || raw.href || '#';
+          const initial_price = formatPriceFromItem(raw);
+          const date_change = raw.date_change || raw['Date Change'] || raw.DateChange || '';
+
+          return {
+            // заполняем и старые, и новые имена, чтобы UI нигде не ныл
+            title,
+            type,
+            district: location,
+            area: areaStr,    // старое имя, которое UI ожидал
+            size: areaStr,    // новое имя
+            bedrooms: bedrooms,
+            bathrooms: bathrooms,
+            url,
+            initial_price,
+            appeared_date: date_change,
+            // сохраняем оригинал на случай отладки
+            _raw: raw
+          };
+        };
+
+        const mapChangeItem = (raw) => {
+          const base = mapAd(raw);
+          // price и история
+          const priceWithCurrency = formatPriceFromItem(raw);
+          const currency = raw.currency || raw.Currency || '';
+          const history = (raw.history || []).map(h => {
+            // h может иметь old_price/new_price либо old/new
+            const oldp = h.old_price ?? h.old ?? h.from_price ?? '';
+            const newp = h.new_price ?? h.new ?? h.to_price ?? '';
+            return {
+              ...h,
+              old_price: attachCurrency(oldp, currency),
+              new_price: attachCurrency(newp, currency),
+              // если change_percent есть как строка — приведём к числу где возможно
+              change_percent: (h.change_percent !== undefined) ? (typeof h.change_percent === 'number' ? h.change_percent : (isNaN(parseFloat(h.change_percent)) ? 0 : parseFloat(h.change_percent))) : 0,
+              direction: h.direction || (h.change_percent >= 0 ? '↑' : '↓')
+            };
+          });
+          return {
+            ...base,
+            price: priceWithCurrency,
+            history
+          };
+        };
+
+        // Собираем финальную структуру
+        return {
+          period: { start: startDate, end: endDate },
+          district,
+          stats,
+          new_ads: {
+            data: (data.new_ads?.data || []).map(mapAd),
+            pagination: { page: data.new_ads?.page || 1, per_page: data.new_ads?.per_page || 25, total_pages: data.new_ads?.total_pages || 1, total: data.new_ads?.total || 0 }
+          },
+          disappeared_ads: {
+            data: (data.disappeared_ads?.data || []).map(mapAd).map(item => {
+              // для пропавших поле last_price/ disappeared_date
+              return {
+                ...item,
+                last_price: item.initial_price, // если пришло как price
+                disappeared_date: item.appeared_date
+              };
+            }),
+            pagination: { page: data.disappeared_ads?.page || 1, per_page: data.disappeared_ads?.per_page || 25, total_pages: data.disappeared_ads?.total_pages || 1, total: data.disappeared_ads?.total || 0 }
+          },
+          price_changes: {
+            data: (data.price_changes?.data || []).map(mapChangeItem),
+            pagination: { page: data.price_changes?.page || 1, per_page: data.price_changes?.per_page || 25, total_pages: data.price_changes?.total_pages || 1, total: data.price_changes?.total || 0 }
+          }
+        };
+      }
+
 
     function showError(message) {
       const el = document.getElementById('error-message');
@@ -661,7 +749,6 @@
                 <div class="meta">
                   <span class="chip"><b>Цена:</b> ${item.initial_price}</span>
                   <span class="chip"><b>Площадь:</b> ${item.area}</span>
-                  <span class="chip"><b>Телефон:</b> ${item.phone}</span>
                   <span class="chip"><b>Новое:</b> ${item.appeared_date}</span>
                 </div>
                 <a class="link" href="${item.url}" target="_blank" rel="noopener">Ссылка на объявление</a>
@@ -673,7 +760,6 @@
                 <div class="meta">
                   <span class="chip"><b>Цена:</b> ${item.last_price}</span>
                   <span class="chip"><b>Площадь:</b> ${item.area}</span>
-                  <span class="chip"><b>Телефон:</b> ${item.phone}</span>
                   <span class="chip"><b>Продано:</b> ${item.disappeared_date}</span>
                 </div>
                 <a class="link" href="${item.url}" target="_blank" rel="noopener">Ссылка на объявление</a>
@@ -695,7 +781,6 @@
                 <h3>${item.type} — ${item.district}</h3>
                 <div class="meta">
                   <span class="chip"><b>Площадь:</b> ${item.area}</span>
-                  <span class="chip"><b>Телефон:</b> ${item.phone}</span>
                 </div>
                 <div class="meta">${changesHTML}</div>
                 <a class="link" href="${item.url}" target="_blank" rel="noopener">Ссылка на объявление</a>

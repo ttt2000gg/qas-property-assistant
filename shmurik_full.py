@@ -15,11 +15,11 @@ import json
 current_date_today = datetime.date.today().isoformat()
 current_date_yesterday = (datetime.date.today() - datetime.timedelta(days=1)).isoformat()
 action = "13456"
-target_time = "06:00" # UTC = Dubai UTC+04 = 10:00 Dubai time
+target_time = "23:25" # UTC = Dubai UTC+04 = 10:00 Dubai time
 start = time.time()
 
 def setup_logging():
-    log_filename = f'/var/log/qas/parsing_{current_date_today}.log'
+    log_filename = f'{current_date_today}.log'
     logging.basicConfig(
         level=logging.INFO,
         format='%(asctime)s - %(levelname)s - %(message)s',
@@ -103,7 +103,7 @@ def parsing():
                     for link in links: data_link.append(link.get('href'))
                     time_end = time.time()
                     logger.info(f'{page}.True----------{round(time_end - time_start, 3)}s')
-                    if page % 20 == 0:
+                    if page % 5 == 0:
                         save_data()
                         logger.info(f'Backup-----{page}/{slc}pages')
                     page += 1

@@ -1,0 +1,513 @@
+import requests
+from bs4 import BeautifulSoup
+import json
+import time
+import csv
+import pandas as pd
+import os
+from datetime import datetime
+import logging
+import json
+from tqdm import tqdm
+
+# Настройка логирования
+logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
+logger = logging.getLogger(__name__)
+
+def create_empty_csv_files():
+    """Создает пустые CSV файлы с правильными заголовками если они не существуют"""
+    changes_dir = "csv_data/changes"
+    os.makedirs(changes_dir, exist_ok=True)
+    
+    files_columns = {
+        'new_ads.csv': ['title', 'price', 'currency', 'location', 'bedrooms', 'bathrooms', 'size', 'property_type', 'url', 'date_change'],
+        'disappeared_ads.csv': ['title', 'price', 'currency', 'location', 'bedrooms', 'bathrooms', 'size', 'property_type', 'url', 'date_change'],
+        'price_changes.csv': ['title', 'price', 'currency', 'location', 'bedrooms', 'bathrooms', 'size', 'property_type', 'url', 'changes', 'procentage']
+    }
+    
+    for filename, columns in files_columns.items():
+        filepath = os.path.join(changes_dir, filename)
+        if not os.path.exists(filepath):
+            try:
+                df = pd.DataFrame(columns=columns)
+                df.to_csv(filepath, index=False, encoding='utf-8')
+                logger.info(f"Создан пустой файл: {filepath}")
+            except Exception as e:
+                logger.error(f"Ошибка при создании файла {filepath}: {str(e)}")
+
+def save_data(data, filename):
+    """Сохраняет данные в CSV файл, перезаписывая его"""
+    try:
+        if not data:
+            logger.warning("Нет данных для сохранения")
+            return False
+            
+        df = pd.DataFrame(data)
+        df = df.drop_duplicates() # Удаляем дубликаты по ID
+        
+        # Создаем папку если не существует
+        os.makedirs('csv_data', exist_ok=True)
+        
+        # Сохраняем файл
+        df.to_csv(filename, index=False, encoding='utf-8')
+        logger.info(f'Данные сохранены: {filename} (объектов: {len(df)})')
+        return True
+        
+    except Exception as e:
+        logger.error(f'Ошибка при сохранении данных: {str(e)}')
+        return False
+
+def make_request_with_retries(url, headers, max_retries=5, retry_delay=5):
+    """Выполняет запрос с повторными попытками при ошибках"""
+    for attempt in range(max_retries):
+        try:
+            resp = requests.get(url, headers=headers, timeout=30)
+            if resp.status_code == 200:
+                return resp
+            else:
+                logger.warning(f"Попытка {attempt + 1}/{max_retries}: Статус код {resp.status_code}")
+        except requests.RequestException as e:
+            logger.warning(f"Попытка {attempt + 1}/{max_retries}: Ошибка сети: {str(e)}")
+        except Exception as e:
+            logger.warning(f"Попытка {attempt + 1}/{max_retries}: Неожиданная ошибка: {str(e)}")
+        
+        # Если это не последняя попытка - делаем паузу
+        if attempt < max_retries - 1:
+            logger.info(f"Пауза {retry_delay} секунд перед следующей попыткой...")
+            time.sleep(retry_delay)
+    
+    return None
+
+def get_propertyfinder_listings(base_url: str, save_interval: int = 50):
+    headers = {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+    }
+    all_results = []
+
+    prices = ['3', '900000', '1200000', '1600000', '2100000',
+              '3000000', '5000000', '25000000', '500000000']
+
+    # Создаем имя файла с текущей датой
+    current_date = datetime.now().strftime("%Y-%m-%d")
+    csv_filename = f'csv_data/{current_date}.csv'
+
+    logger.info(f"Начинаем парсинг по ценовым диапазонам. Файл: {csv_filename}")
+
+    for ind in range(len(prices) - 1):
+        pf, pt = prices[ind], prices[ind + 1]
+        logger.info(f"Обрабатываю ценовой диапазон: {pf} - {pt}")
+
+        page = 1
+        consecutive_empty_pages = 0
+        max_consecutive_empty = 3
+
+        while True:
+            start_time = time.time()
+            url = f"{base_url}&pf={pf}&pt={pt}&page={page}"
+            logger.info(f"Загружаю страницу {page}, диапазон {pf}-{pt}")
+
+            try:
+                resp = make_request_with_retries(url, headers, max_retries=5, retry_delay=5)
+
+                if not resp:
+                    logger.error(f"Не удалось загрузить страницу {page}, диапазон {pf}-{pt}")
+                    page += 1
+                    continue
+
+                soup = BeautifulSoup(resp.text, "html.parser")
+                script_tag = soup.find("script", {"id": "__NEXT_DATA__"})
+
+                if not script_tag:
+                    logger.warning("Не найден __NEXT_DATA__, прерываю диапазон")
+                    break
+
+                data = json.loads(script_tag.string)
+
+                if "props" not in data or "pageProps" not in data["props"]:
+                    logger.warning("Некорректная структура JSON, прерываю диапазон")
+                    break
+
+                page_props = data["props"]["pageProps"]
+
+                if "searchResult" not in page_props or "listings" not in page_props["searchResult"]:
+                    logger.warning("Нет listings, прерываю диапазон")
+                    break
+
+                listings = page_props["searchResult"]["listings"]
+
+                if not listings:
+                    consecutive_empty_pages += 1
+                    logger.info(f"Пустая страница {page} (подряд {consecutive_empty_pages})")
+                    if consecutive_empty_pages >= max_consecutive_empty:
+                        logger.info(f"Конец диапазона {pf}-{pt}")
+                        break
+                else:
+                    consecutive_empty_pages = 0
+                    for item in listings:
+                        prop = item.get("property")
+                        if not prop:
+                            continue
+
+                        listing_data = {
+                            "title": prop.get("title"),
+                            "price": prop.get("price", {}).get("value"),
+                            "currency": prop.get("price", {}).get("currency"),
+                            "location": prop.get("location", {}).get("full_name"),
+                            "bedrooms": prop.get("bedrooms"),
+                            "bathrooms": prop.get("bathrooms"),
+                            "size": prop.get("size", {}).get("value"),
+                            "property_type": prop.get("property_type"),
+                            "url": "https://www.propertyfinder.ae" + prop.get("details_path", "")
+                                   if prop.get("details_path") else ""
+                        }
+                        all_results.append(listing_data)
+
+                    logger.info(f"Страница {page}, диапазон {pf}-{pt}: добавлено {len(listings)} объектов")
+
+                if page % save_interval == 0 and all_results:
+                    success = save_data(all_results, csv_filename)
+                    if success:
+                        logger.info(f"Сохранение после {page} страниц (диапазон {pf}-{pt})")
+
+            except json.JSONDecodeError as e:
+                logger.error(f"Ошибка JSON: {str(e)}")
+                time.sleep(5)
+                continue
+            except Exception as e:
+                logger.error(f"Ошибка на странице {page}, диапазон {pf}-{pt}: {str(e)}")
+                time.sleep(5)
+                continue
+
+            end_time = time.time()
+            logger.info(f"Время обработки страницы {page}, диапазон {pf}-{pt}: {round(end_time - start_time, 3)}s")
+
+            time.sleep(1 + (time.time() % 2))
+            page += 1
+
+    if all_results:
+        success = save_data(all_results, csv_filename)
+        if success:
+            logger.info(f"Финальное сохранение: {len(all_results)} объектов в {csv_filename}")
+    else:
+        logger.warning("Не собрано ни одного объекта")
+
+    return all_results
+
+
+def calculate_price_change(old_price, new_price):
+    try:
+        old = float(''.join(filter(str.isdigit, str(old_price))))
+        new = float(''.join(filter(str.isdigit, str(new_price))))
+        if old == 0:
+            return 0
+        return ((new - old) / old) * 100
+    except:
+        return 0
+
+def format_price_history(price_history):
+    sorted_dates = sorted(price_history.keys())
+    changes = []
+    prev_price = None
+    prev_date = None
+    for date in sorted_dates:
+        current_price = price_history[date]
+        if prev_price is not None and current_price != prev_price:
+            changes.append(f"{prev_date} - {prev_price}; {date} - {current_price}")
+        prev_price = current_price
+        prev_date = date
+    return ", ".join(changes) if changes else "No price changes"
+
+def format_percentage_changes(price_history):
+    sorted_dates = sorted(price_history.keys())
+    percentages = []
+    prev_price = None
+    for date in sorted_dates:
+        current_price = price_history[date]
+        if prev_price is not None and current_price != prev_price:
+            change = calculate_price_change(prev_price, current_price)
+            percentages.append(f"{change:.2f}%")
+        prev_price = current_price
+    return ", ".join(percentages) if percentages else "No changes"
+
+def analyze_property_data():
+    # Создаем пустые файлы если они не существуют
+    create_empty_csv_files()
+    
+    directory = "csv_data/"
+    try:
+        files = os.listdir(directory)
+    except FileNotFoundError:
+        logger.error(f"Директория {directory} не найдена.")
+        return
+    except Exception as e:
+        logger.error(f"Ошибка при доступе к директории: {e}")
+        return
+    date_files = []
+    for file in files:
+        if file.endswith('.csv'):
+            try:
+                date_str = file.split('.')[0]
+                file_date = datetime.strptime(date_str, "%Y-%m-%d")
+                if file_date != datetime.strptime("2025-06-28", "%Y-%m-%d"):
+                    date_files.append(file)
+            except ValueError:
+                continue
+    if not date_files:
+        logger.error("В директории не найдено файлов с данных в формате YYYY-MM-DD.")
+        return
+    logger.info("\nДоступные даты для анализа (примерно):")
+    logger.info(", ".join(sorted([f.split('.')[0] for f in date_files][:5])) + ", ...")
+    
+    # Используем текущую дату для анализа
+    end_date = datetime.now().strftime("%Y-%m-%d")
+    start_date = (datetime.now() - pd.Timedelta(days=30)).strftime("%Y-%m-%d")  # Анализируем последние 30 дней
+    
+    logger.info(f"Анализ данных с {start_date} по {end_date}")
+    
+    date_files_sorted = sorted(date_files, key=lambda x: datetime.strptime(x.split('.')[0], "%Y-%m-%d"))
+    filtered_files = []
+    for file in date_files_sorted:
+        file_date_str = file.split('.')[0]
+        file_date = datetime.strptime(file_date_str, "%Y-%m-%d")
+        start_dt = datetime.strptime(start_date, "%Y-%m-%d")
+        end_dt = datetime.strptime(end_date, "%Y-%m-%d")
+        if start_dt <= file_date <= end_dt:
+            filtered_files.append(file)
+    if not filtered_files:
+        logger.info("\nВ указанном диапазоне дат не найдено файлов с данными.")
+        return
+    logger.info(f"\nНайдено {len(filtered_files)} файлов для анализа. Обработка...")
+    all_data = {}
+    for file in tqdm(filtered_files, desc="Обработка файлов"):
+        date = file.split('.')[0]
+        try:
+            df = pd.read_csv(os.path.join(directory, file))
+            # Проверяем наличие необходимых столбцов
+            required_columns = ['title', 'price', 'currency', 'location', 'bedrooms', 'bathrooms', 'size', 'property_type', 'url']
+            if not all(col in df.columns for col in required_columns):
+                logger.warning(f"Файл {file} не содержит всех необходимых столбцов, пропускаем")
+                continue
+                
+            df_processed = df.copy()
+            df_processed['price'] = df_processed['price'].astype(str).str.replace(',', '').str.strip()
+            df_processed['size'] = df_processed['size'].astype(str).str.replace(',', '').str.strip()
+            df_processed['Property_Type_Clean'] = df_processed['property_type'].astype(str).str.strip()
+            all_data[date] = df_processed
+        except Exception as e:
+            logger.error(f"Ошибка при обработке файла {file}: {str(e)}")
+            continue
+            
+    if not all_data:
+        logger.error("\nНе удалось загрузить данные.")
+        return
+        
+    ads_info = {}
+    sorted_dates = sorted(all_data.keys())
+    for date in tqdm(sorted_dates, desc="Анализ изменений"):
+        df = all_data[date]
+        for _, row in df.iterrows():
+            link = row['url']
+            if pd.isna(link):
+                continue
+            prop_type = row['Property_Type_Clean'] if 'Property_Type_Clean' in row and pd.notna(row['Property_Type_Clean']) else 'Unknown'
+            location = row.get('location', 'Unknown')
+            if link not in ads_info:
+                ads_info[link] = {
+                    'first_seen': date,
+                    'last_seen': date,
+                    'price_history': {date: row['price']},
+                    'property_type': prop_type,
+                    'location': location,
+                    'area': row.get('size', 'Unknown'),
+                    'title': row.get('title', 'Unknown'),
+                    'currency': row.get('currency', 'Unknown'),
+                    'bedrooms': row.get('bedrooms', 'Unknown'),
+                    'bathrooms': row.get('bathrooms', 'Unknown')
+                }
+            else:
+                ads_info[link]['last_seen'] = date
+                ads_info[link]['price_history'][date] = row['price']
+
+    new_ads_data = []
+    disappeared_ads_data = []
+    price_changes_data = []
+    start_date_str = sorted_dates[0]
+    end_date_str = sorted_dates[-1]
+    
+    for link, info in ads_info.items():
+        if info['first_seen'] != start_date_str:
+            new_ads_data.append({
+                'title': info['title'],
+                'price': info['price_history'][info['first_seen']],
+                'currency': info['currency'],
+                'location': info['location'],
+                'bedrooms': info['bedrooms'],
+                'bathrooms': info['bathrooms'],
+                'size': info['area'],
+                'property_type': info['property_type'],
+                'url': link,
+                'date_change': info['first_seen']
+            })
+            
+        if info['last_seen'] != end_date_str:
+            disappeared_ads_data.append({
+                'title': info['title'],
+                'price': info['price_history'][info['last_seen']],
+                'currency': info['currency'],
+                'location': info['location'],
+                'bedrooms': info['bedrooms'],
+                'bathrooms': info['bathrooms'],
+                'size': info['area'],
+                'property_type': info['property_type'],
+                'url': link,
+                'date_change': info['last_seen']
+            })
+            
+        price_history = info['price_history']
+        if len(price_history) > 1:
+            unique_prices = set(price_history.values())
+            if len(unique_prices) > 1:
+                formatted_changes = format_price_history(price_history)
+                formatted_percentages = format_percentage_changes(price_history)
+                if formatted_changes != "No price changes":
+                    price_changes_data.append({
+                        'title': info['title'],
+                        'price': list(price_history.values())[-1],  # Последняя цена
+                        'currency': info['currency'],
+                        'location': info['location'],
+                        'bedrooms': info['bedrooms'],
+                        'bathrooms': info['bathrooms'],
+                        'size': info['area'],
+                        'property_type': info['property_type'],
+                        'url': link,
+                        'changes': formatted_changes,
+                        'procentage': formatted_percentages
+                    })
+
+    # Сохраняем результаты в папку csv_data/changes
+    changes_dir = "csv_data/changes"
+    os.makedirs(changes_dir, exist_ok=True)
+    
+    if len(new_ads_data) > 0:
+        df_new_ads = pd.DataFrame(new_ads_data)
+        new_ads_filename = os.path.join(changes_dir, "new_ads.csv")
+        df_new_ads.to_csv(new_ads_filename, index=False, encoding='utf-8')
+        logger.info(f"\nФайл с новыми объявлениями сохранен: {new_ads_filename} (объектов: {len(df_new_ads)})")
+    else:
+        logger.info("\nНет данных для сохранения в файл новых объявлений")
+        
+    if len(disappeared_ads_data) > 0:
+        df_disappeared_ads = pd.DataFrame(disappeared_ads_data)
+        disappeared_ads_filename = os.path.join(changes_dir, "disappeared_ads.csv")
+        df_disappeared_ads.to_csv(disappeared_ads_filename, index=False, encoding='utf-8')
+        logger.info(f"Файл с исчезнувшими объявлениями сохранен: {disappeared_ads_filename} (объектов: {len(df_disappeared_ads)})")
+    else:
+        logger.info("Нет данных для сохранения в файл исчезнувших объявлений")
+        
+    if len(price_changes_data) > 0:
+        df_price_changes = pd.DataFrame(price_changes_data)
+        price_changes_filename = os.path.join(changes_dir, "price_changes.csv")
+        df_price_changes.to_csv(price_changes_filename, index=False, encoding='utf-8')
+        logger.info(f"Файл с изменениями цен сохранен: {price_changes_filename} (объектов: {len(df_price_changes)})")
+    else:
+        logger.info("Нет данных для сохранения в файл изменений цен")
+
+def load_keywords_from_json(json_file_path):
+    try:
+        with open(json_file_path, 'r', encoding='utf-8') as f:
+            keywords = json.load(f)
+        return keywords
+    except FileNotFoundError:
+        logger.warning(f"Файл {json_file_path} не найден")
+        return []
+    except Exception as e:
+        logger.error(f"Ошибка при загрузке ключевых слов: {str(e)}")
+        return []
+
+def filter_by_keyword(df, keyword):
+    if "location" not in df.columns:
+        return pd.DataFrame()
+    mask = df["location"].str.contains(keyword, case=False, na=False, regex=False)
+    return df[mask].copy()
+
+def changes():
+    # Создаем пустые файлы если они не существуют
+    create_empty_csv_files()
+    
+    palm_keywords = load_keywords_from_json("./districts_data.json")
+    if not palm_keywords:
+        logger.warning("Нет ключевых слов для фильтрации")
+        return
+        
+    logger.info("Загрузка исходных таблиц...")
+    
+    changes_dir = "csv_data/changes"
+    
+    try:
+        df_new = pd.read_csv(os.path.join(changes_dir, "new_ads.csv"))
+    except (pd.errors.EmptyDataError, FileNotFoundError):
+        df_new = pd.DataFrame(columns=['title', 'price', 'currency', 'location', 'bedrooms', 'bathrooms', 'size', 'property_type', 'url', 'date_change'])
+        
+    try:
+        df_removed = pd.read_csv(os.path.join(changes_dir, "disappeared_ads.csv"))
+    except (pd.errors.EmptyDataError, FileNotFoundError):
+        df_removed = pd.DataFrame(columns=['title', 'price', 'currency', 'location', 'bedrooms', 'bathrooms', 'size', 'property_type', 'url', 'date_change'])
+        
+    try:
+        df_updated = pd.read_csv(os.path.join(changes_dir, "price_changes.csv"))
+    except (pd.errors.EmptyDataError, FileNotFoundError):
+        df_updated = pd.DataFrame(columns=['title', 'price', 'currency', 'location', 'bedrooms', 'bathrooms', 'size', 'property_type', 'url', 'changes', 'procentage'])
+    
+    output_dir = "./csv_data/csv_analytics"
+    os.makedirs(output_dir, exist_ok=True)
+    logger.info(f"Папка для результатов: {output_dir}")
+    logger.info(f"Начинаем обработку {len(palm_keywords)} ключевых слов...")
+    
+    for keyword in tqdm(palm_keywords, desc="Обработка ключевых слов", unit="keyword"):
+        filtered_new = filter_by_keyword(df_new, keyword)
+        filtered_removed = filter_by_keyword(df_removed, keyword)
+        filtered_updated = filter_by_keyword(df_updated, keyword)
+        
+        file_suffix = keyword.replace(" ", "_").replace("/", "_").replace("\\", "_")
+        new_file = os.path.join(output_dir, f"new_ads--{file_suffix}--.csv")
+        removed_file = os.path.join(output_dir, f"disappeared_ads--{file_suffix}--.csv")
+        updated_file = os.path.join(output_dir, f"price_changes--{file_suffix}--.csv")
+        
+        if not filtered_new.empty:
+            filtered_new.to_csv(new_file, index=False, encoding='utf-8')
+        if not filtered_removed.empty:
+            filtered_removed.to_csv(removed_file, index=False, encoding='utf-8')
+        if not filtered_updated.empty:
+            filtered_updated.to_csv(updated_file, index=False, encoding='utf-8')
+            
+    logger.info("✅ Фильтрация завершена! Результаты сохранены в отдельные файлы для каждого ключевого слова.")
+    logger.info(f"\n📊 Статистика:")
+    logger.info(f"Всего обработано ключевых слов: {len(palm_keywords)}")
+    logger.info(f"Папка с результатами: {output_dir}")
+
+if __name__ == "__main__":
+    base_url = "https://www.propertyfinder.ae/en/search?c=1&l=1&fu=0&ob=mr"
+    
+    # Создаем пустые файлы перед началом работы
+    create_empty_csv_files()
+    
+    logger.info("Запуск парсера Propertyfinder...")
+    listings = get_propertyfinder_listings(
+        base_url, 
+        save_interval=50
+    )
+    
+    print(f"\n=== РЕЗУЛЬТАТ ПАРСИНГА ===")
+    print(f"Всего собрано объектов: {len(listings)}")
+    print(f"Данные сохранены в: csv_data/{datetime.now().strftime('%Y-%m-%d')}.csv")
+
+    # ⬇️ запуск анализа после парсинга
+    logger.info("\nЗапуск анализа собранных данных...")
+    analyze_property_data()
+
+    # ⬇️ запуск фильтрации изменений по районам (если есть districts_data.json)
+    if os.path.exists("districts_data.json"):
+        logger.info("\nЗапуск фильтрации изменений по районам...")
+        changes()
+    else:
+        logger.warning("Файл districts_data.json не найден, фильтрация по районам пропущена.")

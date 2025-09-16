@@ -21,7 +21,6 @@ logging.basicConfig(
         logging.StreamHandler()
     ]
 )
-#/var/log/qas/
 logger = logging.getLogger(__name__)
 
 app = FastAPI()
@@ -37,7 +36,7 @@ app.add_middleware(
 
 # Пути к файлам
 DISTRICTS_JSON_PATH = "./districts_data.json"
-BASE_ANALYTICS_PATH = "./excel_analytics"
+BASE_ANALYTICS_PATH = "/home/t2g/Codes/work/qas_property/csv_analytics"
 PHOTOS_DIR = "./photos"
 
 # Монтирование статических файлов
@@ -112,19 +111,19 @@ def get_district_file_path(district: str, file_type: str) -> str:
         file_district = file_district.strip('_')
     
     file_map = {
-        "disappeared": f"disappeared_ads--{file_district}--.xlsx",
-        "new": f"new_ads--{file_district}--.xlsx",
-        "changes": f"price_changes--{file_district}--.xlsx"
+        "disappeared": f"disappeared_ads--{file_district}--.csv",
+        "new": f"new_ads--{file_district}--.csv",
+        "changes": f"price_changes--{file_district}--.csv"
     }
     return os.path.join(BASE_ANALYTICS_PATH, file_map[file_type])
 
-def load_excel_data(path: str) -> pd.DataFrame:
+def load_csv_data(path: str) -> pd.DataFrame:
     try:
         if not os.path.exists(path):
             logger.error(f"Файл не найден: {path}")
             raise HTTPException(status_code=404, detail=f"File not found: {path}")
         logger.info(f"Загрузка данных из файла: {path}")
-        df = pd.read_excel(path)
+        df = pd.read_csv(path)
         logger.info(f"Успешно загружено {len(df)} записей из {path}")
         return df
     except Exception as e:
@@ -137,14 +136,10 @@ def filter_by_date(df: pd.DataFrame, date_column: str, start_date: date, end_dat
         if date_column not in df.columns:
             logger.warning(f"Колонка {date_column} не найдена в данных. Пропускаем фильтрацию.")
             return df
-        if date_column == "Changes":
-            logger.info("Обработка колонки Changes для фильтрации по дате")
-            df["first_date"] = df["Changes"].str.extract(r'(\d{4}-\d{2}-\d{2})')
-            mask = (pd.to_datetime(df["first_date"]).dt.date >= start_date) & \
-                   (pd.to_datetime(df["first_date"]).dt.date <= end_date)
-        else:
-            df[date_column] = pd.to_datetime(df[date_column]).dt.date
-            mask = (df[date_column] >= start_date) & (df[date_column] <= end_date)
+        
+        # Преобразуем даты
+        df[date_column] = pd.to_datetime(df[date_column]).dt.date
+        mask = (df[date_column] >= start_date) & (df[date_column] <= end_date)
         filtered = df[mask]
         logger.info(f"После фильтрации осталось {len(filtered)} записей")
         return filtered
@@ -171,8 +166,6 @@ async def serve_main_page():
     """Главная страница"""
     return FileResponse("index.html")
 
-
-
 @app.get("/analyst")
 async def serve_analyst_page():
     """Альтернативный путь к странице анализа"""
@@ -189,20 +182,25 @@ async def analyze_data(date_range: DateRange) -> Dict[str, Any]:
         new_path = get_district_file_path(date_range.district, "new")
         changes_path = get_district_file_path(date_range.district, "changes")
         
-        disappeared_df = load_excel_data(disappeared_path)
-        new_df = load_excel_data(new_path)
-        price_changes_df = load_excel_data(changes_path)
+        disappeared_df = load_csv_data(disappeared_path)
+        new_df = load_csv_data(new_path)
+        price_changes_df = load_csv_data(changes_path)
         
-        disappeared_ads = filter_by_date(disappeared_df, "Date Change", date_range.start_date, date_range.end_date)
-        new_ads = filter_by_date(new_df, "Date Change", date_range.start_date, date_range.end_date)
-        price_changes = filter_by_date(price_changes_df, "Changes", date_range.start_date, date_range.end_date)
+        # Фильтруем по дате (для новых и исчезнувших объявлений используем date_change)
+        disappeared_ads = filter_by_date(disappeared_df, "date_change", date_range.start_date, date_range.end_date)
+        new_ads = filter_by_date(new_df, "date_change", date_range.start_date, date_range.end_date)
         
-        processed_price_changes = process_price_changes(price_changes.fillna("").to_dict(orient="records"))
+        # Для изменений цен используем специальную обработку
+        price_changes = process_price_changes_data(price_changes_df, date_range.start_date, date_range.end_date)
+        
+        # Преобразуем данные в нужный формат
+        processed_disappeared = disappeared_ads.fillna("").to_dict(orient="records")
+        processed_new = new_ads.fillna("").to_dict(orient="records")
         
         result = {
-            "new_ads": paginate_data(new_ads.fillna("").to_dict(orient="records"), date_range.page, date_range.per_page),
-            "disappeared_ads": paginate_data(disappeared_ads.fillna("").to_dict(orient="records"), date_range.page, date_range.per_page),
-            "price_changes": paginate_data(processed_price_changes, date_range.page, date_range.per_page)
+            "new_ads": paginate_data(processed_new, date_range.page, date_range.per_page),
+            "disappeared_ads": paginate_data(processed_disappeared, date_range.page, date_range.per_page),
+            "price_changes": paginate_data(price_changes, date_range.page, date_range.per_page)
         }
         
         logger.info("Анализ данных успешно завершен")
@@ -219,6 +217,96 @@ async def analyze_data(date_range: DateRange) -> Dict[str, Any]:
     except Exception as e:
         logger.error(f"Критическая ошибка при анализе данных: {str(e)}", exc_info=True)
         raise HTTPException(status_code=500, detail=str(e))
+
+def process_price_changes_data(df: pd.DataFrame, start_date: date, end_date: date) -> List[Dict[str, Any]]:
+    """Обрабатывает данные об изменениях цен с фильтрацией по дате"""
+    processed = []
+    logger.info(f"Начало обработки {len(df)} записей об изменениях цен")
+    
+    for idx, row in df.iterrows():
+        try:
+            changes = []
+            changes_str = row.get("changes", "")
+            
+            if isinstance(changes_str, str) and changes_str:
+                change_groups = [g.strip() for g in changes_str.split(";") if g.strip()]
+                
+                for group in change_groups:
+                    try:
+                        entries = [e.strip() for e in group.split(",") if e.strip()]
+                        if not entries:
+                            continue
+                        
+                        first_entry = entries[0]
+                        parts = [p.strip() for p in first_entry.split(" - ", 1) if p.strip()]
+                        
+                        if len(parts) == 2:
+                            date_part, price_part = parts
+                            if price_part:
+                                # Проверяем, попадает ли дата в диапазон
+                                change_date = pd.to_datetime(date_part).date()
+                                if start_date <= change_date <= end_date:
+                                    changes.append({
+                                        "date": date_part,
+                                        "price": price_part
+                                    })
+                    except Exception as e:
+                        logger.warning(f"Ошибка при обработке группы изменений '{group}': {str(e)}")
+                        continue
+            
+            # Если есть изменения в указанном диапазоне дат
+            if changes:
+                history = []
+                for i in range(1, len(changes)):
+                    try:
+                        old_price = changes[i-1]["price"]
+                        new_price = changes[i]["price"]
+                        is_ask_old = "Ask for price" in old_price
+                        is_ask_new = "Ask for price" in new_price
+                        
+                        if is_ask_old or is_ask_new:
+                            change_percent = 0
+                            direction = "→"
+                        else:
+                            old_value = extract_price_value(old_price)
+                            new_value = extract_price_value(new_price)
+                            
+                            if old_value is not None and new_value is not None and old_value != 0:
+                                change_percent = ((new_value - old_value) / old_value) * 100
+                                direction = "↑" if change_percent >= 0 else "↓"
+                            else:
+                                continue
+                        
+                        history.append({
+                            "from_date": changes[i-1]["date"],
+                            "to_date": changes[i]["date"],
+                            "old_price": old_price,
+                            "new_price": new_price,
+                            "change_percent": change_percent,
+                            "direction": direction
+                        })
+                    except Exception as e:
+                        logger.warning(f"Ошибка при обработке изменения цены: {str(e)}")
+                        continue
+                
+                processed_item = {
+                    "title": row.get("title", ""),
+                    "location": row.get("location", ""),
+                    "bedrooms": row.get("bedrooms", ""),
+                    "bathrooms": row.get("bathrooms", ""),
+                    "size": row.get("size", ""),
+                    "property_type": row.get("property_type", ""),
+                    "url": row.get("url", ""),
+                    "history": history
+                }
+                processed.append(processed_item)
+                
+        except Exception as e:
+            logger.error(f"Ошибка при обработке записи {idx}: {str(e)}", exc_info=True)
+            continue
+    
+    logger.info(f"Успешно обработано {len(processed)} записей об изменениях цен")
+    return processed
 
 @app.get("/api/districts")
 async def search_districts(query: str = "", limit: int = 0):
@@ -282,81 +370,6 @@ async def get_all_districts():
     return JSONResponse(content=PALM_KEYWORDS_DISPLAY)
 
 # Вспомогательные функции
-def process_price_changes(price_changes: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
-    processed = []
-    logger.info(f"Начало обработки {len(price_changes)} записей об изменениях цен")
-    for idx, item in enumerate(price_changes, 1):
-        try:
-            changes = []
-            if isinstance(item.get("Changes"), str):
-                logger.debug(f"Обработка записи {idx}: {item['Changes']}")
-                change_groups = [g.strip() for g in item["Changes"].split(";") if g.strip()]
-                logger.debug(f"Найдено {len(change_groups)} групп изменений в записи")
-                for group in change_groups:
-                    try:
-                        entries = [e.strip() for e in group.split(",") if e.strip()]
-                        if not entries:
-                            continue
-                        first_entry = entries[0]
-                        parts = [p.strip() for p in first_entry.split(" - ", 1) if p.strip()]
-                        if len(parts) == 2:
-                            date_part, price_part = parts
-                            if price_part:
-                                changes.append({
-                                    "date": date_part,
-                                    "price": price_part
-                                })
-                            else:
-                                logger.warning(f"Пустое значение цены в записи: '{first_entry}'")
-                        else:
-                            logger.warning(f"Неверный формат записи изменения цены: '{first_entry}'")
-                    except Exception as e:
-                        logger.warning(f"Ошибка при обработке группы изменений '{group}': {str(e)}")
-            history = []
-            for i in range(1, len(changes)):
-                try:
-                    old_price = changes[i-1]["price"]
-                    new_price = changes[i]["price"]
-                    is_ask_old = "Ask for price" in old_price
-                    is_ask_new = "Ask for price" in new_price
-                    if is_ask_old or is_ask_new:
-                        change_percent = 0
-                        direction = "→"
-                    else:
-                        old_value = extract_price_value(old_price)
-                        new_value = extract_price_value(new_price)
-                        
-                        if old_value is not None and new_value is not None and old_value != 0:
-                            change_percent = ((new_value - old_value) / old_value) * 100
-                            direction = "↑" if change_percent >= 0 else "↓"
-                        else:
-                            continue
-                    history.append({
-                        "from_date": changes[i-1]["date"],
-                        "to_date": changes[i]["date"],
-                        "old_price": old_price,
-                        "new_price": new_price,
-                        "change_percent": change_percent,
-                        "direction": direction
-                    })
-                except Exception as e:
-                    logger.warning(f"Ошибка при обработке изменения цены: {str(e)}")
-                    continue
-            processed_item = {
-                "Property type": item.get("Property type", ""),
-                "Location": item.get("Location", ""),
-                "Area": item.get("Area", ""),
-                "Phone number": item.get("Phone number", ""),
-                "Link": item.get("Link", ""),
-                "history": history
-            }
-            processed.append(processed_item)
-        except Exception as e:
-            logger.error(f"Ошибка при обработке записи {idx}: {str(e)}", exc_info=True)
-            continue
-    logger.info(f"Успешно обработано {len(processed)} записей об изменениях цен")
-    return processed
-
 def extract_price_value(price_str: str) -> Optional[float]:
     if not price_str or "Ask for price" in price_str:
         return None
