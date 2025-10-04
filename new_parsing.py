@@ -20,9 +20,9 @@ def create_empty_csv_files():
     os.makedirs(changes_dir, exist_ok=True)
     
     files_columns = {
-        'new_ads.csv': ['title', 'price', 'currency', 'location', 'bedrooms', 'bathrooms', 'size', 'property_type', 'url', 'date_change'],
-        'disappeared_ads.csv': ['title', 'price', 'currency', 'location', 'bedrooms', 'bathrooms', 'size', 'property_type', 'url', 'date_change'],
-        'price_changes.csv': ['title', 'price', 'currency', 'location', 'bedrooms', 'bathrooms', 'size', 'property_type', 'url', 'changes', 'procentage']
+        'new_ads.csv': ['title', 'price', 'currency', 'location', 'bedrooms', 'bathrooms', 'size', 'property_type', 'url', 'lat', 'lon', 'date_change'],
+        'disappeared_ads.csv': ['title', 'price', 'currency', 'location', 'bedrooms', 'bathrooms', 'size', 'property_type', 'url', 'lat', 'lon', 'date_change'],
+        'price_changes.csv': ['title', 'price', 'currency', 'location', 'bedrooms', 'bathrooms', 'size', 'property_type', 'url', 'lat', 'lon', 'changes', 'procentage']
     }
     
     for filename, columns in files_columns.items():
@@ -148,17 +148,22 @@ def get_propertyfinder_listings(base_url: str, save_interval: int = 50):
                         if not prop:
                             continue
 
+                        # Извлекаем координаты
+                        location_data = prop.get("location", {})
+                        coordinates = location_data.get("coordinates", {})
+                        
                         listing_data = {
                             "title": prop.get("title"),
                             "price": prop.get("price", {}).get("value"),
                             "currency": prop.get("price", {}).get("currency"),
-                            "location": prop.get("location", {}).get("full_name"),
+                            "location": location_data.get("full_name"),
                             "bedrooms": prop.get("bedrooms"),
                             "bathrooms": prop.get("bathrooms"),
                             "size": prop.get("size", {}).get("value"),
                             "property_type": prop.get("property_type"),
-                            "url": "https://www.propertyfinder.ae" + prop.get("details_path", "")
-                                   if prop.get("details_path") else ""
+                            "url": "https://www.propertyfinder.ae" + prop.get("details_path", "") if prop.get("details_path") else "",
+                            "lat": coordinates.get("lat"),
+                            "lon": coordinates.get("lon")
                         }
                         all_results.append(listing_data)
 
@@ -283,7 +288,7 @@ def analyze_property_data():
         try:
             df = pd.read_csv(os.path.join(directory, file))
             # Проверяем наличие необходимых столбцов
-            required_columns = ['title', 'price', 'currency', 'location', 'bedrooms', 'bathrooms', 'size', 'property_type', 'url']
+            required_columns = ['title', 'price', 'currency', 'location', 'bedrooms', 'bathrooms', 'size', 'property_type', 'url', 'lat', 'lon']
             if not all(col in df.columns for col in required_columns):
                 logger.warning(f"Файл {file} не содержит всех необходимых столбцов, пропускаем")
                 continue
@@ -322,7 +327,9 @@ def analyze_property_data():
                     'title': row.get('title', 'Unknown'),
                     'currency': row.get('currency', 'Unknown'),
                     'bedrooms': row.get('bedrooms', 'Unknown'),
-                    'bathrooms': row.get('bathrooms', 'Unknown')
+                    'bathrooms': row.get('bathrooms', 'Unknown'),
+                    'lat': row.get('lat'),
+                    'lon': row.get('lon')
                 }
             else:
                 ads_info[link]['last_seen'] = date
@@ -346,6 +353,8 @@ def analyze_property_data():
                 'size': info['area'],
                 'property_type': info['property_type'],
                 'url': link,
+                'lat': info['lat'],
+                'lon': info['lon'],
                 'date_change': info['first_seen']
             })
             
@@ -360,6 +369,8 @@ def analyze_property_data():
                 'size': info['area'],
                 'property_type': info['property_type'],
                 'url': link,
+                'lat': info['lat'],
+                'lon': info['lon'],
                 'date_change': info['last_seen']
             })
             
@@ -380,6 +391,8 @@ def analyze_property_data():
                         'size': info['area'],
                         'property_type': info['property_type'],
                         'url': link,
+                        'lat': info['lat'],
+                        'lon': info['lon'],
                         'changes': formatted_changes,
                         'procentage': formatted_percentages
                     })
@@ -446,17 +459,17 @@ def changes():
     try:
         df_new = pd.read_csv(os.path.join(changes_dir, "new_ads.csv"))
     except (pd.errors.EmptyDataError, FileNotFoundError):
-        df_new = pd.DataFrame(columns=['title', 'price', 'currency', 'location', 'bedrooms', 'bathrooms', 'size', 'property_type', 'url', 'date_change'])
+        df_new = pd.DataFrame(columns=['title', 'price', 'currency', 'location', 'bedrooms', 'bathrooms', 'size', 'property_type', 'url', 'lat', 'lon', 'date_change'])
         
     try:
         df_removed = pd.read_csv(os.path.join(changes_dir, "disappeared_ads.csv"))
     except (pd.errors.EmptyDataError, FileNotFoundError):
-        df_removed = pd.DataFrame(columns=['title', 'price', 'currency', 'location', 'bedrooms', 'bathrooms', 'size', 'property_type', 'url', 'date_change'])
+        df_removed = pd.DataFrame(columns=['title', 'price', 'currency', 'location', 'bedrooms', 'bathrooms', 'size', 'property_type', 'url', 'lat', 'lon', 'date_change'])
         
     try:
         df_updated = pd.read_csv(os.path.join(changes_dir, "price_changes.csv"))
     except (pd.errors.EmptyDataError, FileNotFoundError):
-        df_updated = pd.DataFrame(columns=['title', 'price', 'currency', 'location', 'bedrooms', 'bathrooms', 'size', 'property_type', 'url', 'changes', 'procentage'])
+        df_updated = pd.DataFrame(columns=['title', 'price', 'currency', 'location', 'bedrooms', 'bathrooms', 'size', 'property_type', 'url', 'lat', 'lon', 'changes', 'procentage'])
     
     output_dir = "./csv_data/csv_analytics"
     os.makedirs(output_dir, exist_ok=True)

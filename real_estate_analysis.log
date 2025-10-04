@@ -2524,3 +2524,406 @@ TypeError: filter_by_date() got an unexpected keyword argument 'mode'
 2025-09-16 23:00:27,612 - __main__ - INFO - Начало обработки 5 записей об изменениях цен
 2025-09-16 23:00:27,616 - __main__ - INFO - Успешно обработано 5 записей об изменениях цен
 2025-09-16 23:00:27,619 - __main__ - INFO - Анализ данных успешно завершен
+2025-09-16 23:06:19,790 - __main__ - INFO - Загружено 4720 районов из JSON файла
+2025-09-16 23:06:19,798 - __main__ - INFO - Инициализировано 4720 районов
+2025-09-16 23:06:19,802 - __main__ - INFO - Запуск объединенного сервера FastAPI
+2025-09-17 15:51:21,113 - __main__ - INFO - Загружено 4720 районов из JSON файла
+2025-09-17 15:51:21,122 - __main__ - INFO - Инициализировано 4720 районов
+2025-09-17 15:51:21,128 - __main__ - INFO - Запуск объединенного сервера FastAPI
+2025-10-04 12:53:42,327 - __main__ - INFO - Загружено 4720 районов из JSON файла
+2025-10-04 12:53:42,346 - __main__ - INFO - Инициализировано 4720 районов
+2025-10-04 12:53:42,350 - __main__ - INFO - Запуск объединенного сервера FastAPI
+2025-10-04 12:54:29,622 - __main__ - INFO - Запрос на анализ данных для района Palmera 4 с 2025-09-01 по 2025-10-04
+2025-10-04 12:54:29,622 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/csv_analytics/disappeared_ads--Palmera_4--.csv
+2025-10-04 12:54:29,625 - __main__ - INFO - Успешно загружено 4 записей из /home/t2g/Codes/work/qas_property/csv_analytics/disappeared_ads--Palmera_4--.csv
+2025-10-04 12:54:29,626 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/csv_analytics/new_ads--Palmera_4--.csv
+2025-10-04 12:54:29,632 - __main__ - INFO - Успешно загружено 2 записей из /home/t2g/Codes/work/qas_property/csv_analytics/new_ads--Palmera_4--.csv
+2025-10-04 12:54:29,632 - __main__ - ERROR - Файл не найден: /home/t2g/Codes/work/qas_property/csv_analytics/price_changes--Palmera_4--.csv
+2025-10-04 12:54:29,632 - __main__ - ERROR - Ошибка при загрузке файла /home/t2g/Codes/work/qas_property/csv_analytics/price_changes--Palmera_4--.csv: 404: File not found: /home/t2g/Codes/work/qas_property/csv_analytics/price_changes--Palmera_4--.csv
+2025-10-04 12:54:30,548 - __main__ - INFO - Запрос на анализ данных для района Palmera 4 с 2025-09-01 по 2025-10-04
+2025-10-04 12:54:30,549 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/csv_analytics/disappeared_ads--Palmera_4--.csv
+2025-10-04 12:54:30,552 - __main__ - INFO - Успешно загружено 4 записей из /home/t2g/Codes/work/qas_property/csv_analytics/disappeared_ads--Palmera_4--.csv
+2025-10-04 12:54:30,553 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/csv_analytics/new_ads--Palmera_4--.csv
+2025-10-04 12:54:30,556 - __main__ - INFO - Успешно загружено 2 записей из /home/t2g/Codes/work/qas_property/csv_analytics/new_ads--Palmera_4--.csv
+2025-10-04 12:54:30,557 - __main__ - ERROR - Файл не найден: /home/t2g/Codes/work/qas_property/csv_analytics/price_changes--Palmera_4--.csv
+2025-10-04 12:54:30,557 - __main__ - ERROR - Ошибка при загрузке файла /home/t2g/Codes/work/qas_property/csv_analytics/price_changes--Palmera_4--.csv: 404: File not found: /home/t2g/Codes/work/qas_property/csv_analytics/price_changes--Palmera_4--.csv
+2025-10-04 12:54:31,212 - __main__ - INFO - Запрос на анализ данных для района Palmera 4 с 2025-09-01 по 2025-10-04
+2025-10-04 12:54:31,213 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/csv_analytics/disappeared_ads--Palmera_4--.csv
+2025-10-04 12:54:31,217 - __main__ - INFO - Успешно загружено 4 записей из /home/t2g/Codes/work/qas_property/csv_analytics/disappeared_ads--Palmera_4--.csv
+2025-10-04 12:54:31,217 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/csv_analytics/new_ads--Palmera_4--.csv
+2025-10-04 12:54:31,220 - __main__ - INFO - Успешно загружено 2 записей из /home/t2g/Codes/work/qas_property/csv_analytics/new_ads--Palmera_4--.csv
+2025-10-04 12:54:31,221 - __main__ - ERROR - Файл не найден: /home/t2g/Codes/work/qas_property/csv_analytics/price_changes--Palmera_4--.csv
+2025-10-04 12:54:31,221 - __main__ - ERROR - Ошибка при загрузке файла /home/t2g/Codes/work/qas_property/csv_analytics/price_changes--Palmera_4--.csv: 404: File not found: /home/t2g/Codes/work/qas_property/csv_analytics/price_changes--Palmera_4--.csv
+2025-10-04 12:55:04,613 - __main__ - INFO - Запрос на анализ данных для района Dubai Land с 2025-09-01 по 2025-10-04
+2025-10-04 12:55:04,613 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/csv_analytics/disappeared_ads--Dubai_Land--.csv
+2025-10-04 12:55:04,620 - __main__ - INFO - Успешно загружено 594 записей из /home/t2g/Codes/work/qas_property/csv_analytics/disappeared_ads--Dubai_Land--.csv
+2025-10-04 12:55:04,621 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/csv_analytics/new_ads--Dubai_Land--.csv
+2025-10-04 12:55:04,627 - __main__ - INFO - Успешно загружено 1096 записей из /home/t2g/Codes/work/qas_property/csv_analytics/new_ads--Dubai_Land--.csv
+2025-10-04 12:55:04,627 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/csv_analytics/price_changes--Dubai_Land--.csv
+2025-10-04 12:55:04,629 - __main__ - INFO - Успешно загружено 1 записей из /home/t2g/Codes/work/qas_property/csv_analytics/price_changes--Dubai_Land--.csv
+2025-10-04 12:55:04,629 - __main__ - INFO - Фильтрация данных по дате (колонка: date_change) от 2025-09-01 до 2025-10-04
+2025-10-04 12:55:04,645 - __main__ - INFO - После фильтрации осталось 594 записей
+2025-10-04 12:55:04,646 - __main__ - INFO - Фильтрация данных по дате (колонка: date_change) от 2025-09-01 до 2025-10-04
+2025-10-04 12:55:04,647 - __main__ - INFO - После фильтрации осталось 1096 записей
+2025-10-04 12:55:04,648 - __main__ - INFO - Начало обработки 1 записей об изменениях цен
+2025-10-04 12:55:04,649 - __main__ - INFO - Успешно обработано 1 записей об изменениях цен
+2025-10-04 12:55:04,657 - __main__ - INFO - Анализ данных успешно завершен
+2025-10-04 12:55:11,428 - __main__ - INFO - Запрос на анализ данных для района Dubai Land с 2025-09-01 по 2025-10-04
+2025-10-04 12:55:11,428 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/csv_analytics/disappeared_ads--Dubai_Land--.csv
+2025-10-04 12:55:11,440 - __main__ - INFO - Успешно загружено 594 записей из /home/t2g/Codes/work/qas_property/csv_analytics/disappeared_ads--Dubai_Land--.csv
+2025-10-04 12:55:11,441 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/csv_analytics/new_ads--Dubai_Land--.csv
+2025-10-04 12:55:11,455 - __main__ - INFO - Успешно загружено 1096 записей из /home/t2g/Codes/work/qas_property/csv_analytics/new_ads--Dubai_Land--.csv
+2025-10-04 12:55:11,455 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/csv_analytics/price_changes--Dubai_Land--.csv
+2025-10-04 12:55:11,457 - __main__ - INFO - Успешно загружено 1 записей из /home/t2g/Codes/work/qas_property/csv_analytics/price_changes--Dubai_Land--.csv
+2025-10-04 12:55:11,457 - __main__ - INFO - Фильтрация данных по дате (колонка: date_change) от 2025-09-01 до 2025-10-04
+2025-10-04 12:55:11,459 - __main__ - INFO - После фильтрации осталось 594 записей
+2025-10-04 12:55:11,459 - __main__ - INFO - Фильтрация данных по дате (колонка: date_change) от 2025-09-01 до 2025-10-04
+2025-10-04 12:55:11,461 - __main__ - INFO - После фильтрации осталось 1096 записей
+2025-10-04 12:55:11,461 - __main__ - INFO - Начало обработки 1 записей об изменениях цен
+2025-10-04 12:55:11,462 - __main__ - INFO - Успешно обработано 1 записей об изменениях цен
+2025-10-04 12:55:11,468 - __main__ - INFO - Анализ данных успешно завершен
+2025-10-04 12:55:14,364 - __main__ - INFO - Запрос на анализ данных для района Dubai Land с 2025-09-01 по 2025-10-04
+2025-10-04 12:55:14,364 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/csv_analytics/disappeared_ads--Dubai_Land--.csv
+2025-10-04 12:55:14,376 - __main__ - INFO - Успешно загружено 594 записей из /home/t2g/Codes/work/qas_property/csv_analytics/disappeared_ads--Dubai_Land--.csv
+2025-10-04 12:55:14,376 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/csv_analytics/new_ads--Dubai_Land--.csv
+2025-10-04 12:55:14,388 - __main__ - INFO - Успешно загружено 1096 записей из /home/t2g/Codes/work/qas_property/csv_analytics/new_ads--Dubai_Land--.csv
+2025-10-04 12:55:14,388 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/csv_analytics/price_changes--Dubai_Land--.csv
+2025-10-04 12:55:14,391 - __main__ - INFO - Успешно загружено 1 записей из /home/t2g/Codes/work/qas_property/csv_analytics/price_changes--Dubai_Land--.csv
+2025-10-04 12:55:14,391 - __main__ - INFO - Фильтрация данных по дате (колонка: date_change) от 2025-09-01 до 2025-10-04
+2025-10-04 12:55:14,392 - __main__ - INFO - После фильтрации осталось 594 записей
+2025-10-04 12:55:14,392 - __main__ - INFO - Фильтрация данных по дате (колонка: date_change) от 2025-09-01 до 2025-10-04
+2025-10-04 12:55:14,394 - __main__ - INFO - После фильтрации осталось 1096 записей
+2025-10-04 12:55:14,394 - __main__ - INFO - Начало обработки 1 записей об изменениях цен
+2025-10-04 12:55:14,395 - __main__ - INFO - Успешно обработано 1 записей об изменениях цен
+2025-10-04 12:55:14,401 - __main__ - INFO - Анализ данных успешно завершен
+2025-10-04 13:53:42,089 - __main__ - INFO - Загружено 4720 районов из JSON файла
+2025-10-04 13:53:42,096 - __main__ - INFO - Инициализировано 4720 районов
+2025-10-04 13:53:42,100 - __main__ - INFO - Запуск объединенного сервера FastAPI
+2025-10-04 13:56:49,580 - __main__ - INFO - Загружено 4720 районов из JSON файла
+2025-10-04 13:56:49,587 - __main__ - INFO - Инициализировано 4720 районов
+2025-10-04 13:56:49,590 - __main__ - INFO - Запуск объединенного сервера FastAPI
+2025-10-04 14:09:03,392 - __main__ - INFO - Загружено 4720 районов из JSON файла
+2025-10-04 14:09:03,399 - __main__ - INFO - Инициализировано 4720 районов
+2025-10-04 14:09:03,402 - __main__ - INFO - Запуск объединенного сервера FastAPI
+2025-10-04 14:09:13,304 - __main__ - INFO - Запрос на анализ данных для района Dubai Land с 2025-09-01 по 2025-10-04
+2025-10-04 14:09:13,304 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/csv_analytics/disappeared_ads--Dubai_Land--.csv
+2025-10-04 14:09:13,314 - __main__ - INFO - Успешно загружено 594 записей из /home/t2g/Codes/work/qas_property/csv_analytics/disappeared_ads--Dubai_Land--.csv
+2025-10-04 14:09:13,315 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/csv_analytics/new_ads--Dubai_Land--.csv
+2025-10-04 14:09:13,321 - __main__ - INFO - Успешно загружено 1096 записей из /home/t2g/Codes/work/qas_property/csv_analytics/new_ads--Dubai_Land--.csv
+2025-10-04 14:09:13,321 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/csv_analytics/price_changes--Dubai_Land--.csv
+2025-10-04 14:09:13,322 - __main__ - INFO - Успешно загружено 1 записей из /home/t2g/Codes/work/qas_property/csv_analytics/price_changes--Dubai_Land--.csv
+2025-10-04 14:09:13,322 - __main__ - INFO - Фильтрация данных по дате (колонка: date_change) от 2025-09-01 до 2025-10-04
+2025-10-04 14:09:13,325 - __main__ - INFO - После фильтрации осталось 594 записей
+2025-10-04 14:09:13,325 - __main__ - INFO - Фильтрация данных по дате (колонка: date_change) от 2025-09-01 до 2025-10-04
+2025-10-04 14:09:13,327 - __main__ - INFO - После фильтрации осталось 1096 записей
+2025-10-04 14:09:13,327 - __main__ - INFO - Начало обработки 1 записей об изменениях цен
+2025-10-04 14:09:13,328 - __main__ - INFO - Успешно обработано 1 записей об изменениях цен
+2025-10-04 14:09:13,334 - __main__ - INFO - Анализ данных успешно завершен
+2025-10-04 14:09:16,707 - __main__ - INFO - Запрос на анализ данных для района Dubai Land с 2025-09-01 по 2025-10-04
+2025-10-04 14:09:16,708 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/csv_analytics/disappeared_ads--Dubai_Land--.csv
+2025-10-04 14:09:16,719 - __main__ - INFO - Успешно загружено 594 записей из /home/t2g/Codes/work/qas_property/csv_analytics/disappeared_ads--Dubai_Land--.csv
+2025-10-04 14:09:16,719 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/csv_analytics/new_ads--Dubai_Land--.csv
+2025-10-04 14:09:16,733 - __main__ - INFO - Успешно загружено 1096 записей из /home/t2g/Codes/work/qas_property/csv_analytics/new_ads--Dubai_Land--.csv
+2025-10-04 14:09:16,733 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/csv_analytics/price_changes--Dubai_Land--.csv
+2025-10-04 14:09:16,735 - __main__ - INFO - Успешно загружено 1 записей из /home/t2g/Codes/work/qas_property/csv_analytics/price_changes--Dubai_Land--.csv
+2025-10-04 14:09:16,735 - __main__ - INFO - Фильтрация данных по дате (колонка: date_change) от 2025-09-01 до 2025-10-04
+2025-10-04 14:09:16,737 - __main__ - INFO - После фильтрации осталось 594 записей
+2025-10-04 14:09:16,737 - __main__ - INFO - Фильтрация данных по дате (колонка: date_change) от 2025-09-01 до 2025-10-04
+2025-10-04 14:09:16,739 - __main__ - INFO - После фильтрации осталось 1096 записей
+2025-10-04 14:09:16,739 - __main__ - INFO - Начало обработки 1 записей об изменениях цен
+2025-10-04 14:09:16,740 - __main__ - INFO - Успешно обработано 1 записей об изменениях цен
+2025-10-04 14:09:16,748 - __main__ - INFO - Анализ данных успешно завершен
+2025-10-04 14:09:17,906 - __main__ - INFO - Запрос на анализ данных для района Dubai Land с 2025-09-01 по 2025-10-04
+2025-10-04 14:09:17,906 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/csv_analytics/disappeared_ads--Dubai_Land--.csv
+2025-10-04 14:09:17,915 - __main__ - INFO - Успешно загружено 594 записей из /home/t2g/Codes/work/qas_property/csv_analytics/disappeared_ads--Dubai_Land--.csv
+2025-10-04 14:09:17,915 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/csv_analytics/new_ads--Dubai_Land--.csv
+2025-10-04 14:09:17,923 - __main__ - INFO - Успешно загружено 1096 записей из /home/t2g/Codes/work/qas_property/csv_analytics/new_ads--Dubai_Land--.csv
+2025-10-04 14:09:17,924 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/csv_analytics/price_changes--Dubai_Land--.csv
+2025-10-04 14:09:17,925 - __main__ - INFO - Успешно загружено 1 записей из /home/t2g/Codes/work/qas_property/csv_analytics/price_changes--Dubai_Land--.csv
+2025-10-04 14:09:17,925 - __main__ - INFO - Фильтрация данных по дате (колонка: date_change) от 2025-09-01 до 2025-10-04
+2025-10-04 14:09:17,926 - __main__ - INFO - После фильтрации осталось 594 записей
+2025-10-04 14:09:17,926 - __main__ - INFO - Фильтрация данных по дате (колонка: date_change) от 2025-09-01 до 2025-10-04
+2025-10-04 14:09:17,928 - __main__ - INFO - После фильтрации осталось 1096 записей
+2025-10-04 14:09:17,928 - __main__ - INFO - Начало обработки 1 записей об изменениях цен
+2025-10-04 14:09:17,929 - __main__ - INFO - Успешно обработано 1 записей об изменениях цен
+2025-10-04 14:09:17,935 - __main__ - INFO - Анализ данных успешно завершен
+2025-10-04 14:09:18,903 - __main__ - INFO - Запрос на анализ данных для района Dubai Land с 2025-09-01 по 2025-10-04
+2025-10-04 14:09:18,903 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/csv_analytics/disappeared_ads--Dubai_Land--.csv
+2025-10-04 14:09:18,912 - __main__ - INFO - Успешно загружено 594 записей из /home/t2g/Codes/work/qas_property/csv_analytics/disappeared_ads--Dubai_Land--.csv
+2025-10-04 14:09:18,912 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/csv_analytics/new_ads--Dubai_Land--.csv
+2025-10-04 14:09:18,918 - __main__ - INFO - Успешно загружено 1096 записей из /home/t2g/Codes/work/qas_property/csv_analytics/new_ads--Dubai_Land--.csv
+2025-10-04 14:09:18,919 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/csv_analytics/price_changes--Dubai_Land--.csv
+2025-10-04 14:09:18,920 - __main__ - INFO - Успешно загружено 1 записей из /home/t2g/Codes/work/qas_property/csv_analytics/price_changes--Dubai_Land--.csv
+2025-10-04 14:09:18,920 - __main__ - INFO - Фильтрация данных по дате (колонка: date_change) от 2025-09-01 до 2025-10-04
+2025-10-04 14:09:18,921 - __main__ - INFO - После фильтрации осталось 594 записей
+2025-10-04 14:09:18,921 - __main__ - INFO - Фильтрация данных по дате (колонка: date_change) от 2025-09-01 до 2025-10-04
+2025-10-04 14:09:18,923 - __main__ - INFO - После фильтрации осталось 1096 записей
+2025-10-04 14:09:18,923 - __main__ - INFO - Начало обработки 1 записей об изменениях цен
+2025-10-04 14:09:18,923 - __main__ - INFO - Успешно обработано 1 записей об изменениях цен
+2025-10-04 14:09:18,929 - __main__ - INFO - Анализ данных успешно завершен
+2025-10-04 14:09:19,599 - __main__ - INFO - Запрос на анализ данных для района Dubai Land с 2025-09-01 по 2025-10-04
+2025-10-04 14:09:19,599 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/csv_analytics/disappeared_ads--Dubai_Land--.csv
+2025-10-04 14:09:19,608 - __main__ - INFO - Успешно загружено 594 записей из /home/t2g/Codes/work/qas_property/csv_analytics/disappeared_ads--Dubai_Land--.csv
+2025-10-04 14:09:19,608 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/csv_analytics/new_ads--Dubai_Land--.csv
+2025-10-04 14:09:19,615 - __main__ - INFO - Успешно загружено 1096 записей из /home/t2g/Codes/work/qas_property/csv_analytics/new_ads--Dubai_Land--.csv
+2025-10-04 14:09:19,615 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/csv_analytics/price_changes--Dubai_Land--.csv
+2025-10-04 14:09:19,616 - __main__ - INFO - Успешно загружено 1 записей из /home/t2g/Codes/work/qas_property/csv_analytics/price_changes--Dubai_Land--.csv
+2025-10-04 14:09:19,616 - __main__ - INFO - Фильтрация данных по дате (колонка: date_change) от 2025-09-01 до 2025-10-04
+2025-10-04 14:09:19,617 - __main__ - INFO - После фильтрации осталось 594 записей
+2025-10-04 14:09:19,617 - __main__ - INFO - Фильтрация данных по дате (колонка: date_change) от 2025-09-01 до 2025-10-04
+2025-10-04 14:09:19,619 - __main__ - INFO - После фильтрации осталось 1096 записей
+2025-10-04 14:09:19,619 - __main__ - INFO - Начало обработки 1 записей об изменениях цен
+2025-10-04 14:09:19,619 - __main__ - INFO - Успешно обработано 1 записей об изменениях цен
+2025-10-04 14:09:19,626 - __main__ - INFO - Анализ данных успешно завершен
+2025-10-04 14:09:20,052 - __main__ - INFO - Запрос на анализ данных для района Dubai Land с 2025-09-01 по 2025-10-04
+2025-10-04 14:09:20,053 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/csv_analytics/disappeared_ads--Dubai_Land--.csv
+2025-10-04 14:09:20,062 - __main__ - INFO - Успешно загружено 594 записей из /home/t2g/Codes/work/qas_property/csv_analytics/disappeared_ads--Dubai_Land--.csv
+2025-10-04 14:09:20,062 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/csv_analytics/new_ads--Dubai_Land--.csv
+2025-10-04 14:09:20,072 - __main__ - INFO - Успешно загружено 1096 записей из /home/t2g/Codes/work/qas_property/csv_analytics/new_ads--Dubai_Land--.csv
+2025-10-04 14:09:20,073 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/csv_analytics/price_changes--Dubai_Land--.csv
+2025-10-04 14:09:20,074 - __main__ - INFO - Успешно загружено 1 записей из /home/t2g/Codes/work/qas_property/csv_analytics/price_changes--Dubai_Land--.csv
+2025-10-04 14:09:20,074 - __main__ - INFO - Фильтрация данных по дате (колонка: date_change) от 2025-09-01 до 2025-10-04
+2025-10-04 14:09:20,075 - __main__ - INFO - После фильтрации осталось 594 записей
+2025-10-04 14:09:20,075 - __main__ - INFO - Фильтрация данных по дате (колонка: date_change) от 2025-09-01 до 2025-10-04
+2025-10-04 14:09:20,077 - __main__ - INFO - После фильтрации осталось 1096 записей
+2025-10-04 14:09:20,077 - __main__ - INFO - Начало обработки 1 записей об изменениях цен
+2025-10-04 14:09:20,078 - __main__ - INFO - Успешно обработано 1 записей об изменениях цен
+2025-10-04 14:09:20,083 - __main__ - INFO - Анализ данных успешно завершен
+2025-10-04 14:09:20,225 - __main__ - INFO - Запрос на анализ данных для района Dubai Land с 2025-09-01 по 2025-10-04
+2025-10-04 14:09:20,226 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/csv_analytics/disappeared_ads--Dubai_Land--.csv
+2025-10-04 14:09:20,233 - __main__ - INFO - Успешно загружено 594 записей из /home/t2g/Codes/work/qas_property/csv_analytics/disappeared_ads--Dubai_Land--.csv
+2025-10-04 14:09:20,233 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/csv_analytics/new_ads--Dubai_Land--.csv
+2025-10-04 14:09:20,243 - __main__ - INFO - Успешно загружено 1096 записей из /home/t2g/Codes/work/qas_property/csv_analytics/new_ads--Dubai_Land--.csv
+2025-10-04 14:09:20,243 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/csv_analytics/price_changes--Dubai_Land--.csv
+2025-10-04 14:09:20,244 - __main__ - INFO - Успешно загружено 1 записей из /home/t2g/Codes/work/qas_property/csv_analytics/price_changes--Dubai_Land--.csv
+2025-10-04 14:09:20,244 - __main__ - INFO - Фильтрация данных по дате (колонка: date_change) от 2025-09-01 до 2025-10-04
+2025-10-04 14:09:20,246 - __main__ - INFO - После фильтрации осталось 594 записей
+2025-10-04 14:09:20,246 - __main__ - INFO - Фильтрация данных по дате (колонка: date_change) от 2025-09-01 до 2025-10-04
+2025-10-04 14:09:20,247 - __main__ - INFO - После фильтрации осталось 1096 записей
+2025-10-04 14:09:20,248 - __main__ - INFO - Начало обработки 1 записей об изменениях цен
+2025-10-04 14:09:20,248 - __main__ - INFO - Успешно обработано 1 записей об изменениях цен
+2025-10-04 14:09:20,254 - __main__ - INFO - Анализ данных успешно завершен
+2025-10-04 14:09:20,393 - __main__ - INFO - Запрос на анализ данных для района Dubai Land с 2025-09-01 по 2025-10-04
+2025-10-04 14:09:20,394 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/csv_analytics/disappeared_ads--Dubai_Land--.csv
+2025-10-04 14:09:20,399 - __main__ - INFO - Успешно загружено 594 записей из /home/t2g/Codes/work/qas_property/csv_analytics/disappeared_ads--Dubai_Land--.csv
+2025-10-04 14:09:20,400 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/csv_analytics/new_ads--Dubai_Land--.csv
+2025-10-04 14:09:20,406 - __main__ - INFO - Успешно загружено 1096 записей из /home/t2g/Codes/work/qas_property/csv_analytics/new_ads--Dubai_Land--.csv
+2025-10-04 14:09:20,407 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/csv_analytics/price_changes--Dubai_Land--.csv
+2025-10-04 14:09:20,408 - __main__ - INFO - Успешно загружено 1 записей из /home/t2g/Codes/work/qas_property/csv_analytics/price_changes--Dubai_Land--.csv
+2025-10-04 14:09:20,408 - __main__ - INFO - Фильтрация данных по дате (колонка: date_change) от 2025-09-01 до 2025-10-04
+2025-10-04 14:09:20,409 - __main__ - INFO - После фильтрации осталось 594 записей
+2025-10-04 14:09:20,409 - __main__ - INFO - Фильтрация данных по дате (колонка: date_change) от 2025-09-01 до 2025-10-04
+2025-10-04 14:09:20,411 - __main__ - INFO - После фильтрации осталось 1096 записей
+2025-10-04 14:09:20,411 - __main__ - INFO - Начало обработки 1 записей об изменениях цен
+2025-10-04 14:09:20,412 - __main__ - INFO - Успешно обработано 1 записей об изменениях цен
+2025-10-04 14:09:20,418 - __main__ - INFO - Анализ данных успешно завершен
+2025-10-04 14:09:20,558 - __main__ - INFO - Запрос на анализ данных для района Dubai Land с 2025-09-01 по 2025-10-04
+2025-10-04 14:09:20,558 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/csv_analytics/disappeared_ads--Dubai_Land--.csv
+2025-10-04 14:09:20,565 - __main__ - INFO - Успешно загружено 594 записей из /home/t2g/Codes/work/qas_property/csv_analytics/disappeared_ads--Dubai_Land--.csv
+2025-10-04 14:09:20,565 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/csv_analytics/new_ads--Dubai_Land--.csv
+2025-10-04 14:09:20,571 - __main__ - INFO - Успешно загружено 1096 записей из /home/t2g/Codes/work/qas_property/csv_analytics/new_ads--Dubai_Land--.csv
+2025-10-04 14:09:20,571 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/csv_analytics/price_changes--Dubai_Land--.csv
+2025-10-04 14:09:20,572 - __main__ - INFO - Успешно загружено 1 записей из /home/t2g/Codes/work/qas_property/csv_analytics/price_changes--Dubai_Land--.csv
+2025-10-04 14:09:20,573 - __main__ - INFO - Фильтрация данных по дате (колонка: date_change) от 2025-09-01 до 2025-10-04
+2025-10-04 14:09:20,574 - __main__ - INFO - После фильтрации осталось 594 записей
+2025-10-04 14:09:20,574 - __main__ - INFO - Фильтрация данных по дате (колонка: date_change) от 2025-09-01 до 2025-10-04
+2025-10-04 14:09:20,576 - __main__ - INFO - После фильтрации осталось 1096 записей
+2025-10-04 14:09:20,576 - __main__ - INFO - Начало обработки 1 записей об изменениях цен
+2025-10-04 14:09:20,576 - __main__ - INFO - Успешно обработано 1 записей об изменениях цен
+2025-10-04 14:09:20,582 - __main__ - INFO - Анализ данных успешно завершен
+2025-10-04 14:09:20,721 - __main__ - INFO - Запрос на анализ данных для района Dubai Land с 2025-09-01 по 2025-10-04
+2025-10-04 14:09:20,721 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/csv_analytics/disappeared_ads--Dubai_Land--.csv
+2025-10-04 14:09:20,730 - __main__ - INFO - Успешно загружено 594 записей из /home/t2g/Codes/work/qas_property/csv_analytics/disappeared_ads--Dubai_Land--.csv
+2025-10-04 14:09:20,730 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/csv_analytics/new_ads--Dubai_Land--.csv
+2025-10-04 14:09:20,738 - __main__ - INFO - Успешно загружено 1096 записей из /home/t2g/Codes/work/qas_property/csv_analytics/new_ads--Dubai_Land--.csv
+2025-10-04 14:09:20,738 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/csv_analytics/price_changes--Dubai_Land--.csv
+2025-10-04 14:09:20,739 - __main__ - INFO - Успешно загружено 1 записей из /home/t2g/Codes/work/qas_property/csv_analytics/price_changes--Dubai_Land--.csv
+2025-10-04 14:09:20,739 - __main__ - INFO - Фильтрация данных по дате (колонка: date_change) от 2025-09-01 до 2025-10-04
+2025-10-04 14:09:20,741 - __main__ - INFO - После фильтрации осталось 594 записей
+2025-10-04 14:09:20,741 - __main__ - INFO - Фильтрация данных по дате (колонка: date_change) от 2025-09-01 до 2025-10-04
+2025-10-04 14:09:20,742 - __main__ - INFO - После фильтрации осталось 1096 записей
+2025-10-04 14:09:20,742 - __main__ - INFO - Начало обработки 1 записей об изменениях цен
+2025-10-04 14:09:20,743 - __main__ - INFO - Успешно обработано 1 записей об изменениях цен
+2025-10-04 14:09:20,749 - __main__ - INFO - Анализ данных успешно завершен
+2025-10-04 14:09:20,897 - __main__ - INFO - Запрос на анализ данных для района Dubai Land с 2025-09-01 по 2025-10-04
+2025-10-04 14:09:20,898 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/csv_analytics/disappeared_ads--Dubai_Land--.csv
+2025-10-04 14:09:20,904 - __main__ - INFO - Успешно загружено 594 записей из /home/t2g/Codes/work/qas_property/csv_analytics/disappeared_ads--Dubai_Land--.csv
+2025-10-04 14:09:20,904 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/csv_analytics/new_ads--Dubai_Land--.csv
+2025-10-04 14:09:20,910 - __main__ - INFO - Успешно загружено 1096 записей из /home/t2g/Codes/work/qas_property/csv_analytics/new_ads--Dubai_Land--.csv
+2025-10-04 14:09:20,910 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/csv_analytics/price_changes--Dubai_Land--.csv
+2025-10-04 14:09:20,911 - __main__ - INFO - Успешно загружено 1 записей из /home/t2g/Codes/work/qas_property/csv_analytics/price_changes--Dubai_Land--.csv
+2025-10-04 14:09:20,911 - __main__ - INFO - Фильтрация данных по дате (колонка: date_change) от 2025-09-01 до 2025-10-04
+2025-10-04 14:09:20,913 - __main__ - INFO - После фильтрации осталось 594 записей
+2025-10-04 14:09:20,913 - __main__ - INFO - Фильтрация данных по дате (колонка: date_change) от 2025-09-01 до 2025-10-04
+2025-10-04 14:09:20,914 - __main__ - INFO - После фильтрации осталось 1096 записей
+2025-10-04 14:09:20,914 - __main__ - INFO - Начало обработки 1 записей об изменениях цен
+2025-10-04 14:09:20,915 - __main__ - INFO - Успешно обработано 1 записей об изменениях цен
+2025-10-04 14:09:20,921 - __main__ - INFO - Анализ данных успешно завершен
+2025-10-04 14:09:21,070 - __main__ - INFO - Запрос на анализ данных для района Dubai Land с 2025-09-01 по 2025-10-04
+2025-10-04 14:09:21,070 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/csv_analytics/disappeared_ads--Dubai_Land--.csv
+2025-10-04 14:09:21,077 - __main__ - INFO - Успешно загружено 594 записей из /home/t2g/Codes/work/qas_property/csv_analytics/disappeared_ads--Dubai_Land--.csv
+2025-10-04 14:09:21,077 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/csv_analytics/new_ads--Dubai_Land--.csv
+2025-10-04 14:09:21,083 - __main__ - INFO - Успешно загружено 1096 записей из /home/t2g/Codes/work/qas_property/csv_analytics/new_ads--Dubai_Land--.csv
+2025-10-04 14:09:21,083 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/csv_analytics/price_changes--Dubai_Land--.csv
+2025-10-04 14:09:21,084 - __main__ - INFO - Успешно загружено 1 записей из /home/t2g/Codes/work/qas_property/csv_analytics/price_changes--Dubai_Land--.csv
+2025-10-04 14:09:21,084 - __main__ - INFO - Фильтрация данных по дате (колонка: date_change) от 2025-09-01 до 2025-10-04
+2025-10-04 14:09:21,086 - __main__ - INFO - После фильтрации осталось 594 записей
+2025-10-04 14:09:21,086 - __main__ - INFO - Фильтрация данных по дате (колонка: date_change) от 2025-09-01 до 2025-10-04
+2025-10-04 14:09:21,087 - __main__ - INFO - После фильтрации осталось 1096 записей
+2025-10-04 14:09:21,088 - __main__ - INFO - Начало обработки 1 записей об изменениях цен
+2025-10-04 14:09:21,088 - __main__ - INFO - Успешно обработано 1 записей об изменениях цен
+2025-10-04 14:09:21,094 - __main__ - INFO - Анализ данных успешно завершен
+2025-10-04 14:09:21,229 - __main__ - INFO - Запрос на анализ данных для района Dubai Land с 2025-09-01 по 2025-10-04
+2025-10-04 14:09:21,230 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/csv_analytics/disappeared_ads--Dubai_Land--.csv
+2025-10-04 14:09:21,234 - __main__ - INFO - Успешно загружено 594 записей из /home/t2g/Codes/work/qas_property/csv_analytics/disappeared_ads--Dubai_Land--.csv
+2025-10-04 14:09:21,235 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/csv_analytics/new_ads--Dubai_Land--.csv
+2025-10-04 14:09:21,241 - __main__ - INFO - Успешно загружено 1096 записей из /home/t2g/Codes/work/qas_property/csv_analytics/new_ads--Dubai_Land--.csv
+2025-10-04 14:09:21,241 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/csv_analytics/price_changes--Dubai_Land--.csv
+2025-10-04 14:09:21,243 - __main__ - INFO - Успешно загружено 1 записей из /home/t2g/Codes/work/qas_property/csv_analytics/price_changes--Dubai_Land--.csv
+2025-10-04 14:09:21,243 - __main__ - INFO - Фильтрация данных по дате (колонка: date_change) от 2025-09-01 до 2025-10-04
+2025-10-04 14:09:21,244 - __main__ - INFO - После фильтрации осталось 594 записей
+2025-10-04 14:09:21,244 - __main__ - INFO - Фильтрация данных по дате (колонка: date_change) от 2025-09-01 до 2025-10-04
+2025-10-04 14:09:21,246 - __main__ - INFO - После фильтрации осталось 1096 записей
+2025-10-04 14:09:21,246 - __main__ - INFO - Начало обработки 1 записей об изменениях цен
+2025-10-04 14:09:21,247 - __main__ - INFO - Успешно обработано 1 записей об изменениях цен
+2025-10-04 14:09:21,252 - __main__ - INFO - Анализ данных успешно завершен
+2025-10-04 14:09:31,428 - __main__ - INFO - Запрос на анализ данных для района Dubai Land с 2025-09-01 по 2025-10-04
+2025-10-04 14:09:31,428 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/csv_analytics/disappeared_ads--Dubai_Land--.csv
+2025-10-04 14:09:31,441 - __main__ - INFO - Успешно загружено 594 записей из /home/t2g/Codes/work/qas_property/csv_analytics/disappeared_ads--Dubai_Land--.csv
+2025-10-04 14:09:31,441 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/csv_analytics/new_ads--Dubai_Land--.csv
+2025-10-04 14:09:31,451 - __main__ - INFO - Успешно загружено 1096 записей из /home/t2g/Codes/work/qas_property/csv_analytics/new_ads--Dubai_Land--.csv
+2025-10-04 14:09:31,451 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/csv_analytics/price_changes--Dubai_Land--.csv
+2025-10-04 14:09:31,452 - __main__ - INFO - Успешно загружено 1 записей из /home/t2g/Codes/work/qas_property/csv_analytics/price_changes--Dubai_Land--.csv
+2025-10-04 14:09:31,452 - __main__ - INFO - Фильтрация данных по дате (колонка: date_change) от 2025-09-01 до 2025-10-04
+2025-10-04 14:09:31,454 - __main__ - INFO - После фильтрации осталось 594 записей
+2025-10-04 14:09:31,454 - __main__ - INFO - Фильтрация данных по дате (колонка: date_change) от 2025-09-01 до 2025-10-04
+2025-10-04 14:09:31,457 - __main__ - INFO - После фильтрации осталось 1096 записей
+2025-10-04 14:09:31,457 - __main__ - INFO - Начало обработки 1 записей об изменениях цен
+2025-10-04 14:09:31,458 - __main__ - INFO - Успешно обработано 1 записей об изменениях цен
+2025-10-04 14:09:31,464 - __main__ - INFO - Анализ данных успешно завершен
+2025-10-04 14:09:32,473 - __main__ - INFO - Запрос на анализ данных для района Dubai Land с 2025-09-01 по 2025-10-04
+2025-10-04 14:09:32,473 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/csv_analytics/disappeared_ads--Dubai_Land--.csv
+2025-10-04 14:09:32,482 - __main__ - INFO - Успешно загружено 594 записей из /home/t2g/Codes/work/qas_property/csv_analytics/disappeared_ads--Dubai_Land--.csv
+2025-10-04 14:09:32,482 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/csv_analytics/new_ads--Dubai_Land--.csv
+2025-10-04 14:09:32,489 - __main__ - INFO - Успешно загружено 1096 записей из /home/t2g/Codes/work/qas_property/csv_analytics/new_ads--Dubai_Land--.csv
+2025-10-04 14:09:32,489 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/csv_analytics/price_changes--Dubai_Land--.csv
+2025-10-04 14:09:32,490 - __main__ - INFO - Успешно загружено 1 записей из /home/t2g/Codes/work/qas_property/csv_analytics/price_changes--Dubai_Land--.csv
+2025-10-04 14:09:32,491 - __main__ - INFO - Фильтрация данных по дате (колонка: date_change) от 2025-09-01 до 2025-10-04
+2025-10-04 14:09:32,492 - __main__ - INFO - После фильтрации осталось 594 записей
+2025-10-04 14:09:32,492 - __main__ - INFO - Фильтрация данных по дате (колонка: date_change) от 2025-09-01 до 2025-10-04
+2025-10-04 14:09:32,494 - __main__ - INFO - После фильтрации осталось 1096 записей
+2025-10-04 14:09:32,494 - __main__ - INFO - Начало обработки 1 записей об изменениях цен
+2025-10-04 14:09:32,495 - __main__ - INFO - Успешно обработано 1 записей об изменениях цен
+2025-10-04 14:09:32,500 - __main__ - INFO - Анализ данных успешно завершен
+2025-10-04 14:09:33,028 - __main__ - INFO - Запрос на анализ данных для района Dubai Land с 2025-09-01 по 2025-10-04
+2025-10-04 14:09:33,028 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/csv_analytics/disappeared_ads--Dubai_Land--.csv
+2025-10-04 14:09:33,037 - __main__ - INFO - Успешно загружено 594 записей из /home/t2g/Codes/work/qas_property/csv_analytics/disappeared_ads--Dubai_Land--.csv
+2025-10-04 14:09:33,038 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/csv_analytics/new_ads--Dubai_Land--.csv
+2025-10-04 14:09:33,043 - __main__ - INFO - Успешно загружено 1096 записей из /home/t2g/Codes/work/qas_property/csv_analytics/new_ads--Dubai_Land--.csv
+2025-10-04 14:09:33,043 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/csv_analytics/price_changes--Dubai_Land--.csv
+2025-10-04 14:09:33,044 - __main__ - INFO - Успешно загружено 1 записей из /home/t2g/Codes/work/qas_property/csv_analytics/price_changes--Dubai_Land--.csv
+2025-10-04 14:09:33,044 - __main__ - INFO - Фильтрация данных по дате (колонка: date_change) от 2025-09-01 до 2025-10-04
+2025-10-04 14:09:33,046 - __main__ - INFO - После фильтрации осталось 594 записей
+2025-10-04 14:09:33,046 - __main__ - INFO - Фильтрация данных по дате (колонка: date_change) от 2025-09-01 до 2025-10-04
+2025-10-04 14:09:33,047 - __main__ - INFO - После фильтрации осталось 1096 записей
+2025-10-04 14:09:33,047 - __main__ - INFO - Начало обработки 1 записей об изменениях цен
+2025-10-04 14:09:33,048 - __main__ - INFO - Успешно обработано 1 записей об изменениях цен
+2025-10-04 14:09:33,054 - __main__ - INFO - Анализ данных успешно завершен
+2025-10-04 14:09:33,190 - __main__ - INFO - Запрос на анализ данных для района Dubai Land с 2025-09-01 по 2025-10-04
+2025-10-04 14:09:33,190 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/csv_analytics/disappeared_ads--Dubai_Land--.csv
+2025-10-04 14:09:33,199 - __main__ - INFO - Успешно загружено 594 записей из /home/t2g/Codes/work/qas_property/csv_analytics/disappeared_ads--Dubai_Land--.csv
+2025-10-04 14:09:33,199 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/csv_analytics/new_ads--Dubai_Land--.csv
+2025-10-04 14:09:33,205 - __main__ - INFO - Успешно загружено 1096 записей из /home/t2g/Codes/work/qas_property/csv_analytics/new_ads--Dubai_Land--.csv
+2025-10-04 14:09:33,205 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/csv_analytics/price_changes--Dubai_Land--.csv
+2025-10-04 14:09:33,206 - __main__ - INFO - Успешно загружено 1 записей из /home/t2g/Codes/work/qas_property/csv_analytics/price_changes--Dubai_Land--.csv
+2025-10-04 14:09:33,206 - __main__ - INFO - Фильтрация данных по дате (колонка: date_change) от 2025-09-01 до 2025-10-04
+2025-10-04 14:09:33,208 - __main__ - INFO - После фильтрации осталось 594 записей
+2025-10-04 14:09:33,208 - __main__ - INFO - Фильтрация данных по дате (колонка: date_change) от 2025-09-01 до 2025-10-04
+2025-10-04 14:09:33,209 - __main__ - INFO - После фильтрации осталось 1096 записей
+2025-10-04 14:09:33,210 - __main__ - INFO - Начало обработки 1 записей об изменениях цен
+2025-10-04 14:09:33,210 - __main__ - INFO - Успешно обработано 1 записей об изменениях цен
+2025-10-04 14:09:33,216 - __main__ - INFO - Анализ данных успешно завершен
+2025-10-04 14:09:33,354 - __main__ - INFO - Запрос на анализ данных для района Dubai Land с 2025-09-01 по 2025-10-04
+2025-10-04 14:09:33,355 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/csv_analytics/disappeared_ads--Dubai_Land--.csv
+2025-10-04 14:09:33,362 - __main__ - INFO - Успешно загружено 594 записей из /home/t2g/Codes/work/qas_property/csv_analytics/disappeared_ads--Dubai_Land--.csv
+2025-10-04 14:09:33,362 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/csv_analytics/new_ads--Dubai_Land--.csv
+2025-10-04 14:09:33,369 - __main__ - INFO - Успешно загружено 1096 записей из /home/t2g/Codes/work/qas_property/csv_analytics/new_ads--Dubai_Land--.csv
+2025-10-04 14:09:33,369 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/csv_analytics/price_changes--Dubai_Land--.csv
+2025-10-04 14:09:33,370 - __main__ - INFO - Успешно загружено 1 записей из /home/t2g/Codes/work/qas_property/csv_analytics/price_changes--Dubai_Land--.csv
+2025-10-04 14:09:33,370 - __main__ - INFO - Фильтрация данных по дате (колонка: date_change) от 2025-09-01 до 2025-10-04
+2025-10-04 14:09:33,372 - __main__ - INFO - После фильтрации осталось 594 записей
+2025-10-04 14:09:33,372 - __main__ - INFO - Фильтрация данных по дате (колонка: date_change) от 2025-09-01 до 2025-10-04
+2025-10-04 14:09:33,373 - __main__ - INFO - После фильтрации осталось 1096 записей
+2025-10-04 14:09:33,373 - __main__ - INFO - Начало обработки 1 записей об изменениях цен
+2025-10-04 14:09:33,374 - __main__ - INFO - Успешно обработано 1 записей об изменениях цен
+2025-10-04 14:09:33,380 - __main__ - INFO - Анализ данных успешно завершен
+2025-10-04 14:09:33,508 - __main__ - INFO - Запрос на анализ данных для района Dubai Land с 2025-09-01 по 2025-10-04
+2025-10-04 14:09:33,508 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/csv_analytics/disappeared_ads--Dubai_Land--.csv
+2025-10-04 14:09:33,510 - __main__ - INFO - Успешно загружено 594 записей из /home/t2g/Codes/work/qas_property/csv_analytics/disappeared_ads--Dubai_Land--.csv
+2025-10-04 14:09:33,510 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/csv_analytics/new_ads--Dubai_Land--.csv
+2025-10-04 14:09:33,514 - __main__ - INFO - Успешно загружено 1096 записей из /home/t2g/Codes/work/qas_property/csv_analytics/new_ads--Dubai_Land--.csv
+2025-10-04 14:09:33,514 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/csv_analytics/price_changes--Dubai_Land--.csv
+2025-10-04 14:09:33,515 - __main__ - INFO - Успешно загружено 1 записей из /home/t2g/Codes/work/qas_property/csv_analytics/price_changes--Dubai_Land--.csv
+2025-10-04 14:09:33,515 - __main__ - INFO - Фильтрация данных по дате (колонка: date_change) от 2025-09-01 до 2025-10-04
+2025-10-04 14:09:33,517 - __main__ - INFO - После фильтрации осталось 594 записей
+2025-10-04 14:09:33,517 - __main__ - INFO - Фильтрация данных по дате (колонка: date_change) от 2025-09-01 до 2025-10-04
+2025-10-04 14:09:33,518 - __main__ - INFO - После фильтрации осталось 1096 записей
+2025-10-04 14:09:33,518 - __main__ - INFO - Начало обработки 1 записей об изменениях цен
+2025-10-04 14:09:33,519 - __main__ - INFO - Успешно обработано 1 записей об изменениях цен
+2025-10-04 14:09:33,525 - __main__ - INFO - Анализ данных успешно завершен
+2025-10-04 14:09:33,677 - __main__ - INFO - Запрос на анализ данных для района Dubai Land с 2025-09-01 по 2025-10-04
+2025-10-04 14:09:33,678 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/csv_analytics/disappeared_ads--Dubai_Land--.csv
+2025-10-04 14:09:33,686 - __main__ - INFO - Успешно загружено 594 записей из /home/t2g/Codes/work/qas_property/csv_analytics/disappeared_ads--Dubai_Land--.csv
+2025-10-04 14:09:33,686 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/csv_analytics/new_ads--Dubai_Land--.csv
+2025-10-04 14:09:33,694 - __main__ - INFO - Успешно загружено 1096 записей из /home/t2g/Codes/work/qas_property/csv_analytics/new_ads--Dubai_Land--.csv
+2025-10-04 14:09:33,694 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/csv_analytics/price_changes--Dubai_Land--.csv
+2025-10-04 14:09:33,695 - __main__ - INFO - Успешно загружено 1 записей из /home/t2g/Codes/work/qas_property/csv_analytics/price_changes--Dubai_Land--.csv
+2025-10-04 14:09:33,695 - __main__ - INFO - Фильтрация данных по дате (колонка: date_change) от 2025-09-01 до 2025-10-04
+2025-10-04 14:09:33,696 - __main__ - INFO - После фильтрации осталось 594 записей
+2025-10-04 14:09:33,696 - __main__ - INFO - Фильтрация данных по дате (колонка: date_change) от 2025-09-01 до 2025-10-04
+2025-10-04 14:09:33,698 - __main__ - INFO - После фильтрации осталось 1096 записей
+2025-10-04 14:09:33,698 - __main__ - INFO - Начало обработки 1 записей об изменениях цен
+2025-10-04 14:09:33,699 - __main__ - INFO - Успешно обработано 1 записей об изменениях цен
+2025-10-04 14:09:33,704 - __main__ - INFO - Анализ данных успешно завершен
+2025-10-04 14:09:33,837 - __main__ - INFO - Запрос на анализ данных для района Dubai Land с 2025-09-01 по 2025-10-04
+2025-10-04 14:09:33,838 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/csv_analytics/disappeared_ads--Dubai_Land--.csv
+2025-10-04 14:09:33,846 - __main__ - INFO - Успешно загружено 594 записей из /home/t2g/Codes/work/qas_property/csv_analytics/disappeared_ads--Dubai_Land--.csv
+2025-10-04 14:09:33,846 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/csv_analytics/new_ads--Dubai_Land--.csv
+2025-10-04 14:09:33,858 - __main__ - INFO - Успешно загружено 1096 записей из /home/t2g/Codes/work/qas_property/csv_analytics/new_ads--Dubai_Land--.csv
+2025-10-04 14:09:33,858 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/csv_analytics/price_changes--Dubai_Land--.csv
+2025-10-04 14:09:33,860 - __main__ - INFO - Успешно загружено 1 записей из /home/t2g/Codes/work/qas_property/csv_analytics/price_changes--Dubai_Land--.csv
+2025-10-04 14:09:33,860 - __main__ - INFO - Фильтрация данных по дате (колонка: date_change) от 2025-09-01 до 2025-10-04
+2025-10-04 14:09:33,861 - __main__ - INFO - После фильтрации осталось 594 записей
+2025-10-04 14:09:33,861 - __main__ - INFO - Фильтрация данных по дате (колонка: date_change) от 2025-09-01 до 2025-10-04
+2025-10-04 14:09:33,863 - __main__ - INFO - После фильтрации осталось 1096 записей
+2025-10-04 14:09:33,863 - __main__ - INFO - Начало обработки 1 записей об изменениях цен
+2025-10-04 14:09:33,864 - __main__ - INFO - Успешно обработано 1 записей об изменениях цен
+2025-10-04 14:09:33,893 - __main__ - INFO - Анализ данных успешно завершен
+2025-10-04 14:09:33,996 - __main__ - INFO - Запрос на анализ данных для района Dubai Land с 2025-09-01 по 2025-10-04
+2025-10-04 14:09:33,997 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/csv_analytics/disappeared_ads--Dubai_Land--.csv
+2025-10-04 14:09:34,004 - __main__ - INFO - Успешно загружено 594 записей из /home/t2g/Codes/work/qas_property/csv_analytics/disappeared_ads--Dubai_Land--.csv
+2025-10-04 14:09:34,004 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/csv_analytics/new_ads--Dubai_Land--.csv
+2025-10-04 14:09:34,015 - __main__ - INFO - Успешно загружено 1096 записей из /home/t2g/Codes/work/qas_property/csv_analytics/new_ads--Dubai_Land--.csv
+2025-10-04 14:09:34,015 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/csv_analytics/price_changes--Dubai_Land--.csv
+2025-10-04 14:09:34,016 - __main__ - INFO - Успешно загружено 1 записей из /home/t2g/Codes/work/qas_property/csv_analytics/price_changes--Dubai_Land--.csv
+2025-10-04 14:09:34,016 - __main__ - INFO - Фильтрация данных по дате (колонка: date_change) от 2025-09-01 до 2025-10-04
+2025-10-04 14:09:34,018 - __main__ - INFO - После фильтрации осталось 594 записей
+2025-10-04 14:09:34,018 - __main__ - INFO - Фильтрация данных по дате (колонка: date_change) от 2025-09-01 до 2025-10-04
+2025-10-04 14:09:34,020 - __main__ - INFO - После фильтрации осталось 1096 записей
+2025-10-04 14:09:34,020 - __main__ - INFO - Начало обработки 1 записей об изменениях цен
+2025-10-04 14:09:34,021 - __main__ - INFO - Успешно обработано 1 записей об изменениях цен
+2025-10-04 14:09:34,027 - __main__ - INFO - Анализ данных успешно завершен
+2025-10-04 14:09:34,164 - __main__ - INFO - Запрос на анализ данных для района Dubai Land с 2025-09-01 по 2025-10-04
+2025-10-04 14:09:34,164 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/csv_analytics/disappeared_ads--Dubai_Land--.csv
+2025-10-04 14:09:34,174 - __main__ - INFO - Успешно загружено 594 записей из /home/t2g/Codes/work/qas_property/csv_analytics/disappeared_ads--Dubai_Land--.csv
+2025-10-04 14:09:34,174 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/csv_analytics/new_ads--Dubai_Land--.csv
+2025-10-04 14:09:34,183 - __main__ - INFO - Успешно загружено 1096 записей из /home/t2g/Codes/work/qas_property/csv_analytics/new_ads--Dubai_Land--.csv
+2025-10-04 14:09:34,183 - __main__ - INFO - Загрузка данных из файла: /home/t2g/Codes/work/qas_property/csv_analytics/price_changes--Dubai_Land--.csv
+2025-10-04 14:09:34,184 - __main__ - INFO - Успешно загружено 1 записей из /home/t2g/Codes/work/qas_property/csv_analytics/price_changes--Dubai_Land--.csv
+2025-10-04 14:09:34,184 - __main__ - INFO - Фильтрация данных по дате (колонка: date_change) от 2025-09-01 до 2025-10-04
+2025-10-04 14:09:34,186 - __main__ - INFO - После фильтрации осталось 594 записей
+2025-10-04 14:09:34,186 - __main__ - INFO - Фильтрация данных по дате (колонка: date_change) от 2025-09-01 до 2025-10-04
+2025-10-04 14:09:34,187 - __main__ - INFO - После фильтрации осталось 1096 записей
+2025-10-04 14:09:34,188 - __main__ - INFO - Начало обработки 1 записей об изменениях цен
+2025-10-04 14:09:34,188 - __main__ - INFO - Успешно обработано 1 записей об изменениях цен
+2025-10-04 14:09:34,194 - __main__ - INFO - Анализ данных успешно завершен

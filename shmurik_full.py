@@ -15,7 +15,7 @@ import json
 current_date_today = datetime.date.today().isoformat()
 current_date_yesterday = (datetime.date.today() - datetime.timedelta(days=1)).isoformat()
 action = "13456"
-target_time = "23:25" # UTC = Dubai UTC+04 = 10:00 Dubai time
+target_time = "12:51" # UTC = Dubai UTC+04 = 10:00 Dubai time
 start = time.time()
 
 def setup_logging():
