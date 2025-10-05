@@ -392,6 +392,38 @@
 
         <div class="stats" id="stats"></div>
 
+        <div class="card" style="margin-top: 20px;">
+          <h2 style="text-align: center; margin-bottom: 20px;">Динамика изменения цен в Дубае</h2>
+          
+          <div class="form-container" style="margin-bottom: 20px;">
+            <div class="form-row">
+              <div class="field">
+                <label for="chart-start-date" class="label">Дата начала графика</label>
+                <input type="text" id="chart-start-date" class="date-input" placeholder="Выберите дату" />
+              </div>
+              <div class="field">
+                <label for="chart-end-date" class="label">Дата окончания графика</label>
+                <input type="text" id="chart-end-date" class="date-input" placeholder="Выберите дату" />
+              </div>
+              <div class="field">
+                <label class="label" style="opacity:0;">.</label>
+                <button id="generate-chart-btn" class="btn-primary">Построить график</button>
+              </div>
+            </div>
+          </div>
+        
+          <div class="loading" id="chart-loading">
+            <div class="spinner"></div>
+            <p class="muted">Строим график, пожалуйста подождите…</p>
+          </div>
+        
+          <div id="chart-container" style="display: none;">
+            <canvas id="price-chart" width="400" height="200"></canvas>
+          </div>
+        
+          <div class="error" id="chart-error-message"></div>
+        </div>
+
         <div class="tabs" role="tablist">
           <div class="tab active" data-tab="new" role="tab">Новые <span class="count" id="new-count">0</span></div>
           <div class="tab" data-tab="disappeared" role="tab">Проданные <span class="count" id="disappeared-count">0</span></div>
@@ -407,6 +439,7 @@
 
   <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
   <script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/ru.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <script>
     /* ============= Theme ============= */
     (function themeInit(){
@@ -516,6 +549,184 @@
         if (currentData) updateTabContent();
       });
     });
+
+    /* ============= Chart Functionality ============= */
+    let priceChart = null;
+
+    // Инициализация дат для графика (последние 14 дней по умолчанию)
+    function initChartDates() {
+      const endDate = new Date();
+      const startDate = new Date();
+      startDate.setDate(endDate.getDate() - 14);
+      
+      flatpickr('#chart-start-date', { 
+        dateFormat: 'Y-m-d', 
+        locale: 'ru', 
+        maxDate: new Date(),
+        defaultDate: startDate
+      });
+      
+      flatpickr('#chart-end-date', { 
+        dateFormat: 'Y-m-d', 
+        locale: 'ru', 
+        maxDate: new Date(),
+        defaultDate: endDate
+      });
+    }
+
+    // Функция для получения данных графика
+    async function fetchChartData(startDate, endDate) {
+      try {
+        const response = await fetch('/api/price-dynamics', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ 
+            start_date: startDate, 
+            end_date: endDate 
+          })
+        });
+        
+        if (!response.ok) {
+          const error = await response.json().catch(() => ({}));
+          throw new Error(error.detail || 'Ошибка при загрузке данных для графика');
+        }
+        
+        return await response.json();
+      } catch (error) {
+        throw error;
+      }
+    }
+
+    // Функция для создания/обновления графика
+    function createChart(chartData) {
+      const ctx = document.getElementById('price-chart').getContext('2d');
+      
+      // Уничтожаем предыдущий график если он существует
+      if (priceChart) {
+        priceChart.destroy();
+      }
+      
+      const labels = chartData.map(item => {
+        const date = new Date(item.date);
+        return date.toLocaleDateString('ru-RU');
+      });
+      
+      const data = chartData.map(item => item.avg_price_change);
+      
+      priceChart = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: labels,
+          datasets: [{
+            label: 'Среднее изменение цен (%)',
+            data: data,
+            borderColor: 'rgb(139, 92, 246)',
+            backgroundColor: 'rgba(139, 92, 246, 0.1)',
+            borderWidth: 3,
+            fill: true,
+            tension: 0.4,
+            pointBackgroundColor: 'rgb(139, 92, 246)',
+            pointBorderColor: 'white',
+            pointBorderWidth: 2,
+            pointRadius: 5,
+            pointHoverRadius: 7
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            title: {
+              display: true,
+              text: 'Динамика среднего изменения цен на недвижимость в Дубае',
+              font: {
+                size: 16,
+                weight: 'bold'
+              }
+            },
+            tooltip: {
+              callbacks: {
+                label: function(context) {
+                  return `Изменение: ${context.parsed.y > 0 ? '+' : ''}${context.parsed.y.toFixed(2)}%`;
+                }
+              }
+            }
+          },
+          scales: {
+            y: {
+              beginAtZero: false,
+              title: {
+                display: true,
+                text: 'Изменение цен (%)'
+              },
+              ticks: {
+                callback: function(value) {
+                  return (value > 0 ? '+' : '') + value.toFixed(1) + '%';
+                }
+              }
+            },
+            x: {
+              title: {
+                display: true,
+                text: 'Дата'
+              }
+            }
+          },
+          interaction: {
+            intersect: false,
+            mode: 'index'
+          }
+        }
+      });
+      
+      // Устанавливаем высоту canvas
+      document.getElementById('price-chart').style.height = '400px';
+    }
+
+    // Обработчик кнопки построения графика
+    document.getElementById('generate-chart-btn').addEventListener('click', async function() {
+      const startDate = document.getElementById('chart-start-date').value;
+      const endDate = document.getElementById('chart-end-date').value;
+      
+      if (!startDate || !endDate) {
+        showChartError('Пожалуйста, выберите обе даты');
+        return;
+      }
+      
+      if (new Date(startDate) > new Date(endDate)) {
+        showChartError('Дата начала не может быть позже даты окончания');
+        return;
+      }
+      
+      document.getElementById('chart-loading').style.display = 'block';
+      document.getElementById('chart-error-message').style.display = 'none';
+      document.getElementById('chart-container').style.display = 'none';
+      
+      try {
+        const chartData = await fetchChartData(startDate, endDate);
+        
+        if (chartData && chartData.length > 0) {
+          createChart(chartData);
+          document.getElementById('chart-container').style.display = 'block';
+        } else {
+          showChartError('Нет данных для построения графика в выбранном периоде');
+        }
+      } catch (error) {
+        showChartError(error.message);
+        console.error('Ошибка при построении графика:', error);
+      } finally {
+        document.getElementById('chart-loading').style.display = 'none';
+      }
+    });
+
+    function showChartError(message) {
+      const el = document.getElementById('chart-error-message');
+      el.textContent = message;
+      el.style.display = 'block';
+    }
+
+    // Инициализация при загрузке страницы
+    initChartDates();
 
     /* ============= Analyze ============= */
     document.getElementById('analyze-btn').addEventListener('click', onAnalyze);
@@ -839,5 +1050,6 @@
       }
     }
   </script>
+  
 </body>
 </html>

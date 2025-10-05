@@ -11,6 +11,7 @@ import json
 import re
 from typing import List, Dict, Any, Optional
 from pathlib import Path
+from datetime import date, timedelta
 
 # Настройка логирования
 logging.basicConfig(
@@ -36,7 +37,7 @@ app.add_middleware(
 
 # Пути к файлам
 DISTRICTS_JSON_PATH = "./districts_data.json"
-BASE_ANALYTICS_PATH = "/home/t2g/Codes/work/qas_property/csv_analytics"
+BASE_ANALYTICS_PATH = "./csv_data/csv_analytics"
 PHOTOS_DIR = "./photos"
 
 # Монтирование статических файлов
@@ -99,6 +100,11 @@ class DateRange(BaseModel):
     page: Optional[int] = 1
     per_page: Optional[int] = 25
 
+# Добавьте эту модель рядом с другими моделями Pydantic
+class ChartDateRange(BaseModel):
+    start_date: date
+    end_date: date
+
 def get_district_file_path(district: str, file_type: str) -> str:
     """Получает путь к файлу для указанного района и типа данных"""
     # Преобразуем отображаемое название в файловое
@@ -113,7 +119,8 @@ def get_district_file_path(district: str, file_type: str) -> str:
     file_map = {
         "disappeared": f"disappeared_ads--{file_district}--.csv",
         "new": f"new_ads--{file_district}--.csv",
-        "changes": f"price_changes--{file_district}--.csv"
+        "changes": f"price_changes--{file_district}--.csv",
+        "chart": f"price_changes--{file_district}--.csv"  # Для совместимости
     }
     return os.path.join(BASE_ANALYTICS_PATH, file_map[file_type])
 
@@ -129,6 +136,113 @@ def load_csv_data(path: str) -> pd.DataFrame:
     except Exception as e:
         logger.error(f"Ошибка при загрузке файла {path}: {str(e)}")
         raise HTTPException(status_code=500, detail=f"Error loading file: {str(e)}")
+
+def process_chart_data(df: pd.DataFrame, start_date: date, end_date: date) -> List[Dict[str, Any]]:
+    """Обрабатывает данные для построения графика динамики цен"""
+    try:
+        logger.info(f"Обработка данных для графика с {start_date} по {end_date}")
+        # Проверяем, есть ли необходимые колонки
+        required_columns = ['changes']
+        missing_columns = [col for col in required_columns if col not in df.columns]
+        if missing_columns:
+            logger.warning(f"Отсутствуют необходимые колонки: {missing_columns}")
+            return []
+        
+        # Создаем список для хранения дневных изменений
+        daily_changes = []
+        processed_rows = 0
+        
+        for idx, row in df.iterrows():
+            try:
+                changes_str = row.get("changes", "")
+                
+                if isinstance(changes_str, str) and changes_str.strip():
+                    change_groups = [g.strip() for g in changes_str.split(";") if g.strip()]
+                    
+                    for group in change_groups:
+                        try:
+                            entries = [e.strip() for e in group.split(",") if e.strip()]
+                            if len(entries) < 2:
+                                continue
+                            
+                            # Обрабатываем каждую пару изменений
+                            for i in range(1, len(entries)):
+                                current_entry = entries[i]
+                                prev_entry = entries[i-1]
+                                
+                                # Извлекаем дату и цену из текущей записи
+                                current_parts = [p.strip() for p in current_entry.split(" - ", 1) if p.strip()]
+                                prev_parts = [p.strip() for p in prev_entry.split(" - ", 1) if p.strip()]
+                                
+                                if len(current_parts) == 2 and len(prev_parts) == 2:
+                                    current_date_str, current_price_str = current_parts
+                                    prev_date_str, prev_price_str = prev_parts
+                                    
+                                    # Парсим даты
+                                    try:
+                                        current_date = pd.to_datetime(current_date_str).date()
+                                        prev_date = pd.to_datetime(prev_date_str).date()
+                                        
+                                        # Проверяем, что даты в нужном диапазоне
+                                        if start_date <= current_date <= end_date:
+                                            # Извлекаем числовые значения цен
+                                            current_price = extract_price_value(current_price_str)
+                                            prev_price = extract_price_value(prev_price_str)
+                                            
+                                            if (current_price is not None and 
+                                                prev_price is not None and 
+                                                prev_price != 0):
+                                                
+                                                # Вычисляем процент изменения
+                                                change_percent = ((current_price - prev_price) / prev_price) * 100
+                                                
+                                                daily_changes.append({
+                                                    "date": current_date,
+                                                    "change_percent": change_percent,
+                                                    "property_id": f"{row.get('title', '')}_{idx}"  # Уникальный идентификатор
+                                                })
+                                                processed_rows += 1
+                                                
+                                    except Exception as e:
+                                        logger.debug(f"Ошибка при парсинге даты: {str(e)}")
+                                        continue
+                                        
+                        except Exception as e:
+                            logger.debug(f"Ошибка при обработке группы изменений: {str(e)}")
+                            continue
+                            
+            except Exception as e:
+                logger.debug(f"Ошибка при обработке строки {idx}: {str(e)}")
+                continue
+        
+        logger.info(f"Успешно обработано {processed_rows} изменений цен из {len(df)} строк")
+        
+        # Группируем по дате и вычисляем среднее изменение
+        if not daily_changes:
+            return []
+        
+        # Создаем DataFrame для группировки
+        changes_df = pd.DataFrame(daily_changes)
+        changes_df['date'] = pd.to_datetime(changes_df['date'])
+        
+        # Группируем по дате и вычисляем среднее изменение
+        daily_avg = changes_df.groupby('date')['change_percent'].mean().reset_index()
+        daily_avg = daily_avg.sort_values('date')
+        
+        # Преобразуем в нужный формат
+        result = []
+        for _, row in daily_avg.iterrows():
+            result.append({
+                "date": row['date'].strftime('%Y-%m-%d'),
+                "avg_price_change": round(row['change_percent'], 2)
+            })
+        
+        logger.info(f"Сгенерировано {len(result)} точек данных для графика")
+        return result
+        
+    except Exception as e:
+        logger.error(f"Ошибка при обработке данных для графика: {str(e)}", exc_info=True)
+        return []
 
 def filter_by_date(df: pd.DataFrame, date_column: str, start_date: date, end_date: date) -> pd.DataFrame:
     try:
@@ -368,6 +482,150 @@ async def search_districts(query: str = "", limit: int = 0):
 async def get_all_districts():
     """Получить все районы"""
     return JSONResponse(content=PALM_KEYWORDS_DISPLAY)
+
+
+async def find_available_chart_data(start_date: date, end_date: date) -> List[Dict[str, Any]]:
+    """Ищет доступные данные за ближайший период"""
+    try:
+        logger.info("Поиск доступных данных за ближайшие периоды")
+        
+        all_changes = []
+        
+        # Пробуем разные периоды: последние 30, 60, 90 дней
+        periods = [
+            (date.today() - timedelta(days=30), date.today()),
+            (date.today() - timedelta(days=60), date.today()),
+            (date.today() - timedelta(days=90), date.today()),
+            (date.today() - timedelta(days=180), date.today())
+        ]
+        
+        for period_start, period_end in periods:
+            if all_changes:  # Если уже нашли данные, выходим
+                break
+                
+            logger.info(f"Проверка периода {period_start} - {period_end}")
+            
+            for district in PALM_KEYWORDS_DISPLAY:
+                try:
+                    changes_path = get_district_file_path(district, "changes")
+                    
+                    if not os.path.exists(changes_path):
+                        continue
+                    
+                    df = load_csv_data(changes_path)
+                    district_changes = process_chart_data(df, period_start, period_end)
+                    
+                    if district_changes:
+                        all_changes.extend(district_changes)
+                        logger.info(f"Найдены данные для {district} за период {period_start} - {period_end}")
+                        
+                except Exception as e:
+                    logger.debug(f"Ошибка при проверке района {district}: {str(e)}")
+                    continue
+        
+        return all_changes
+        
+    except Exception as e:
+        logger.error(f"Ошибка при поиске доступных данных: {str(e)}")
+        return []
+
+def fill_missing_dates(df: pd.DataFrame, start_date: date, end_date: date) -> pd.DataFrame:
+    """Заполняет пропущенные даты в данных"""
+    try:
+        if df.empty:
+            return df
+            
+        # Создаем полный диапазон дат
+        full_date_range = pd.date_range(start=start_date, end=end_date, freq='D')
+        full_df = pd.DataFrame({'date': full_date_range})
+        
+        # Объединяем с нашими данными
+        merged = pd.merge(full_df, df, on='date', how='left')
+        
+        # Заполняем пропущенные значения нулями или интерполяцией
+        merged['avg_price_change'] = merged['avg_price_change'].fillna(0)
+        # Или используем интерполяцию:
+        # merged['avg_price_change'] = merged['avg_price_change'].interpolate(method='linear').fillna(0)
+        
+        return merged
+        
+    except Exception as e:
+        logger.warning(f"Ошибка при заполнении пропущенных дат: {str(e)}")
+        return df
+
+@app.post("/api/price-dynamics")
+async def get_price_dynamics(date_range: ChartDateRange):
+    """Получить данные для графика динамики цен по всем районам Дубая"""
+    try:
+        logger.info(f"Запрос данных для графика с {date_range.start_date} по {date_range.end_date}")
+        
+        # Собираем данные из всех доступных районов
+        all_changes = []
+        processed_districts = 0
+        
+        for district in PALM_KEYWORDS_DISPLAY:
+            try:
+                # Получаем путь к файлу изменений цен для района
+                changes_path = get_district_file_path(district, "changes")
+                
+                if not os.path.exists(changes_path):
+                    logger.debug(f"Файл не найден для района {district}: {changes_path}")
+                    continue
+                
+                # Загружаем данные
+                df = load_csv_data(changes_path)
+                
+                # Обрабатываем данные для графика
+                district_changes = process_chart_data(df, date_range.start_date, date_range.end_date)
+                
+                if district_changes:
+                    all_changes.extend(district_changes)
+                    processed_districts += 1
+                    logger.info(f"Обработан район {district}: {len(district_changes)} изменений")
+                else:
+                    logger.debug(f"Нет данных изменений для района {district} в указанный период")
+                    
+            except Exception as e:
+                logger.warning(f"Ошибка при обработке района {district}: {str(e)}")
+                continue
+        
+        logger.info(f"Успешно обработано {processed_districts} районов из {len(PALM_KEYWORDS_DISPLAY)}")
+        
+        # Если нет данных, пытаемся найти данные за ближайший доступный период
+        if not all_changes:
+            logger.warning("Нет данных для указанного периода, пытаемся найти ближайшие доступные данные")
+            all_changes = await find_available_chart_data(date_range.start_date, date_range.end_date)
+        
+        # Если все еще нет данных, возвращаем пустой список
+        if not all_changes:
+            logger.warning("Не удалось найти данные для построения графика")
+            return JSONResponse(content=[])
+        
+        # Группируем все изменения по дате
+        all_changes_df = pd.DataFrame(all_changes)
+        all_changes_df['date'] = pd.to_datetime(all_changes_df['date'])
+        
+        # Группируем по дате и вычисляем общее среднее
+        final_avg = all_changes_df.groupby('date')['avg_price_change'].mean().reset_index()
+        final_avg = final_avg.sort_values('date')
+        
+        # Заполняем пропущенные даты (если нужно)
+        final_avg = fill_missing_dates(final_avg, date_range.start_date, date_range.end_date)
+        
+        # Преобразуем в финальный формат
+        result = []
+        for _, row in final_avg.iterrows():
+            result.append({
+                "date": row['date'].strftime('%Y-%m-%d'),
+                "avg_price_change": round(row['avg_price_change'], 2)
+            })
+        
+        logger.info(f"Возвращено {len(result)} дней данных для графика (из запрошенного периода)")
+        return JSONResponse(content=result)
+        
+    except Exception as e:
+        logger.error(f"Критическая ошибка при получении данных для графика: {str(e)}", exc_info=True)
+        raise HTTPException(status_code=500, detail=f"Error generating chart data: {str(e)}")
 
 # Вспомогательные функции
 def extract_price_value(price_str: str) -> Optional[float]:
