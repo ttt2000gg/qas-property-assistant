@@ -5,13 +5,22 @@ import time
 import csv
 import pandas as pd
 import os
-from datetime import datetime
+from datetime import datetime, time as dt_time
 import logging
 import json
 from tqdm import tqdm
+import schedule
+import threading
 
 # Настройка логирования
-logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
+logging.basicConfig(
+    level=logging.INFO, 
+    format='%(asctime)s - %(levelname)s - %(message)s',
+    handlers=[
+        logging.FileHandler('parser_scheduler.log', encoding='utf-8'),
+        logging.StreamHandler()
+    ]
+)
 logger = logging.getLogger(__name__)
 
 def create_empty_csv_files():
@@ -197,7 +206,6 @@ def get_propertyfinder_listings(base_url: str, save_interval: int = 50):
         logger.warning("Не собрано ни одного объекта")
 
     return all_results
-
 
 def calculate_price_change(old_price, new_price):
     try:
@@ -494,33 +502,89 @@ def changes():
             filtered_updated.to_csv(updated_file, index=False, encoding='utf-8')
             
     logger.info("✅ Фильтрация завершена! Результаты сохранены в отдельные файлы для каждого ключевого слова.")
-    logger.info(f"\n📊 Статистика:")
+    logger.info(f"\nСтатистика:")
     logger.info(f"Всего обработано ключевых слов: {len(palm_keywords)}")
     logger.info(f"Папка с результатами: {output_dir}")
 
+def run_full_parsing_cycle():
+    """Запускает полный цикл парсинга и анализа"""
+    try:
+        base_url = "https://www.propertyfinder.ae/en/search?c=1&l=1&fu=0&ob=mr"
+        
+        # Создаем пустые файлы перед началом работы
+        create_empty_csv_files()
+        
+        logger.info("Запуск парсера Propertyfinder по расписанию...")
+        listings = get_propertyfinder_listings(
+            base_url, 
+            save_interval=50
+        )
+        
+        logger.info(f"=== РЕЗУЛЬТАТ ПАРСИНГА ===")
+        logger.info(f"Всего собрано объектов: {len(listings)}")
+        logger.info(f"Данные сохранены в: csv_data/{datetime.now().strftime('%Y-%m-%d')}.csv")
+
+        # ⬇️ запуск анализа после парсинга
+        logger.info("Запуск анализа собранных данных...")
+        analyze_property_data()
+
+        # ⬇️ запуск фильтрации изменений по районам (если есть districts_data.json)
+        if os.path.exists("districts_data.json"):
+            logger.info("Запуск фильтрации изменений по районам...")
+            changes()
+        else:
+            logger.warning("Файл districts_data.json не найден, фильтрация по районам пропущена.")
+            
+        logger.info("Полный цикл парсинга завершен успешно!")
+        
+    except Exception as e:
+        logger.error(f"Ошибка при выполнении полного цикла парсинга: {str(e)}")
+
+def schedule_parser():
+    """Настраивает и запускает планировщик"""
+    
+    # Запускаем сразу при старте (опционально)
+    logger.info("Первоначальный запуск парсера...")
+    run_full_parsing_cycle()
+    
+    # Настраиваем ежедневный запуск в 14:00
+    schedule.every().day.at("14:00").do(run_full_parsing_cycle)
+    logger.info("Планировщик настроен. Ежедневный запуск в 14:00")
+    
+    # Альтернативно: можно настроить запуск каждые 24 часа
+    # schedule.every(24).hours.do(run_full_parsing_cycle)
+    
+    while True:
+        try:
+            # Проверяем расписание каждую минуту
+            schedule.run_pending()
+            
+            # Выводим статус каждые 30 минут
+            current_time = datetime.now().strftime("%H:%M:%S")
+            if datetime.now().minute % 30 == 0:
+                logger.info(f"Планировщик активен. Текущее время: {current_time}. Следующий запуск в 14:00")
+            
+            time.sleep(60)  # Проверяем каждую минуту
+            
+        except Exception as e:
+            logger.error(f"Ошибка в планировщике: {str(e)}")
+            time.sleep(300)  # Ждем 5 минут при ошибке
+
+def run_scheduler_in_thread():
+    """Запускает планировщик в отдельном потоке"""
+    scheduler_thread = threading.Thread(target=schedule_parser, daemon=True)
+    scheduler_thread.start()
+    return scheduler_thread
+
 if __name__ == "__main__":
-    base_url = "https://www.propertyfinder.ae/en/search?c=1&l=1&fu=0&ob=mr"
+    logger.info("🔄 Запуск парсера в режиме планировщика...")
     
-    # Создаем пустые файлы перед началом работы
-    create_empty_csv_files()
+    # Запускаем планировщик
+    scheduler_thread = run_scheduler_in_thread()
     
-    logger.info("Запуск парсера Propertyfinder...")
-    listings = get_propertyfinder_listings(
-        base_url, 
-        save_interval=50
-    )
-    
-    print(f"\n=== РЕЗУЛЬТАТ ПАРСИНГА ===")
-    print(f"Всего собрано объектов: {len(listings)}")
-    print(f"Данные сохранены в: csv_data/{datetime.now().strftime('%Y-%m-%d')}.csv")
-
-    # ⬇️ запуск анализа после парсинга
-    logger.info("\nЗапуск анализа собранных данных...")
-    analyze_property_data()
-
-    # ⬇️ запуск фильтрации изменений по районам (если есть districts_data.json)
-    if os.path.exists("districts_data.json"):
-        logger.info("\nЗапуск фильтрации изменений по районам...")
-        changes()
-    else:
-        logger.warning("Файл districts_data.json не найден, фильтрация по районам пропущена.")
+    try:
+        # Главный поток просто ждет
+        while True:
+            time.sleep(3600)  # Ждем 1 час
+    except KeyboardInterrupt:
+        logger.info("Планировщик остановлен пользователем")

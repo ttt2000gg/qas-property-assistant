@@ -4,6 +4,7 @@ csv_data/**
 price_changes.xlsx
 disappeared_ads.xlsx
 new_ads.xlsx
+property-finders.html
 **/cache.db
 **/data/*.log*
 **/data/AppSettings.db/*
