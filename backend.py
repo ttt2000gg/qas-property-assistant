@@ -12,6 +12,7 @@ import re
 from typing import List, Dict, Any, Optional
 from pathlib import Path
 from datetime import date, timedelta
+import math
 
 # Настройка логирования
 logging.basicConfig(
@@ -137,112 +138,138 @@ def load_csv_data(path: str) -> pd.DataFrame:
         logger.error(f"Ошибка при загрузке файла {path}: {str(e)}")
         raise HTTPException(status_code=500, detail=f"Error loading file: {str(e)}")
 
-def process_chart_data(df: pd.DataFrame, start_date: date, end_date: date) -> List[Dict[str, Any]]:
-    """Обрабатывает данные для построения графика динамики цен"""
+def parse_date_price_pairs(changes_str: str):
+    """
+    Ищет в строке все вхождения формата 'YYYY-MM-DD - <price>' и возвращает
+    список кортежей (date(datetime.date), price(float)).
+    """
+    pairs = []
+    if not isinstance(changes_str, str) or not changes_str.strip():
+        return pairs
+
+    # Ищем шаблоны типа 2025-10-05 - 700000 (может быть разделение ';' или ',' между парами)
+    # Регексп берёт дату и всё, что похоже на цену (цифры, пробелы, запятые, точки)
+    import re
+    pattern = re.compile(r'(\d{4}-\d{2}-\d{2})\s*-\s*([\d\s,.\u00A0]+)')  # поддержка NBSP
+    for m in pattern.finditer(changes_str):
+        date_str = m.group(1)
+        price_str = m.group(2)
+        try:
+            dt = pd.to_datetime(date_str).date()
+            price_val = extract_price_value(price_str)
+            if price_val is not None:
+                pairs.append((dt, price_val))
+        except Exception:
+            continue
+    return pairs
+
+def parse_percentage_str(percent_str: str):
+    """Парсит строку вида '-2.86%' или '2.5%' и возвращает float (например -2.86)."""
+    if percent_str is None:
+        return None
+    if not isinstance(percent_str, str):
+        return None
+    s = percent_str.strip().replace('%', '').replace(' ', '')
+    if s == '':
+        return None
     try:
-        logger.info(f"Обработка данных для графика с {start_date} по {end_date}")
-        # Проверяем, есть ли необходимые колонки
-        required_columns = ['changes']
-        missing_columns = [col for col in required_columns if col not in df.columns]
-        if missing_columns:
-            logger.warning(f"Отсутствуют необходимые колонки: {missing_columns}")
-            return []
-        
-        # Создаем список для хранения дневных изменений
-        daily_changes = []
-        processed_rows = 0
-        
-        for idx, row in df.iterrows():
-            try:
-                changes_str = row.get("changes", "")
-                
-                if isinstance(changes_str, str) and changes_str.strip():
-                    change_groups = [g.strip() for g in changes_str.split(";") if g.strip()]
-                    
-                    for group in change_groups:
-                        try:
-                            entries = [e.strip() for e in group.split(",") if e.strip()]
-                            if len(entries) < 2:
-                                continue
-                            
-                            # Обрабатываем каждую пару изменений
-                            for i in range(1, len(entries)):
-                                current_entry = entries[i]
-                                prev_entry = entries[i-1]
-                                
-                                # Извлекаем дату и цену из текущей записи
-                                current_parts = [p.strip() for p in current_entry.split(" - ", 1) if p.strip()]
-                                prev_parts = [p.strip() for p in prev_entry.split(" - ", 1) if p.strip()]
-                                
-                                if len(current_parts) == 2 and len(prev_parts) == 2:
-                                    current_date_str, current_price_str = current_parts
-                                    prev_date_str, prev_price_str = prev_parts
-                                    
-                                    # Парсим даты
-                                    try:
-                                        current_date = pd.to_datetime(current_date_str).date()
-                                        prev_date = pd.to_datetime(prev_date_str).date()
-                                        
-                                        # Проверяем, что даты в нужном диапазоне
-                                        if start_date <= current_date <= end_date:
-                                            # Извлекаем числовые значения цен
-                                            current_price = extract_price_value(current_price_str)
-                                            prev_price = extract_price_value(prev_price_str)
-                                            
-                                            if (current_price is not None and 
-                                                prev_price is not None and 
-                                                prev_price != 0):
-                                                
-                                                # Вычисляем процент изменения
-                                                change_percent = ((current_price - prev_price) / prev_price) * 100
-                                                
-                                                daily_changes.append({
-                                                    "date": current_date,
-                                                    "change_percent": change_percent,
-                                                    "property_id": f"{row.get('title', '')}_{idx}"  # Уникальный идентификатор
-                                                })
-                                                processed_rows += 1
-                                                
-                                    except Exception as e:
-                                        logger.debug(f"Ошибка при парсинге даты: {str(e)}")
-                                        continue
-                                        
-                        except Exception as e:
-                            logger.debug(f"Ошибка при обработке группы изменений: {str(e)}")
+        return float(s)
+    except Exception:
+        # Попытка заменить запятую на точку
+        try:
+            return float(s.replace(',', '.'))
+        except Exception:
+            return None
+
+def process_chart_data(df: pd.DataFrame, start_date: date, end_date: date) -> List[Dict[str, Any]]:
+    """
+    Пробегает по строкам DataFrame (файл price_changes) и собирает список
+    изменений в формате {"date": date, "change_percent": float, "property_id": str}.
+    - Приоритет: если в строке есть колонка 'procentage' — используем её (и считаем, что она относится к to_date)
+    - Иначе — вычисляем процент как (new-old)/old*100 и привязываем его к to_date.
+    """
+    logger.info(f"Обработка данных для графика (новая логика) с {start_date} по {end_date}")
+    daily_changes = []
+    processed = 0
+
+    for idx, row in df.iterrows():
+        try:
+            changes_str = row.get("changes", "") or row.get("date_changes", "") or ""
+            pairs = parse_date_price_pairs(changes_str)
+
+            # Если есть как минимум одна пара old->new, пробегаем по ним
+            if len(pairs) >= 2:
+                # пытаемся взять процент из колонки 'procentage' если есть
+                perc_col_val = None
+                if 'procentage' in df.columns:
+                    perc_col_val = parse_percentage_str(row.get('procentage', None))
+
+                # Для каждой пары old->new:
+                for i in range(1, len(pairs)):
+                    prev_date, prev_price = pairs[i-1]
+                    curr_date, curr_price = pairs[i]
+
+                    # работаем только если to_date входит в запрошенный диапазон
+                    if not (start_date <= curr_date <= end_date):
+                        continue
+
+                    # Определяем процент изменения:
+                    if perc_col_val is not None:
+                        change_percent = perc_col_val
+                    else:
+                        # вычисляем по ценам, защищаемся от деления на 0
+                        if prev_price is None or prev_price == 0 or curr_price is None:
                             continue
-                            
-            except Exception as e:
-                logger.debug(f"Ошибка при обработке строки {idx}: {str(e)}")
-                continue
-        
-        logger.info(f"Успешно обработано {processed_rows} изменений цен из {len(df)} строк")
-        
-        # Группируем по дате и вычисляем среднее изменение
-        if not daily_changes:
-            return []
-        
-        # Создаем DataFrame для группировки
-        changes_df = pd.DataFrame(daily_changes)
-        changes_df['date'] = pd.to_datetime(changes_df['date'])
-        
-        # Группируем по дате и вычисляем среднее изменение
-        daily_avg = changes_df.groupby('date')['change_percent'].mean().reset_index()
-        daily_avg = daily_avg.sort_values('date')
-        
-        # Преобразуем в нужный формат
-        result = []
-        for _, row in daily_avg.iterrows():
-            result.append({
-                "date": row['date'].strftime('%Y-%m-%d'),
-                "avg_price_change": round(row['change_percent'], 2)
-            })
-        
-        logger.info(f"Сгенерировано {len(result)} точек данных для графика")
-        return result
-        
-    except Exception as e:
-        logger.error(f"Ошибка при обработке данных для графика: {str(e)}", exc_info=True)
+                        change_percent = ((curr_price - prev_price) / prev_price) * 100
+
+                    daily_changes.append({
+                        "date": curr_date,
+                        "change_percent": change_percent,
+                        "property_id": f"{row.get('title','')}_{idx}"
+                    })
+                    processed += 1
+            else:
+                # Если нет пар дат, но есть колонка 'procentage' и где-то есть дата в строке — попробуем
+                if 'procentage' in df.columns and row.get('procentage'):
+                    perc = parse_percentage_str(row.get('procentage'))
+                    # Попробуем взять любую дату из changes_str (например первый найденный)
+                    pairs_any = parse_date_price_pairs(changes_str)
+                    if perc is not None and pairs_any:
+                        # ассоциируем процент с последней датой, если она в диапазоне
+                        last_date = pairs_any[-1][0]
+                        if start_date <= last_date <= end_date:
+                            daily_changes.append({
+                                "date": last_date,
+                                "change_percent": perc,
+                                "property_id": f"{row.get('title','')}_{idx}"
+                            })
+                            processed += 1
+
+        except Exception as e:
+            logger.debug(f"Ошибка при обработке строки {idx}: {e}", exc_info=True)
+            continue
+
+    logger.info(f"Собрано {processed} изменений для расчёта по периоду")
+
+    if not daily_changes:
         return []
+
+    changes_df = pd.DataFrame(daily_changes)
+    changes_df['date'] = pd.to_datetime(changes_df['date']).dt.date
+
+    # Группируем по дате и считаем среднее по объявлениям (mean of percents)
+    daily_avg = changes_df.groupby('date')['change_percent'].mean().reset_index()
+    daily_avg = daily_avg.sort_values('date')
+
+    result = []
+    for _, r in daily_avg.iterrows():
+        result.append({
+            "date": r['date'].strftime('%Y-%m-%d'),
+            "avg_price_change": round(float(r['change_percent']), 2)
+        })
+
+    logger.info(f"Сгенерировано {len(result)} точек для графика (avg per day)")
+    return result
 
 def filter_by_date(df: pd.DataFrame, date_column: str, start_date: date, end_date: date) -> pd.DataFrame:
     try:
@@ -333,77 +360,51 @@ async def analyze_data(date_range: DateRange) -> Dict[str, Any]:
         raise HTTPException(status_code=500, detail=str(e))
 
 def process_price_changes_data(df: pd.DataFrame, start_date: date, end_date: date) -> List[Dict[str, Any]]:
-    """Обрабатывает данные об изменениях цен с фильтрацией по дате"""
+    """
+    Обрабатывает DataFrame и возвращает детализированные записи для /api/analyze,
+    где для каждой записи есть история изменений (каждое изменение с процентом и датой).
+    """
     processed = []
-    logger.info(f"Начало обработки {len(df)} записей об изменениях цен")
-    
+    logger.info(f"Начало подробной обработки {len(df)} записей об изменениях цен")
+
     for idx, row in df.iterrows():
         try:
-            changes = []
-            changes_str = row.get("changes", "")
-            
-            if isinstance(changes_str, str) and changes_str:
-                change_groups = [g.strip() for g in changes_str.split(";") if g.strip()]
-                
-                for group in change_groups:
-                    try:
-                        entries = [e.strip() for e in group.split(",") if e.strip()]
-                        if not entries:
+            changes_str = row.get("changes", "") or row.get("date_changes", "") or ""
+            pairs = parse_date_price_pairs(changes_str)
+            perc_col_val = None
+            if 'procentage' in df.columns:
+                perc_col_val = parse_percentage_str(row.get('procentage', None))
+
+            history = []
+            if len(pairs) >= 2:
+                for i in range(1, len(pairs)):
+                    prev_date, prev_price = pairs[i-1]
+                    curr_date, curr_price = pairs[i]
+
+                    if not (start_date <= curr_date <= end_date):
+                        continue
+
+                    if perc_col_val is not None:
+                        change_percent = perc_col_val
+                    else:
+                        if prev_price is None or prev_price == 0 or curr_price is None:
                             continue
-                        
-                        first_entry = entries[0]
-                        parts = [p.strip() for p in first_entry.split(" - ", 1) if p.strip()]
-                        
-                        if len(parts) == 2:
-                            date_part, price_part = parts
-                            if price_part:
-                                # Проверяем, попадает ли дата в диапазон
-                                change_date = pd.to_datetime(date_part).date()
-                                if start_date <= change_date <= end_date:
-                                    changes.append({
-                                        "date": date_part,
-                                        "price": price_part
-                                    })
-                    except Exception as e:
-                        logger.warning(f"Ошибка при обработке группы изменений '{group}': {str(e)}")
-                        continue
-            
-            # Если есть изменения в указанном диапазоне дат
-            if changes:
-                history = []
-                for i in range(1, len(changes)):
-                    try:
-                        old_price = changes[i-1]["price"]
-                        new_price = changes[i]["price"]
-                        is_ask_old = "Ask for price" in old_price
-                        is_ask_new = "Ask for price" in new_price
-                        
-                        if is_ask_old or is_ask_new:
-                            change_percent = 0
-                            direction = "→"
-                        else:
-                            old_value = extract_price_value(old_price)
-                            new_value = extract_price_value(new_price)
-                            
-                            if old_value is not None and new_value is not None and old_value != 0:
-                                change_percent = ((new_value - old_value) / old_value) * 100
-                                direction = "↑" if change_percent >= 0 else "↓"
-                            else:
-                                continue
-                        
-                        history.append({
-                            "from_date": changes[i-1]["date"],
-                            "to_date": changes[i]["date"],
-                            "old_price": old_price,
-                            "new_price": new_price,
-                            "change_percent": change_percent,
-                            "direction": direction
-                        })
-                    except Exception as e:
-                        logger.warning(f"Ошибка при обработке изменения цены: {str(e)}")
-                        continue
-                
-                processed_item = {
+                        change_percent = ((curr_price - prev_price) / prev_price) * 100
+
+                    direction = "↑" if change_percent >= 0 else "↓"
+
+                    history.append({
+                        "from_date": prev_date.strftime('%Y-%m-%d'),
+                        "to_date": curr_date.strftime('%Y-%m-%d'),
+                        "old_price": prev_price,
+                        "new_price": curr_price,
+                        "change_percent": round(change_percent, 2),
+                        "direction": direction
+                    })
+
+            # Если есть изменения в периоде — добавляем запись
+            if history:
+                processed.append({
                     "title": row.get("title", ""),
                     "location": row.get("location", ""),
                     "bedrooms": row.get("bedrooms", ""),
@@ -412,14 +413,13 @@ def process_price_changes_data(df: pd.DataFrame, start_date: date, end_date: dat
                     "property_type": row.get("property_type", ""),
                     "url": row.get("url", ""),
                     "history": history
-                }
-                processed.append(processed_item)
-                
+                })
+
         except Exception as e:
-            logger.error(f"Ошибка при обработке записи {idx}: {str(e)}", exc_info=True)
+            logger.warning(f"Ошибка при обработке записи {idx}: {e}")
             continue
-    
-    logger.info(f"Успешно обработано {len(processed)} записей об изменениях цен")
+
+    logger.info(f"Успешно обработано {len(processed)} записей об изменениях цен (подробно)")
     return processed
 
 @app.get("/api/districts")
