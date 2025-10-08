@@ -205,12 +205,13 @@
     
     /* Search bar */
     #search-bar {
-      width: calc(100%);
-      padding: 15px 20px;
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      z-index: 1000;
-      position: relative;
+      position: absolute;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 400px;
+      max-width: 90%;
+      z-index: 2000;
       display: flex;
       align-items: center;
     }
@@ -971,12 +972,19 @@
     
     /* Selected districts */
     .selected-districts-container {
+      position: absolute;
+      top: 70px;         /* чуть ниже строки поиска */
+      left: 50%;
+      transform: translateX(-50%);
+      width: 400px;
+      max-width: 90%;
       max-height: 300px;
       overflow-y: auto;
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      margin-top: 10px;
       background: var(--surface);
+      box-shadow: var(--shadow-lg);
+      z-index: 2000;
     }
 
     .selected-districts-list {
@@ -1126,11 +1134,12 @@
     <div id="content">
       <div class="map-container">
         <div id="map"></div>
+        <div id="search-bar"> ... </div>
         <button class="locate-btn" id="locate-btn">
           <i class="fas fa-location-arrow"></i>
         </button>
         <div class="spinner" id="spinner"></div>
-      </div>
+      </div>      
       <div id="sidebar">
         <div>
           <h2><i class="fas fa-tools"></i> Инструменты</h2>
@@ -1143,11 +1152,6 @@
         </div>
         <div>
           <h2><i class="fas fa-map-marked-alt"></i> Найденные районы</h2>
-          <div class="selected-districts-container">
-            <ul class="selected-districts-list" id="selectedDistrictsList">
-              <li class="empty-state">Пока ничего не выделено</li>
-            </ul>
-          </div>
         </div>
       </div>
     </div>

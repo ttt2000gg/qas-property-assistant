@@ -1,0 +1,1027 @@
+/* ===========================
+   Unified scripts for index.html and analyst.html
+   - All behaviors are guarded: code runs only if relevant DOM nodes exist.
+   - Theme init is idempotent (works on both pages).
+   - Map-related logic executes only when #map exists.
+   - Analyst page logic executes only when its elements exist.
+   =========================== */
+
+   (function globalScope() {
+    'use strict';
+  
+    /* =========================
+       Theme: single init for both pages
+       ========================= */
+    (function themeInit(){
+      const root = document.documentElement;
+      let saved = null;
+      try { saved = localStorage.getItem('theme'); } catch (e) { /* ignore */ }
+      if (!saved) {
+        // if html has an explicit attribute, keep it; otherwise default to dark
+        saved = root.getAttribute('data-theme') || 'dark';
+        try { localStorage.setItem('theme', saved); } catch (e) {}
+      }
+      root.setAttribute('data-theme', saved);
+  
+      // toggle button(s) may exist on one or both pages
+      document.querySelectorAll('.theme-toggle').forEach(tgl => {
+        tgl.addEventListener('click', () => {
+          const current = root.getAttribute('data-theme') || 'dark';
+          const next = current === 'light' ? 'dark' : 'light';
+          root.setAttribute('data-theme', next);
+          try { localStorage.setItem('theme', next); } catch (e) {}
+        });
+      });
+    })();
+  
+    /* =========================
+       Utilities
+       ========================= */
+    function safeEl(id) { return document.getElementById(id); }
+  
+    /* =========================
+       MAP (index.html)
+       Wrap in check: only run if #map exists
+       ========================= */
+    if (document.getElementById('map')) {
+      // All variables scoped to this block
+      (function mapModule(){
+        const map = L.map('map', {
+          preferCanvas: true,
+          zoomControl: false,
+          attributionControl: false,
+          maxBounds: L.latLngBounds(
+            L.latLng(22.5, 51.5),
+            L.latLng(26.5, 56.5)
+          ),
+          maxBoundsViscosity: 1.0 
+        }).setView([25.2048, 55.2708], 11);
+  
+        L.control.zoom({ position: 'topright' }).addTo(map);
+        map.setMinZoom(7);
+        map.setMaxZoom(19);
+        map.on('drag', function() {
+          map.panInsideBounds(map.options.maxBounds, { animate: false });
+        });
+  
+        L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+          attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
+          subdomains: 'abcd',
+          maxZoom: 19
+        }).addTo(map);
+  
+        // State
+        let districts = [];
+        let districtLayers = [];
+        let highlightedDistricts = [];
+        let drawnRectangle = null;
+        let autoCompleteJS = null;
+  
+        const drawRectBtn = document.getElementById('draw-rect-btn');
+        const clearBtn = document.getElementById('clear-btn');
+        const searchButton = document.getElementById('search-button');
+        const locateBtn = document.getElementById('locate-btn');
+        const spinner = document.getElementById('spinner');
+  
+        /* Helpers to avoid errors when elements are missing */
+        function setDisplayIfExists(el, val) { if (el) el.style.display = val; }
+  
+        function convertGeoJSONCoords(geojsonCoords) {
+          if (!geojsonCoords) return [];
+          if (Array.isArray(geojsonCoords[0]) && Array.isArray(geojsonCoords[0][0])) {
+            return geojsonCoords.map(polygon => polygon.map(coord => [coord[1], coord[0]]));
+          }
+          return geojsonCoords.map(coord => [coord[1], coord[0]]);
+        }
+  
+        function createDistrictPolygon(district) {
+          if (!district.boundary || !district.boundary.coordinates) {
+            console.warn(`Пропускаем ${district.name} - нет координат`);
+            return null;
+          }
+          const boundaryType = district.boundary.type;
+          const coordinates = district.boundary.coordinates;
+          if (boundaryType === "Point" || boundaryType === "LineString") {
+            console.log(`Пропускаем ${district.name} - тип ${boundaryType}`);
+            return null;
+          }
+          try {
+            let latLngCoords;
+            if (boundaryType === "Polygon") {
+              latLngCoords = convertGeoJSONCoords(coordinates);
+            } else if (boundaryType === "MultiPolygon") {
+              latLngCoords = coordinates.map(polygon => polygon.map(ring => ring.map(coord => [coord[1], coord[0]])));
+            } else {
+              console.warn(`Пропускаем ${district.name} - неизвестный тип: ${boundaryType}`);
+              return null;
+            }
+            const polygon = L.polygon(latLngCoords, {
+              color: '#999',
+              weight: 1,
+              fillOpacity: 0,
+              interactive: true
+            });
+            return polygon;
+          } catch (error) {
+            console.error(`Ошибка при создании полигона для ${district.name}:`, error);
+            return null;
+          }
+        }
+  
+        function updateSelectedAreasList(highlighted) {
+          const selectedDistrictsList = document.getElementById('selectedDistrictsList');
+          if (!selectedDistrictsList) return; // if not present, don't try to update
+          requestAnimationFrame(() => {
+            selectedDistrictsList.innerHTML = '';
+            if (!highlighted || highlighted.length === 0) {
+              selectedDistrictsList.innerHTML = '<li class="empty-state">Пока ничего не выделено</li>';
+            } else {
+              highlighted.forEach(d => {
+                const li = document.createElement('li');
+                li.className = 'selected-district-item';
+                li.innerHTML = `
+                  <span>${d.name}</span>
+                  <button class="remove-district-btn" data-name="${d.name}">×</button>
+                `;
+                selectedDistrictsList.appendChild(li);
+              });
+            }
+          });
+        }
+  
+        function highlightDistrict(layer, color = '#5b7cfa') {
+          layer.setStyle({ color, fillColor: color, fillOpacity: 0.3, weight: 3, dashArray: null });
+          layer.bringToFront();
+        }
+  
+        function clearHighlights() {
+          districtLayers.forEach(dl => {
+            if (dl && dl.polygon) dl.polygon.setStyle({ color: '#999', weight: 1, fillOpacity: 0 });
+          });
+          highlightedDistricts = [];
+          updateSelectedAreasList(highlightedDistricts);
+          if (clearBtn) clearBtn.disabled = true;
+          const acInput = document.getElementById('autocomplete');
+          if (acInput) acInput.value = '';
+          if (drawnRectangle) {
+            map.removeLayer(drawnRectangle);
+            drawnRectangle = null;
+          }
+        }
+  
+        function searchDistrict() {
+          const input = document.getElementById('autocomplete');
+          if (!input) return;
+          const nameRaw = input.value.trim();
+          if (!nameRaw) return;
+          const normalizedQuery = nameRaw.toLowerCase().replace(/\s+/g, '-').replace(/[^\w-]/g, '');
+  
+          let match = districtLayers.find(dl => {
+            if (!dl.data || !dl.data.name) return false;
+            const normalizedName = dl.data.name.toLowerCase().replace(/\s+/g, '-').replace(/[^\w-]/g, '');
+            return normalizedName === normalizedQuery || normalizedName.includes(normalizedQuery) || normalizedQuery.includes(normalizedName);
+          });
+  
+          if (match) {
+            clearHighlights();
+            highlightDistrict(match.polygon);
+            map.fitBounds(match.polygon.getBounds(), { padding: [50, 50] });
+            highlightedDistricts = [match.data];
+            updateSelectedAreasList(highlightedDistricts);
+            if (clearBtn) clearBtn.disabled = false;
+            return;
+          }
+  
+          const event = new CustomEvent('autoComplete_noResult', { detail: { query: nameRaw, results: [] } });
+          document.dispatchEvent(event);
+        }
+  
+        // Draw rectangle
+        if (drawRectBtn) {
+          drawRectBtn.addEventListener('click', () => {
+            const drawControl = new L.Draw.Rectangle(map, {
+              shapeOptions: { color: '#5b7cfa', weight: 3, fillOpacity: 0.1, dashArray: '5, 5' },
+              guideLayersOptions: { color: '#5b7cfa', weight: 2, dashArray: '3, 3' }
+            });
+            drawControl.enable();
+            map.once(L.Draw.Event.CREATED, e => {
+              if (drawnRectangle) map.removeLayer(drawnRectangle);
+              drawnRectangle = e.layer;
+              drawnRectangle.addTo(map);
+              const bounds = drawnRectangle.getBounds();
+              highlightedDistricts = [];
+              districtLayers.forEach(dl => {
+                try {
+                  if (bounds.intersects(dl.polygon.getBounds())) {
+                    highlightDistrict(dl.polygon);
+                    highlightedDistricts.push(dl.data);
+                  }
+                } catch (err) { /* ignore */ }
+              });
+              updateSelectedAreasList(highlightedDistricts);
+              if (clearBtn) clearBtn.disabled = highlightedDistricts.length === 0;
+            });
+          });
+        }
+  
+        if (clearBtn) {
+          clearBtn.addEventListener('click', () => clearHighlights());
+        }
+  
+        if (searchButton) searchButton.addEventListener('click', searchDistrict);
+        const acInputEl = document.getElementById('autocomplete');
+        if (acInputEl) {
+          acInputEl.addEventListener('keypress', (e) => { if (e.key === 'Enter') searchDistrict(); });
+        }
+  
+        const uaeBounds = L.latLngBounds(L.latLng(22.5, 51.5), L.latLng(26.5, 56.5));
+        if (locateBtn) {
+          locateBtn.addEventListener('click', () => {
+            if (spinner) setDisplayIfExists(spinner, 'block');
+            locateBtn.classList.add('loading');
+  
+            map.locate({ setView: false, maxZoom: 15, enableHighAccuracy: true, timeout: 10000 })
+              .on('locationfound', e => {
+                if (spinner) setDisplayIfExists(spinner, 'none');
+                locateBtn.classList.remove('loading');
+                const userLat = e.latlng.lat, userLng = e.latlng.lng;
+                if (uaeBounds.contains(e.latlng)) {
+                  map.flyTo(e.latlng, 15, { animate: true, duration: 1 });
+                  L.circle(e.latlng, {
+                    radius: e.accuracy / 2,
+                    color: '#5b7cfa',
+                    fillColor: '#4a67e8',
+                    fillOpacity: 0.2
+                  }).addTo(map).bindPopup("Вы находитесь здесь (точность ±" + Math.round(e.accuracy) + " метров)").openPopup();
+                } else {
+                  const center = map.getCenter();
+                  const popup = L.popup({ className: 'uae-alert-popup', closeButton: true })
+                    .setLatLng(center)
+                    .setContent(`<div class="uae-location-alert"><h3>Вы находитесь за пределами ОАЭ</h3><p>Сервис доступен только на территории Объединённых Арабских Эмиратов</p><p>Ваши координаты: ${userLat.toFixed(4)}, ${userLng.toFixed(4)}</p></div>`)
+                    .openOn(map);
+                  popup.off('remove');
+                }
+              }).on('locationerror', e => {
+                if (spinner) setDisplayIfExists(spinner, 'none');
+                locateBtn.classList.remove('loading');
+                alert("Не удалось определить ваше местоположение: " + e.message);
+              });
+          });
+        }
+  
+        // Load districts.json
+        if (spinner) setDisplayIfExists(spinner, 'block');
+        fetch('/districts.json')
+          .then(res => res.json())
+          .then(data => {
+            districts = data;
+            const names = data.map(d => d.name);
+  
+            // Initialize autocomplete only if autoComplete library is present
+            try {
+              if (window.autoComplete) {
+                autoCompleteJS = new autoComplete({
+                  selector: "#autocomplete",
+                  placeHolder: "Поиск района...",
+                  data: { src: names, cache: true, filter: (list) => list.sort() },
+                  threshold: 1,
+                  searchEngine: "strict",
+                  resultsList: {
+                    element: (list, data) => {
+                      if (!data.results.length) {
+                        const message = document.createElement("div");
+                        message.setAttribute("class", "no_result");
+                        message.innerHTML = `<span>Не найдено результатов для "${data.query}"</span>`;
+                        list.appendChild(message);
+                      }
+                    },
+                    noResults: true,
+                    maxResults: 15,
+                    tabSelect: true
+                  },
+                  resultItem: {
+                    element: (item, data) => {
+                      item.innerHTML = data.value.replace(new RegExp(data.query, "gi"), match => `<b>${match}</b>`);
+                    },
+                    highlight: { render: true }
+                  },
+                  events: {
+                    input: {
+                      focus: () => { if (autoCompleteJS.input.value.length) autoCompleteJS.start(); },
+                      selection: event => {
+                        const name = event.detail.selection.value;
+                        document.querySelector("#autocomplete").value = name;
+                        const match = districtLayers.find(dl => dl.data.name === name);
+                        if (match) {
+                          clearHighlights();
+                          highlightDistrict(match.polygon);
+                          map.fitBounds(match.polygon.getBounds(), { padding: [50, 50] });
+                          highlightedDistricts = [match.data];
+                          updateSelectedAreasList(highlightedDistricts);
+                          if (clearBtn) clearBtn.disabled = false;
+                        }
+                      }
+                    }
+                  }
+                });
+  
+                map.on('click', () => { try { autoCompleteJS.close(); } catch (e) {} });
+              }
+            } catch (err) {
+              console.warn('autoComplete init failed', err);
+            }
+  
+            // Filter valid polygons
+            const validDistricts = data.filter(d => d.boundary && (d.boundary.type === "Polygon" || d.boundary.type === "MultiPolygon"));
+            console.log(`Загружено ${data.length} районов, из них ${validDistricts.length} валидных полигонов`);
+  
+            validDistricts.forEach((d, index) => {
+              setTimeout(() => {
+                const polygon = createDistrictPolygon(d);
+                if (polygon) {
+                  polygon.addTo(map);
+                  const safeUrlName = String(d.name).toLowerCase().replace(/\s+/g, '-').replace(/[^\w-]/g, '');
+                  polygon.bindPopup(`
+                    <div style="font-weight: 600; margin-bottom: 5px;">${d.name}</div>
+                    <div style="display: flex; gap: 5px; margin-top: 10px;">
+                      <button style="
+                        background: linear-gradient(135deg, var(--primary), var(--secondary));
+                        color: white; 
+                        border: none;
+                        padding: 5px 10px;
+                        border-radius: 12px;
+                        cursor: pointer;
+                        flex: 1;
+                        transition: var(--transition-fast);
+                      " onclick="window.location.href = '/district/${safeUrlName}'">
+                        Подробнее
+                      </button>
+                    </div>
+                  `);
+  
+                  polygon.on('click', () => {
+                    clearHighlights();
+                    highlightDistrict(polygon);
+                    map.fitBounds(polygon.getBounds(), { padding: [50, 50] });
+                    highlightedDistricts = [d];
+                    updateSelectedAreasList(highlightedDistricts);
+                    if (clearBtn) clearBtn.disabled = false;
+                    const acEl = document.querySelector("#autocomplete");
+                    if (acEl) acEl.value = '';
+                  });
+  
+                  districtLayers.push({ polygon, data: d });
+                }
+              }, index * 5);
+            });
+  
+            if (spinner) setDisplayIfExists(spinner, 'none');
+          })
+          .catch(error => {
+            console.error("Ошибка загрузки данных районов:", error);
+            const selectedDistrictsList = document.getElementById('selectedDistrictsList');
+            if (selectedDistrictsList) {
+              selectedDistrictsList.innerHTML = `<li class="empty-state" style="color: #ef4444;"><i class="fas fa-exclamation-circle"></i> Ошибка загрузки данных: ${error.message}</li>`;
+            }
+            if (spinner) setDisplayIfExists(spinner, 'none');
+          });
+  
+        // Remove district from highlighted set (delegated)
+        document.addEventListener('click', function(e) {
+          if (e.target.classList.contains('remove-district-btn')) {
+            const districtName = e.target.getAttribute('data-name');
+            const districtIndex = highlightedDistricts.findIndex(d => d.name === districtName);
+            if (districtIndex !== -1) {
+              const layer = districtLayers.find(dl => dl.data.name === districtName);
+              if (layer) layer.polygon.setStyle({ color: '#999', weight: 1, fillOpacity: 0 });
+              highlightedDistricts.splice(districtIndex, 1);
+              updateSelectedAreasList(highlightedDistricts);
+              if (highlightedDistricts.length === 0) {
+                if (clearBtn) clearBtn.disabled = true;
+                if (drawnRectangle) { map.removeLayer(drawnRectangle); drawnRectangle = null; }
+              }
+            }
+          }
+        });
+  
+        // District page loader (if path /district/...)
+        document.addEventListener('DOMContentLoaded', function() {
+          const path = decodeURIComponent(window.location.pathname || '');
+          if (path.startsWith('/district/')) {
+            let districtName = path.replace('/district/', '').trim();
+            districtName = districtName.replace(/\s+/g, '-').replace(/[^\w-]/g, '');
+            if (districtName) {
+              fetch(`/districts/${districtName}.json`)
+                .then(response => {
+                  if (!response.ok) throw new Error('not found');
+                  return response.json();
+                })
+                .then(data => renderDistrict(data))
+                .catch(() => showNotFound());
+            } else {
+              showNotFound();
+            }
+  
+            const header = document.querySelector('.header');
+            if (header) header.style.display = 'none';
+            const appEl = document.getElementById('app');
+            if (appEl) appEl.style.display = 'none';
+            const proj = document.querySelector('.project-info');
+            if (proj) proj.style.display = 'none';
+            const districtPage = document.getElementById('districtPage');
+            if (districtPage) districtPage.style.display = 'block';
+          }
+        });
+  
+        function renderDistrict(data) {
+          const container = document.getElementById('districtContent');
+          if (!container) return;
+          container.innerHTML = `<h1 class="district-title">${data.name}</h1>`;
+          (data.sections || []).forEach(section => {
+            let sectionHTML = `<div class="info-section"><h2><i class="${section.icon}"></i> ${section.title}</h2>${section.description ? `<p>${section.description}</p>` : ''}`;
+            if (section.type === "list") {
+              sectionHTML += `<ul style="columns:2; column-gap:30px;">${ section.items.map(item => `<li>${item}</li>`).join('') }</ul>`;
+            } else if (section.type === "gallery") {
+              sectionHTML += `<div class="image-gallery">${ section.items.map(photo => `
+                <div class="gallery-item" onclick="openModal('/${photo}')">
+                  <div class="gallery-item-img-container">
+                    <div class="gallery-item-blur-bg" style="background-image:url('/${photo}')"></div>
+                    <img src="/${photo}" alt="${data.name}" onload="this.parentNode.querySelector('.gallery-item-blur-bg').style.opacity='1'">
+                  </div>
+                </div>
+              `).join('') }</div>`;
+            } else if (section.items && Array.isArray(section.items)) {
+              sectionHTML += `<div class="info-grid">${ section.items.map(item => `
+                <div class="info-card">
+                  <h4>${item.icon ? `<i class="${item.icon}"></i>` : ''} ${item.label}</h4>
+                  <p>${item.value}</p>
+                </div>
+              `).join('') }</div>`;
+            }
+            sectionHTML += `</div>`;
+            container.innerHTML += sectionHTML;
+          });
+          const notFoundEl = document.getElementById('districtNotFound');
+          if (notFoundEl) notFoundEl.style.display = 'none';
+        }
+  
+        function showNotFound() {
+          const container = document.getElementById('districtContent');
+          if (container) container.innerHTML = '';
+          const notFoundEl = document.getElementById('districtNotFound');
+          if (notFoundEl) notFoundEl.style.display = 'block';
+        }
+  
+        // Modal helpers used by rendered district gallery
+        window.openModal = function(src) {
+          const modal = document.getElementById('imageModal');
+          const modalImg = document.getElementById('modalImage');
+          if (!modal || !modalImg) return;
+          modal.style.display = 'block';
+          modalImg.src = src;
+        };
+  
+        window.closeModal = function() {
+          const modal = document.getElementById('imageModal');
+          if (!modal) return;
+          modal.style.display = 'none';
+        };
+  
+      })(); // end mapModule
+    } // end if map exists
+  
+  
+    /* =========================
+       ANALYST PAGE
+       Execute only if analyst page elements exist
+       ========================= */
+    if (document.getElementById('analyze-btn') || document.getElementById('generate-chart-btn')) {
+      (function analystModule(){
+        // Scroll to top control
+        (function scrollTopInit(){
+          const btn = document.getElementById('scrollTopBtn');
+          if (!btn) return;
+          const onScroll = () => { btn.style.display = window.scrollY > 300 ? 'inline-flex' : 'none'; };
+          window.addEventListener('scroll', onScroll, { passive: true });
+          btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+        })();
+  
+        // Flatpickr (if available)
+        try {
+          if (window.flatpickr) {
+            flatpickr('#start-date', { dateFormat: 'Y-m-d', locale: 'ru', maxDate: new Date() });
+            flatpickr('#end-date', { dateFormat: 'Y-m-d', locale: 'ru', maxDate: new Date() });
+          }
+        } catch (e) { console.warn('flatpickr init failed', e); }
+  
+        // State
+        let currentData = null; let currentTab = 'new'; let currentPage = 1; const perPage = 25; let selectedDistrict = '';
+        const districtsCache = new Map();
+  
+        // District autocomplete for analyst page
+        const districtInput = document.getElementById('district-input');
+        const districtSuggestions = document.getElementById('district-suggestions');
+  
+        if (districtInput) {
+          districtInput.addEventListener('input', async function() {
+            const query = this.value.trim();
+            if (query.length < 1) { if (districtSuggestions) districtSuggestions.style.display = 'none'; return; }
+            if (districtsCache.has(query)) { displayDistricts(districtsCache.get(query), query); return; }
+            try {
+              const response = await fetch(`/api/districts?query=${encodeURIComponent(query)}&limit=0`);
+              if (!response.ok) throw new Error('Ошибка при загрузке районов');
+              const districts = await response.json();
+              districtsCache.set(query, districts);
+              displayDistricts(districts, query);
+            } catch (error) {
+              console.error('Ошибка при поиске районов:', error);
+              if (districtSuggestions) {
+                districtSuggestions.innerHTML = '<div class="district-suggestion" style="color:#e74c3c">Ошибка загрузки. Попробуйте еще раз.</div>';
+                districtSuggestions.style.display = 'block';
+              }
+            }
+          });
+        }
+  
+        function displayDistricts(districts, query) {
+          if (!districtSuggestions) return;
+          if ((districts?.length || 0) === 0) { districtSuggestions.style.display = 'none'; return; }
+          districtSuggestions.innerHTML = '';
+          const limited = districts.slice(0, 100);
+          const queryLower = (query||'').toLowerCase();
+          limited.forEach(district => {
+            const suggestion = document.createElement('div');
+            suggestion.className = 'district-suggestion';
+            const districtLower = district.toLowerCase();
+            const idx = districtLower.indexOf(queryLower);
+            if (idx !== -1) {
+              const before = district.substring(0, idx);
+              const match = district.substring(idx, idx + query.length);
+              const after = district.substring(idx + query.length);
+              suggestion.innerHTML = `${before}<strong>${match}</strong>${after}`;
+            } else {
+              let temp = district;
+              queryLower.split(/\s+/).forEach(w => {
+                if (w.length > 2) {
+                  const pos = temp.toLowerCase().indexOf(w);
+                  if (pos !== -1) temp = `${temp.substring(0,pos)}<strong>${temp.substring(pos, pos+w.length)}</strong>${temp.substring(pos+w.length)}`;
+                }
+              });
+              suggestion.innerHTML = temp;
+            }
+            suggestion.addEventListener('click', () => {
+              districtInput.value = district; selectedDistrict = district; districtSuggestions.style.display = 'none';
+            });
+            districtSuggestions.appendChild(suggestion);
+          });
+          if (districts.length > 100) {
+            const more = document.createElement('div');
+            more.className = 'district-suggestion';
+            more.style.cssText = 'font-style:italic;color:#666;';
+            more.textContent = `… и еще ${districts.length - 100} районов`;
+            districtSuggestions.appendChild(more);
+          }
+          districtSuggestions.style.display = 'block';
+        }
+  
+        document.addEventListener('click', (e) => {
+          if (districtInput && districtSuggestions) {
+            if (!districtInput.contains(e.target) && !districtSuggestions.contains(e.target)) {
+              districtSuggestions.style.display = 'none';
+            }
+          }
+        });
+  
+        // Tabs
+        document.querySelectorAll('.tab').forEach(tab => {
+          tab.addEventListener('click', () => {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            tab.classList.add('active'); currentTab = tab.dataset.tab;
+            const content = document.getElementById(`${currentTab}-content`);
+            if (content) content.classList.add('active');
+            if (currentData) updateTabContent();
+          });
+        });
+  
+        /* Chart functionality */
+        let priceChart = null;
+  
+        function initChartDates() {
+          if (!window.flatpickr) return;
+          const endDate = new Date();
+          const startDate = new Date();
+          startDate.setDate(endDate.getDate() - 14);
+  
+          flatpickr('#chart-start-date', { dateFormat: 'Y-m-d', locale: 'ru', maxDate: new Date(), defaultDate: startDate });
+          flatpickr('#chart-end-date', { dateFormat: 'Y-m-d', locale: 'ru', maxDate: new Date(), defaultDate: endDate });
+        }
+  
+        async function fetchChartData(startDate, endDate) {
+          try {
+            const response = await fetch('/api/price-dynamics', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ start_date: startDate, end_date: endDate })
+            });
+            if (!response.ok) {
+              const error = await response.json().catch(() => ({}));
+              throw new Error(error.detail || 'Ошибка при загрузке данных для графика');
+            }
+            return await response.json();
+          } catch (error) { throw error; }
+        }
+  
+        function createChart(chartData) {
+          const canvas = document.getElementById('price-chart');
+          if (!canvas || !window.Chart) return;
+          const ctx = canvas.getContext('2d');
+          if (priceChart) priceChart.destroy();
+  
+          const labels = chartData.map(item => {
+            const date = new Date(item.date);
+            return date.toLocaleDateString('ru-RU');
+          });
+          const data = chartData.map(item => item.avg_price_change);
+  
+          priceChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+              labels,
+              datasets: [{
+                label: 'Среднее изменение цен (%)',
+                data,
+                borderColor: 'rgb(139, 92, 246)',
+                backgroundColor: 'rgba(139, 92, 246, 0.1)',
+                borderWidth: 3, fill: true, tension: 0.4,
+                pointBackgroundColor: 'rgb(139, 92, 246)', pointBorderColor: 'white', pointBorderWidth: 2, pointRadius: 5, pointHoverRadius: 7
+              }]
+            },
+            options: {
+              responsive: true, maintainAspectRatio: false,
+              plugins: {
+                title: { display: true, text: 'Динамика среднего изменения цен на недвижимость в Дубае', font: { size: 16, weight: 'bold' } },
+                tooltip: { callbacks: { label: function(context) { return `Изменение: ${context.parsed.y > 0 ? '+' : ''}${context.parsed.y.toFixed(2)}%`; } } }
+              },
+              scales: {
+                y: {
+                  beginAtZero: false,
+                  title: { display: true, text: 'Изменение цен (%)' },
+                  ticks: { callback: function(value) { return (value > 0 ? '+' : '') + value.toFixed(1) + '%'; } }
+                },
+                x: { title: { display: true, text: 'Дата' } }
+              },
+              interaction: { intersect: false, mode: 'index' }
+            }
+          });
+  
+          canvas.style.height = '400px';
+        }
+  
+        // Generate chart button handler
+        const genChartBtn = document.getElementById('generate-chart-btn');
+        if (genChartBtn) {
+          genChartBtn.addEventListener('click', async function() {
+            const startDate = (document.getElementById('chart-start-date') || {}).value;
+            const endDate = (document.getElementById('chart-end-date') || {}).value;
+            const chartLoading = document.getElementById('chart-loading');
+            const chartContainer = document.getElementById('chart-container');
+            const chartError = document.getElementById('chart-error-message');
+  
+            if (!startDate || !endDate) {
+              showChartError('Пожалуйста, выберите обе даты');
+              return;
+            }
+            if (new Date(startDate) > new Date(endDate)) {
+              showChartError('Дата начала не может быть позже даты окончания');
+              return;
+            }
+  
+            if (chartLoading) chartLoading.style.display = 'block';
+            if (chartError) chartError.style.display = 'none';
+            if (chartContainer) chartContainer.style.display = 'none';
+  
+            try {
+              const chartData = await fetchChartData(startDate, endDate);
+              if (chartData && chartData.length > 0) {
+                createChart(chartData);
+                if (chartContainer) chartContainer.style.display = 'block';
+              } else {
+                showChartError('Нет данных для построения графика в выбранном периоде');
+              }
+            } catch (error) {
+              showChartError(error.message);
+              console.error('Ошибка при построении графика:', error);
+            } finally {
+              if (chartLoading) chartLoading.style.display = 'none';
+            }
+          });
+        }
+  
+        function showChartError(message) {
+          const el = document.getElementById('chart-error-message');
+          if (el) { el.textContent = message; el.style.display = 'block'; }
+        }
+  
+        // Initialize chart dates if flatpickr present
+        try { initChartDates(); } catch (e) { /* ignore */ }
+  
+        /* ============= Analyze button ============= */
+        const analyzeBtn = document.getElementById('analyze-btn');
+        if (analyzeBtn) analyzeBtn.addEventListener('click', onAnalyze);
+  
+        async function onAnalyze(){
+          const startDate = (document.getElementById('start-date') || {}).value;
+          const endDate = (document.getElementById('end-date') || {}).value;
+          const district = (districtInput || {}).value?.trim?.();
+  
+          if (!district) return showError('Пожалуйста, выберите район');
+          if (!startDate || !endDate) return showError('Пожалуйста, выберите обе даты');
+          if (new Date(startDate) > new Date(endDate)) return showError('Дата начала не может быть позже даты окончания');
+  
+          const loadingEl = document.getElementById('loading');
+          const errorEl = document.getElementById('error-message');
+          const resultsEl = document.getElementById('results');
+  
+          if (loadingEl) loadingEl.style.display = 'block';
+          if (errorEl) errorEl.style.display = 'none';
+          if (resultsEl) resultsEl.style.display = 'none';
+  
+          try {
+            const response = await fetch('/api/analyze', {
+              method: 'POST', headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ start_date: startDate, end_date: endDate, district, page: currentPage, per_page: perPage })
+            });
+            if (!response.ok) { const err = await response.json().catch(()=>({})); throw new Error(err.detail || 'Ошибка сервера'); }
+            const data = await response.json();
+            const displayData = prepareDisplayData(data.data, data.period.start, data.period.end, data.district);
+            displayResults(displayData);
+          } catch (error) {
+            showError(error.message); console.error(error);
+          } finally { if (loadingEl) loadingEl.style.display = 'none'; }
+        }
+  
+        function showError(message) {
+          const el = document.getElementById('error-message');
+          if (el) { el.textContent = message; el.style.display = 'block'; }
+          const loading = document.getElementById('loading');
+          if (loading) loading.style.display = 'none';
+        }
+  
+        /* prepareDisplayData and presentation helpers (copied from original analyst logic) */
+        function prepareDisplayData(payload, startDate, endDate, district) {
+          const data = payload || {};
+  
+          const formatSizeFromItem = (it) => {
+            if (!it) return '';
+            const candidates = [it.size, it.Size, it.area, it.Area, it['Size'], it['size'], it['Area (sqft)']];
+            for (let v of candidates) {
+              if (v !== undefined && v !== null && String(v).trim() !== '') {
+                let s = String(v).trim();
+                if (/^\d+(\.\d+)?$/.test(s)) s = `${s} sqft`;
+                return s;
+              }
+            }
+            return '';
+          };
+  
+          const formatPriceFromItem = (it) => {
+            if (!it) return '';
+            const val = it.price ?? it.Price ?? it.initial_price ?? it.amount ?? '';
+            const cur = it.currency ?? it.Currency ?? '';
+            if (val === '' || val === null || val === undefined) return '';
+            return `${val} ${cur}`.trim();
+          };
+  
+          const attachCurrency = (priceStr, currency) => {
+            if (!priceStr && priceStr !== 0) return '';
+            const s = String(priceStr).trim();
+            if (s === '') return '';
+            if (/[A-Za-z]/.test(s)) return s;
+            return currency ? `${s} ${currency}` : s;
+          };
+  
+          let totalChangePercent = 0; let changeCount = 0;
+          (data.price_changes?.data || []).forEach(item => {
+            if (item.history) item.history.forEach(change => { 
+              if (typeof change.change_percent === 'number') { totalChangePercent += change.change_percent; changeCount++; }
+              else { const num = parseFloat(change.change_percent); if (!isNaN(num)) { totalChangePercent += num; changeCount++; } }
+            });
+          });
+          const avgPriceChange = changeCount > 0 ? totalChangePercent / changeCount : 0;
+  
+          const stats = {
+            total_ads: (data.new_ads?.total || 0) + (data.disappeared_ads?.total || 0) + (data.price_changes?.total || 0),
+            new_ads: data.new_ads?.total || 0,
+            disappeared_ads: data.disappeared_ads?.total || 0,
+            price_changes: data.price_changes?.total || 0,
+            avg_price_change: avgPriceChange
+          };
+  
+          const mapAd = (raw) => {
+            const title = raw.title || raw.Title || raw.name || raw.header || '';
+            const type = raw.property_type || raw['Property type'] || raw.type || '';
+            const location = raw.location || raw.Location || raw.region || '';
+            const areaStr = formatSizeFromItem(raw);
+            const bedrooms = raw.bedrooms ?? raw.Bedrooms ?? raw.rooms ?? '';
+            const bathrooms = raw.bathrooms ?? raw.Bathrooms ?? raw.baths ?? '';
+            const url = raw.url || raw.Link || raw.link || raw.href || '#';
+            const initial_price = formatPriceFromItem(raw);
+            const date_change = raw.date_change || raw['Date Change'] || raw.DateChange || '';
+            return { title, type, district: location, area: areaStr, size: areaStr, bedrooms, bathrooms, url, initial_price, appeared_date: date_change, _raw: raw };
+          };
+  
+          const mapChangeItem = (raw) => {
+            const base = mapAd(raw);
+            const priceWithCurrency = formatPriceFromItem(raw);
+            const currency = raw.currency || raw.Currency || '';
+            const history = (raw.history || []).map(h => {
+              const oldp = h.old_price ?? h.old ?? h.from_price ?? '';
+              const newp = h.new_price ?? h.new ?? h.to_price ?? '';
+              return {
+                ...h,
+                old_price: attachCurrency(oldp, currency),
+                new_price: attachCurrency(newp, currency),
+                change_percent: (h.change_percent !== undefined) ? (typeof h.change_percent === 'number' ? h.change_percent : (isNaN(parseFloat(h.change_percent)) ? 0 : parseFloat(h.change_percent))) : 0,
+                direction: h.direction || (h.change_percent >= 0 ? '↑' : '↓')
+              };
+            });
+            return { ...base, price: priceWithCurrency, history };
+          };
+  
+          return {
+            period: { start: startDate, end: endDate },
+            district,
+            stats,
+            new_ads: {
+              data: (data.new_ads?.data || []).map(mapAd),
+              pagination: { page: data.new_ads?.page || 1, per_page: data.new_ads?.per_page || 25, total_pages: data.new_ads?.total_pages || 1, total: data.new_ads?.total || 0 }
+            },
+            disappeared_ads: {
+              data: (data.disappeared_ads?.data || []).map(mapAd).map(item => ({ ...item, last_price: item.initial_price, disappeared_date: item.appeared_date })),
+              pagination: { page: data.disappeared_ads?.page || 1, per_page: data.disappeared_ads?.per_page || 25, total_pages: data.disappeared_ads?.total_pages || 1, total: data.disappeared_ads?.total || 0 }
+            },
+            price_changes: {
+              data: (data.price_changes?.data || []).map(mapChangeItem),
+              pagination: { page: data.price_changes?.page || 1, per_page: data.price_changes?.per_page || 25, total_pages: data.price_changes?.total_pages || 1, total: data.price_changes?.total || 0 }
+            }
+          };
+        }
+  
+        function displayResults(data) {
+          currentData = data; currentPage = 1;
+          const periodInfo = document.getElementById('period-info');
+          if (periodInfo) periodInfo.textContent = `Анализ района: ${data.district} (с ${data.period.start} по ${data.period.end})`;
+          const statsEl = document.getElementById('stats');
+          if (statsEl) {
+            statsEl.innerHTML = `
+              <div class="stat-card"><h3>Всего объявлений</h3><p>${data.stats.total_ads}</p></div>
+              <div class="stat-card"><h3>Новые объявления</h3><p>${data.stats.new_ads}</p></div>
+              <div class="stat-card"><h3>Проданные</h3><p>${data.stats.disappeared_ads}</p></div>
+              <div class="stat-card"><h3>Изменения цен</h3><p>${data.stats.price_changes}</p></div>
+              <div class="stat-card">
+                <h3>Среднее изменение</h3>
+                <div class="trend ${data.stats.avg_price_change >= 0 ? 'up' : 'down'}">
+                  <span>${data.stats.avg_price_change >= 0 ? '▲' : '▼'}</span>
+                  <span>${data.stats.avg_price_change >= 0 ? '+' : ''}${data.stats.avg_price_change.toFixed(2)}%</span>
+                </div>
+              </div>`;
+          }
+  
+          const newCount = document.getElementById('new-count');
+          const disCount = document.getElementById('disappeared-count');
+          const chCount = document.getElementById('changes-count');
+          if (newCount) newCount.textContent = data.stats.new_ads;
+          if (disCount) disCount.textContent = data.stats.disappeared_ads;
+          if (chCount) chCount.textContent = data.stats.price_changes;
+  
+          updateTabContent();
+          const resultsEl = document.getElementById('results');
+          if (resultsEl) resultsEl.style.display = 'block';
+        }
+  
+        function updateTabContent() {
+          if (!currentData) return;
+          let contentData = [], paginationData = { total: 0, total_pages: 1 };
+          if (currentTab === 'new') { contentData = currentData.new_ads.data; paginationData = currentData.new_ads.pagination; }
+          else if (currentTab === 'disappeared') { contentData = currentData.disappeared_ads.data; paginationData = currentData.disappeared_ads.pagination; }
+          else if (currentTab === 'changes') { contentData = currentData.price_changes.data; paginationData = currentData.price_changes.pagination; }
+  
+          const contentElement = document.getElementById(`${currentTab}-content`);
+          if (!contentElement) return;
+          contentElement.innerHTML = '';
+          const paginationInfo = document.createElement('div');
+          paginationInfo.className = 'pagination-info';
+          paginationInfo.textContent = `Показано ${contentData.length} из ${paginationData.total} записей (страница ${currentPage} из ${paginationData.total_pages})`;
+          contentElement.appendChild(paginationInfo);
+  
+          if (!contentData || contentData.length === 0) {
+            const empty = document.createElement('div');
+            empty.className = 'result-item';
+            empty.innerHTML = '<div class="meta">Нет данных в выбранном периоде</div>';
+            contentElement.appendChild(empty);
+          } else {
+            contentData.forEach(item => {
+              if (currentTab === 'new') {
+                contentElement.innerHTML += `
+                  <div class="result-item">
+                    <h3>${item.type} — ${item.district}</h3>
+                    <div class="meta">
+                      <span class="chip"><b>Цена:</b> ${item.initial_price}</span>
+                      <span class="chip"><b>Площадь:</b> ${item.area}</span>
+                      <span class="chip"><b>Новое:</b> ${item.appeared_date}</span>
+                    </div>
+                    <a class="link" href="${item.url}" target="_blank" rel="noopener">Ссылка на объявление</a>
+                  </div>`;
+              } else if (currentTab === 'disappeared') {
+                contentElement.innerHTML += `
+                  <div class="result-item">
+                    <h3>${item.type} — ${item.district}</h3>
+                    <div class="meta">
+                      <span class="chip"><b>Цена:</b> ${item.last_price}</span>
+                      <span class="chip"><b>Площадь:</b> ${item.area}</span>
+                      <span class="chip"><b>Продано:</b> ${item.disappeared_date}</span>
+                    </div>
+                    <a class="link" href="${item.url}" target="_blank" rel="noopener">Ссылка на объявление</a>
+                  </div>`;
+              } else if (currentTab === 'changes') {
+                let changesHTML = '';
+                if (item.history && item.history.length > 0) {
+                  item.history.forEach(change => {
+                    const up = change.direction === '↑';
+                    changesHTML += `
+                      <div class="chip" style="${up ? 'color:#0ea44b;background:rgba(14,164,75,.12);' : 'color:#ef4444;background:rgba(239,68,68,.12);'}">
+                        <b>${change.from_date || ''} → ${change.to_date || ''}:</b> ${change.old_price} → ${change.new_price}
+                        <span style="font-weight:800;margin-left:6px;">(${change.direction}${Math.abs(change.change_percent).toFixed(2)}%)</span>
+                      </div>`;
+                  });
+                }
+                contentElement.innerHTML += `
+                  <div class="result-item">
+                    <h3>${item.type} — ${item.district}</h3>
+                    <div class="meta">
+                      <span class="chip"><b>Площадь:</b> ${item.area}</span>
+                    </div>
+                    <div class="meta">${changesHTML}</div>
+                    <a class="link" href="${item.url}" target="_blank" rel="noopener">Ссылка на объявление</a>
+                  </div>`;
+              }
+            });
+          }
+  
+          if (paginationData.total_pages > 1) {
+            const pagination = document.createElement('div');
+            pagination.className = 'pagination';
+  
+            const prevLink = document.createElement('a');
+            prevLink.className = `page-link ${currentPage === 1 ? 'disabled' : ''}`; prevLink.href = '#'; prevLink.textContent = '«';
+            prevLink.addEventListener('click', (e) => { e.preventDefault(); if (currentPage > 1) { currentPage--; loadPage(currentPage); } });
+            pagination.appendChild(prevLink);
+  
+            const startPage = Math.max(1, currentPage - 2);
+            const endPage = Math.min(paginationData.total_pages, currentPage + 2);
+            for (let i = startPage; i <= endPage; i++) {
+              const pageLink = document.createElement('a');
+              pageLink.className = `page-link ${i === currentPage ? 'active' : ''}`; pageLink.href = '#'; pageLink.textContent = i;
+              pageLink.addEventListener('click', (e) => { e.preventDefault(); currentPage = i; loadPage(currentPage); });
+              pagination.appendChild(pageLink);
+            }
+  
+            const nextLink = document.createElement('a');
+            nextLink.className = `page-link ${currentPage === paginationData.total_pages ? 'disabled' : ''}`; nextLink.href = '#'; nextLink.textContent = '»';
+            nextLink.addEventListener('click', (e) => { e.preventDefault(); if (currentPage < paginationData.total_pages) { currentPage++; loadPage(currentPage); } });
+            pagination.appendChild(nextLink);
+  
+            contentElement.appendChild(pagination);
+          }
+  
+          async function loadPage(page) {
+            const startDate = (document.getElementById('start-date') || {}).value;
+            const endDate = (document.getElementById('end-date') || {}).value;
+            const district = (districtInput || {}).value?.trim?.();
+            const loading = document.getElementById('loading');
+            if (loading) loading.style.display = 'block';
+            try {
+              const response = await fetch('/api/analyze', {
+                method: 'POST', headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ start_date: startDate, end_date: endDate, district, page, per_page: perPage })
+              });
+              if (!response.ok) { const errorData = await response.json().catch(()=>({})); throw new Error(errorData.detail || 'Ошибка сервера'); }
+              const data = await response.json();
+              const displayData = prepareDisplayData(data.data, data.period.start, data.period.end, data.district);
+              switch (currentTab) {
+                case 'new': currentData.new_ads = displayData.new_ads; break;
+                case 'disappeared': currentData.disappeared_ads = displayData.disappeared_ads; break;
+                case 'changes': currentData.price_changes = displayData.price_changes; break;
+              }
+              updateTabContent();
+            } catch (error) { showError(error.message); console.error(error); }
+            finally { if (loading) loading.style.display = 'none'; }
+          }
+        }
+  
+      })(); // end analystModule
+    } // end if analyst page exists
+  
+  })(); // end globalScope
+  
