@@ -547,8 +547,8 @@ def schedule_parser():
     logger.info("Первоначальный запуск парсера...")
     run_full_parsing_cycle()
     
-    # Настраиваем ежедневный запуск в 14:00
-    schedule.every().day.at("14:00").do(run_full_parsing_cycle)
+    # Настраиваем ежедневный запуск в 10:00 по Дубайскому времени
+    schedule.every().day.at("06:00").do(run_full_parsing_cycle)
     logger.info("Планировщик настроен. Ежедневный запуск в 14:00")
     
     # Альтернативно: можно настроить запуск каждые 24 часа
