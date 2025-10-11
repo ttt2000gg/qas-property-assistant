@@ -17,7 +17,7 @@ logging.basicConfig(
     level=logging.INFO, 
     format='%(asctime)s - %(levelname)s - %(message)s',
     handlers=[
-        logging.FileHandler('parser_scheduler.log', encoding='utf-8'),
+        logging.FileHandler('/var/log/qas/parser_scheduler.log', encoding='utf-8'),
         logging.StreamHandler()
     ]
 )
@@ -501,7 +501,7 @@ def changes():
         if not filtered_updated.empty:
             filtered_updated.to_csv(updated_file, index=False, encoding='utf-8')
             
-    logger.info("✅ Фильтрация завершена! Результаты сохранены в отдельные файлы для каждого ключевого слова.")
+    logger.info("Фильтрация завершена! Результаты сохранены в отдельные файлы для каждого ключевого слова.")
     logger.info(f"\nСтатистика:")
     logger.info(f"Всего обработано ключевых слов: {len(palm_keywords)}")
     logger.info(f"Папка с результатами: {output_dir}")
@@ -577,7 +577,7 @@ def run_scheduler_in_thread():
     return scheduler_thread
 
 if __name__ == "__main__":
-    logger.info("🔄 Запуск парсера в режиме планировщика...")
+    logger.info("Запуск парсера в режиме планировщика...")
     
     # Запускаем планировщик
     scheduler_thread = run_scheduler_in_thread()

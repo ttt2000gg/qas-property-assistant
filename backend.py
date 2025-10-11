@@ -19,7 +19,7 @@ logging.basicConfig(
     level=logging.INFO,
     format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
     handlers=[
-        logging.FileHandler("real_estate_analysis.log"),
+        logging.FileHandler("/var/log/qas/real_estate_analysis.log"),
         logging.StreamHandler()
     ]
 )
@@ -126,17 +126,28 @@ def get_district_file_path(district: str, file_type: str) -> str:
     return os.path.join(BASE_ANALYTICS_PATH, file_map[file_type])
 
 def load_csv_data(path: str) -> pd.DataFrame:
+    """
+    Загружает CSV в DataFrame. Если файла нет — НЕ бросает исключение,
+    а возвращает пустой DataFrame и логирует предупреждение.
+    Остальные ошибки (плохой формат и т.п.) всё ещё поднимаются.
+    """
     try:
         if not os.path.exists(path):
-            logger.error(f"Файл не найден: {path}")
-            raise HTTPException(status_code=404, detail=f"File not found: {path}")
+            logger.warning(f"Файл не найден (будет использован пустой DataFrame): {path}")
+            # Возвращаем пустой DataFrame — код выше умеет с ним работать
+            return pd.DataFrame()
         logger.info(f"Загрузка данных из файла: {path}")
         df = pd.read_csv(path)
         logger.info(f"Успешно загружено {len(df)} записей из {path}")
         return df
+    except pd.errors.EmptyDataError:
+        logger.warning(f"CSV пустой или некорректный формат (вернули пустой DataFrame): {path}")
+        return pd.DataFrame()
     except Exception as e:
         logger.error(f"Ошибка при загрузке файла {path}: {str(e)}")
+        # Поднимаем HTTPException только при реальной ошибке чтения
         raise HTTPException(status_code=500, detail=f"Error loading file: {str(e)}")
+
 
 def parse_date_price_pairs(changes_str: str):
     """
@@ -187,6 +198,7 @@ def process_chart_data(df: pd.DataFrame, start_date: date, end_date: date) -> Li
     изменений в формате {"date": date, "change_percent": float, "property_id": str}.
     - Приоритет: если в строке есть колонка 'procentage' — используем её (и считаем, что она относится к to_date)
     - Иначе — вычисляем процент как (new-old)/old*100 и привязываем его к to_date.
+    Фильтрация: учитываются только изменения с процентом в диапазоне [-150, 150].
     """
     logger.info(f"Обработка данных для графика (новая логика) с {start_date} по {end_date}")
     daily_changes = []
@@ -222,6 +234,13 @@ def process_chart_data(df: pd.DataFrame, start_date: date, end_date: date) -> Li
                             continue
                         change_percent = ((curr_price - prev_price) / prev_price) * 100
 
+                    # Фильтрация по разумному пределу: учитываем только в диапазоне [-150, 150]
+                    if change_percent is None:
+                        continue
+                    if abs(change_percent) > 150:
+                        logger.debug(f"Пропущено резкое изменение (|{change_percent}| > 150) для строки {idx}, дата {curr_date}")
+                        continue
+
                     daily_changes.append({
                         "date": curr_date,
                         "change_percent": change_percent,
@@ -238,12 +257,16 @@ def process_chart_data(df: pd.DataFrame, start_date: date, end_date: date) -> Li
                         # ассоциируем процент с последней датой, если она в диапазоне
                         last_date = pairs_any[-1][0]
                         if start_date <= last_date <= end_date:
-                            daily_changes.append({
-                                "date": last_date,
-                                "change_percent": perc,
-                                "property_id": f"{row.get('title','')}_{idx}"
-                            })
-                            processed += 1
+                            # Фильтруем по пределу
+                            if abs(perc) <= 150:
+                                daily_changes.append({
+                                    "date": last_date,
+                                    "change_percent": perc,
+                                    "property_id": f"{row.get('title','')}_{idx}"
+                                })
+                                processed += 1
+                            else:
+                                logger.debug(f"Пропущено резкое изменение (|{perc}| > 150) для строки {idx}, дата {last_date}")
 
         except Exception as e:
             logger.debug(f"Ошибка при обработке строки {idx}: {e}", exc_info=True)
@@ -270,6 +293,7 @@ def process_chart_data(df: pd.DataFrame, start_date: date, end_date: date) -> Li
 
     logger.info(f"Сгенерировано {len(result)} точек для графика (avg per day)")
     return result
+
 
 def filter_by_date(df: pd.DataFrame, date_column: str, start_date: date, end_date: date) -> pd.DataFrame:
     try:
@@ -327,20 +351,27 @@ async def analyze_data(date_range: DateRange) -> Dict[str, Any]:
         new_df = load_csv_data(new_path)
         price_changes_df = load_csv_data(changes_path)
         
-        # Фильтруем по дате (для новых и исчезнувших объявлений используем date_change)
-        disappeared_ads = filter_by_date(disappeared_df, "date_change", date_range.start_date, date_range.end_date)
-        new_ads = filter_by_date(new_df, "date_change", date_range.start_date, date_range.end_date)
+        # Если DataFrame пуст — используем пустые результаты (не бросаем 404)
+        if disappeared_df is None or disappeared_df.empty:
+            disappeared_ads = []
+        else:
+            disappeared_filtered = filter_by_date(disappeared_df, "date_change", date_range.start_date, date_range.end_date)
+            disappeared_ads = disappeared_filtered.fillna("").to_dict(orient="records")
         
-        # Для изменений цен используем специальную обработку
-        price_changes = process_price_changes_data(price_changes_df, date_range.start_date, date_range.end_date)
+        if new_df is None or new_df.empty:
+            new_ads_list = []
+        else:
+            new_filtered = filter_by_date(new_df, "date_change", date_range.start_date, date_range.end_date)
+            new_ads_list = new_filtered.fillna("").to_dict(orient="records")
         
-        # Преобразуем данные в нужный формат
-        processed_disappeared = disappeared_ads.fillna("").to_dict(orient="records")
-        processed_new = new_ads.fillna("").to_dict(orient="records")
+        if price_changes_df is None or price_changes_df.empty:
+            price_changes = []
+        else:
+            price_changes = process_price_changes_data(price_changes_df, date_range.start_date, date_range.end_date)
         
         result = {
-            "new_ads": paginate_data(processed_new, date_range.page, date_range.per_page),
-            "disappeared_ads": paginate_data(processed_disappeared, date_range.page, date_range.per_page),
+            "new_ads": paginate_data(new_ads_list, date_range.page, date_range.per_page),
+            "disappeared_ads": paginate_data(disappeared_ads, date_range.page, date_range.per_page),
             "price_changes": paginate_data(price_changes, date_range.page, date_range.per_page)
         }
         
@@ -359,10 +390,12 @@ async def analyze_data(date_range: DateRange) -> Dict[str, Any]:
         logger.error(f"Критическая ошибка при анализе данных: {str(e)}", exc_info=True)
         raise HTTPException(status_code=500, detail=str(e))
 
+
 def process_price_changes_data(df: pd.DataFrame, start_date: date, end_date: date) -> List[Dict[str, Any]]:
     """
     Обрабатывает DataFrame и возвращает детализированные записи для /api/analyze,
     где для каждой записи есть история изменений (каждое изменение с процентом и датой).
+    Убирает из истории изменения, где процент выходит за пределы [-150, 150].
     """
     processed = []
     logger.info(f"Начало подробной обработки {len(df)} записей об изменениях цен")
@@ -390,6 +423,13 @@ def process_price_changes_data(df: pd.DataFrame, start_date: date, end_date: dat
                         if prev_price is None or prev_price == 0 or curr_price is None:
                             continue
                         change_percent = ((curr_price - prev_price) / prev_price) * 100
+
+                    # Пропускаем экстремальные изменения за пределами [-150, 150]
+                    if change_percent is None:
+                        continue
+                    if abs(change_percent) > 150:
+                        logger.debug(f"Пропущена запись истории (|{change_percent}| > 150) для строки {idx}, to_date {curr_date}")
+                        continue
 
                     direction = "↑" if change_percent >= 0 else "↓"
 
@@ -421,6 +461,7 @@ def process_price_changes_data(df: pd.DataFrame, start_date: date, end_date: dat
 
     logger.info(f"Успешно обработано {len(processed)} записей об изменениях цен (подробно)")
     return processed
+
 
 @app.get("/api/districts")
 async def search_districts(query: str = "", limit: int = 0):
