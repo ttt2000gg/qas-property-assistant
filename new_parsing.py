@@ -17,7 +17,7 @@ logging.basicConfig(
     level=logging.INFO, 
     format='%(asctime)s - %(levelname)s - %(message)s',
     handlers=[
-        logging.FileHandler('parser_scheduler.log', encoding='utf-8'),
+        logging.FileHandler('/var/log/qas/parser_scheduler.log', encoding='utf-8'),
         logging.StreamHandler()
     ]
 )
