@@ -1,0 +1,29 @@
+[Unit]
+Description=QAS Webside Backend
+
+Requires=docker.service
+After=syslog.target network.target docker.service
+
+ConditionPathExists=/var/qas/requirements.txt
+
+[Service]
+Type=simple
+
+ExecStartPre=/sbin/sysctl --quiet --write vm.drop_caches=3
+
+ExecStart=docker run --rm --network host --name qas-telegram-bot \
+--volume /var/qas/:/qas --volume /var/log/qas:/var/log/qas qas:0.1 python telegram_bot.py
+
+ExecStop=/usr/bin/docker stop qas-telegram-bot
+Restart=on-failure
+RestartSec=30
+TimeoutStartSec=120
+User=root
+Group=root
+
+KillMode=process
+
+[Install]
+
+WantedBy=multi-user.target 
+

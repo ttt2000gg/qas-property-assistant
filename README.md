@@ -22,6 +22,15 @@
 `systemctl enable qas-backend.service`
 `systemctl start qas-backend.service`
 
+#### Запуск telegram-bot
+
+`sudo -i`
+`cd /var/qas`
+`ln -s /var/qas/etc/systemd/system/qas-telegram-bot.service /etc/systemd/system/qas-telegram-bot.service`
+`systemctl daemon-reload`
+`systemctl enable qas-telegram-bot.service`
+`systemctl start qas-telegram-bot.service`
+
 #### Настройуа cron
 
 `...`
