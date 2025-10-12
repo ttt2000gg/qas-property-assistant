@@ -94,3 +94,8 @@ qas-shmurik запуститься по расписанию в cron
 `2e7d3c925f50   qas:0.1                        "python shmurik_fix_…"   15 hours ago     Exited (0) 15 hours ago             qas-fix-region`
 `4066e9104fd2   qas:0.1                        "python shmurik_fix_…"   15 hours ago     Exited (0) 15 hours ago             qas-fix-anal`
 `
+Создать архив базы данных и загрузить локально:
+
+`tar xzf csv_data.tgz`
+`scp 44.236.73.58:/var/qas/csv_data.tgz .`
+`tar xzf csv_data.tgz`

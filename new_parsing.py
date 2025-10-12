@@ -12,7 +12,6 @@ from tqdm import tqdm
 import schedule
 import threading
 
-# Настройка логирования
 logging.basicConfig(
     level=logging.INFO, 
     format='%(asctime)s - %(levelname)s - %(message)s',
@@ -21,19 +20,18 @@ logging.basicConfig(
         logging.StreamHandler()
     ]
 )
+
 logger = logging.getLogger(__name__)
 
 def create_empty_csv_files():
     """Создает пустые CSV файлы с правильными заголовками если они не существуют"""
     changes_dir = "csv_data/changes"
     os.makedirs(changes_dir, exist_ok=True)
-    
     files_columns = {
         'new_ads.csv': ['title', 'price', 'currency', 'location', 'bedrooms', 'bathrooms', 'size', 'property_type', 'url', 'lat', 'lon', 'date_change'],
         'disappeared_ads.csv': ['title', 'price', 'currency', 'location', 'bedrooms', 'bathrooms', 'size', 'property_type', 'url', 'lat', 'lon', 'date_change'],
         'price_changes.csv': ['title', 'price', 'currency', 'location', 'bedrooms', 'bathrooms', 'size', 'property_type', 'url', 'lat', 'lon', 'changes', 'procentage']
     }
-    
     for filename, columns in files_columns.items():
         filepath = os.path.join(changes_dir, filename)
         if not os.path.exists(filepath):
@@ -48,20 +46,14 @@ def save_data(data, filename):
     """Сохраняет данные в CSV файл, перезаписывая его"""
     try:
         if not data:
-            logger.warning("Нет данных для сохранения")
+            logger.error("Нет данных для сохранения")
             return False
-            
         df = pd.DataFrame(data)
-        df = df.drop_duplicates() # Удаляем дубликаты по ID
-        
-        # Создаем папку если не существует
+        df = df.drop_duplicates()
         os.makedirs('csv_data', exist_ok=True)
-        
-        # Сохраняем файл
         df.to_csv(filename, index=False, encoding='utf-8')
         logger.info(f'Данные сохранены: {filename} (объектов: {len(df)})')
         return True
-        
     except Exception as e:
         logger.error(f'Ошибка при сохранении данных: {str(e)}')
         return False
@@ -79,12 +71,9 @@ def make_request_with_retries(url, headers, max_retries=5, retry_delay=5):
             logger.warning(f"Попытка {attempt + 1}/{max_retries}: Ошибка сети: {str(e)}")
         except Exception as e:
             logger.warning(f"Попытка {attempt + 1}/{max_retries}: Неожиданная ошибка: {str(e)}")
-        
-        # Если это не последняя попытка - делаем паузу
         if attempt < max_retries - 1:
             logger.info(f"Пауза {retry_delay} секунд перед следующей попыткой...")
             time.sleep(retry_delay)
-    
     return None
 
 def get_propertyfinder_listings(base_url: str, save_interval: int = 50):
@@ -92,58 +81,41 @@ def get_propertyfinder_listings(base_url: str, save_interval: int = 50):
         "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
     }
     all_results = []
-
     prices = ['3', '900000', '1200000', '1600000', '2100000',
               '3000000', '5000000', '25000000', '500000000']
-
-    # Создаем имя файла с текущей датой
     current_date = datetime.now().strftime("%Y-%m-%d")
     csv_filename = f'csv_data/{current_date}.csv'
-
     logger.info(f"Начинаем парсинг по ценовым диапазонам. Файл: {csv_filename}")
-
     for ind in range(len(prices) - 1):
         pf, pt = prices[ind], prices[ind + 1]
         logger.info(f"Обрабатываю ценовой диапазон: {pf} - {pt}")
-
         page = 1
         consecutive_empty_pages = 0
         max_consecutive_empty = 3
-
         while True:
             start_time = time.time()
             url = f"{base_url}&pf={pf}&pt={pt}&page={page}"
             logger.info(f"Загружаю страницу {page}, диапазон {pf}-{pt}")
-
             try:
                 resp = make_request_with_retries(url, headers, max_retries=5, retry_delay=5)
-
                 if not resp:
                     logger.error(f"Не удалось загрузить страницу {page}, диапазон {pf}-{pt}")
                     page += 1
                     continue
-
                 soup = BeautifulSoup(resp.text, "html.parser")
                 script_tag = soup.find("script", {"id": "__NEXT_DATA__"})
-
                 if not script_tag:
-                    logger.warning("Не найден __NEXT_DATA__, прерываю диапазон")
+                    logger.error("Не найден __NEXT_DATA__, прерываю диапазон")
                     break
-
                 data = json.loads(script_tag.string)
-
                 if "props" not in data or "pageProps" not in data["props"]:
-                    logger.warning("Некорректная структура JSON, прерываю диапазон")
+                    logger.error("Некорректная структура JSON, прерываю диапазон")
                     break
-
                 page_props = data["props"]["pageProps"]
-
                 if "searchResult" not in page_props or "listings" not in page_props["searchResult"]:
-                    logger.warning("Нет listings, прерываю диапазон")
+                    logger.error("Нет listings, прерываю диапазон")
                     break
-
                 listings = page_props["searchResult"]["listings"]
-
                 if not listings:
                     consecutive_empty_pages += 1
                     logger.info(f"Пустая страница {page} (подряд {consecutive_empty_pages})")
@@ -156,11 +128,8 @@ def get_propertyfinder_listings(base_url: str, save_interval: int = 50):
                         prop = item.get("property")
                         if not prop:
                             continue
-
-                        # Извлекаем координаты
                         location_data = prop.get("location", {})
                         coordinates = location_data.get("coordinates", {})
-                        
                         listing_data = {
                             "title": prop.get("title"),
                             "price": prop.get("price", {}).get("value"),
@@ -175,14 +144,11 @@ def get_propertyfinder_listings(base_url: str, save_interval: int = 50):
                             "lon": coordinates.get("lon")
                         }
                         all_results.append(listing_data)
-
                     logger.info(f"Страница {page}, диапазон {pf}-{pt}: добавлено {len(listings)} объектов")
-
                 if page % save_interval == 0 and all_results:
                     success = save_data(all_results, csv_filename)
                     if success:
                         logger.info(f"Сохранение после {page} страниц (диапазон {pf}-{pt})")
-
             except json.JSONDecodeError as e:
                 logger.error(f"Ошибка JSON: {str(e)}")
                 time.sleep(5)
@@ -191,20 +157,16 @@ def get_propertyfinder_listings(base_url: str, save_interval: int = 50):
                 logger.error(f"Ошибка на странице {page}, диапазон {pf}-{pt}: {str(e)}")
                 time.sleep(5)
                 continue
-
             end_time = time.time()
             logger.info(f"Время обработки страницы {page}, диапазон {pf}-{pt}: {round(end_time - start_time, 3)}s")
-
             time.sleep(1 + (time.time() % 2))
             page += 1
-
     if all_results:
         success = save_data(all_results, csv_filename)
         if success:
             logger.info(f"Финальное сохранение: {len(all_results)} объектов в {csv_filename}")
     else:
-        logger.warning("Не собрано ни одного объекта")
-
+        logger.error("Не собрано ни одного объекта")
     return all_results
 
 def calculate_price_change(old_price, new_price):
@@ -243,9 +205,7 @@ def format_percentage_changes(price_history):
     return ", ".join(percentages) if percentages else "No changes"
 
 def analyze_property_data():
-    # Создаем пустые файлы если они не существуют
     create_empty_csv_files()
-    
     directory = "csv_data/"
     try:
         files = os.listdir(directory)
@@ -270,13 +230,9 @@ def analyze_property_data():
         return
     logger.info("\nДоступные даты для анализа (примерно):")
     logger.info(", ".join(sorted([f.split('.')[0] for f in date_files][:5])) + ", ...")
-    
-    # Используем текущую дату для анализа
     end_date = datetime.now().strftime("%Y-%m-%d")
     start_date = (datetime.now() - pd.Timedelta(days=30)).strftime("%Y-%m-%d")  # Анализируем последние 30 дней
-    
     logger.info(f"Анализ данных с {start_date} по {end_date}")
-    
     date_files_sorted = sorted(date_files, key=lambda x: datetime.strptime(x.split('.')[0], "%Y-%m-%d"))
     filtered_files = []
     for file in date_files_sorted:
@@ -295,12 +251,11 @@ def analyze_property_data():
         date = file.split('.')[0]
         try:
             df = pd.read_csv(os.path.join(directory, file))
-            # Проверяем наличие необходимых столбцов
             required_columns = ['title', 'price', 'currency', 'location', 'bedrooms', 'bathrooms', 'size', 'property_type', 'url', 'lat', 'lon']
-            if not all(col in df.columns for col in required_columns):
-                logger.warning(f"Файл {file} не содержит всех необходимых столбцов, пропускаем")
-                continue
-                
+            for col in required_columns:
+                if col not in df.columns:
+                    df[col] = 'Unknown'
+                    logger.warning(f"Файл {file}: добавлен отсутствующий столбец '{col}' со значением 'Unknown'")
             df_processed = df.copy()
             df_processed['price'] = df_processed['price'].astype(str).str.replace(',', '').str.strip()
             df_processed['size'] = df_processed['size'].astype(str).str.replace(',', '').str.strip()
@@ -309,18 +264,16 @@ def analyze_property_data():
         except Exception as e:
             logger.error(f"Ошибка при обработке файла {file}: {str(e)}")
             continue
-            
     if not all_data:
         logger.error("\nНе удалось загрузить данные.")
         return
-        
     ads_info = {}
     sorted_dates = sorted(all_data.keys())
     for date in tqdm(sorted_dates, desc="Анализ изменений"):
         df = all_data[date]
         for _, row in df.iterrows():
             link = row['url']
-            if pd.isna(link):
+            if pd.isna(link) or link == 'Unknown':
                 continue
             prop_type = row['Property_Type_Clean'] if 'Property_Type_Clean' in row and pd.notna(row['Property_Type_Clean']) else 'Unknown'
             location = row.get('location', 'Unknown')
@@ -342,13 +295,11 @@ def analyze_property_data():
             else:
                 ads_info[link]['last_seen'] = date
                 ads_info[link]['price_history'][date] = row['price']
-
     new_ads_data = []
     disappeared_ads_data = []
     price_changes_data = []
     start_date_str = sorted_dates[0]
     end_date_str = sorted_dates[-1]
-    
     for link, info in ads_info.items():
         if info['first_seen'] != start_date_str:
             new_ads_data.append({
@@ -365,7 +316,6 @@ def analyze_property_data():
                 'lon': info['lon'],
                 'date_change': info['first_seen']
             })
-            
         if info['last_seen'] != end_date_str:
             disappeared_ads_data.append({
                 'title': info['title'],
@@ -381,7 +331,6 @@ def analyze_property_data():
                 'lon': info['lon'],
                 'date_change': info['last_seen']
             })
-            
         price_history = info['price_history']
         if len(price_history) > 1:
             unique_prices = set(price_history.values())
@@ -404,11 +353,8 @@ def analyze_property_data():
                         'changes': formatted_changes,
                         'procentage': formatted_percentages
                     })
-
-    # Сохраняем результаты в папку csv_data/changes
     changes_dir = "csv_data/changes"
     os.makedirs(changes_dir, exist_ok=True)
-    
     if len(new_ads_data) > 0:
         df_new_ads = pd.DataFrame(new_ads_data)
         new_ads_filename = os.path.join(changes_dir, "new_ads.csv")
@@ -416,7 +362,6 @@ def analyze_property_data():
         logger.info(f"\nФайл с новыми объявлениями сохранен: {new_ads_filename} (объектов: {len(df_new_ads)})")
     else:
         logger.info("\nНет данных для сохранения в файл новых объявлений")
-        
     if len(disappeared_ads_data) > 0:
         df_disappeared_ads = pd.DataFrame(disappeared_ads_data)
         disappeared_ads_filename = os.path.join(changes_dir, "disappeared_ads.csv")
@@ -424,7 +369,6 @@ def analyze_property_data():
         logger.info(f"Файл с исчезнувшими объявлениями сохранен: {disappeared_ads_filename} (объектов: {len(df_disappeared_ads)})")
     else:
         logger.info("Нет данных для сохранения в файл исчезнувших объявлений")
-        
     if len(price_changes_data) > 0:
         df_price_changes = pd.DataFrame(price_changes_data)
         price_changes_filename = os.path.join(changes_dir, "price_changes.csv")
@@ -439,7 +383,7 @@ def load_keywords_from_json(json_file_path):
             keywords = json.load(f)
         return keywords
     except FileNotFoundError:
-        logger.warning(f"Файл {json_file_path} не найден")
+        logger.error(f"Файл {json_file_path} не найден")
         return []
     except Exception as e:
         logger.error(f"Ошибка при загрузке ключевых слов: {str(e)}")
@@ -452,55 +396,43 @@ def filter_by_keyword(df, keyword):
     return df[mask].copy()
 
 def changes():
-    # Создаем пустые файлы если они не существуют
     create_empty_csv_files()
-    
     palm_keywords = load_keywords_from_json("./districts_data.json")
     if not palm_keywords:
-        logger.warning("Нет ключевых слов для фильтрации")
+        logger.error("Нет ключевых слов для фильтрации")
         return
-        
     logger.info("Загрузка исходных таблиц...")
-    
     changes_dir = "csv_data/changes"
-    
     try:
         df_new = pd.read_csv(os.path.join(changes_dir, "new_ads.csv"))
     except (pd.errors.EmptyDataError, FileNotFoundError):
         df_new = pd.DataFrame(columns=['title', 'price', 'currency', 'location', 'bedrooms', 'bathrooms', 'size', 'property_type', 'url', 'lat', 'lon', 'date_change'])
-        
     try:
         df_removed = pd.read_csv(os.path.join(changes_dir, "disappeared_ads.csv"))
     except (pd.errors.EmptyDataError, FileNotFoundError):
         df_removed = pd.DataFrame(columns=['title', 'price', 'currency', 'location', 'bedrooms', 'bathrooms', 'size', 'property_type', 'url', 'lat', 'lon', 'date_change'])
-        
     try:
         df_updated = pd.read_csv(os.path.join(changes_dir, "price_changes.csv"))
     except (pd.errors.EmptyDataError, FileNotFoundError):
         df_updated = pd.DataFrame(columns=['title', 'price', 'currency', 'location', 'bedrooms', 'bathrooms', 'size', 'property_type', 'url', 'lat', 'lon', 'changes', 'procentage'])
-    
     output_dir = "./csv_data/csv_analytics"
     os.makedirs(output_dir, exist_ok=True)
     logger.info(f"Папка для результатов: {output_dir}")
     logger.info(f"Начинаем обработку {len(palm_keywords)} ключевых слов...")
-    
     for keyword in tqdm(palm_keywords, desc="Обработка ключевых слов", unit="keyword"):
         filtered_new = filter_by_keyword(df_new, keyword)
         filtered_removed = filter_by_keyword(df_removed, keyword)
         filtered_updated = filter_by_keyword(df_updated, keyword)
-        
         file_suffix = keyword.replace(" ", "_").replace("/", "_").replace("\\", "_")
         new_file = os.path.join(output_dir, f"new_ads--{file_suffix}--.csv")
         removed_file = os.path.join(output_dir, f"disappeared_ads--{file_suffix}--.csv")
         updated_file = os.path.join(output_dir, f"price_changes--{file_suffix}--.csv")
-        
         if not filtered_new.empty:
             filtered_new.to_csv(new_file, index=False, encoding='utf-8')
         if not filtered_removed.empty:
             filtered_removed.to_csv(removed_file, index=False, encoding='utf-8')
         if not filtered_updated.empty:
             filtered_updated.to_csv(updated_file, index=False, encoding='utf-8')
-            
     logger.info("Фильтрация завершена! Результаты сохранены в отдельные файлы для каждого ключевого слова.")
     logger.info(f"\nСтатистика:")
     logger.info(f"Всего обработано ключевых слов: {len(palm_keywords)}")
@@ -509,66 +441,60 @@ def changes():
 def run_full_parsing_cycle():
     """Запускает полный цикл парсинга и анализа"""
     try:
+        start_time = time.time()
         base_url = "https://www.propertyfinder.ae/en/search?c=1&l=1&fu=0&ob=mr"
-        
-        # Создаем пустые файлы перед началом работы
         create_empty_csv_files()
-        
         logger.info("Запуск парсера Propertyfinder по расписанию...")
         listings = get_propertyfinder_listings(
             base_url, 
             save_interval=50
         )
-        
         logger.info(f"=== РЕЗУЛЬТАТ ПАРСИНГА ===")
         logger.info(f"Всего собрано объектов: {len(listings)}")
         logger.info(f"Данные сохранены в: csv_data/{datetime.now().strftime('%Y-%m-%d')}.csv")
-
-        # ⬇️ запуск анализа после парсинга
         logger.info("Запуск анализа собранных данных...")
         analyze_property_data()
-
-        # ⬇️ запуск фильтрации изменений по районам (если есть districts_data.json)
         if os.path.exists("districts_data.json"):
             logger.info("Запуск фильтрации изменений по районам...")
             changes()
         else:
-            logger.warning("Файл districts_data.json не найден, фильтрация по районам пропущена.")
-            
+            logger.error("Файл districts_data.json не найден, фильтрация по районам пропущена.")
+        end_time = time.time()
+        execution_time = end_time - start_time
+        hours = int(execution_time // 3600)
+        minutes = int((execution_time % 3600) // 60)
+        seconds = int(execution_time % 60)
+        execution_time_str = f"{hours:02d}:{minutes:02d}:{seconds:02d}"
+        logger.info("=== ЗАВЕРШЕНИЕ РАБОТЫ ПАРСЕРА ===")
         logger.info("Полный цикл парсинга завершен успешно!")
-        
+        logger.info(f"Общее время работы: {execution_time_str} (часов:минут:секунд)")
+        logger.info(f"Детальное время: {execution_time:.2f} секунд")
     except Exception as e:
+        end_time = time.time()
+        execution_time = end_time - start_time
+        hours = int(execution_time // 3600)
+        minutes = int((execution_time % 3600) // 60)
+        seconds = int(execution_time % 60)
+        execution_time_str = f"{hours:02d}:{minutes:02d}:{seconds:02d}"
         logger.error(f"Ошибка при выполнении полного цикла парсинга: {str(e)}")
+        logger.error(f"Работа прервана через: {execution_time_str}")
 
 def schedule_parser():
     """Настраивает и запускает планировщик"""
-    
-    # Запускаем сразу при старте (опционально)
     logger.info("Первоначальный запуск парсера...")
     run_full_parsing_cycle()
-    
-    # Настраиваем ежедневный запуск в 10:00 по Дубайскому времени
     schedule.every().day.at("06:00").do(run_full_parsing_cycle)
-    logger.info("Планировщик настроен. Ежедневный запуск в 14:00")
-    
-    # Альтернативно: можно настроить запуск каждые 24 часа
-    # schedule.every(24).hours.do(run_full_parsing_cycle)
-    
+    logger.info("Планировщик настроен. Ежедневный запуск в 14:00")  # Альтернативно: можно настроить запуск каждые 24 часа: schedule.every(24).hours.do(run_full_parsing_cycle)
     while True:
         try:
-            # Проверяем расписание каждую минуту
             schedule.run_pending()
-            
-            # Выводим статус каждые 30 минут
             current_time = datetime.now().strftime("%H:%M:%S")
             if datetime.now().minute % 30 == 0:
                 logger.info(f"Планировщик активен. Текущее время: {current_time}. Следующий запуск в 14:00")
-            
-            time.sleep(60)  # Проверяем каждую минуту
-            
+            time.sleep(60)
         except Exception as e:
             logger.error(f"Ошибка в планировщике: {str(e)}")
-            time.sleep(300)  # Ждем 5 минут при ошибке
+            time.sleep(300)
 
 def run_scheduler_in_thread():
     """Запускает планировщик в отдельном потоке"""
@@ -578,13 +504,9 @@ def run_scheduler_in_thread():
 
 if __name__ == "__main__":
     logger.info("Запуск парсера в режиме планировщика...")
-    
-    # Запускаем планировщик
     scheduler_thread = run_scheduler_in_thread()
-    
     try:
-        # Главный поток просто ждет
         while True:
-            time.sleep(3600)  # Ждем 1 час
+            time.sleep(3600)
     except KeyboardInterrupt:
         logger.info("Планировщик остановлен пользователем")
