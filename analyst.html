@@ -71,36 +71,24 @@
         <div class="stats" id="stats"></div>
 
         <div class="card" style="margin-top: 20px;">
-          <h2 style="text-align: center; margin-bottom: 20px;">Динамика изменения цен в Дубае</h2>
-          
-          <div class="form-container" style="margin-bottom: 20px;">
-            <div class="form-row">
-              <div class="field">
-                <label for="chart-start-date" class="label">Дата начала графика</label>
-                <input type="text" id="chart-start-date" class="date-input" placeholder="Выберите дату" />
-              </div>
-              <div class="field">
-                <label for="chart-end-date" class="label">Дата окончания графика</label>
-                <input type="text" id="chart-end-date" class="date-input" placeholder="Выберите дату" />
-              </div>
-              <div class="field">
-                <label class="label" style="opacity:0;">.</label>
-                <button id="generate-chart-btn" class="btn-primary">Построить график</button>
-              </div>
-            </div>
-          </div>
+          <h2 style="text-align: center; margin-bottom: 8px;">
+            Динамика изменения цен в районе <span id="chart-district-name" style="font-weight:700;">Дубай</span>
+          </h2>
         
-          <div class="loading" id="chart-loading">
+          <!-- Оставляем индикатор загрузки и контейнер -->
+          <div class="loading" id="chart-loading" style="display:none;">
             <div class="spinner_analitic"></div>
             <p class="muted">Строим график, пожалуйста подождите…</p>
           </div>
         
-          <div id="chart-container" style="display: none;">
-            <canvas id="price-chart" width="400" height="200"></canvas>
+          <div id="chart-container" style="display: none; margin-top: 10px;">
+            <canvas id="price-chart" width="800" height="400"></canvas>
           </div>
         
-          <div class="error" id="chart-error-message"></div>
+          <div class="error" id="chart-error-message" style="display:none; margin-top:12px;"></div>
         </div>
+        
+        
 
         <div class="tabs" role="tablist">
           <div class="tab active" data-tab="new" role="tab">Новые <span class="count" id="new-count">0</span></div>

@@ -105,6 +105,8 @@ class DateRange(BaseModel):
 class ChartDateRange(BaseModel):
     start_date: date
     end_date: date
+    district: Optional[str] = None
+
 
 def get_district_file_path(district: str, file_type: str) -> str:
     """Получает путь к файлу для указанного района и типа данных"""
@@ -372,6 +374,7 @@ async def analyze_data(date_range: DateRange) -> Dict[str, Any]:
         logger.error(f"Критическая ошибка при анализе данных: {str(e)}", exc_info=True)
         raise HTTPException(status_code=500, detail=str(e))
 
+
 def process_price_changes_data(df: pd.DataFrame, start_date: date, end_date: date) -> List[Dict[str, Any]]:
     """
     Обрабатывает DataFrame и возвращает детализированные записи для /api/analyze,
@@ -572,32 +575,80 @@ async def get_price_dynamics(date_range: ChartDateRange):
     try:
         logger.info(f"Запрос данных для графика с {date_range.start_date} по {date_range.end_date}")
         
+        # helper: безопасно привести значение к float, возвращает None при ошибке
+        def to_float(val):
+            try:
+                if val is None:
+                    return None
+                if isinstance(val, (int, float)):
+                    return float(val)
+                s = str(val).strip()
+                # unify comma decimal separators
+                s = s.replace(',', '.')
+                return float(s)
+            except Exception:
+                return None
+
         # Собираем данные из всех доступных районов
         all_changes = []
         processed_districts = 0
         
-        for district in PALM_KEYWORDS_DISPLAY:
+        districts_to_process = PALM_KEYWORDS_DISPLAY
+        # Если указали конкретный район — пробуем работать только с ним
+        if date_range.district:
+            # если передали "file-like" имя, маппинг уже есть — пытаемся привести к отображаемому имени
+            if date_range.district in PALM_KEYWORDS_DISPLAY:
+                districts_to_process = [date_range.district]
+            else:
+                # попытаемся найти похожее название (например пользователь ввёл подстроки)
+                candidate = next((d for d in PALM_KEYWORDS_DISPLAY if d.lower() == date_range.district.lower()), None)
+                if candidate:
+                    districts_to_process = [candidate]
+                else:
+                    # Если не нашли точного совпадения — всё равно попробуем использовать значение как file-name
+                    districts_to_process = [date_range.district]
+
+        for district in districts_to_process:
             try:
-                # Получаем путь к файлу изменений цен для района
                 changes_path = get_district_file_path(district, "changes")
-                
                 if not os.path.exists(changes_path):
                     logger.debug(f"Файл не найден для района {district}: {changes_path}")
                     continue
-                
-                # Загружаем данные
                 df = load_csv_data(changes_path)
-                
-                # Обрабатываем данные для графика
                 district_changes = process_chart_data(df, date_range.start_date, date_range.end_date)
-                
+
+                # если process_chart_data вернул что-то — фильтруем аномалии ±150%
                 if district_changes:
-                    all_changes.extend(district_changes)
-                    processed_districts += 1
-                    logger.info(f"Обработан район {district}: {len(district_changes)} изменений")
+                    before_cnt = len(district_changes)
+                    filtered = []
+                    dropped_cnt = 0
+                    for item in district_changes:
+                        # допускаем варианты: ключ 'avg_price_change' или похожие
+                        raw_val = item.get('avg_price_change', None)
+                        num = to_float(raw_val)
+                        # если не удалось распарсить в число — пропускаем запись
+                        if num is None or (not isinstance(num, float) and not isinstance(num, int)):
+                            # если нет avg_price_change, возможно item содержит поле 'change_percent' внутри истории
+                            # в этом случае попробуем безопасно извлечь агрегат, иначе пропускаем
+                            # Но по структуре process_chart_data должен отдавать avg_price_change, так что просто пропускаем
+                            dropped_cnt += 1
+                            continue
+                        # фильтрация по пределу ±150%
+                        if abs(num) > 150:
+                            dropped_cnt += 1
+                            continue
+                        # нормализуем значение в записи (чтобы дальше везде было число)
+                        item['avg_price_change'] = float(round(num, 6))
+                        filtered.append(item)
+
+                    if filtered:
+                        all_changes.extend(filtered)
+                        processed_districts += 1
+                        logger.info(f"Обработан район {district}: {len(filtered)} изменений (из {before_cnt}, отброшено {dropped_cnt})")
+                    else:
+                        logger.debug(f"После фильтрации аномалий в районе {district} не осталось данных (отброшено {dropped_cnt})")
                 else:
                     logger.debug(f"Нет данных изменений для района {district} в указанный период")
-                    
             except Exception as e:
                 logger.warning(f"Ошибка при обработке района {district}: {str(e)}")
                 continue
@@ -616,8 +667,23 @@ async def get_price_dynamics(date_range: ChartDateRange):
         
         # Группируем все изменения по дате
         all_changes_df = pd.DataFrame(all_changes)
-        all_changes_df['date'] = pd.to_datetime(all_changes_df['date'])
-        
+
+        # Защита: убедимся, что колонка date и avg_price_change существуют и корректны
+        if 'date' not in all_changes_df.columns:
+            logger.error("В данных отсутствует колонка 'date'")
+            return JSONResponse(content=[])
+        if 'avg_price_change' not in all_changes_df.columns:
+            logger.error("В данных отсутствует колонка 'avg_price_change'")
+            return JSONResponse(content=[])
+
+        # Приводим к datetime и к числу, удаляем NaN
+        all_changes_df['date'] = pd.to_datetime(all_changes_df['date'], errors='coerce')
+        all_changes_df['avg_price_change'] = pd.to_numeric(all_changes_df['avg_price_change'], errors='coerce')
+        all_changes_df = all_changes_df.dropna(subset=['date', 'avg_price_change'])
+
+        # Дополнительная защита: повторная фильтрация на уровне DataFrame (на случай, если что-то просочилось)
+        all_changes_df = all_changes_df[all_changes_df['avg_price_change'].abs() <= 150]
+
         # Группируем по дате и вычисляем общее среднее
         final_avg = all_changes_df.groupby('date')['avg_price_change'].mean().reset_index()
         final_avg = final_avg.sort_values('date')
@@ -639,6 +705,7 @@ async def get_price_dynamics(date_range: ChartDateRange):
     except Exception as e:
         logger.error(f"Критическая ошибка при получении данных для графика: {str(e)}", exc_info=True)
         raise HTTPException(status_code=500, detail=f"Error generating chart data: {str(e)}")
+
 
 # Вспомогательные функции
 def extract_price_value(price_str: str) -> Optional[float]:
