@@ -481,17 +481,43 @@ def run_full_parsing_cycle():
 
 def schedule_parser():
     """Настраивает и запускает планировщик"""
-    logger.info("Первоначальный запуск парсера...")
-    run_full_parsing_cycle()
+    # УБРАН ПЕРВОНАЧАЛЬНЫЙ ЗАПУСК ПАРСЕРА
+    # run_full_parsing_cycle()
+    
+    # Настройка расписания
     schedule.every().day.at("06:00").do(run_full_parsing_cycle)
-    logger.info("Планировщик настроен. Ежедневный запуск в 14:00")  # Альтернативно: можно настроить запуск каждые 24 часа: schedule.every(24).hours.do(run_full_parsing_cycle)
+    
+    # Расчет времени до следующего запуска
+    now = datetime.now()
+    target_time = datetime.combine(now.date(), dt_time(6, 0))
+    if now > target_time:
+        target_time = target_time.replace(day=target_time.day + 1)
+    
+    time_until_next = (target_time - now).total_seconds()
+    hours_until = int(time_until_next // 3600)
+    minutes_until = int((time_until_next % 3600) // 60)
+    
+    logger.info(f"Планировщик настроен. Ежедневный запуск в 06:00")
+    logger.info(f"Следующий запуск через: {hours_until} часов {minutes_until} минут")
+    
     while True:
         try:
             schedule.run_pending()
             current_time = datetime.now().strftime("%H:%M:%S")
-            if datetime.now().minute % 30 == 0:
-                logger.info(f"Планировщик активен. Текущее время: {current_time}. Следующий запуск в 14:00")
-            time.sleep(60)
+            
+            # Логируем статус каждые 30 минут вместо каждых 30 секунд
+            if datetime.now().minute % 30 == 0 and datetime.now().second == 0:
+                next_run = schedule.next_run()
+                if next_run:
+                    time_until = (next_run - datetime.now()).total_seconds()
+                    hours = int(time_until // 3600)
+                    minutes = int((time_until % 3600) // 60)
+                    logger.info(f"Планировщик активен. Текущее время: {current_time}. Следующий запуск через {hours}ч {minutes}м")
+                else:
+                    logger.info(f"Планировщик активен. Текущее время: {current_time}")
+            
+            time.sleep(60)  # Проверяем каждую минуту
+            
         except Exception as e:
             logger.error(f"Ошибка в планировщике: {str(e)}")
             time.sleep(300)
@@ -504,9 +530,11 @@ def run_scheduler_in_thread():
 
 if __name__ == "__main__":
     logger.info("Запуск парсера в режиме планировщика...")
+    logger.info("Парсер НЕ запускается сразу, а будет ждать времени 06:00")
+    
     scheduler_thread = run_scheduler_in_thread()
     try:
         while True:
-            time.sleep(3600)
+            time.sleep(3600)  # Спим 1 час между проверками основного потока
     except KeyboardInterrupt:
         logger.info("Планировщик остановлен пользователем")
