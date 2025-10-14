@@ -11,18 +11,76 @@ from tqdm import tqdm
 import schedule
 import threading
 
-PARSE_START_TIME = "12:55"
+PARSE_START_TIME = "06:00"
 
 logging.basicConfig(
     level=logging.INFO,
     format='%(asctime)s - %(levelname)s - %(message)s',
     handlers=[
-        logging.FileHandler('parser_scheduler.log', encoding='utf-8'),
+        logging.FileHandler('/var/log/qas/parser_scheduler.log', encoding='utf-8'),
         logging.StreamHandler()
     ]
 )
 
 logger = logging.getLogger(__name__)
+
+# Глобальные переменные для статистики
+stats = {
+    'total_start_time': None,
+    'parsing_start_time': None,
+    'page_times': [],
+    'range_times': [],
+    'current_range_start': None,
+    'total_pages_parsed': 0,
+    'total_ranges_parsed': 0
+}
+
+def print_detailed_stats():
+    """Выводит подробную статистику времени выполнения"""
+    if not stats['page_times']:
+        logger.info("Нет данных о времени парсинга страниц")
+        return
+        
+    if not stats['range_times']:
+        logger.info("Нет данных о времени парсинга диапазонов")
+        return
+    
+    logger.info("=== ПОДРОБНАЯ СТАТИСТИКА ВРЕМЕНИ ===")
+    
+    # Статистика по страницам
+    if stats['page_times']:
+        avg_page_time = sum(stats['page_times']) / len(stats['page_times'])
+        min_page_time = min(stats['page_times'])
+        max_page_time = max(stats['page_times'])
+        
+        logger.info(f"СТРАНИЦЫ:")
+        logger.info(f"  Всего страниц: {stats['total_pages_parsed']}")
+        logger.info(f"  Среднее время на страницу: {avg_page_time:.2f} сек")
+        logger.info(f"  Минимальное время: {min_page_time:.2f} сек")
+        logger.info(f"  Максимальное время: {max_page_time:.2f} сек")
+        logger.info(f"  Общее время на страницы: {sum(stats['page_times']):.2f} сек")
+    
+    # Статистика по диапазонам
+    if stats['range_times']:
+        avg_range_time = sum(stats['range_times']) / len(stats['range_times'])
+        min_range_time = min(stats['range_times'])
+        max_range_time = max(stats['range_times'])
+        
+        logger.info(f"ДИАПАЗОНЫ:")
+        logger.info(f"  Всего диапазонов: {stats['total_ranges_parsed']}")
+        logger.info(f"  Среднее время на диапазон: {avg_range_time:.2f} сек")
+        logger.info(f"  Минимальное время: {min_range_time:.2f} сек")
+        logger.info(f"  Максимальное время: {max_range_time:.2f} сек")
+        logger.info(f"  Общее время на диапазоны: {sum(stats['range_times']):.2f} сек")
+    
+    # Общая статистика парсинга
+    if stats['parsing_start_time']:
+        parsing_total_time = time.time() - stats['parsing_start_time']
+        logger.info(f"ОБЩАЯ СТАТИСТИКА ПАРСИНГА:")
+        logger.info(f"  Общее время парсинга: {parsing_total_time:.2f} сек")
+        logger.info(f"  Эффективность: {stats['total_pages_parsed'] / parsing_total_time:.2f} стр/сек")
+    
+    logger.info("======================================")
 
 def clean_price(price):
     """
@@ -102,6 +160,13 @@ def make_request_with_retries(url, headers, max_retries=5, retry_delay=5):
     return None
 
 def get_propertyfinder_listings(base_url: str, save_interval: int = 50):
+    # Инициализация статистики
+    stats['parsing_start_time'] = time.time()
+    stats['page_times'] = []
+    stats['range_times'] = []
+    stats['total_pages_parsed'] = 0
+    stats['total_ranges_parsed'] = 0
+    
     headers = {
         "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
     }
@@ -111,14 +176,21 @@ def get_propertyfinder_listings(base_url: str, save_interval: int = 50):
     current_date = datetime.now().strftime("%Y-%m-%d")
     csv_filename = f'csv_data/{current_date}.csv'
     logger.info(f"Начинаем парсинг по ценовым диапазонам. Файл: {csv_filename}")
+    
     for ind in range(len(prices) - 1):
+        range_start_time = time.time()  # Начало парсинга диапазона
+        stats['current_range_start'] = range_start_time
+        
         pf, pt = prices[ind], prices[ind + 1]
         logger.info(f"Обрабатываю ценовой диапазон: {pf} - {pt}")
         page = 1
         consecutive_empty_pages = 0
         max_consecutive_empty = 3
+        range_pages_parsed = 0
+        
         while True:
-            start_time = time.time()
+            page_start_time = time.time()  # Начало парсинга страницы
+            
             url = f"{base_url}&pf={pf}&pt={pt}&page={page}"
             logger.info(f"Загружаю страницу {page}, диапазон {pf}-{pt}")
             try:
@@ -175,6 +247,9 @@ def get_propertyfinder_listings(base_url: str, save_interval: int = 50):
                         }
                         all_results.append(listing_data)
                     logger.info(f"Страница {page}, диапазон {pf}-{pt}: добавлено {len(listings)} объектов")
+                    range_pages_parsed += 1
+                    stats['total_pages_parsed'] += 1
+                
                 if page % save_interval == 0 and all_results:
                     success = save_data(all_results, csv_filename)
                     if success:
@@ -187,26 +262,40 @@ def get_propertyfinder_listings(base_url: str, save_interval: int = 50):
                 logger.error(f"Ошибка на странице {page}, диапазон {pf}-{pt}: {str(e)}")
                 time.sleep(5)
                 continue
-            end_time = time.time()
-            logger.info(f"Время обработки страницы {page}, диапазон {pf}-{pt}: {round(end_time - start_time, 3)}s")
-            time.sleep(1 + (time.time() % 2))
+            
+            # Замер времени обработки страницы
+            page_end_time = time.time()
+            page_time = page_end_time - page_start_time
+            stats['page_times'].append(page_time)
+            logger.info(f"Время обработки страницы {page}, диапазон {pf}-{pt}: {round(page_time, 3)}s")
+            
+            time.sleep(0.2 + (time.time() % 2))
             page += 1
+        
+        # Замер времени обработки диапазона
+        range_end_time = time.time()
+        range_time = range_end_time - range_start_time
+        stats['range_times'].append(range_time)
+        stats['total_ranges_parsed'] += 1
+        
+        logger.info(f"Диапазон {pf}-{pt} завершен: {range_pages_parsed} страниц за {range_time:.2f} сек")
+    
     if all_results:
         success = save_data(all_results, csv_filename)
         if success:
             logger.info(f"Финальное сохранение: {len(all_results)} объектов в {csv_filename}")
     else:
         logger.error("Не собрано ни одного объекта")
+    
+    # Вывод подробной статистики
+    print_detailed_stats()
+    
     return all_results
 
 def calculate_price_change(old_price, new_price):
     try:
-        # Очищаем цены перед расчетом изменений
-        old_cleaned = clean_price(old_price)
-        new_cleaned = clean_price(new_price)
-        
-        old = float(''.join(filter(str.isdigit, str(old_cleaned))))
-        new = float(''.join(filter(str.isdigit, str(new_cleaned))))
+        old = float(''.join(filter(str.isdigit, str(old_price))))
+        new = float(''.join(filter(str.isdigit, str(new_price))))
         if old == 0:
             return 0
         return ((new - old) / old) * 100
@@ -290,10 +379,6 @@ def analyze_property_data():
                 if col not in df.columns:
                     df[col] = 'Unknown'
                     logger.warning(f"Файл {file}: добавлен отсутствующий столбец '{col}' со значением 'Unknown'")
-            
-            # Очищаем цены в загруженных данных
-            df['price'] = df['price'].apply(clean_price)
-            
             df_processed = df.copy()
             df_processed['price'] = df_processed['price'].astype(str).str.replace(',', '').str.strip()
             df_processed['size'] = df_processed['size'].astype(str).str.replace(',', '').str.strip()
@@ -443,20 +528,14 @@ def changes():
     changes_dir = "csv_data/changes"
     try:
         df_new = pd.read_csv(os.path.join(changes_dir, "new_ads.csv"))
-        # Очищаем цены в новых объявлениях
-        df_new['price'] = df_new['price'].apply(clean_price)
     except (pd.errors.EmptyDataError, FileNotFoundError):
         df_new = pd.DataFrame(columns=['title', 'price', 'currency', 'location', 'bedrooms', 'bathrooms', 'size', 'property_type', 'url', 'lat', 'lon', 'date_change'])
     try:
         df_removed = pd.read_csv(os.path.join(changes_dir, "disappeared_ads.csv"))
-        # Очищаем цены в исчезнувших объявлениях
-        df_removed['price'] = df_removed['price'].apply(clean_price)
     except (pd.errors.EmptyDataError, FileNotFoundError):
         df_removed = pd.DataFrame(columns=['title', 'price', 'currency', 'location', 'bedrooms', 'bathrooms', 'size', 'property_type', 'url', 'lat', 'lon', 'date_change'])
     try:
         df_updated = pd.read_csv(os.path.join(changes_dir, "price_changes.csv"))
-        # Очищаем цены в изменениях цен
-        df_updated['price'] = df_updated['price'].apply(clean_price)
     except (pd.errors.EmptyDataError, FileNotFoundError):
         df_updated = pd.DataFrame(columns=['title', 'price', 'currency', 'location', 'bedrooms', 'bathrooms', 'size', 'property_type', 'url', 'lat', 'lon', 'changes', 'procentage'])
     output_dir = "./csv_data/csv_analytics"
@@ -485,7 +564,9 @@ def changes():
 def run_full_parsing_cycle():
     """Запускает полный цикл парсинга и анализа"""
     try:
-        start_time = time.time()
+        # Инициализация общей статистики
+        stats['total_start_time'] = time.time()
+        
         base_url = "https://www.propertyfinder.ae/en/search?c=1&l=1&fu=0&ob=mr"
         create_empty_csv_files()
         logger.info("Запуск парсера Propertyfinder по расписанию...")
@@ -503,19 +584,23 @@ def run_full_parsing_cycle():
             changes()
         else:
             logger.error("Файл districts_data.json не найден, фильтрация по районам пропущена.")
+        
+        # Общая статистика выполнения
         end_time = time.time()
-        execution_time = end_time - start_time
+        execution_time = end_time - stats['total_start_time']
         hours = int(execution_time // 3600)
         minutes = int((execution_time % 3600) // 60)
         seconds = int(execution_time % 60)
         execution_time_str = f"{hours:02d}:{minutes:02d}:{seconds:02d}"
+        
         logger.info("=== ЗАВЕРШЕНИЕ РАБОТЫ ПАРСЕРА ===")
         logger.info("Полный цикл парсинга завершен успешно!")
         logger.info(f"Общее время работы: {execution_time_str} (часов:минут:секунд)")
         logger.info(f"Детальное время: {execution_time:.2f} секунд")
+        
     except Exception as e:
         end_time = time.time()
-        execution_time = end_time - start_time
+        execution_time = end_time - stats['total_start_time']
         hours = int(execution_time // 3600)
         minutes = int((execution_time % 3600) // 60)
         seconds = int(execution_time % 60)

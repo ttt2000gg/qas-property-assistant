@@ -1,0 +1,16 @@
+{
+  "2.134.1.185": {
+    "country": "Kazakhstan",
+    "city": "Shymkent",
+    "provider": "JSC Kazakhtelecom",
+    "region": "Shymkent",
+    "timezone": "Asia/Almaty"
+  },
+  "149.154.161.249": {
+    "country": "United Kingdom",
+    "city": "London",
+    "provider": "Telegram Messenger Inc",
+    "region": "England",
+    "timezone": "Europe/London"
+  }
+}

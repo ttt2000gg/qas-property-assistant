@@ -9,12 +9,14 @@ from collections import defaultdict
 from datetime import datetime, timedelta
 
 class LogMonitor:
-    def __init__(self, log_file, bot_token, chat_id):
-        self.log_file = log_file
+    def __init__(self, parser_log_file, analysis_log_file, bot_token, chat_id):
+        self.parser_log_file = parser_log_file
+        self.analysis_log_file = analysis_log_file
         self.bot_token = bot_token
         self.chat_id = chat_id
         self.bot = Bot(token=bot_token)
-        self.last_position = 0
+        self.last_position_parser = 0
+        self.last_position_analysis = 0
         self.warning_tracker = defaultdict(list)
         self.setup_logging()
         
@@ -58,8 +60,8 @@ class LogMonitor:
         self.logger.info(f"Warning ключ: '{warning_key}' - повторений: {len(self.warning_tracker[warning_key])} - отправлять: {should_send}")
         return should_send
     
-    def parse_log_line(self, line):
-        """Парсинг строки лога и определение типа события"""
+    def parse_parser_log_line(self, line):
+        """Парсинг строки лога парсера и определение типа события"""
         patterns = {
             'start':[                
                 r'Запуск парсера в режиме планировщика...'
@@ -96,9 +98,19 @@ class LogMonitor:
                     return event_type, line
         return None, line
 
-    async def process_log_line(self, line):
-        """Обработка строки лога и отправка уведомления"""
-        event_type, full_line = self.parse_log_line(line)
+    def parse_analysis_log_line(self, line):
+        """Парсинг строки лога аналитики пользователей"""
+        # Паттерн для логов аналитики
+        analysis_pattern = r'(\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2},\d+) - __main__ - INFO - \[([^\]]+)\] - \[([^\]]+), ([^\]]+), провайдер: ([^\]]+)\] - Анализ данных: район=([^,]+), период=([^:]+): новых=(\d+), исчезнувших=(\d+), изменений_цен=(\d+), тип_клиента=(\w+)'
+        
+        match = re.search(analysis_pattern, line)
+        if match:
+            return 'user_analysis', match.groups(), line
+        return None, None, line
+
+    async def process_parser_log_line(self, line):
+        """Обработка строки лога парсера и отправка уведомления"""
+        event_type, full_line = self.parse_parser_log_line(line)
         if event_type:
             timestamp = re.findall(r'\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}', full_line)
             timestamp_str = timestamp[0] if timestamp else ''
@@ -133,46 +145,120 @@ class LogMonitor:
                 message = f"🛑 <b>ОСТАНОВКА</b>\nВремя: {timestamp_str}\n{full_line}"
                 await self.send_telegram_message(message)
 
-    def get_file_size(self):
+    async def process_analysis_log_line(self, line):
+        """Обработка строки лога аналитики пользователей и отправка уведомления"""
+        event_type, match_groups, full_line = self.parse_analysis_log_line(line)
+        
+        if event_type == 'user_analysis':
+            # Распаковываем группы из регулярного выражения
+            (timestamp, ip, country, city, provider, 
+             district, period, new_count, disappeared_count, 
+             price_changes, client_type) = match_groups
+            
+            # Форматируем timestamp (убираем миллисекунды)
+            clean_timestamp = timestamp.split(',')[0]
+            
+            # Создаем красивое сообщение
+            message = (
+                f"📊 <b>АНАЛИТИКА ПОЛЬЗОВАТЕЛЯ</b>\n"
+                f"<b>Время:</b> {clean_timestamp}\n"
+                f"<b>IP:</b> {ip}\n"
+                f"<b>Локация:</b> {country}, {city}\n"
+                f"<b>Провайдер:</b> {provider}\n"
+                f"<b>Район:</b> {district}\n"
+                f"<b>Период:</b> {period}\n"
+                f"<b>Новых объектов:</b> {new_count}\n"
+                f"<b>Исчезнувших:</b> {disappeared_count}\n"
+                f"<b>Изменений цен:</b> {price_changes}\n"
+                f"<b>Тип клиента:</b> {client_type}"
+            )
+            
+            await self.send_telegram_message(message)
+
+    def get_file_size(self, file_path):
         """Получение размера файла"""
         try:
-            return os.path.getsize(self.log_file)
+            return os.path.getsize(file_path)
         except OSError:
             return 0
 
-    async def monitor(self):
-        """Основной цикл мониторинга"""
-        self.logger.info(f"Запуск мониторинга файла: {self.log_file}")
-        start_message = f"🔍 <b>МОНИТОРИНГ ЛОГОВ ЗАПУЩЕН</b>\nФайл: {self.log_file}\nВремя: {time.strftime('%Y-%m-%d %H:%M:%S')}"
-        await self.send_telegram_message(start_message)
-        self.last_position = self.get_file_size()
+    async def monitor_parser_log(self):
+        """Мониторинг лога парсера"""
+        self.logger.info(f"Запуск мониторинга файла парсера: {self.parser_log_file}")
+        self.last_position_parser = self.get_file_size(self.parser_log_file)
+        
         while True:
             try:
-                current_size = self.get_file_size()
-                if current_size < self.last_position:
-                    self.last_position = 0
-                if current_size > self.last_position:
-                    with open(self.log_file, 'r', encoding='utf-8') as file:
-                        file.seek(self.last_position)
+                current_size = self.get_file_size(self.parser_log_file)
+                if current_size < self.last_position_parser:
+                    self.last_position_parser = 0
+                if current_size > self.last_position_parser:
+                    with open(self.parser_log_file, 'r', encoding='utf-8') as file:
+                        file.seek(self.last_position_parser)
                         new_lines = file.readlines()
-                        self.last_position = file.tell()
+                        self.last_position_parser = file.tell()
                     for line in new_lines:
                         line = line.strip()
                         if line:
-                            await self.process_log_line(line)
+                            await self.process_parser_log_line(line)
                 await asyncio.sleep(5)
             except FileNotFoundError:
-                self.logger.error(f"Файл логов не найден: {self.log_file}")
+                self.logger.error(f"Файл логов парсера не найден: {self.parser_log_file}")
                 await asyncio.sleep(30)
             except Exception as e:
-                self.logger.error(f"Ошибка мониторинга: {e}")
+                self.logger.error(f"Ошибка мониторинга лога парсера: {e}")
                 await asyncio.sleep(30)
 
+    async def monitor_analysis_log(self):
+        """Мониторинг лога аналитики пользователей"""
+        self.logger.info(f"Запуск мониторинга файла аналитики: {self.analysis_log_file}")
+        self.last_position_analysis = self.get_file_size(self.analysis_log_file)
+        
+        while True:
+            try:
+                current_size = self.get_file_size(self.analysis_log_file)
+                if current_size < self.last_position_analysis:
+                    self.last_position_analysis = 0
+                if current_size > self.last_position_analysis:
+                    with open(self.analysis_log_file, 'r', encoding='utf-8') as file:
+                        file.seek(self.last_position_analysis)
+                        new_lines = file.readlines()
+                        self.last_position_analysis = file.tell()
+                    for line in new_lines:
+                        line = line.strip()
+                        if line:
+                            await self.process_analysis_log_line(line)
+                await asyncio.sleep(5)
+            except FileNotFoundError:
+                self.logger.error(f"Файл логов аналитики не найден: {self.analysis_log_file}")
+                await asyncio.sleep(30)
+            except Exception as e:
+                self.logger.error(f"Ошибка мониторинга лога аналитики: {e}")
+                await asyncio.sleep(30)
+
+    async def monitor(self):
+        """Основной цикл мониторинга обоих логов"""
+        start_message = (
+            f"🔍 <b>МОНИТОРИНГ ЛОГОВ ЗАПУЩЕН</b>\n"
+            f"Парсер: {self.parser_log_file}\n"
+            f"Аналитика: {self.analysis_log_file}\n"
+            f"Время: {time.strftime('%Y-%m-%d %H:%M:%S')}"
+        )
+        await self.send_telegram_message(start_message)
+        
+        # Запускаем оба монитора параллельно
+        await asyncio.gather(
+            self.monitor_parser_log(),
+            self.monitor_analysis_log()
+        )
+
 async def main():
-    LOG_FILE = "/var/log/qas/parser_scheduler.log"
+    PARSER_LOG_FILE = "/var/log/qas/parser_scheduler.log"
+    ANALYSIS_LOG_FILE = "/var/log/qas/real_estate_analysis.log"
     BOT_TOKEN = "7604962979:AAGkQay971B6nVjuzPf3ROmlDcpiB6gsdhU"
     CHAT_ID = "-1003152221305"
-    monitor = LogMonitor(LOG_FILE, BOT_TOKEN, CHAT_ID)
+    
+    monitor = LogMonitor(PARSER_LOG_FILE, ANALYSIS_LOG_FILE, BOT_TOKEN, CHAT_ID)
     await monitor.monitor()
 
 if __name__ == "__main__":

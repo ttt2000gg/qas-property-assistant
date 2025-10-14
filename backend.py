@@ -13,19 +13,133 @@ from typing import List, Dict, Any, Optional
 from pathlib import Path
 from datetime import date, timedelta
 import math
+import requests
+import time
 
-# Настройка логирования
+# Кэш для геоданных
+ip_geo_cache = {}
+GEO_CACHE_FILE = "ip_geo_cache.json"
+
+def load_geo_cache():
+    """Загружаем кэш геоданных из файла"""
+    global ip_geo_cache
+    try:
+        if os.path.exists(GEO_CACHE_FILE):
+            with open(GEO_CACHE_FILE, 'r', encoding='utf-8') as f:
+                ip_geo_cache = json.load(f)
+            print(f"Загружен кэш геоданных: {len(ip_geo_cache)} записей")
+    except Exception as e:
+        print(f"Ошибка загрузки кэша геоданных: {e}")
+        ip_geo_cache = {}
+
+def save_geo_cache():
+    """Сохраняем кэш геоданных в файл"""
+    try:
+        with open(GEO_CACHE_FILE, 'w', encoding='utf-8') as f:
+            json.dump(ip_geo_cache, f, ensure_ascii=False, indent=2)
+    except Exception as e:
+        print(f"Ошибка сохранения кэша геоданных: {e}")
+
+def get_geo_info(ip: str) -> Dict[str, str]:
+    """Получаем геоинформацию по IP адресу"""
+    if not ip or ip == "unknown" or ip.startswith("127.") or ip == "localhost":
+        return {"country": "Локальный", "city": "Локальный", "provider": "Локальная сеть"}
+    
+    # Проверяем кэш
+    if ip in ip_geo_cache:
+        return ip_geo_cache[ip]
+    
+    geo_info = {"country": "Неизвестно", "city": "Неизвестно", "provider": "Неизвестно"}
+    
+    try:
+        # Способ 1: ipapi.co (бесплатно, 1000 запросов в день)
+        response = requests.get(f"http://ipapi.co/{ip}/json/", timeout=3)
+        if response.status_code == 200:
+            data = response.json()
+            geo_info = {
+                "country": data.get("country_name", "Неизвестно"),
+                "city": data.get("city", "Неизвестно"),
+                "provider": data.get("org", "Неизвестно"),
+                "region": data.get("region", "Неизвестно"),
+                "timezone": data.get("timezone", "Неизвестно")
+            }
+        
+        # Если первый сервис не сработал, пробуем ip-api.com
+        elif not geo_info.get("country") or geo_info["country"] == "Неизвестно":
+            response = requests.get(f"http://ip-api.com/json/{ip}", timeout=3)
+            if response.status_code == 200:
+                data = response.json()
+                if data.get("status") == "success":
+                    geo_info = {
+                        "country": data.get("country", "Неизвестно"),
+                        "city": data.get("city", "Неизвестно"),
+                        "provider": data.get("isp", "Неизвестно"),
+                        "region": data.get("regionName", "Неизвестно"),
+                        "timezone": data.get("timezone", "Неизвестно")
+                    }
+        
+        # Сохраняем в кэш
+        ip_geo_cache[ip] = geo_info
+        save_geo_cache()
+        
+        # Задержка чтобы не превысить лимиты бесплатных API
+        time.sleep(0.05)
+        
+    except requests.exceptions.Timeout:
+        geo_info = {"country": "Таймаут", "city": "Таймаут", "provider": "Таймаут запроса"}
+    except Exception as e:
+        print(f"Ошибка получения геоданных для IP {ip}: {e}")
+        geo_info = {"country": "Ошибка", "city": "Ошибка запроса", "provider": f"Ошибка: {str(e)[:50]}"}
+    
+    return geo_info
+
+def format_geo_info(geo_info: Dict[str, str]) -> str:
+    """Форматируем геоинформацию для логов"""
+    parts = []
+    if geo_info.get("country") and geo_info["country"] not in ["Неизвестно", "Ошибка", "Таймаут"]:
+        parts.append(geo_info["country"])
+    if geo_info.get("city") and geo_info["city"] not in ["Неизвестно", "Ошибка", "Таймаут"]:
+        parts.append(geo_info["city"])
+    if geo_info.get("provider") and geo_info["provider"] not in ["Неизвестно", "Ошибка", "Таймаут"]:
+        # Обрезаем длинное название провайдера
+        provider = geo_info["provider"]
+        if len(provider) > 30:
+            provider = provider[:27] + "..."
+        parts.append(f"провайдер: {provider}")
+    
+    return ", ".join(parts) if parts else "геолокация недоступна"
+
+# Настройка основного логгера для системных сообщений
 logging.basicConfig(
     level=logging.INFO,
     format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
     handlers=[
-        logging.FileHandler("real_estate_analysis.log"),
+        logging.FileHandler("/var/log/qas/real_estate_analysis.log", encoding='utf-8'),
         logging.StreamHandler()
     ]
 )
+
+# Создаем кастомный логгер для HTTP запросов с дополнительными полями
+class CustomFormatter(logging.Formatter):
+    def format(self, record):
+        # Если есть дополнительные поля, используем кастомный формат
+        if hasattr(record, 'client_ip') and hasattr(record, 'geo_info'):
+            self._style._fmt = '%(asctime)s - %(name)s - %(levelname)s - [%(client_ip)s] - [%(geo_info)s] - %(message)s'
+        else:
+            # Стандартный формат для системных сообщений
+            self._style._fmt = '%(asctime)s - %(name)s - %(levelname)s - %(message)s'
+        return super().format(record)
+
+# Применяем кастомный форматтер ко всем хендлерам
+for handler in logging.getLogger().handlers:
+    handler.setFormatter(CustomFormatter())
+
 logger = logging.getLogger(__name__)
 
 app = FastAPI()
+
+# Загружаем кэш при старте
+load_geo_cache()
 
 # CORS middleware
 app.add_middleware(
@@ -35,6 +149,41 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+# Middleware для логирования с геолокацией
+@app.middleware("http")
+async def add_client_info_to_logs(request: Request, call_next):
+    client_ip = request.client.host if request.client else "unknown"
+    
+    # Получаем заголовки для дополнительной информации
+    user_agent = request.headers.get("user-agent", "unknown")
+    referer = request.headers.get("referer", "direct")
+    
+    # Определяем тип клиента по User-Agent
+    client_type = "Unknown"
+    ua_lower = user_agent.lower()
+    if "mobile" in ua_lower:
+        client_type = "Mobile"
+    elif "bot" in ua_lower or "crawler" in ua_lower or "spider" in ua_lower:
+        client_type = "Bot"
+    elif "python" in ua_lower or "requests" in ua_lower or "curl" in ua_lower:
+        client_type = "Script"
+    else:
+        client_type = "Browser"
+    
+    # Получаем геоинформацию
+    geo_info = get_geo_info(client_ip)
+    geo_info_str = format_geo_info(geo_info)
+    
+    # Сохраняем всю информацию в state
+    request.state.client_ip = client_ip
+    request.state.geo_info = geo_info
+    request.state.geo_info_str = geo_info_str
+    request.state.client_type = client_type
+    request.state.user_agent = user_agent[:100]  # Обрезаем длинные UA
+    
+    response = await call_next(request)
+    return response
 
 # Пути к файлам
 DISTRICTS_JSON_PATH = "./districts_data.json"
@@ -101,12 +250,32 @@ class DateRange(BaseModel):
     page: Optional[int] = 1
     per_page: Optional[int] = 25
 
-# Добавьте эту модель рядом с другими моделями Pydantic
 class ChartDateRange(BaseModel):
     start_date: date
     end_date: date
     district: Optional[str] = None
 
+# Вспомогательные функции для логирования
+def get_client_info(request: Request) -> Dict[str, str]:
+    """Получаем полную информацию о клиенте"""
+    return {
+        'client_ip': getattr(request.state, 'client_ip', 'unknown'),
+        'geo_info': getattr(request.state, 'geo_info_str', 'неизвестно'),
+        'client_type': getattr(request.state, 'client_type', 'unknown'),
+        'country': getattr(request.state, 'geo_info', {}).get('country', 'неизвестно'),
+        'city': getattr(request.state, 'geo_info', {}).get('city', 'неизвестно')
+    }
+
+def log_with_client_info(logger_func, message: str, request: Request):
+    """Логирует сообщение с информацией о клиенте"""
+    client_info = get_client_info(request)
+    logger_func(
+        message,
+        extra={
+            'client_ip': client_info['client_ip'],
+            'geo_info': client_info['geo_info']
+        }
+    )
 
 def get_district_file_path(district: str, file_type: str) -> str:
     """Получает путь к файлу для указанного района и типа данных"""
@@ -127,17 +296,26 @@ def get_district_file_path(district: str, file_type: str) -> str:
     }
     return os.path.join(BASE_ANALYTICS_PATH, file_map[file_type])
 
-def load_csv_data(path: str) -> pd.DataFrame:
+def load_csv_data(path: str, request: Request = None) -> pd.DataFrame:
     try:
         if not os.path.exists(path):
-            logger.error(f"Файл не найден: {path}")
+            if request:
+                log_with_client_info(logger.error, f"Файл не найден: {path}", request)
+            else:
+                logger.error(f"Файл не найден: {path}")
             raise HTTPException(status_code=404, detail=f"File not found: {path}")
-        logger.info(f"Загрузка данных из файла: {path}")
+        
         df = pd.read_csv(path)
-        logger.info(f"Успешно загружено {len(df)} записей из {path}")
+        if request:
+            log_with_client_info(logger.debug, f"Загружено {len(df)} записей из {path}", request)
+        else:
+            logger.debug(f"Загружено {len(df)} записей из {path}")
         return df
     except Exception as e:
-        logger.error(f"Ошибка при загрузке файла {path}: {str(e)}")
+        if request:
+            log_with_client_info(logger.error, f"Ошибка при загрузке файла {path}: {str(e)}", request)
+        else:
+            logger.error(f"Ошибка при загрузке файла {path}: {str(e)}")
         raise HTTPException(status_code=500, detail=f"Error loading file: {str(e)}")
 
 def parse_date_price_pairs(changes_str: str):
@@ -183,15 +361,11 @@ def parse_percentage_str(percent_str: str):
         except Exception:
             return None
 
-def process_chart_data(df: pd.DataFrame, start_date: date, end_date: date) -> List[Dict[str, Any]]:
+def process_chart_data(df: pd.DataFrame, start_date: date, end_date: date, request: Request = None) -> List[Dict[str, Any]]:
     """
     Пробегает по строкам DataFrame (файл price_changes) и собирает список
     изменений в формате {"date": date, "change_percent": float, "property_id": str}.
-    - Приоритет: если в строке есть колонка 'procentage' — используем её (и считаем, что она относится к to_date)
-    - Иначе — вычисляем процент как (new-old)/old*100 и привязываем его к to_date.
-    - ФИЛЬТРАЦИЯ: пропускаем объявления с изменением цены больше чем ±150%
     """
-    logger.info(f"Обработка данных для графика (новая логика) с {start_date} по {end_date}")
     daily_changes = []
     processed = 0
     filtered_out = 0  # счетчик отфильтрованных объявлений
@@ -261,10 +435,16 @@ def process_chart_data(df: pd.DataFrame, start_date: date, end_date: date) -> Li
                             processed += 1
 
         except Exception as e:
-            logger.debug(f"Ошибка при обработке строки {idx}: {e}", exc_info=True)
+            if request:
+                log_with_client_info(logger.debug, f"Ошибка при обработке строки {idx}: {e}", request)
+            else:
+                logger.debug(f"Ошибка при обработке строки {idx}: {e}")
             continue
 
-    logger.info(f"Собрано {processed} изменений для расчёта по периоду (отфильтровано {filtered_out} объявлений с изменением цены > ±150%)")
+    if request:
+        log_with_client_info(logger.debug, f"Собрано {processed} изменений для расчёта по периоду (отфильтровано {filtered_out} объявлений)", request)
+    else:
+        logger.debug(f"Собрано {processed} изменений для расчёта по периоду (отфильтровано {filtered_out} объявлений)")
 
     if not daily_changes:
         return []
@@ -283,24 +463,35 @@ def process_chart_data(df: pd.DataFrame, start_date: date, end_date: date) -> Li
             "avg_price_change": round(float(r['change_percent']), 2)
         })
 
-    logger.info(f"Сгенерировано {len(result)} точек для графика (avg per day)")
+    if request:
+        log_with_client_info(logger.debug, f"Сгенерировано {len(result)} точек для графика", request)
+    else:
+        logger.debug(f"Сгенерировано {len(result)} точек для графика")
     return result
 
-def filter_by_date(df: pd.DataFrame, date_column: str, start_date: date, end_date: date) -> pd.DataFrame:
+def filter_by_date(df: pd.DataFrame, date_column: str, start_date: date, end_date: date, request: Request = None) -> pd.DataFrame:
     try:
-        logger.info(f"Фильтрация данных по дате (колонка: {date_column}) от {start_date} до {end_date}")
         if date_column not in df.columns:
-            logger.warning(f"Колонка {date_column} не найдена в данных. Пропускаем фильтрацию.")
+            if request:
+                log_with_client_info(logger.warning, f"Колонка {date_column} не найдена", request)
+            else:
+                logger.warning(f"Колонка {date_column} не найдена")
             return df
         
         # Преобразуем даты
         df[date_column] = pd.to_datetime(df[date_column]).dt.date
         mask = (df[date_column] >= start_date) & (df[date_column] <= end_date)
         filtered = df[mask]
-        logger.info(f"После фильтрации осталось {len(filtered)} записей")
+        if request:
+            log_with_client_info(logger.debug, f"После фильтрации осталось {len(filtered)} записей", request)
+        else:
+            logger.debug(f"После фильтрации осталось {len(filtered)} записей")
         return filtered
     except Exception as e:
-        logger.error(f"Ошибка при фильтрации по дате: {str(e)}")
+        if request:
+            log_with_client_info(logger.error, f"Ошибка при фильтрации по дате: {str(e)}", request)
+        else:
+            logger.error(f"Ошибка при фильтрации по дате: {str(e)}")
         raise
 
 def paginate_data(data: List[Any], page: int, per_page: int) -> Dict[str, Any]:
@@ -329,27 +520,28 @@ async def serve_analyst_page():
 
 # API маршруты
 @app.post("/api/analyze")
-async def analyze_data(date_range: DateRange) -> Dict[str, Any]:
+async def analyze_data(date_range: DateRange, request: Request) -> Dict[str, Any]:
+    client_info = get_client_info(request)
+    
     try:
-        logger.info(f"Запрос на анализ данных для района {date_range.district} с {date_range.start_date} по {date_range.end_date}")
-        
         # Получаем пути к файлам для выбранного района
         disappeared_path = get_district_file_path(date_range.district, "disappeared")
         new_path = get_district_file_path(date_range.district, "new")
         changes_path = get_district_file_path(date_range.district, "changes")
         
-        disappeared_df = load_csv_data(disappeared_path)
-        new_df = load_csv_data(new_path)
-        price_changes_df = load_csv_data(changes_path)
+        # Загружаем данные
+        disappeared_df = load_csv_data(disappeared_path, request)
+        new_df = load_csv_data(new_path, request)
+        price_changes_df = load_csv_data(changes_path, request)
         
-        # Фильтруем по дате (для новых и исчезнувших объявлений используем date_change)
-        disappeared_ads = filter_by_date(disappeared_df, "date_change", date_range.start_date, date_range.end_date)
-        new_ads = filter_by_date(new_df, "date_change", date_range.start_date, date_range.end_date)
+        # Фильтруем по дате
+        disappeared_ads = filter_by_date(disappeared_df, "date_change", date_range.start_date, date_range.end_date, request)
+        new_ads = filter_by_date(new_df, "date_change", date_range.start_date, date_range.end_date, request)
         
-        # Для изменений цен используем специальную обработку
-        price_changes = process_price_changes_data(price_changes_df, date_range.start_date, date_range.end_date)
+        # Обрабатываем изменения цен
+        price_changes = process_price_changes_data(price_changes_df, date_range.start_date, date_range.end_date, request)
         
-        # Преобразуем данные в нужный формат
+        # Преобразуем данные
         processed_disappeared = disappeared_ads.fillna("").to_dict(orient="records")
         processed_new = new_ads.fillna("").to_dict(orient="records")
         
@@ -359,7 +551,18 @@ async def analyze_data(date_range: DateRange) -> Dict[str, Any]:
             "price_changes": paginate_data(price_changes, date_range.page, date_range.per_page)
         }
         
-        logger.info("Анализ данных успешно завершен")
+        # Логируем ВСЁ в одной строке
+        log_with_client_info(
+            logger.info,
+            f"Анализ данных: район={date_range.district}, "
+            f"период={date_range.start_date} до {date_range.end_date}: "
+            f"новых={len(processed_new)}, "
+            f"исчезнувших={len(processed_disappeared)}, "
+            f"изменений_цен={len(price_changes)}, "
+            f"тип_клиента={client_info['client_type']}",
+            request
+        )
+        
         return {
             "period": {
                 "start": date_range.start_date.isoformat(),
@@ -371,17 +574,22 @@ async def analyze_data(date_range: DateRange) -> Dict[str, Any]:
     except HTTPException:
         raise
     except Exception as e:
-        logger.error(f"Критическая ошибка при анализе данных: {str(e)}", exc_info=True)
+        log_with_client_info(
+            logger.error,
+            f"Ошибка анализа: район={date_range.district}, "
+            f"ошибка={str(e)}, "
+            f"тип_клиента={client_info['client_type']}",
+            request
+        )
         raise HTTPException(status_code=500, detail=str(e))
 
-
-def process_price_changes_data(df: pd.DataFrame, start_date: date, end_date: date) -> List[Dict[str, Any]]:
+def process_price_changes_data(df: pd.DataFrame, start_date: date, end_date: date, request: Request = None) -> List[Dict[str, Any]]:
     """
     Обрабатывает DataFrame и возвращает детализированные записи для /api/analyze,
     где для каждой записи есть история изменений (каждое изменение с процентом и датой).
     """
     processed = []
-    logger.info(f"Начало подробной обработки {len(df)} записей об изменениях цен")
+    filtered_out = 0
 
     for idx, row in df.iterrows():
         try:
@@ -406,6 +614,11 @@ def process_price_changes_data(df: pd.DataFrame, start_date: date, end_date: dat
                         if prev_price is None or prev_price == 0 or curr_price is None:
                             continue
                         change_percent = ((curr_price - prev_price) / prev_price) * 100
+
+                    # Фильтрация аномальных изменений
+                    if change_percent < -150 or change_percent > 150:
+                        filtered_out += 1
+                        continue
 
                     direction = "↑" if change_percent >= 0 else "↓"
 
@@ -432,10 +645,20 @@ def process_price_changes_data(df: pd.DataFrame, start_date: date, end_date: dat
                 })
 
         except Exception as e:
-            logger.warning(f"Ошибка при обработке записи {idx}: {e}")
+            if request:
+                log_with_client_info(logger.debug, f"Ошибка при обработке записи {idx}: {e}", request)
+            else:
+                logger.debug(f"Ошибка при обработке записи {idx}: {e}")
             continue
 
-    logger.info(f"Успешно обработано {len(processed)} записей об изменениях цен (подробно)")
+    if request:
+        log_with_client_info(
+            logger.debug,
+            f"Обработано изменений цен: успешно={len(processed)}, отфильтровано={filtered_out}",
+            request
+        )
+    else:
+        logger.debug(f"Обработано изменений цен: успешно={len(processed)}, отфильтровано={filtered_out}")
     return processed
 
 @app.get("/api/districts")
@@ -499,11 +722,13 @@ async def get_all_districts():
     """Получить все районы"""
     return JSONResponse(content=PALM_KEYWORDS_DISPLAY)
 
-
-async def find_available_chart_data(start_date: date, end_date: date) -> List[Dict[str, Any]]:
+async def find_available_chart_data(start_date: date, end_date: date, request: Request = None) -> List[Dict[str, Any]]:
     """Ищет доступные данные за ближайший период"""
     try:
-        logger.info("Поиск доступных данных за ближайшие периоды")
+        if request:
+            log_with_client_info(logger.info, "Поиск доступных данных за ближайшие периоды", request)
+        else:
+            logger.info("Поиск доступных данных за ближайшие периоды")
         
         all_changes = []
         
@@ -519,7 +744,10 @@ async def find_available_chart_data(start_date: date, end_date: date) -> List[Di
             if all_changes:  # Если уже нашли данные, выходим
                 break
                 
-            logger.info(f"Проверка периода {period_start} - {period_end}")
+            if request:
+                log_with_client_info(logger.info, f"Проверка периода {period_start} - {period_end}", request)
+            else:
+                logger.info(f"Проверка периода {period_start} - {period_end}")
             
             for district in PALM_KEYWORDS_DISPLAY:
                 try:
@@ -528,21 +756,30 @@ async def find_available_chart_data(start_date: date, end_date: date) -> List[Di
                     if not os.path.exists(changes_path):
                         continue
                     
-                    df = load_csv_data(changes_path)
-                    district_changes = process_chart_data(df, period_start, period_end)
+                    df = load_csv_data(changes_path, request)
+                    district_changes = process_chart_data(df, period_start, period_end, request)
                     
                     if district_changes:
                         all_changes.extend(district_changes)
-                        logger.info(f"Найдены данные для {district} за период {period_start} - {period_end}")
+                        if request:
+                            log_with_client_info(logger.info, f"Найдены данные для {district} за период {period_start} - {period_end}", request)
+                        else:
+                            logger.info(f"Найдены данные для {district} за период {period_start} - {period_end}")
                         
                 except Exception as e:
-                    logger.debug(f"Ошибка при проверке района {district}: {str(e)}")
+                    if request:
+                        log_with_client_info(logger.debug, f"Ошибка при проверке района {district}: {str(e)}", request)
+                    else:
+                        logger.debug(f"Ошибка при проверке района {district}: {str(e)}")
                     continue
         
         return all_changes
         
     except Exception as e:
-        logger.error(f"Ошибка при поиске доступных данных: {str(e)}")
+        if request:
+            log_with_client_info(logger.error, f"Ошибка при поиске доступных данных: {str(e)}", request)
+        else:
+            logger.error(f"Ошибка при поиске доступных данных: {str(e)}")
         return []
 
 def fill_missing_dates(df: pd.DataFrame, start_date: date, end_date: date) -> pd.DataFrame:
@@ -560,8 +797,6 @@ def fill_missing_dates(df: pd.DataFrame, start_date: date, end_date: date) -> pd
         
         # Заполняем пропущенные значения нулями или интерполяцией
         merged['avg_price_change'] = merged['avg_price_change'].fillna(0)
-        # Или используем интерполяцию:
-        # merged['avg_price_change'] = merged['avg_price_change'].interpolate(method='linear').fillna(0)
         
         return merged
         
@@ -570,11 +805,11 @@ def fill_missing_dates(df: pd.DataFrame, start_date: date, end_date: date) -> pd
         return df
 
 @app.post("/api/price-dynamics")
-async def get_price_dynamics(date_range: ChartDateRange):
+async def get_price_dynamics(date_range: ChartDateRange, request: Request):
     """Получить данные для графика динамики цен по всем районам Дубая"""
+    client_info = get_client_info(request)
+    
     try:
-        logger.info(f"Запрос данных для графика с {date_range.start_date} по {date_range.end_date}")
-        
         # helper: безопасно привести значение к float, возвращает None при ошибке
         def to_float(val):
             try:
@@ -612,10 +847,10 @@ async def get_price_dynamics(date_range: ChartDateRange):
             try:
                 changes_path = get_district_file_path(district, "changes")
                 if not os.path.exists(changes_path):
-                    logger.debug(f"Файл не найден для района {district}: {changes_path}")
+                    log_with_client_info(logger.debug, f"Файл не найден для района {district}: {changes_path}", request)
                     continue
-                df = load_csv_data(changes_path)
-                district_changes = process_chart_data(df, date_range.start_date, date_range.end_date)
+                df = load_csv_data(changes_path, request)
+                district_changes = process_chart_data(df, date_range.start_date, date_range.end_date, request)
 
                 # если process_chart_data вернул что-то — фильтруем аномалии ±150%
                 if district_changes:
@@ -628,9 +863,6 @@ async def get_price_dynamics(date_range: ChartDateRange):
                         num = to_float(raw_val)
                         # если не удалось распарсить в число — пропускаем запись
                         if num is None or (not isinstance(num, float) and not isinstance(num, int)):
-                            # если нет avg_price_change, возможно item содержит поле 'change_percent' внутри истории
-                            # в этом случае попробуем безопасно извлечь агрегат, иначе пропускаем
-                            # Но по структуре process_chart_data должен отдавать avg_price_change, так что просто пропускаем
                             dropped_cnt += 1
                             continue
                         # фильтрация по пределу ±150%
@@ -644,25 +876,23 @@ async def get_price_dynamics(date_range: ChartDateRange):
                     if filtered:
                         all_changes.extend(filtered)
                         processed_districts += 1
-                        logger.info(f"Обработан район {district}: {len(filtered)} изменений (из {before_cnt}, отброшено {dropped_cnt})")
+                        log_with_client_info(logger.debug, f"Обработан район {district}: {len(filtered)} изменений (из {before_cnt}, отброшено {dropped_cnt})", request)
                     else:
-                        logger.debug(f"После фильтрации аномалий в районе {district} не осталось данных (отброшено {dropped_cnt})")
+                        log_with_client_info(logger.debug, f"После фильтрации аномалий в районе {district} не осталось данных (отброшено {dropped_cnt})", request)
                 else:
-                    logger.debug(f"Нет данных изменений для района {district} в указанный период")
+                    log_with_client_info(logger.debug, f"Нет данных изменений для района {district} в указанный период", request)
             except Exception as e:
-                logger.warning(f"Ошибка при обработке района {district}: {str(e)}")
+                log_with_client_info(logger.warning, f"Ошибка при обработке района {district}: {str(e)}", request)
                 continue
-        
-        logger.info(f"Успешно обработано {processed_districts} районов из {len(PALM_KEYWORDS_DISPLAY)}")
-        
+            
         # Если нет данных, пытаемся найти данные за ближайший доступный период
         if not all_changes:
-            logger.warning("Нет данных для указанного периода, пытаемся найти ближайшие доступные данные")
-            all_changes = await find_available_chart_data(date_range.start_date, date_range.end_date)
+            log_with_client_info(logger.warning, "Нет данных для указанного периода, пытаемся найти ближайшие доступные данные", request)
+            all_changes = await find_available_chart_data(date_range.start_date, date_range.end_date, request)
         
         # Если все еще нет данных, возвращаем пустой список
         if not all_changes:
-            logger.warning("Не удалось найти данные для построения графика")
+            log_with_client_info(logger.warning, "Не удалось найти данные для построения графика", request)
             return JSONResponse(content=[])
         
         # Группируем все изменения по дате
@@ -670,10 +900,10 @@ async def get_price_dynamics(date_range: ChartDateRange):
 
         # Защита: убедимся, что колонка date и avg_price_change существуют и корректны
         if 'date' not in all_changes_df.columns:
-            logger.error("В данных отсутствует колонка 'date'")
+            log_with_client_info(logger.error, "В данных отсутствует колонка 'date'", request)
             return JSONResponse(content=[])
         if 'avg_price_change' not in all_changes_df.columns:
-            logger.error("В данных отсутствует колонка 'avg_price_change'")
+            log_with_client_info(logger.error, "В данных отсутствует колонка 'avg_price_change'", request)
             return JSONResponse(content=[])
 
         # Приводим к datetime и к числу, удаляем NaN
@@ -699,13 +929,16 @@ async def get_price_dynamics(date_range: ChartDateRange):
                 "avg_price_change": round(row['avg_price_change'], 2)
             })
         
-        logger.info(f"Возвращено {len(result)} дней данных для графика (из запрошенного периода)")
         return JSONResponse(content=result)
         
     except Exception as e:
-        logger.error(f"Критическая ошибка при получении данных для графика: {str(e)}", exc_info=True)
+        log_with_client_info(
+            logger.error,
+            f"Ошибка генерации графика: {str(e)}, "
+            f"тип_клиента={client_info['client_type']}",
+            request
+        )
         raise HTTPException(status_code=500, detail=f"Error generating chart data: {str(e)}")
-
 
 # Вспомогательные функции
 def extract_price_value(price_str: str) -> Optional[float]:
@@ -735,4 +968,4 @@ async def serve_spa(request: Request, full_path: str):
 if __name__ == "__main__":
     logger.info("Запуск объединенного сервера FastAPI")
     import uvicorn
-    uvicorn.run(app, host="0.0.0.0", port=8000, log_level="info")
+    uvicorn.run(app, host="0.0.0.0", port=8000, log_level="info", access_log=False)
