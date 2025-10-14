@@ -43,32 +43,36 @@
        MAP (index.html)
        Wrap in check: only run if #map exists
        ========================= */
-    if (document.getElementById('map')) {
-      // All variables scoped to this block
-      (function mapModule(){
-        const map = L.map('map', {
-          preferCanvas: true,
-          zoomControl: false,
-          attributionControl: false,
-          maxBounds: L.latLngBounds(
-            L.latLng(22.5, 51.5),
-            L.latLng(26.5, 56.5)
-          ),
-          maxBoundsViscosity: 1.0 
-        }).setView([25.2048, 55.2708], 11);
-  
-        L.control.zoom({ position: 'topright' }).addTo(map);
-        map.setMinZoom(7);
-        map.setMaxZoom(19);
-        map.on('drag', function() {
-          map.panInsideBounds(map.options.maxBounds, { animate: false });
-        });
-  
-        L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-          attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
-          subdomains: 'abcd',
-          maxZoom: 19
-        }).addTo(map);
+       if (document.getElementById('map')) {
+        // All variables scoped to this block
+        (function mapModule(){
+          const map = L.map('map', {
+            preferCanvas: true,
+            zoomControl: false,
+            attributionControl: false,
+            // ИЗМЕНЕНИЕ: Новые границы только для Дубая
+            maxBounds: L.latLngBounds(
+              L.latLng(24.8, 55.0),   // Юго-западная точка (нижний левый угол)
+              L.latLng(25.4, 55.6)    // Северо-восточная точка (верхний правый угол)
+            ),
+            maxBoundsViscosity: 1.0 
+          }).setView([25.2048, 55.2708], 11); // Центр Дубая
+      
+          L.control.zoom({ position: 'topright' }).addTo(map);
+          // ИЗМЕНЕНИЕ: Увеличиваем минимальный zoom для лучшего отображения Дубая
+          map.setMinZoom(10);
+          map.setMaxZoom(19);
+          
+          // Остальной код остается без изменений...
+          map.on('drag', function() {
+            map.panInsideBounds(map.options.maxBounds, { animate: false });
+          });
+      
+          L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
+            subdomains: 'abcd',
+            maxZoom: 19
+          }).addTo(map);
   
         // State
         let districts = [];
@@ -605,30 +609,24 @@
         });
   
         /* Chart functionality */
-        /* Chart functionality */
         let priceChart = null;
-        let fpChartStart = null;
-        let fpChartEnd = null; // store flatpickr instances for chart date inputs
-
+  
         function initChartDates() {
           if (!window.flatpickr) return;
           const endDate = new Date();
           const startDate = new Date();
           startDate.setDate(endDate.getDate() - 14);
-
-          // save instances so we can programmatically set dates later
-          fpChartStart = flatpickr('#chart-start-date', { dateFormat: 'Y-m-d', locale: 'ru', maxDate: new Date(), defaultDate: startDate });
-          fpChartEnd   = flatpickr('#chart-end-date',   { dateFormat: 'Y-m-d', locale: 'ru', maxDate: new Date(), defaultDate: endDate });
+  
+          flatpickr('#chart-start-date', { dateFormat: 'Y-m-d', locale: 'ru', maxDate: new Date(), defaultDate: startDate });
+          flatpickr('#chart-end-date', { dateFormat: 'Y-m-d', locale: 'ru', maxDate: new Date(), defaultDate: endDate });
         }
-
-        async function fetchChartData(startDate, endDate, district = null) {
+  
+        async function fetchChartData(startDate, endDate) {
           try {
-            const body = { start_date: startDate, end_date: endDate };
-            if (district) body.district = district;
             const response = await fetch('/api/price-dynamics', {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify(body)
+              body: JSON.stringify({ start_date: startDate, end_date: endDate })
             });
             if (!response.ok) {
               const error = await response.json().catch(() => ({}));
@@ -637,30 +635,19 @@
             return await response.json();
           } catch (error) { throw error; }
         }
-
-        function createChart(chartData, districtName) {
+  
+        function createChart(chartData) {
           const canvas = document.getElementById('price-chart');
           if (!canvas || !window.Chart) return;
           const ctx = canvas.getContext('2d');
           if (priceChart) priceChart.destroy();
-        
-          // безопасная фильтрация и подготовка данных
-          const safeChartData = (chartData || []).filter(item => {
-            const num = (typeof item.avg_price_change === 'number') ? item.avg_price_change : parseFloat(String(item.avg_price_change).replace(',', '.'));
-            if (isNaN(num)) return false;
-            return Math.abs(num) <= 150;
-          });
-        
-          const labels = safeChartData.map(item => {
+  
+          const labels = chartData.map(item => {
             const date = new Date(item.date);
             return date.toLocaleDateString('ru-RU');
           });
-          const data = safeChartData.map(item => item.avg_price_change);
-        
-          const titleText = districtName
-            ? `Динамика среднего изменения цен на недвижимость в районе ${districtName}`
-            : 'Динамика среднего изменения цен на недвижимость в Дубае';
-        
+          const data = chartData.map(item => item.avg_price_change);
+  
           priceChart = new Chart(ctx, {
             type: 'line',
             data: {
@@ -677,7 +664,7 @@
             options: {
               responsive: true, maintainAspectRatio: false,
               plugins: {
-                title: { display: true, text: titleText, font: { size: 16, weight: 'bold' } },
+                title: { display: true, text: 'Динамика среднего изменения цен на недвижимость в Дубае', font: { size: 16, weight: 'bold' } },
                 tooltip: { callbacks: { label: function(context) { return `Изменение: ${context.parsed.y > 0 ? '+' : ''}${context.parsed.y.toFixed(2)}%`; } } }
               },
               scales: {
@@ -691,73 +678,57 @@
               interaction: { intersect: false, mode: 'index' }
             }
           });
-        
+  
           canvas.style.height = '400px';
         }
-        
-
-        // Unified chart builder used both by manual button and by analyze flow
-        async function generateChartWithDates(startDate, endDate, district = null) {
-          const chartLoading = document.getElementById('chart-loading');
-          const chartContainer = document.getElementById('chart-container');
-          const chartError = document.getElementById('chart-error-message');
-
-          if (!startDate || !endDate) {
-            showChartError('Пожалуйста, выберите обе даты для графика');
-            return;
-          }
-          if (new Date(startDate) > new Date(endDate)) {
-            showChartError('Дата начала не может быть позже даты окончания');
-            return;
-          }
-
-          if (fpChartStart && fpChartEnd) {
-            try {
-              // set visible datepickers to chosen dates (keeps UI consistent)
-              fpChartStart.setDate(startDate, true);
-              fpChartEnd.setDate(endDate, true);
-            } catch (e) { /* ignore */ }
-          }
-
-          if (chartLoading) chartLoading.style.display = 'block';
-          if (chartError) chartError.style.display = 'none';
-          if (chartContainer) chartContainer.style.display = 'none';
-
-          try {
-            const chartData = await fetchChartData(startDate, endDate, district);
-            if (chartData && chartData.length > 0) {
-              createChart(chartData, district);
-              if (chartContainer) chartContainer.style.display = 'block';
-            } else {
-              showChartError('Нет данных для построения графика в выбранном периоде');
-            }
-          } catch (error) {
-            showChartError(error.message);
-            console.error('Ошибка при построении графика:', error);
-          } finally {
-            if (chartLoading) chartLoading.style.display = 'none';
-          }
-        }
-
-        // Generate chart button handler (reuse same function)
+  
+        // Generate chart button handler
         const genChartBtn = document.getElementById('generate-chart-btn');
         if (genChartBtn) {
           genChartBtn.addEventListener('click', async function() {
             const startDate = (document.getElementById('chart-start-date') || {}).value;
             const endDate = (document.getElementById('chart-end-date') || {}).value;
-            // pass null district here (manual button) — or set district if you want
-            await generateChartWithDates(startDate, endDate, null);
+            const chartLoading = document.getElementById('chart-loading');
+            const chartContainer = document.getElementById('chart-container');
+            const chartError = document.getElementById('chart-error-message');
+  
+            if (!startDate || !endDate) {
+              showChartError('Пожалуйста, выберите обе даты');
+              return;
+            }
+            if (new Date(startDate) > new Date(endDate)) {
+              showChartError('Дата начала не может быть позже даты окончания');
+              return;
+            }
+  
+            if (chartLoading) chartLoading.style.display = 'block';
+            if (chartError) chartError.style.display = 'none';
+            if (chartContainer) chartContainer.style.display = 'none';
+  
+            try {
+              const chartData = await fetchChartData(startDate, endDate);
+              if (chartData && chartData.length > 0) {
+                createChart(chartData);
+                if (chartContainer) chartContainer.style.display = 'block';
+              } else {
+                showChartError('Нет данных для построения графика в выбранном периоде');
+              }
+            } catch (error) {
+              showChartError(error.message);
+              console.error('Ошибка при построении графика:', error);
+            } finally {
+              if (chartLoading) chartLoading.style.display = 'none';
+            }
           });
         }
-
+  
         function showChartError(message) {
           const el = document.getElementById('chart-error-message');
           if (el) { el.textContent = message; el.style.display = 'block'; }
         }
-
+  
         // Initialize chart dates if flatpickr present
         try { initChartDates(); } catch (e) { /* ignore */ }
-
   
         /* ============= Analyze button ============= */
         const analyzeBtn = document.getElementById('analyze-btn');
@@ -789,8 +760,6 @@
             const data = await response.json();
             const displayData = prepareDisplayData(data.data, data.period.start, data.period.end, data.district);
             displayResults(displayData);
-            // Автоматически строим график за тот же диапазон; если хотите график по выбранному району — передаём district
-            generateChartWithDates(startDate, endDate, district);
           } catch (error) {
             showError(error.message); console.error(error);
           } finally { if (loadingEl) loadingEl.style.display = 'none'; }
@@ -806,7 +775,7 @@
         /* prepareDisplayData and presentation helpers (copied from original analyst logic) */
         function prepareDisplayData(payload, startDate, endDate, district) {
           const data = payload || {};
-        
+  
           const formatSizeFromItem = (it) => {
             if (!it) return '';
             const candidates = [it.size, it.Size, it.area, it.Area, it['Size'], it['size'], it['Area (sqft)']];
@@ -819,7 +788,7 @@
             }
             return '';
           };
-        
+  
           const formatPriceFromItem = (it) => {
             if (!it) return '';
             const val = it.price ?? it.Price ?? it.initial_price ?? it.amount ?? '';
@@ -827,7 +796,7 @@
             if (val === '' || val === null || val === undefined) return '';
             return `${val} ${cur}`.trim();
           };
-        
+  
           const attachCurrency = (priceStr, currency) => {
             if (!priceStr && priceStr !== 0) return '';
             const s = String(priceStr).trim();
@@ -835,37 +804,24 @@
             if (/[A-Za-z]/.test(s)) return s;
             return currency ? `${s} ${currency}` : s;
           };
-        
-          // helper: is change percent valid
-          const isValidChangePercent = (raw) => {
-            if (raw === null || raw === undefined) return false;
-            const num = (typeof raw === 'number') ? raw : parseFloat(String(raw).replace(',', '.'));
-            if (isNaN(num)) return false;
-            return Math.abs(num) <= 150;
-          };
-        
-          // calculate average change using only valid history entries
+  
           let totalChangePercent = 0; let changeCount = 0;
           (data.price_changes?.data || []).forEach(item => {
-            const history = item.history || [];
-            history.forEach(change => {
-              if (isValidChangePercent(change.change_percent)) {
-                const num = (typeof change.change_percent === 'number') ? change.change_percent : parseFloat(String(change.change_percent).replace(',', '.'));
-                if (!isNaN(num)) { totalChangePercent += num; changeCount++; }
-              }
+            if (item.history) item.history.forEach(change => { 
+              if (typeof change.change_percent === 'number') { totalChangePercent += change.change_percent; changeCount++; }
+              else { const num = parseFloat(change.change_percent); if (!isNaN(num)) { totalChangePercent += num; changeCount++; } }
             });
           });
           const avgPriceChange = changeCount > 0 ? totalChangePercent / changeCount : 0;
-        
+  
           const stats = {
             total_ads: (data.new_ads?.total || 0) + (data.disappeared_ads?.total || 0) + (data.price_changes?.total || 0),
             new_ads: data.new_ads?.total || 0,
             disappeared_ads: data.disappeared_ads?.total || 0,
-            // note: we'll recalc price_changes total below based on filtered items
-            price_changes: 0,
+            price_changes: data.price_changes?.total || 0,
             avg_price_change: avgPriceChange
           };
-        
+  
           const mapAd = (raw) => {
             const title = raw.title || raw.Title || raw.name || raw.header || '';
             const type = raw.property_type || raw['Property type'] || raw.type || '';
@@ -878,65 +834,48 @@
             const date_change = raw.date_change || raw['Date Change'] || raw.DateChange || '';
             return { title, type, district: location, area: areaStr, size: areaStr, bedrooms, bathrooms, url, initial_price, appeared_date: date_change, _raw: raw };
           };
-        
+  
           const mapChangeItem = (raw) => {
             const base = mapAd(raw);
+            const priceWithCurrency = formatPriceFromItem(raw);
             const currency = raw.currency || raw.Currency || '';
-            // filter history to only valid changes
-            const rawHistory = (raw.history || []);
-            const filteredHistory = rawHistory.map(h => {
-              const cp = (h.change_percent !== undefined) ? (typeof h.change_percent === 'number' ? h.change_percent : parseFloat(String(h.change_percent).replace(',', '.'))) : NaN;
-              return { ...h, change_percent: cp };
-            }).filter(h => !isNaN(h.change_percent) && Math.abs(h.change_percent) <= 150)
-              .map(h => ({
+            const history = (raw.history || []).map(h => {
+              const oldp = h.old_price ?? h.old ?? h.from_price ?? '';
+              const newp = h.new_price ?? h.new ?? h.to_price ?? '';
+              return {
                 ...h,
-                old_price: attachCurrency(h.old_price ?? h.old ?? h.from_price ?? '', currency),
-                new_price: attachCurrency(h.new_price ?? h.new ?? h.to_price ?? '', currency),
-                direction: h.direction || (h.change_percent >= 0 ? '↑' : '↓'),
-                change_percent: h.change_percent
-              }));
-        
-            return { ...base, price: formatPriceFromItem(raw), history: filteredHistory };
+                old_price: attachCurrency(oldp, currency),
+                new_price: attachCurrency(newp, currency),
+                change_percent: (h.change_percent !== undefined) ? (typeof h.change_percent === 'number' ? h.change_percent : (isNaN(parseFloat(h.change_percent)) ? 0 : parseFloat(h.change_percent))) : 0,
+                direction: h.direction || (h.change_percent >= 0 ? '↑' : '↓')
+              };
+            });
+            return { ...base, price: priceWithCurrency, history };
           };
-        
-          // Build result sets, but for price_changes only include items with at least one valid history row
-          const new_ads = {
-            data: (data.new_ads?.data || []).map(mapAd),
-            pagination: { page: data.new_ads?.page || 1, per_page: data.new_ads?.per_page || 25, total_pages: data.new_ads?.total_pages || 1, total: data.new_ads?.total || 0 }
-          };
-        
-          const disappeared_ads = {
-            data: (data.disappeared_ads?.data || []).map(mapAd).map(item => ({ ...item, last_price: item.initial_price, disappeared_date: item.appeared_date })),
-            pagination: { page: data.disappeared_ads?.page || 1, per_page: data.disappeared_ads?.per_page || 25, total_pages: data.disappeared_ads?.total_pages || 1, total: data.disappeared_ads?.total || 0 }
-          };
-        
-          const rawPriceChanges = (data.price_changes?.data || []);
-          const mappedPriceChanges = rawPriceChanges.map(mapChangeItem).filter(item => (item.history && item.history.length > 0));
-          const priceChangesPagination = { page: data.price_changes?.page || 1, per_page: data.price_changes?.per_page || 25, total_pages: data.price_changes?.total_pages || 1, total: mappedPriceChanges.length };
-        
-          stats.price_changes = mappedPriceChanges.length;
-        
+  
           return {
             period: { start: startDate, end: endDate },
             district,
             stats,
-            new_ads,
-            disappeared_ads,
+            new_ads: {
+              data: (data.new_ads?.data || []).map(mapAd),
+              pagination: { page: data.new_ads?.page || 1, per_page: data.new_ads?.per_page || 25, total_pages: data.new_ads?.total_pages || 1, total: data.new_ads?.total || 0 }
+            },
+            disappeared_ads: {
+              data: (data.disappeared_ads?.data || []).map(mapAd).map(item => ({ ...item, last_price: item.initial_price, disappeared_date: item.appeared_date })),
+              pagination: { page: data.disappeared_ads?.page || 1, per_page: data.disappeared_ads?.per_page || 25, total_pages: data.disappeared_ads?.total_pages || 1, total: data.disappeared_ads?.total || 0 }
+            },
             price_changes: {
-              data: mappedPriceChanges,
-              pagination: priceChangesPagination
+              data: (data.price_changes?.data || []).map(mapChangeItem),
+              pagination: { page: data.price_changes?.page || 1, per_page: data.price_changes?.per_page || 25, total_pages: data.price_changes?.total_pages || 1, total: data.price_changes?.total || 0 }
             }
           };
         }
-        
   
         function displayResults(data) {
           currentData = data; currentPage = 1;
           const periodInfo = document.getElementById('period-info');
           if (periodInfo) periodInfo.textContent = `Анализ района: ${data.district} (с ${data.period.start} по ${data.period.end})`;
-          // Показать выбранный район над графиком
-          const chartDistrictEl = document.getElementById('chart-district-name');
-          if (chartDistrictEl) chartDistrictEl.textContent = data.district || 'Дубай';
           const statsEl = document.getElementById('stats');
           if (statsEl) {
             statsEl.innerHTML = `

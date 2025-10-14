@@ -7,21 +7,46 @@ import pandas as pd
 import os
 from datetime import datetime, time as dt_time
 import logging
-import json
 from tqdm import tqdm
 import schedule
 import threading
 
+PARSE_START_TIME = "12:55"
+
 logging.basicConfig(
-    level=logging.INFO, 
+    level=logging.INFO,
     format='%(asctime)s - %(levelname)s - %(message)s',
     handlers=[
-        logging.FileHandler('/var/log/qas/parser_scheduler.log', encoding='utf-8'),
+        logging.FileHandler('parser_scheduler.log', encoding='utf-8'),
         logging.StreamHandler()
     ]
 )
 
 logger = logging.getLogger(__name__)
+
+def clean_price(price):
+    """
+    Очищает цену: если цена оканчивается на '2025', убирает эти символы.
+    Например: 33500002025 -> 3350000
+    """
+    try:
+        if price is None:
+            return price
+            
+        # Преобразуем в строку и убираем пробелы, запятые
+        price_str = str(price).strip().replace(',', '').replace(' ', '')
+        
+        # Проверяем, оканчивается ли цена на 2025
+        if price_str.endswith('2025'):
+            # Убираем последние 4 символа (2025)
+            cleaned_price = price_str[:-4]
+            logger.debug(f"Цена очищена: {price} -> {cleaned_price}")
+            return cleaned_price
+        else:
+            return price_str
+    except Exception as e:
+        logger.warning(f"Ошибка при очистке цены {price}: {str(e)}")
+        return price
 
 def create_empty_csv_files():
     """Создает пустые CSV файлы с правильными заголовками если они не существуют"""
@@ -130,9 +155,14 @@ def get_propertyfinder_listings(base_url: str, save_interval: int = 50):
                             continue
                         location_data = prop.get("location", {})
                         coordinates = location_data.get("coordinates", {})
+                        
+                        # Обрабатываем цену
+                        raw_price = prop.get("price", {}).get("value")
+                        cleaned_price = clean_price(raw_price)
+                        
                         listing_data = {
                             "title": prop.get("title"),
-                            "price": prop.get("price", {}).get("value"),
+                            "price": cleaned_price,  # Используем очищенную цену
                             "currency": prop.get("price", {}).get("currency"),
                             "location": location_data.get("full_name"),
                             "bedrooms": prop.get("bedrooms"),
@@ -171,8 +201,12 @@ def get_propertyfinder_listings(base_url: str, save_interval: int = 50):
 
 def calculate_price_change(old_price, new_price):
     try:
-        old = float(''.join(filter(str.isdigit, str(old_price))))
-        new = float(''.join(filter(str.isdigit, str(new_price))))
+        # Очищаем цены перед расчетом изменений
+        old_cleaned = clean_price(old_price)
+        new_cleaned = clean_price(new_price)
+        
+        old = float(''.join(filter(str.isdigit, str(old_cleaned))))
+        new = float(''.join(filter(str.isdigit, str(new_cleaned))))
         if old == 0:
             return 0
         return ((new - old) / old) * 100
@@ -231,7 +265,7 @@ def analyze_property_data():
     logger.info("\nДоступные даты для анализа (примерно):")
     logger.info(", ".join(sorted([f.split('.')[0] for f in date_files][:5])) + ", ...")
     end_date = datetime.now().strftime("%Y-%m-%d")
-    start_date = (datetime.now() - pd.Timedelta(days=30)).strftime("%Y-%m-%d")  # Анализируем последние 30 дней
+    start_date = (datetime.now() - pd.Timedelta(days=30)).strftime("%Y-%m-%d")
     logger.info(f"Анализ данных с {start_date} по {end_date}")
     date_files_sorted = sorted(date_files, key=lambda x: datetime.strptime(x.split('.')[0], "%Y-%m-%d"))
     filtered_files = []
@@ -256,6 +290,10 @@ def analyze_property_data():
                 if col not in df.columns:
                     df[col] = 'Unknown'
                     logger.warning(f"Файл {file}: добавлен отсутствующий столбец '{col}' со значением 'Unknown'")
+            
+            # Очищаем цены в загруженных данных
+            df['price'] = df['price'].apply(clean_price)
+            
             df_processed = df.copy()
             df_processed['price'] = df_processed['price'].astype(str).str.replace(',', '').str.strip()
             df_processed['size'] = df_processed['size'].astype(str).str.replace(',', '').str.strip()
@@ -340,7 +378,7 @@ def analyze_property_data():
                 if formatted_changes != "No price changes":
                     price_changes_data.append({
                         'title': info['title'],
-                        'price': list(price_history.values())[-1],  # Последняя цена
+                        'price': list(price_history.values())[-1],
                         'currency': info['currency'],
                         'location': info['location'],
                         'bedrooms': info['bedrooms'],
@@ -405,14 +443,20 @@ def changes():
     changes_dir = "csv_data/changes"
     try:
         df_new = pd.read_csv(os.path.join(changes_dir, "new_ads.csv"))
+        # Очищаем цены в новых объявлениях
+        df_new['price'] = df_new['price'].apply(clean_price)
     except (pd.errors.EmptyDataError, FileNotFoundError):
         df_new = pd.DataFrame(columns=['title', 'price', 'currency', 'location', 'bedrooms', 'bathrooms', 'size', 'property_type', 'url', 'lat', 'lon', 'date_change'])
     try:
         df_removed = pd.read_csv(os.path.join(changes_dir, "disappeared_ads.csv"))
+        # Очищаем цены в исчезнувших объявлениях
+        df_removed['price'] = df_removed['price'].apply(clean_price)
     except (pd.errors.EmptyDataError, FileNotFoundError):
         df_removed = pd.DataFrame(columns=['title', 'price', 'currency', 'location', 'bedrooms', 'bathrooms', 'size', 'property_type', 'url', 'lat', 'lon', 'date_change'])
     try:
         df_updated = pd.read_csv(os.path.join(changes_dir, "price_changes.csv"))
+        # Очищаем цены в изменениях цен
+        df_updated['price'] = df_updated['price'].apply(clean_price)
     except (pd.errors.EmptyDataError, FileNotFoundError):
         df_updated = pd.DataFrame(columns=['title', 'price', 'currency', 'location', 'bedrooms', 'bathrooms', 'size', 'property_type', 'url', 'lat', 'lon', 'changes', 'procentage'])
     output_dir = "./csv_data/csv_analytics"
@@ -446,7 +490,7 @@ def run_full_parsing_cycle():
         create_empty_csv_files()
         logger.info("Запуск парсера Propertyfinder по расписанию...")
         listings = get_propertyfinder_listings(
-            base_url, 
+            base_url,
             save_interval=50
         )
         logger.info(f"=== РЕЗУЛЬТАТ ПАРСИНГА ===")
@@ -481,31 +525,27 @@ def run_full_parsing_cycle():
 
 def schedule_parser():
     """Настраивает и запускает планировщик"""
-    # УБРАН ПЕРВОНАЧАЛЬНЫЙ ЗАПУСК ПАРСЕРА
-    # run_full_parsing_cycle()
-    
-    # Настройка расписания
-    schedule.every().day.at("06:00").do(run_full_parsing_cycle)
-    
-    # Расчет времени до следующего запуска
+    try:
+        hour_s, min_s = map(int, PARSE_START_TIME.split(":"))
+        assert 0 <= hour_s < 24 and 0 <= min_s < 60
+    except Exception:
+        logger.error(f"Неверный формат PARSE_START_TIME: {PARSE_START_TIME}. Ожидается 'HH:MM'. Использую 06:00 по умолчанию.")
+        hour_s, min_s = 6, 0
+
+    schedule.every().day.at(PARSE_START_TIME).do(run_full_parsing_cycle)
     now = datetime.now()
-    target_time = datetime.combine(now.date(), dt_time(6, 0))
+    target_time = datetime.combine(now.date(), dt_time(hour_s, min_s))
     if now > target_time:
-        target_time = target_time.replace(day=target_time.day + 1)
-    
+        target_time = target_time + pd.Timedelta(days=1)
     time_until_next = (target_time - now).total_seconds()
     hours_until = int(time_until_next // 3600)
     minutes_until = int((time_until_next % 3600) // 60)
-    
-    logger.info(f"Планировщик настроен. Ежедневный запуск в 06:00")
-    logger.info(f"Следующий запуск через: {hours_until} часов {minutes_until} минут")
-    
+    logger.info(f"Планировщик настроен. Ежедневный запуск в {PARSE_START_TIME}")
+    logger.info(f"Текущее время: {now.strftime('%Y-%m-%d %H:%M:%S')}. Следующий запуск через: {hours_until} часов {minutes_until} минут")
     while True:
         try:
             schedule.run_pending()
             current_time = datetime.now().strftime("%H:%M:%S")
-            
-            # Логируем статус каждые 30 минут вместо каждых 30 секунд
             if datetime.now().minute % 30 == 0 and datetime.now().second == 0:
                 next_run = schedule.next_run()
                 if next_run:
@@ -515,9 +555,7 @@ def schedule_parser():
                     logger.info(f"Планировщик активен. Текущее время: {current_time}. Следующий запуск через {hours}ч {minutes}м")
                 else:
                     logger.info(f"Планировщик активен. Текущее время: {current_time}")
-            
-            time.sleep(60)  # Проверяем каждую минуту
-            
+            time.sleep(60)
         except Exception as e:
             logger.error(f"Ошибка в планировщике: {str(e)}")
             time.sleep(300)
@@ -530,11 +568,11 @@ def run_scheduler_in_thread():
 
 if __name__ == "__main__":
     logger.info("Запуск парсера в режиме планировщика...")
-    logger.info("Парсер НЕ запускается сразу, а будет ждать времени 06:00")
-    
+    logger.info(f"Парсер НЕ запускается сразу, а будет ждать времени {PARSE_START_TIME}")
+
     scheduler_thread = run_scheduler_in_thread()
     try:
         while True:
-            time.sleep(3600)  # Спим 1 час между проверками основного потока
+            time.sleep(3600)
     except KeyboardInterrupt:
         logger.info("Планировщик остановлен пользователем")
