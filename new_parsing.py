@@ -16,8 +16,12 @@ import threading
 import random
 from concurrent.futures import ThreadPoolExecutor
 import backoff
+import subprocess
+import urllib.parse
+import atexit
+import base64
 
-PARSE_START_TIME = "11:00"
+PARSE_START_TIME = "13:30"
 
 logging.basicConfig(
     level=logging.INFO,
@@ -41,6 +45,262 @@ stats = {
     'failed_requests': 0,
     'successful_requests': 0
 }
+
+class SingBoxProxy:
+    def __init__(self, subscription_url=None, vless_configs=None):
+        self.subscription_url = subscription_url
+        self.vless_configs = vless_configs or []
+        self.process = None
+        self.proxies = None
+        self.local_port = 1080
+        
+    def parse_subscription(self):
+        """Парсит подписку и извлекает VLESS конфиги"""
+        try:
+            logger.info(f"Загружаем подписку из: {self.subscription_url}")
+            response = requests.get(self.subscription_url, timeout=30)
+            content = response.text.strip()
+            
+            logger.info(f"Получено данных: {len(content)} символов")
+            
+            # Декодируем base64
+            try:
+                padding = 4 - len(content) % 4
+                if padding != 4:
+                    content += '=' * padding
+                decoded = base64.b64decode(content).decode('utf-8')
+                logger.info("Данные успешно декодированы из base64")
+            except Exception as e:
+                logger.info(f"Не base64, используем как есть: {e}")
+                decoded = content
+            
+            vless_configs = []
+            for line in decoded.split('\n'):
+                line = line.strip()
+                if line.startswith('vless://'):
+                    vless_configs.append(line)
+            
+            logger.info(f"Всего найдено VLESS конфигов: {len(vless_configs)}")
+            self.vless_configs = vless_configs
+            return True
+            
+        except Exception as e:
+            logger.error(f"Ошибка парсинга подписки: {e}")
+            return False
+    
+    def parse_vless_url(self, vless_url):
+        """Парсит VLESS URL и извлекает параметры"""
+        try:
+            # Убираем префикс и анкор
+            url_without_scheme = vless_url[8:]  # убираем "vless://"
+            if '#' in url_without_scheme:
+                url_without_scheme = url_without_scheme.split('#')[0]
+            
+            # Разделяем основную часть и параметры
+            if '?' in url_without_scheme:
+                main_part, params_part = url_without_scheme.split('?', 1)
+            else:
+                main_part, params_part = url_without_scheme, ""
+            
+            # Парсим основную часть: uuid@server:port
+            uuid, server_port = main_part.split('@', 1)
+            server, port = server_port.split(':', 1)
+            
+            # Парсим параметры
+            params = {}
+            for param in params_part.split('&'):
+                if '=' in param:
+                    key, value = param.split('=', 1)
+                    params[key] = urllib.parse.unquote(value)
+            
+            config = {
+                'uuid': uuid,
+                'server': server,
+                'port': int(port),
+                'flow': params.get('flow', ''),
+                'sni': params.get('sni', ''),
+                'fp': params.get('fp', 'chrome'),
+                'pbk': params.get('pbk', ''),
+                'sid': params.get('sid', ''),
+            }
+            
+            logger.info(f"Успешно распарсено: {server}:{port}")
+            return config
+            
+        except Exception as e:
+            logger.error(f"Ошибка парсинга VLESS URL: {e}")
+            return None
+    
+    def create_singbox_config(self, vless_config):
+        """Создает конфиг для Sing-Box"""
+        singbox_config = {
+            "log": {"level": "error", "timestamp": True},
+            "inbounds": [{
+                "type": "socks",
+                "tag": "socks-in",
+                "listen": "127.0.0.1",
+                "listen_port": self.local_port,
+                "sniff": True,
+                "sniff_override_destination": True
+            }],
+            "outbounds": [{
+                "type": "vless",
+                "tag": "proxy",
+                "server": vless_config['server'],
+                "server_port": vless_config['port'],
+                "uuid": vless_config['uuid'],
+                "flow": vless_config['flow'],
+                "tls": {
+                    "enabled": True,
+                    "server_name": vless_config['sni'],
+                    "utls": {
+                        "enabled": True,
+                        "fingerprint": vless_config['fp']
+                    },
+                    "reality": {
+                        "enabled": True,
+                        "public_key": vless_config['pbk'],
+                        "short_id": vless_config['sid']
+                    }
+                }
+            }, {
+                "type": "direct",
+                "tag": "direct"
+            }],
+            "route": {
+                "rules": [
+                    {"geoip": ["private", "cn"], "outbound": "direct"},
+                    {"ip_cidr": ["10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16"], "outbound": "direct"}
+                ],
+                "final": "proxy"
+            }
+        }
+        
+        return singbox_config
+    
+    def test_proxy(self, timeout=10):
+        """Тестирует работоспособность прокси"""
+        try:
+            logger.info("Тестируем прокси...")
+            response = requests.get(
+                "https://api.ipify.org?format=json",
+                proxies=self.proxies,
+                timeout=timeout
+            )
+            if response.status_code == 200:
+                ip = response.json()['ip']
+                logger.info(f"Прокси работает! IP: {ip}")
+                return True
+        except Exception as e:
+            logger.error(f"Прокси не работает: {e}")
+        return False
+    
+    def start(self):
+        """Запускает Sing-Box прокси"""
+        # Проверяем установлен ли sing-box
+        try:
+            result = subprocess.run(['sing-box', 'version'], 
+                                  capture_output=True, text=True)
+            logger.info(f"Sing-Box найден: {result.stdout.strip()}")
+        except:
+            logger.error("Sing-Box не установлен или не найден в PATH")
+            return False
+        
+        # Если есть URL подписки, парсим его
+        if self.subscription_url and not self.vless_configs:
+            if not self.parse_subscription():
+                return False
+        
+        if not self.vless_configs:
+            logger.error("Нет VLESS конфигов для запуска")
+            return False
+        
+        # Пробуем каждый конфиг пока не найдем рабочий
+        for i, vless_url in enumerate(self.vless_configs):
+            logger.info(f"Пробуем конфиг {i+1}/{len(self.vless_configs)}...")
+            
+            config_dict = self.parse_vless_url(vless_url)
+            if not config_dict:
+                continue
+            
+            singbox_config = self.create_singbox_config(config_dict)
+            if not singbox_config:
+                continue
+            
+            # Сохраняем конфиг
+            config_file = "singbox_config.json"
+            with open(config_file, 'w') as f:
+                json.dump(singbox_config, f, indent=2)
+            
+            logger.info("Запускаем Sing-Box...")
+            
+            # Запускаем Sing-Box
+            try:
+                self.process = subprocess.Popen(
+                    ['sing-box', 'run', '-c', config_file],
+                    stdout=subprocess.PIPE,
+                    stderr=subprocess.PIPE,
+                    text=True
+                )
+                
+                # Даем время на запуск
+                time.sleep(3)
+                
+                # Настраиваем прокси
+                self.proxies = {
+                    'http': f'socks5://127.0.0.1:{self.local_port}',
+                    'https': f'socks5://127.0.0.1:{self.local_port}'
+                }
+                
+                # Тестируем
+                if self.test_proxy():
+                    logger.info("Sing-Box успешно запущен!")
+                    
+                    # Запускаем мониторинг в отдельном потоке
+                    monitor_thread = threading.Thread(target=self._monitor_process)
+                    monitor_thread.daemon = True
+                    monitor_thread.start()
+                    
+                    # Регистрируем очистку при выходе
+                    atexit.register(self.stop)
+                    
+                    return True
+                else:
+                    logger.info("Прокси не прошел тест, пробуем следующий...")
+                    self.stop()
+                    
+            except Exception as e:
+                logger.error(f"Ошибка запуска Sing-Box: {e}")
+                continue
+        
+        logger.error("Не удалось запустить ни один прокси")
+        return False
+    
+    def _monitor_process(self):
+        """Мониторит процесс Sing-Box"""
+        try:
+            stdout, stderr = self.process.communicate()
+            if stdout:
+                logger.info(f"Sing-Box stdout: {stdout}")
+            if stderr:
+                logger.error(f"Sing-Box stderr: {stderr}")
+        except:
+            pass
+    
+    def stop(self):
+        """Останавливает Sing-Box"""
+        if self.process:
+            logger.info("Останавливаем Sing-Box...")
+            self.process.terminate()
+            try:
+                self.process.wait(timeout=5)
+            except subprocess.TimeoutExpired:
+                self.process.kill()
+            self.process = None
+    
+    def get_proxies(self):
+        """Возвращает настройки прокси для requests"""
+        return self.proxies
 
 def print_detailed_stats():
     """Выводит подробную статистику времени выполнения"""
@@ -140,8 +400,9 @@ def save_data(data, filename):
 class AsyncPropertyFinderParser:
     """Асинхронный парсер для PropertyFinder"""
     
-    def __init__(self, max_concurrent_requests=10):
+    def __init__(self, max_concurrent_requests=10, proxy_manager=None):
         self.max_concurrent_requests = max_concurrent_requests
+        self.proxy_manager = proxy_manager
         self.headers = {
             "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36",
             "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8",
@@ -267,7 +528,17 @@ class AsyncPropertyFinderParser:
         prices = ['3', '900000', '1200000', '1600000', '2100000',
                   '3000000', '5000000', '25000000', '500000000']
         
-        connector = TCPConnector(limit=self.max_concurrent_requests, limit_per_host=5)
+        # Настройка прокси для aiohttp
+        connector_args = {
+            'limit': self.max_concurrent_requests, 
+            'limit_per_host': 5
+        }
+        
+        if self.proxy_manager and self.proxy_manager.proxies:
+            proxy_url = self.proxy_manager.proxies['http'].replace('socks5://', '')
+            connector_args['proxy'] = f"socks5://{proxy_url}"
+        
+        connector = TCPConnector(**connector_args)
         semaphore = asyncio.Semaphore(self.max_concurrent_requests)
         
         async with aiohttp.ClientSession(connector=connector) as session:
@@ -279,7 +550,7 @@ class AsyncPropertyFinderParser:
                 range_pairs.append((pf, pt))
                 logger.info(f"Добавлен диапазон для парсинга: {pf} - {pt}")
             
-            total_pages_estimate = len(range_pairs) * 10  # Примерная оценка
+            total_pages_estimate = len(range_pairs) * 10
             with tqdm(total=total_pages_estimate, desc="Парсинг страниц") as pbar:
                 for pf, pt in range_pairs:
                     task = self.parse_price_range(session, base_url, pf, pt, semaphore, pbar)
@@ -303,14 +574,6 @@ class AsyncPropertyFinderParser:
             
             stats['total_ranges_parsed'] = successful_ranges
             return all_results
-
-def get_propertyfinder_listings(base_url: str, save_interval: int = 50):
-    """Синхронная обертка для асинхронного парсера"""
-    async def run_async_parsing():
-        parser = AsyncPropertyFinderParser(max_concurrent_requests=8)
-        return await parser.get_propertyfinder_listings_async(base_url)
-    
-    return asyncio.run(run_async_parsing())
 
 def calculate_price_change(old_price, new_price):
     try:
@@ -582,32 +845,51 @@ def changes():
     logger.info(f"Папка с результатами: {output_dir}")
 
 async def run_fast_parsing_cycle():
+    """Основной цикл: прокси -> парсинг -> аналитика"""
     try:
         stats['total_start_time'] = time.time()
         
+        logger.info("=== ЗАПУСК ЦИКЛА ПАРСИНГА ===")
+        
+        # 1. ЗАПУСК ПРОКСИ
+        logger.info("🚀 ЗАПУСК ПРОКСИ...")
+        proxy = SingBoxProxy(
+            subscription_url="https://multikeys.outlinekeys.net/Sub/MzA5MDA3NjM2XzdiYzNhN2JhLDE3NTk0MDIwOTkaT051iOuf8"
+        )
+        
+        if not proxy.start():
+            logger.error("❌ Не удалось запустить прокси, завершаем цикл")
+            return
+        
+        # 2. ЗАПУСК ПАРСЕРА С ПРОКСИ
+        logger.info("🔍 ЗАПУСК ПАРСЕРА...")
         base_url = "https://www.propertyfinder.ae/en/search?c=1&l=1&fu=0&ob=mr"
         create_empty_csv_files()
-        logger.info("Запуск парсера Propertyfinder по расписанию...")        
         
-        parser = AsyncPropertyFinderParser(max_concurrent_requests=8)
+        parser = AsyncPropertyFinderParser(max_concurrent_requests=8, proxy_manager=proxy)
         listings = await parser.get_propertyfinder_listings_async(base_url)
         
         current_date = datetime.now().strftime("%Y-%m-%d")
         csv_filename = f'csv_data/{current_date}.csv'
         save_data(listings, csv_filename)
         
-        logger.info(f"=== РЕЗУЛЬТАТ ПАРСИНГА ===")
-        logger.info(f"Всего собрано объектов: {len(listings)}")
-        logger.info(f"Данные сохранены в: csv_data/{datetime.now().strftime('%Y-%m-%d')}.csv")
-        logger.info("Запуск анализа собранных данных...")
+        logger.info(f"✅ ПАРСИНГ ЗАВЕРШЕН: собрано {len(listings)} объектов")
+        
+        # 3. ОСТАНОВКА ПРОКСИ
+        logger.info("🛑 ОСТАНАВЛИВАЕМ ПРОКСИ...")
+        proxy.stop()
+        
+        # 4. ЗАПУСК АНАЛИТИКИ
+        logger.info("📊 ЗАПУСК АНАЛИТИКИ...")
         analyze_property_data()
         
         if os.path.exists("districts_data.json"):
-            logger.info("Запуск фильтрации изменений по районам...")
+            logger.info("🗂️ ФИЛЬТРАЦИЯ ПО РАЙОНАМ...")
             changes()
         else:
-            logger.error("Файл districts_data.json не найден, фильтрация по районам пропущена.")
+            logger.warning("Файл districts_data.json не найден, фильтрация пропущена")
         
+        # 5. СТАТИСТИКА
         end_time = time.time()
         execution_time = end_time - stats['total_start_time']
         hours = int(execution_time // 3600)
@@ -615,32 +897,30 @@ async def run_fast_parsing_cycle():
         seconds = int(execution_time % 60)
         execution_time_str = f"{hours:02d}:{minutes:02d}:{seconds:02d}"
         
-        logger.info("=== ЗАВЕРШЕНИЕ РАБОТЫ ПАРСЕРА ===")
-        logger.info("Полный цикл парсинга завершен успешно!")
-        logger.info(f"Общее время работы: {execution_time_str} (часов:минут:секунд)")
-        logger.info(f"Детальное время: {execution_time:.2f} секунд")
-        
+        logger.info("=== ЦИКЛ ЗАВЕРШЕН ===")
+        logger.info(f"Общее время: {execution_time_str}")
         print_detailed_stats()
         
     except Exception as e:
-        end_time = time.time()
-        execution_time = end_time - stats['total_start_time']
-        hours = int(execution_time // 3600)
-        minutes = int((execution_time % 3600) // 60)
-        seconds = int(execution_time % 60)
-        execution_time_str = f"{hours:02d}:{minutes:02d}:{seconds:02d}"
-        logger.error(f"Ошибка при выполнении быстрого цикла парсинга: {str(e)}")
-        logger.error(f"Работа прервана через: {execution_time_str}")
+        logger.error(f"❌ Ошибка в цикле парсинга: {str(e)}")
+        # Гарантируем остановку прокси при ошибке
+        try:
+            if 'proxy' in locals():
+                proxy.stop()
+        except:
+            pass
 
 def run_full_parsing_cycle():
+    """Синхронная обертка для асинхронного цикла"""
     asyncio.run(run_fast_parsing_cycle())
 
 def schedule_parser():
+    """Планировщик запуска"""
     try:
         hour_s, min_s = map(int, PARSE_START_TIME.split(":"))
         assert 0 <= hour_s < 24 and 0 <= min_s < 60
     except Exception:
-        logger.error(f"Неверный формат PARSE_START_TIME: {PARSE_START_TIME}. Ожидается 'HH:MM'. Использую 06:00 по умолчанию.")
+        logger.error(f"Неверный формат PARSE_START_TIME: {PARSE_START_TIME}. Использую 06:00 по умолчанию.")
         hour_s, min_s = 6, 0
 
     schedule.every().day.at(PARSE_START_TIME).do(run_full_parsing_cycle)
@@ -652,37 +932,31 @@ def schedule_parser():
     hours_until = int(time_until_next // 3600)
     minutes_until = int((time_until_next % 3600) // 60)
     logger.info(f"Планировщик настроен. Ежедневный запуск в {PARSE_START_TIME}")
-    logger.info(f"Текущее время: {now.strftime('%Y-%m-%d %H:%M:%S')}. Следующий запуск через: {hours_until} часов {minutes_until} минут")
+    logger.info(f"Следующий запуск через: {hours_until} часов {minutes_until} минут")
+    
     while True:
         try:
             schedule.run_pending()
-            current_time = datetime.now().strftime("%H:%M:%S")
-            if datetime.now().minute % 30 == 0 and datetime.now().second == 0:
-                next_run = schedule.next_run()
-                if next_run:
-                    time_until = (next_run - datetime.now()).total_seconds()
-                    hours = int(time_until // 3600)
-                    minutes = int((time_until % 3600) // 60)
-                    logger.info(f"Планировщик активен. Текущее время: {current_time}. Следующий запуск через {hours}ч {minutes}м")
-                else:
-                    logger.info(f"Планировщик активен. Текущее время: {current_time}")
             time.sleep(60)
         except Exception as e:
             logger.error(f"Ошибка в планировщике: {str(e)}")
             time.sleep(300)
 
 def run_scheduler_in_thread():
+    """Запуск планировщика в отдельном потоке"""
     scheduler_thread = threading.Thread(target=schedule_parser, daemon=True)
     scheduler_thread.start()
     return scheduler_thread
 
 if __name__ == "__main__":
-    logger.info("Запуск парсера в режиме планировщика...")
-    logger.info(f"Парсер НЕ запускается сразу, а будет ждать времени {PARSE_START_TIME}")
-
+    logger.info("=== ЗАПУСК СИСТЕМЫ ПАРСИНГА ===")
+    logger.info(f"Режим: Планировщик (запуск в {PARSE_START_TIME})")
+    
     scheduler_thread = run_scheduler_in_thread()
+    
     try:
+        # Бесконечный цикл основного потока
         while True:
             time.sleep(3600)
     except KeyboardInterrupt:
-        logger.info("Планировщик остановлен пользователем")
+        logger.info("Система остановлена пользователем")
