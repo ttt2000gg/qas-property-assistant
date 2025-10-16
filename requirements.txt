@@ -9,3 +9,6 @@ uvicorn==0.35.0
 lxml==5.2.1
 schedule==1.2.2
 python-telegram-bot==22.5
+aiohttp==3.9.1
+backoff==2.2.1
+urllib3==2.5.0

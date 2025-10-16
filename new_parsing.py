@@ -58,7 +58,19 @@ class SingBoxProxy:
         """Парсит подписку и извлекает VLESS конфиги"""
         try:
             logger.info(f"Загружаем подписку из: {self.subscription_url}")
-            response = requests.get(self.subscription_url, timeout=30)
+            
+            # Добавляем обработку SSL ошибок
+            import urllib3
+            urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
+            
+            response = requests.get(
+                self.subscription_url, 
+                timeout=30,
+                verify=False,  # Отключаем проверку SSL
+                headers={
+                    'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36'
+                }
+            )
             content = response.text.strip()
             
             logger.info(f"Получено данных: {len(content)} символов")
