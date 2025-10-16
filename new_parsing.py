@@ -1,3 +1,6 @@
+import aiohttp
+import asyncio
+from aiohttp import TCPConnector, ClientTimeout
 import requests
 from bs4 import BeautifulSoup
 import json
@@ -10,8 +13,11 @@ import logging
 from tqdm import tqdm
 import schedule
 import threading
+import random
+from concurrent.futures import ThreadPoolExecutor
+import backoff
 
-PARSE_START_TIME = "06:00"
+PARSE_START_TIME = "11:00"
 
 logging.basicConfig(
     level=logging.INFO,
@@ -24,7 +30,6 @@ logging.basicConfig(
 
 logger = logging.getLogger(__name__)
 
-# Глобальные переменные для статистики
 stats = {
     'total_start_time': None,
     'parsing_start_time': None,
@@ -32,7 +37,9 @@ stats = {
     'range_times': [],
     'current_range_start': None,
     'total_pages_parsed': 0,
-    'total_ranges_parsed': 0
+    'total_ranges_parsed': 0,
+    'failed_requests': 0,
+    'successful_requests': 0
 }
 
 def print_detailed_stats():
@@ -47,7 +54,6 @@ def print_detailed_stats():
     
     logger.info("=== ПОДРОБНАЯ СТАТИСТИКА ВРЕМЕНИ ===")
     
-    # Статистика по страницам
     if stats['page_times']:
         avg_page_time = sum(stats['page_times']) / len(stats['page_times'])
         min_page_time = min(stats['page_times'])
@@ -55,12 +61,13 @@ def print_detailed_stats():
         
         logger.info(f"СТРАНИЦЫ:")
         logger.info(f"  Всего страниц: {stats['total_pages_parsed']}")
+        logger.info(f"  Успешных запросов: {stats['successful_requests']}")
+        logger.info(f"  Неудачных запросов: {stats['failed_requests']}")
         logger.info(f"  Среднее время на страницу: {avg_page_time:.2f} сек")
         logger.info(f"  Минимальное время: {min_page_time:.2f} сек")
         logger.info(f"  Максимальное время: {max_page_time:.2f} сек")
         logger.info(f"  Общее время на страницы: {sum(stats['page_times']):.2f} сек")
     
-    # Статистика по диапазонам
     if stats['range_times']:
         avg_range_time = sum(stats['range_times']) / len(stats['range_times'])
         min_range_time = min(stats['range_times'])
@@ -73,7 +80,6 @@ def print_detailed_stats():
         logger.info(f"  Максимальное время: {max_range_time:.2f} сек")
         logger.info(f"  Общее время на диапазоны: {sum(stats['range_times']):.2f} сек")
     
-    # Общая статистика парсинга
     if stats['parsing_start_time']:
         parsing_total_time = time.time() - stats['parsing_start_time']
         logger.info(f"ОБЩАЯ СТАТИСТИКА ПАРСИНГА:")
@@ -83,20 +89,12 @@ def print_detailed_stats():
     logger.info("======================================")
 
 def clean_price(price):
-    """
-    Очищает цену: если цена оканчивается на '2025', убирает эти символы.
-    Например: 33500002025 -> 3350000
-    """
     try:
         if price is None:
-            return price
-            
-        # Преобразуем в строку и убираем пробелы, запятые
+            return price            
         price_str = str(price).strip().replace(',', '').replace(' ', '')
         
-        # Проверяем, оканчивается ли цена на 2025
         if price_str.endswith('2025'):
-            # Убираем последние 4 символа (2025)
             cleaned_price = price_str[:-4]
             logger.debug(f"Цена очищена: {price} -> {cleaned_price}")
             return cleaned_price
@@ -107,7 +105,6 @@ def clean_price(price):
         return price
 
 def create_empty_csv_files():
-    """Создает пустые CSV файлы с правильными заголовками если они не существуют"""
     changes_dir = "csv_data/changes"
     os.makedirs(changes_dir, exist_ok=True)
     files_columns = {
@@ -126,7 +123,6 @@ def create_empty_csv_files():
                 logger.error(f"Ошибка при создании файла {filepath}: {str(e)}")
 
 def save_data(data, filename):
-    """Сохраняет данные в CSV файл, перезаписывая его"""
     try:
         if not data:
             logger.error("Нет данных для сохранения")
@@ -141,156 +137,180 @@ def save_data(data, filename):
         logger.error(f'Ошибка при сохранении данных: {str(e)}')
         return False
 
-def make_request_with_retries(url, headers, max_retries=5, retry_delay=5):
-    """Выполняет запрос с повторными попытками при ошибках"""
-    for attempt in range(max_retries):
-        try:
-            resp = requests.get(url, headers=headers, timeout=30)
-            if resp.status_code == 200:
-                return resp
-            else:
-                logger.warning(f"Попытка {attempt + 1}/{max_retries}: Статус код {resp.status_code}")
-        except requests.RequestException as e:
-            logger.warning(f"Попытка {attempt + 1}/{max_retries}: Ошибка сети: {str(e)}")
-        except Exception as e:
-            logger.warning(f"Попытка {attempt + 1}/{max_retries}: Неожиданная ошибка: {str(e)}")
-        if attempt < max_retries - 1:
-            logger.info(f"Пауза {retry_delay} секунд перед следующей попыткой...")
-            time.sleep(retry_delay)
-    return None
-
-def get_propertyfinder_listings(base_url: str, save_interval: int = 50):
-    # Инициализация статистики
-    stats['parsing_start_time'] = time.time()
-    stats['page_times'] = []
-    stats['range_times'] = []
-    stats['total_pages_parsed'] = 0
-    stats['total_ranges_parsed'] = 0
+class AsyncPropertyFinderParser:
+    """Асинхронный парсер для PropertyFinder"""
     
-    headers = {
-        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
-    }
-    all_results = []
-    prices = ['3', '900000', '1200000', '1600000', '2100000',
-              '3000000', '5000000', '25000000', '500000000']
-    current_date = datetime.now().strftime("%Y-%m-%d")
-    csv_filename = f'csv_data/{current_date}.csv'
-    logger.info(f"Начинаем парсинг по ценовым диапазонам. Файл: {csv_filename}")
-    
-    for ind in range(len(prices) - 1):
-        range_start_time = time.time()  # Начало парсинга диапазона
-        stats['current_range_start'] = range_start_time
+    def __init__(self, max_concurrent_requests=10):
+        self.max_concurrent_requests = max_concurrent_requests
+        self.headers = {
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36",
+            "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8",
+            "Accept-Language": "en-US,en;q=0.5",
+            "Accept-Encoding": "gzip, deflate, br",
+            "Connection": "keep-alive",
+            "Upgrade-Insecure-Requests": "1",
+        }
         
-        pf, pt = prices[ind], prices[ind + 1]
-        logger.info(f"Обрабатываю ценовой диапазон: {pf} - {pt}")
+    @backoff.on_exception(backoff.expo, (aiohttp.ClientError, asyncio.TimeoutError), max_tries=5)
+    async def fetch_page(self, session, url, semaphore):
+        async with semaphore:
+            try:
+                async with session.get(url, headers=self.headers, timeout=ClientTimeout(total=30)) as response:
+                    if response.status == 200:
+                        stats['successful_requests'] += 1
+                        return await response.text()
+                    elif response.status == 429:
+                        logger.warning(f"Получен статус 429 (Too Many Requests) для {url}")
+                        await asyncio.sleep(random.uniform(5, 10))
+                        raise aiohttp.ClientResponseError(
+                            status=429,
+                            message="Too Many Requests"
+                        )
+                    else:
+                        logger.warning(f"Статус код {response.status} для {url}")
+                        stats['failed_requests'] += 1
+                        return None
+            except asyncio.TimeoutError:
+                logger.warning(f"Таймаут для {url}")
+                stats['failed_requests'] += 1
+                return None
+            except Exception as e:
+                logger.warning(f"Ошибка при запросе {url}: {str(e)}")
+                stats['failed_requests'] += 1
+                return None
+    
+    def parse_listings_from_html(self, html):
+        try:
+            soup = BeautifulSoup(html, "html.parser")
+            script_tag = soup.find("script", {"id": "__NEXT_DATA__"})
+            if not script_tag:
+                return []
+                
+            data = json.loads(script_tag.string)
+            listings = data.get("props", {}).get("pageProps", {}).get("searchResult", {}).get("listings", [])
+            return listings
+        except Exception as e:
+            logger.error(f"Ошибка парсинга HTML: {str(e)}")
+            return []
+    
+    def process_listing(self, item):
+        prop = item.get("property")
+        if not prop:
+            return None
+            
+        location_data = prop.get("location", {})
+        coordinates = location_data.get("coordinates", {})
+        
+        raw_price = prop.get("price", {}).get("value")
+        cleaned_price = clean_price(raw_price)
+        
+        return {
+            "title": prop.get("title"),
+            "price": cleaned_price,
+            "currency": prop.get("price", {}).get("currency"),
+            "location": location_data.get("full_name"),
+            "bedrooms": prop.get("bedrooms"),
+            "bathrooms": prop.get("bathrooms"),
+            "size": prop.get("size", {}).get("value"),
+            "property_type": prop.get("property_type"),
+            "url": "https://www.propertyfinder.ae" + prop.get("details_path", "") if prop.get("details_path") else "",
+            "lat": coordinates.get("lat"),
+            "lon": coordinates.get("lon")
+        }
+    
+    async def parse_price_range(self, session, base_url, pf, pt, semaphore, pbar=None):
+        range_results = []
         page = 1
         consecutive_empty_pages = 0
         max_consecutive_empty = 3
-        range_pages_parsed = 0
         
-        while True:
-            page_start_time = time.time()  # Начало парсинга страницы
-            
+        while consecutive_empty_pages < max_consecutive_empty:
             url = f"{base_url}&pf={pf}&pt={pt}&page={page}"
-            logger.info(f"Загружаю страницу {page}, диапазон {pf}-{pt}")
-            try:
-                resp = make_request_with_retries(url, headers, max_retries=5, retry_delay=5)
-                if not resp:
-                    logger.error(f"Не удалось загрузить страницу {page}, диапазон {pf}-{pt}")
-                    page += 1
-                    continue
-                soup = BeautifulSoup(resp.text, "html.parser")
-                script_tag = soup.find("script", {"id": "__NEXT_DATA__"})
-                if not script_tag:
-                    logger.error("Не найден __NEXT_DATA__, прерываю диапазон")
-                    break
-                data = json.loads(script_tag.string)
-                if "props" not in data or "pageProps" not in data["props"]:
-                    logger.error("Некорректная структура JSON, прерываю диапазон")
-                    break
-                page_props = data["props"]["pageProps"]
-                if "searchResult" not in page_props or "listings" not in page_props["searchResult"]:
-                    logger.error("Нет listings, прерываю диапазон")
-                    break
-                listings = page_props["searchResult"]["listings"]
-                if not listings:
-                    consecutive_empty_pages += 1
-                    logger.info(f"Пустая страница {page} (подряд {consecutive_empty_pages})")
-                    if consecutive_empty_pages >= max_consecutive_empty:
-                        logger.info(f"Конец диапазона {pf}-{pt}")
-                        break
-                else:
-                    consecutive_empty_pages = 0
-                    for item in listings:
-                        prop = item.get("property")
-                        if not prop:
-                            continue
-                        location_data = prop.get("location", {})
-                        coordinates = location_data.get("coordinates", {})
-                        
-                        # Обрабатываем цену
-                        raw_price = prop.get("price", {}).get("value")
-                        cleaned_price = clean_price(raw_price)
-                        
-                        listing_data = {
-                            "title": prop.get("title"),
-                            "price": cleaned_price,  # Используем очищенную цену
-                            "currency": prop.get("price", {}).get("currency"),
-                            "location": location_data.get("full_name"),
-                            "bedrooms": prop.get("bedrooms"),
-                            "bathrooms": prop.get("bathrooms"),
-                            "size": prop.get("size", {}).get("value"),
-                            "property_type": prop.get("property_type"),
-                            "url": "https://www.propertyfinder.ae" + prop.get("details_path", "") if prop.get("details_path") else "",
-                            "lat": coordinates.get("lat"),
-                            "lon": coordinates.get("lon")
-                        }
-                        all_results.append(listing_data)
-                    logger.info(f"Страница {page}, диапазон {pf}-{pt}: добавлено {len(listings)} объектов")
-                    range_pages_parsed += 1
-                    stats['total_pages_parsed'] += 1
+            
+            html = await self.fetch_page(session, url, semaphore)
+            if not html:
+                consecutive_empty_pages += 1
+                page += 1
+                continue
+            
+            listings = self.parse_listings_from_html(html)
+            if not listings:
+                consecutive_empty_pages += 1
+                logger.debug(f"Пустая страница {page} (подряд {consecutive_empty_pages})")
+            else:
+                consecutive_empty_pages = 0
+                for item in listings:
+                    listing_data = self.process_listing(item)
+                    if listing_data:
+                        range_results.append(listing_data)
                 
-                if page % save_interval == 0 and all_results:
-                    success = save_data(all_results, csv_filename)
-                    if success:
-                        logger.info(f"Сохранение после {page} страниц (диапазон {pf}-{pt})")
-            except json.JSONDecodeError as e:
-                logger.error(f"Ошибка JSON: {str(e)}")
-                time.sleep(5)
-                continue
-            except Exception as e:
-                logger.error(f"Ошибка на странице {page}, диапазон {pf}-{pt}: {str(e)}")
-                time.sleep(5)
-                continue
+                logger.info(f"Диапазон {pf}-{pt}, страница {page}: добавлено {len(listings)} объектов")
+                stats['total_pages_parsed'] += 1
             
-            # Замер времени обработки страницы
-            page_end_time = time.time()
-            page_time = page_end_time - page_start_time
-            stats['page_times'].append(page_time)
-            logger.info(f"Время обработки страницы {page}, диапазон {pf}-{pt}: {round(page_time, 3)}s")
+            if pbar:
+                pbar.update(1)
             
-            time.sleep(0.2 + (time.time() % 2))
+            await asyncio.sleep(random.uniform(0.1, 0.3))
             page += 1
         
-        # Замер времени обработки диапазона
-        range_end_time = time.time()
-        range_time = range_end_time - range_start_time
-        stats['range_times'].append(range_time)
-        stats['total_ranges_parsed'] += 1
+        return range_results
+    
+    async def get_propertyfinder_listings_async(self, base_url: str):
+        stats['parsing_start_time'] = time.time()
+        stats['page_times'] = []
+        stats['range_times'] = []
+        stats['total_pages_parsed'] = 0
+        stats['total_ranges_parsed'] = 0
+        stats['failed_requests'] = 0
+        stats['successful_requests'] = 0
         
-        logger.info(f"Диапазон {pf}-{pt} завершен: {range_pages_parsed} страниц за {range_time:.2f} сек")
+        prices = ['3', '900000', '1200000', '1600000', '2100000',
+                  '3000000', '5000000', '25000000', '500000000']
+        
+        connector = TCPConnector(limit=self.max_concurrent_requests, limit_per_host=5)
+        semaphore = asyncio.Semaphore(self.max_concurrent_requests)
+        
+        async with aiohttp.ClientSession(connector=connector) as session:
+            tasks = []
+            range_pairs = []
+            
+            for i in range(len(prices) - 1):
+                pf, pt = prices[i], prices[i + 1]
+                range_pairs.append((pf, pt))
+                logger.info(f"Добавлен диапазон для парсинга: {pf} - {pt}")
+            
+            total_pages_estimate = len(range_pairs) * 10  # Примерная оценка
+            with tqdm(total=total_pages_estimate, desc="Парсинг страниц") as pbar:
+                for pf, pt in range_pairs:
+                    task = self.parse_price_range(session, base_url, pf, pt, semaphore, pbar)
+                    tasks.append(task)
+                
+                results = await asyncio.gather(*tasks, return_exceptions=True)
+            
+            all_results = []
+            successful_ranges = 0
+            
+            for i, result in enumerate(results):
+                pf, pt = range_pairs[i]
+                if isinstance(result, Exception):
+                    logger.error(f"Ошибка в диапазоне {pf}-{pt}: {str(result)}")
+                elif isinstance(result, list):
+                    all_results.extend(result)
+                    successful_ranges += 1
+                    logger.info(f"Диапазон {pf}-{pt} завершен: {len(result)} объектов")
+                else:
+                    logger.error(f"Неожиданный результат в диапазоне {pf}-{pt}: {type(result)}")
+            
+            stats['total_ranges_parsed'] = successful_ranges
+            return all_results
+
+def get_propertyfinder_listings(base_url: str, save_interval: int = 50):
+    """Синхронная обертка для асинхронного парсера"""
+    async def run_async_parsing():
+        parser = AsyncPropertyFinderParser(max_concurrent_requests=8)
+        return await parser.get_propertyfinder_listings_async(base_url)
     
-    if all_results:
-        success = save_data(all_results, csv_filename)
-        if success:
-            logger.info(f"Финальное сохранение: {len(all_results)} объектов в {csv_filename}")
-    else:
-        logger.error("Не собрано ни одного объекта")
-    
-    # Вывод подробной статистики
-    print_detailed_stats()
-    
-    return all_results
+    return asyncio.run(run_async_parsing())
 
 def calculate_price_change(old_price, new_price):
     try:
@@ -561,31 +581,33 @@ def changes():
     logger.info(f"Всего обработано ключевых слов: {len(palm_keywords)}")
     logger.info(f"Папка с результатами: {output_dir}")
 
-def run_full_parsing_cycle():
-    """Запускает полный цикл парсинга и анализа"""
+async def run_fast_parsing_cycle():
     try:
-        # Инициализация общей статистики
         stats['total_start_time'] = time.time()
         
         base_url = "https://www.propertyfinder.ae/en/search?c=1&l=1&fu=0&ob=mr"
         create_empty_csv_files()
-        logger.info("Запуск парсера Propertyfinder по расписанию...")
-        listings = get_propertyfinder_listings(
-            base_url,
-            save_interval=50
-        )
+        logger.info("Запуск парсера Propertyfinder по расписанию...")        
+        
+        parser = AsyncPropertyFinderParser(max_concurrent_requests=8)
+        listings = await parser.get_propertyfinder_listings_async(base_url)
+        
+        current_date = datetime.now().strftime("%Y-%m-%d")
+        csv_filename = f'csv_data/{current_date}.csv'
+        save_data(listings, csv_filename)
+        
         logger.info(f"=== РЕЗУЛЬТАТ ПАРСИНГА ===")
         logger.info(f"Всего собрано объектов: {len(listings)}")
         logger.info(f"Данные сохранены в: csv_data/{datetime.now().strftime('%Y-%m-%d')}.csv")
         logger.info("Запуск анализа собранных данных...")
         analyze_property_data()
+        
         if os.path.exists("districts_data.json"):
             logger.info("Запуск фильтрации изменений по районам...")
             changes()
         else:
             logger.error("Файл districts_data.json не найден, фильтрация по районам пропущена.")
         
-        # Общая статистика выполнения
         end_time = time.time()
         execution_time = end_time - stats['total_start_time']
         hours = int(execution_time // 3600)
@@ -598,6 +620,8 @@ def run_full_parsing_cycle():
         logger.info(f"Общее время работы: {execution_time_str} (часов:минут:секунд)")
         logger.info(f"Детальное время: {execution_time:.2f} секунд")
         
+        print_detailed_stats()
+        
     except Exception as e:
         end_time = time.time()
         execution_time = end_time - stats['total_start_time']
@@ -605,11 +629,13 @@ def run_full_parsing_cycle():
         minutes = int((execution_time % 3600) // 60)
         seconds = int(execution_time % 60)
         execution_time_str = f"{hours:02d}:{minutes:02d}:{seconds:02d}"
-        logger.error(f"Ошибка при выполнении полного цикла парсинга: {str(e)}")
+        logger.error(f"Ошибка при выполнении быстрого цикла парсинга: {str(e)}")
         logger.error(f"Работа прервана через: {execution_time_str}")
 
+def run_full_parsing_cycle():
+    asyncio.run(run_fast_parsing_cycle())
+
 def schedule_parser():
-    """Настраивает и запускает планировщик"""
     try:
         hour_s, min_s = map(int, PARSE_START_TIME.split(":"))
         assert 0 <= hour_s < 24 and 0 <= min_s < 60
@@ -646,7 +672,6 @@ def schedule_parser():
             time.sleep(300)
 
 def run_scheduler_in_thread():
-    """Запускает планировщик в отдельном потоке"""
     scheduler_thread = threading.Thread(target=schedule_parser, daemon=True)
     scheduler_thread.start()
     return scheduler_thread

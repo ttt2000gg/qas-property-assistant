@@ -99,3 +99,6 @@ qas-shmurik запуститься по расписанию в cron
 `tar xzf csv_data.tgz`
 `scp 44.236.73.58:/var/qas/csv_data.tgz .`
 `tar xzf csv_data.tgz`
+
+Отправить файл на сервер:
+`scp -i ~/.ssh/id_ed25519 ~/Codes/work/qas_property/csv_data/2025-10-16.csv root@44.236.73.58:/var/qas/csv_data/`
