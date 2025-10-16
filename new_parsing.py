@@ -192,18 +192,45 @@ class SingBoxProxy:
         """Тестирует работоспособность прокси"""
         try:
             logger.info("🧪 Тестируем прокси...")
-            response = requests.get(
-                "https://api.ipify.org?format=json",
-                proxies=self.proxies,
-                timeout=timeout
-            )
+            
+            # Импортируем socks здесь чтобы избежать циклических импортов
+            try:
+                import socks
+                import socket
+                # Настраиваем socket для использования SOCKS5
+                socks.set_default_proxy(socks.SOCKS5, "127.0.0.1", self.local_port)
+                socket.socket = socks.socksocket
+                
+                # Тестируем соединение
+                response = requests.get(
+                    "https://api.ipify.org?format=json",
+                    timeout=timeout
+                )
+                
+                # Восстанавливаем стандартный socket
+                socks.set_default_proxy()
+                socket.socket = socket._socketobject
+                
+            except ImportError:
+                # Если PySocks не установлен, используем стандартный метод
+                logger.warning("PySocks не установлен, используем стандартные прокси")
+                response = requests.get(
+                    "https://api.ipify.org?format=json",
+                    proxies=self.proxies,
+                    timeout=timeout
+                )
+            
             if response.status_code == 200:
                 ip = response.json()['ip']
                 logger.info(f"✅ Прокси работает! IP: {ip}")
                 return True
+            else:
+                logger.error(f"❌ Прокси вернул статус: {response.status_code}")
+                return False
+                
         except Exception as e:
             logger.error(f"❌ Прокси не работает: {e}")
-        return False
+            return False
     
     def start(self):
         """Запускает Sing-Box прокси"""
