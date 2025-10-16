@@ -46,59 +46,57 @@ stats = {
     'successful_requests': 0
 }
 
+import json
+import os
+
 class SingBoxProxy:
-    def __init__(self, subscription_url=None, vless_configs=None):
-        self.subscription_url = subscription_url
+    def __init__(self, config_file="vless_configs.json", vless_configs=None):
+        self.config_file = config_file
         self.vless_configs = vless_configs or []
         self.process = None
         self.proxies = None
         self.local_port = 1080
         
-    def parse_subscription(self):
-        """Парсит подписку и извлекает VLESS конфиги"""
+        # Автоматически загружаем конфиги из JSON при инициализации
+        if not self.vless_configs:
+            self.load_configs_from_json()
+    
+    def load_configs_from_json(self, filename=None):
+        """Загружает конфиги из JSON файла"""
+        if filename:
+            self.config_file = filename
+            
         try:
-            logger.info(f"Загружаем подписку из: {self.subscription_url}")
+            if not os.path.exists(self.config_file):
+                logger.error(f"Файл конфигов не найден: {self.config_file}")
+                return False
+                
+            with open(self.config_file, 'r', encoding='utf-8') as f:
+                data = json.load(f)
             
-            # Добавляем обработку SSL ошибок
-            import urllib3
-            urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
+            # Поддерживаем оба формата: старый (простой массив) и новый (с метаданными)
+            if isinstance(data, list):
+                self.vless_configs = data
+            else:
+                self.vless_configs = data.get("vless_configs", [])
             
-            response = requests.get(
-                self.subscription_url, 
-                timeout=30,
-                verify=False,  # Отключаем проверку SSL
-                headers={
-                    'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36'
-                }
-            )
-            content = response.text.strip()
-            
-            logger.info(f"Получено данных: {len(content)} символов")
-            
-            # Декодируем base64
-            try:
-                padding = 4 - len(content) % 4
-                if padding != 4:
-                    content += '=' * padding
-                decoded = base64.b64decode(content).decode('utf-8')
-                logger.info("Данные успешно декодированы из base64")
-            except Exception as e:
-                logger.info(f"Не base64, используем как есть: {e}")
-                decoded = content
-            
-            vless_configs = []
-            for line in decoded.split('\n'):
-                line = line.strip()
-                if line.startswith('vless://'):
-                    vless_configs.append(line)
-            
-            logger.info(f"Всего найдено VLESS конфигов: {len(vless_configs)}")
-            self.vless_configs = vless_configs
+            logger.info(f"✅ Загружено {len(self.vless_configs)} конфигов из {self.config_file}")
             return True
             
         except Exception as e:
-            logger.error(f"Ошибка парсинга подписки: {e}")
-            return False
+            logger.error(f"❌ Ошибка загрузки конфигов из JSON: {e}")
+            # Используем fallback конфиги
+            return self.use_fallback_configs()
+    
+    def use_fallback_configs(self):
+        """Использует fallback конфиги если JSON недоступен"""
+        logger.info("🔄 Используем fallback конфиги")
+        self.vless_configs = [
+            "vless://3049f557-1f8e-410d-8b60-b53557c6067a@45.144.51.23:8080?security=reality&type=tcp&headerType=&flow=xtls-rprx-vision&path=&host=&sni=sun6-22.userapi.com&fp=chrome&pbk=iPjWLvXWt7ABJaSRRwzjgLrvlJlwoYQZN8zF-G3D-Qs&sid=27cfa05000c23cc4",
+            "vless://3049f557-1f8e-410d-8b60-b53557c6067a@89.208.96.180:8080?security=reality&type=tcp&headerType=&flow=xtls-rprx-vision&path=&host=&sni=yandex.com&fp=chrome&pbk=iPjWLvXWt7ABJaSRRwzjgLrvlJlwoYQZN8zF-G3D-Qs&sid=27cfa05000c23cc4",
+        ]
+        logger.info(f"Загружено {len(self.vless_configs)} fallback конфигов")
+        return True
     
     def parse_vless_url(self, vless_url):
         """Парсит VLESS URL и извлекает параметры"""
@@ -136,11 +134,11 @@ class SingBoxProxy:
                 'sid': params.get('sid', ''),
             }
             
-            logger.info(f"Успешно распарсено: {server}:{port}")
+            logger.info(f"✅ Успешно распарсено: {server}:{port}")
             return config
             
         except Exception as e:
-            logger.error(f"Ошибка парсинга VLESS URL: {e}")
+            logger.error(f"❌ Ошибка парсинга VLESS URL: {e}")
             return None
     
     def create_singbox_config(self, vless_config):
@@ -193,7 +191,7 @@ class SingBoxProxy:
     def test_proxy(self, timeout=10):
         """Тестирует работоспособность прокси"""
         try:
-            logger.info("Тестируем прокси...")
+            logger.info("🧪 Тестируем прокси...")
             response = requests.get(
                 "https://api.ipify.org?format=json",
                 proxies=self.proxies,
@@ -201,10 +199,10 @@ class SingBoxProxy:
             )
             if response.status_code == 200:
                 ip = response.json()['ip']
-                logger.info(f"Прокси работает! IP: {ip}")
+                logger.info(f"✅ Прокси работает! IP: {ip}")
                 return True
         except Exception as e:
-            logger.error(f"Прокси не работает: {e}")
+            logger.error(f"❌ Прокси не работает: {e}")
         return False
     
     def start(self):
@@ -213,23 +211,21 @@ class SingBoxProxy:
         try:
             result = subprocess.run(['sing-box', 'version'], 
                                   capture_output=True, text=True)
-            logger.info(f"Sing-Box найден: {result.stdout.strip()}")
+            logger.info(f"🔍 Sing-Box найден: {result.stdout.strip()}")
         except:
-            logger.error("Sing-Box не установлен или не найден в PATH")
+            logger.error("❌ Sing-Box не установлен или не найден в PATH")
             return False
         
-        # Если есть URL подписки, парсим его
-        if self.subscription_url and not self.vless_configs:
-            if not self.parse_subscription():
+        # Загружаем конфиги (если еще не загружены)
+        if not self.vless_configs:
+            if not self.load_configs_from_json():
                 return False
         
-        if not self.vless_configs:
-            logger.error("Нет VLESS конфигов для запуска")
-            return False
+        logger.info(f"🎯 Используем {len(self.vless_configs)} конфигов из {self.config_file}")
         
         # Пробуем каждый конфиг пока не найдем рабочий
         for i, vless_url in enumerate(self.vless_configs):
-            logger.info(f"Пробуем конфиг {i+1}/{len(self.vless_configs)}...")
+            logger.info(f"🔧 Пробуем конфиг {i+1}/{len(self.vless_configs)}...")
             
             config_dict = self.parse_vless_url(vless_url)
             if not config_dict:
@@ -244,7 +240,7 @@ class SingBoxProxy:
             with open(config_file, 'w') as f:
                 json.dump(singbox_config, f, indent=2)
             
-            logger.info("Запускаем Sing-Box...")
+            logger.info("🚀 Запускаем Sing-Box...")
             
             # Запускаем Sing-Box
             try:
@@ -266,7 +262,7 @@ class SingBoxProxy:
                 
                 # Тестируем
                 if self.test_proxy():
-                    logger.info("Sing-Box успешно запущен!")
+                    logger.info("🎯 Sing-Box успешно запущен!")
                     
                     # Запускаем мониторинг в отдельном потоке
                     monitor_thread = threading.Thread(target=self._monitor_process)
@@ -278,14 +274,14 @@ class SingBoxProxy:
                     
                     return True
                 else:
-                    logger.info("Прокси не прошел тест, пробуем следующий...")
+                    logger.info("❌ Прокси не прошел тест, пробуем следующий...")
                     self.stop()
                     
             except Exception as e:
-                logger.error(f"Ошибка запуска Sing-Box: {e}")
+                logger.error(f"❌ Ошибка запуска Sing-Box: {e}")
                 continue
         
-        logger.error("Не удалось запустить ни один прокси")
+        logger.error("❌ Не удалось запустить ни один прокси")
         return False
     
     def _monitor_process(self):
@@ -302,7 +298,7 @@ class SingBoxProxy:
     def stop(self):
         """Останавливает Sing-Box"""
         if self.process:
-            logger.info("Останавливаем Sing-Box...")
+            logger.info("🛑 Останавливаем Sing-Box...")
             self.process.terminate()
             try:
                 self.process.wait(timeout=5)
@@ -857,17 +853,13 @@ def changes():
     logger.info(f"Папка с результатами: {output_dir}")
 
 async def run_fast_parsing_cycle():
-    """Основной цикл: прокси -> парсинг -> аналитика"""
     try:
         stats['total_start_time'] = time.time()
-        
         logger.info("=== ЗАПУСК ЦИКЛА ПАРСИНГА ===")
         
-        # 1. ЗАПУСК ПРОКСИ
-        logger.info("🚀 ЗАПУСК ПРОКСИ...")
-        proxy = SingBoxProxy(
-            subscription_url="https://multikeys.outlinekeys.net/Sub/MzA5MDA3NjM2XzdiYzNhN2JhLDE3NTk0MDIwOTkaT051iOuf8"
-        )
+        # 1. ЗАПУСК ПРОКСИ С JSON КОНФИГАМИ
+        logger.info("🚀 ЗАПУСК ПРОКСИ С JSON КОНФИГАМИ...")
+        proxy = SingBoxProxy(config_file="vless_configs.json")
         
         if not proxy.start():
             logger.error("❌ Не удалось запустить прокси, завершаем цикл")
@@ -891,7 +883,7 @@ async def run_fast_parsing_cycle():
         logger.info("🛑 ОСТАНАВЛИВАЕМ ПРОКСИ...")
         proxy.stop()
         
-        # 4. ЗАПУСК АНАЛИТИКИ
+        # 4. ЗАПУСК АНАЛИТИКИ (уже без прокси)
         logger.info("📊 ЗАПУСК АНАЛИТИКИ...")
         analyze_property_data()
         

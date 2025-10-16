@@ -17,7 +17,7 @@
     {
       "type": "vless",
       "tag": "proxy",
-      "server": "109.172.94.249",
+      "server": "89.208.96.180",
       "server_port": 8080,
       "uuid": "3049f557-1f8e-410d-8b60-b53557c6067a",
       "flow": "xtls-rprx-vision",
