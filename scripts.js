@@ -762,7 +762,268 @@
 
         // Initialize chart dates if flatpickr present
         try { initChartDates(); } catch (e) { /* ignore */ }
+        /* ============= Property Types Chart functionality ============= */
+        /* ============= Property Types Chart functionality ============= */
+        let propertyTypesChart = null;
 
+        async function fetchPropertyTypesData(district, targetDate) {
+          try {
+            const response = await fetch('/api/property-types', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ district, target_date: targetDate })
+            });
+            if (!response.ok) {
+              const error = await response.json().catch(() => ({}));
+              throw new Error(error.detail || 'Ошибка при загрузке данных о типах недвижимости');
+            }
+            return await response.json();
+          } catch (error) {
+            throw error;
+          }
+        }
+
+        function createPropertyTypesChart(data) {
+          const canvas = document.getElementById('property-types-chart');
+          if (!canvas || !window.Chart) return;
+          const ctx = canvas.getContext('2d');
+          
+          if (propertyTypesChart) {
+            propertyTypesChart.destroy();
+          }
+        
+          // Подготовка данных для Chart.js
+          const labels = data.distribution.map(item => item.type);
+          const counts = data.distribution.map(item => item.count);
+          const percentages = data.distribution.map(item => item.percentage);
+        
+          // Функция для получения реальных цветов из CSS переменных
+          function getCSSColor(variable) {
+            const style = getComputedStyle(document.documentElement);
+            return style.getPropertyValue(variable).trim();
+          }
+        
+          // Получаем реальные цвета из CSS переменных
+          const primaryColor = getCSSColor('--primary') || '#8b5cf6';
+          const secondaryColor = getCSSColor('--secondary') || '#0ea5e9';
+          const accentColor = getCSSColor('--accent') || '#06b6d4';
+          const successColor = getCSSColor('--success') || '#1db954';
+          const surfaceColor = getCSSColor('--surface') || '#ffffff';
+          const textColor = getCSSColor('--text') || '#1e1b4b';
+          const borderColor = getCSSColor('--border') || '#ddd6fe';
+        
+          // Цвета из вашей палитры CSS (реальные значения)
+          const backgroundColors = [
+            primaryColor,      // #5b7cfa / #8b5cf6
+            secondaryColor,    // #8a5cf6 / #0ea5e9  
+            accentColor,       // #22c1c3 / #06b6d4
+            successColor,      // #1db954
+            '#f59e0b',         // желтый для контраста
+            '#ec4899',         // розовый
+            '#8b5cf6',         // фиолетовый
+            '#3b82f6',         // синий
+            '#10b981',         // зеленый
+            '#f97316',         // оранжевый
+            '#6366f1',         // индиго
+            '#14b8a6'          // бирюзовый
+          ];
+        
+          propertyTypesChart = new Chart(ctx, {
+            type: 'doughnut',
+            data: {
+              labels: labels,
+              datasets: [{
+                data: percentages,
+                backgroundColor: backgroundColors.slice(0, labels.length),
+                borderColor: surfaceColor,
+                borderWidth: 3, // Увеличиваем границу чтобы не было обрезки
+                hoverOffset: 8, // Уменьшаем смещение при ховере
+                hoverBorderWidth: 3, // Оставляем такой же как обычная граница
+                hoverBorderColor: surfaceColor // Граница при ховере остается такой же
+              }]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: true,
+              cutout: '50%', // Уменьшаем вырез чтобы было больше места
+              layout: {
+                padding: 10 // Добавляем отступы вокруг диаграммы
+              },
+              plugins: {
+                legend: {
+                  display: false
+                },
+                tooltip: {
+                  backgroundColor: surfaceColor,
+                  titleColor: textColor,
+                  bodyColor: textColor,
+                  borderColor: borderColor,
+                  borderWidth: 1,
+                  boxShadow: '0 10px 28px rgba(14, 165, 233, 0.12)',
+                  padding: 12,
+                  cornerRadius: 8,
+                  callbacks: {
+                    label: function(context) {
+                      const label = context.label || '';
+                      const value = context.parsed || 0;
+                      const count = counts[context.dataIndex] || 0;
+                      return `${label}: ${value}% (${count} объявлений)`;
+                    },
+                    title: function(tooltipItems) {
+                      return 'Тип недвижимости';
+                    }
+                  }
+                }
+              },
+              animation: {
+                animateScale: true,
+                animateRotate: true,
+                duration: 800,
+                easing: 'easeOutQuart'
+              },
+              hover: {
+                animationDuration: 200,
+                mode: 'nearest', // Более точное определение ховера
+                intersect: true
+              },
+              elements: {
+                arc: {
+                  borderWidth: 3,
+                  hoverBorderWidth: 3, // Убираем увеличение границы при ховере
+                  hoverOffset: 8, // Минимальное смещение
+                  borderRadius: 2 // Легкое скругление углов секций
+                }
+              }
+            }
+          });
+        
+          // Создаем кастомную легенду
+          createCustomLegend(data.distribution, data.target_date, data.used_file);
+        }
+        
+        function createCustomLegend(distribution, actualDate, usedFile) {
+          const legendContainer = document.getElementById('property-types-legend');
+          if (!legendContainer) return;
+        
+          // Получаем реальные цвета
+          function getCSSColor(variable) {
+            const style = getComputedStyle(document.documentElement);
+            return style.getPropertyValue(variable).trim();
+          }
+        
+          const primaryColor = getCSSColor('--primary') || '#8b5cf6';
+          const secondaryColor = getCSSColor('--secondary') || '#0ea5e9';
+          const accentColor = getCSSColor('--accent') || '#06b6d4';
+          const successColor = getCSSColor('--success') || '#1db954';
+          const surfaceColor = getCSSColor('--surface') || '#ffffff';
+          const surface2Color = getCSSColor('--surface-2') || '#f3f4f6';
+          const textColor = getCSSColor('--text') || '#1e1b4b';
+          const mutedColor = getCSSColor('--muted') || '#6b7280';
+          const borderColor = getCSSColor('--border') || '#ddd6fe';
+        
+          const colors = [
+            primaryColor, secondaryColor, accentColor, successColor,
+            '#f59e0b', '#ec4899', '#8b5cf6', '#3b82f6', '#10b981', '#f97316'
+          ];
+        
+          let legendHTML = '<div class="property-types-legend">';
+          legendHTML += `<h4 style="margin-bottom: 12px; color: ${textColor}; font-weight: 600;">Типы недвижимости</h4>`;
+          legendHTML += `<div style="font-size: 0.8em; color: ${mutedColor}; margin-bottom: 16px; padding: 8px 12px; background: ${surface2Color}; border-radius: 8px;">`;
+          legendHTML += `</div>`;
+          
+          distribution.forEach((item, index) => {
+            const color = colors[index % colors.length];
+            
+            legendHTML += `
+              <div class="legend-item" style="display: flex; align-items: center; margin-bottom: 10px; padding: 6px 8px; border-radius: 8px; transition: all 0.2s ease; background: ${surface2Color};">
+                <div class="legend-color" style="width: 16px; height: 16px; background-color: ${color}; border-radius: 4px; margin-right: 10px; border: 2px solid ${surfaceColor}; box-shadow: 0 4px 12px rgba(139, 92, 246, 0.08);"></div>
+                <div style="flex: 1;">
+                  <div style="font-weight: 600; color: ${textColor}; font-size: 0.9em;">${item.type}</div>
+                  <div style="font-size: 0.8em; color: ${mutedColor}; display: flex; justify-content: space-between; margin-top: 2px;">
+                    <span>${item.percentage}%</span>
+                    <span style="font-weight: 500;">${item.count} шт.</span>
+                  </div>
+                </div>
+              </div>
+            `;
+          });
+          
+          // Общая статистика
+          const totalCount = distribution.reduce((sum, item) => sum + item.count, 0);
+          legendHTML += `
+            <div style="margin-top: 16px; padding: 10px 12px; background: ${surfaceColor}; border-radius: 8px; border: 1px solid ${borderColor};">
+              <div style="display: flex; justify-content: space-between; font-size: 0.85em;">
+                <span style="color: ${textColor}; font-weight: 600;">Всего объявлений: </span>
+                <span style="color: ${primaryColor}; font-weight: 700;">${totalCount}</span>
+              </div>
+            </div>
+          `;
+          
+          legendHTML += '</div>';
+          legendContainer.innerHTML = legendHTML;
+        
+          // Добавляем обработчики hover для элементов легенды
+          const legendItems = legendContainer.querySelectorAll('.legend-item');
+          legendItems.forEach((item, index) => {
+            item.addEventListener('mouseenter', function() {
+              if (propertyTypesChart) {
+                propertyTypesChart.setActiveElements([{ datasetIndex: 0, index: index }]);
+                propertyTypesChart.update();
+              }
+            });
+            
+            item.addEventListener('mouseleave', function() {
+              if (propertyTypesChart) {
+                propertyTypesChart.setActiveElements([]);
+                propertyTypesChart.update();
+              }
+            });
+          });
+        }
+
+        async function generatePropertyTypesChart(district, endDate) {
+          const loadingEl = document.getElementById('property-types-loading');
+          const containerEl = document.getElementById('property-types-container');
+          const errorEl = document.getElementById('property-types-error-message');
+          const districtNameEl = document.getElementById('property-types-district-name');
+
+          if (!district || !endDate) {
+            showPropertyTypesError('Для анализа типов недвижимости нужен район и дата окончания');
+            return;
+          }
+
+          if (districtNameEl) {
+            districtNameEl.textContent = district;
+          }
+
+          if (loadingEl) loadingEl.style.display = 'block';
+          if (errorEl) errorEl.style.display = 'none';
+          if (containerEl) containerEl.style.display = 'none';
+
+          try {
+            const propertyTypesData = await fetchPropertyTypesData(district, endDate);
+            
+            if (propertyTypesData && propertyTypesData.distribution && propertyTypesData.distribution.length > 0) {
+              createPropertyTypesChart(propertyTypesData);
+              if (containerEl) containerEl.style.display = 'block';
+            } else {
+              showPropertyTypesError('Нет данных о типах недвижимости для выбранного района и даты');
+            }
+          } catch (error) {
+            showPropertyTypesError(error.message);
+            console.error('Ошибка при анализе типов недвижимости:', error);
+          } finally {
+            if (loadingEl) loadingEl.style.display = 'none';
+          }
+        }
+
+        function showPropertyTypesError(message) {
+          const el = document.getElementById('property-types-error-message');
+          if (el) {
+            el.textContent = message;
+            el.style.display = 'block';
+          }
+        }
   
         /* ============= Analyze button ============= */
         const analyzeBtn = document.getElementById('analyze-btn');
@@ -796,6 +1057,8 @@
             displayResults(displayData);
             // Автоматически строим график за тот же диапазон; если хотите график по выбранному району — передаём district
             generateChartWithDates(startDate, endDate, district);
+            // Строим круговую диаграмму типов недвижимости
+            generatePropertyTypesChart(district, endDate);
           } catch (error) {
             showError(error.message); console.error(error);
           } finally { if (loadingEl) loadingEl.style.display = 'none'; }
@@ -1094,4 +1357,3 @@
     } // end if analyst page exists
   
   })(); // end globalScope
-  
