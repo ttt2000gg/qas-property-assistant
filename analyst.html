@@ -127,5 +127,23 @@
 
   <!-- Your unified app script (contains the analyst JS) -->
   <script src="/scripts.js"></script>
+  <!-- Модальное окно для объявлений -->
+  <div id="property-modal" class="modal">
+    <div class="modal-content">
+      <button id="close-modal">×</button>
+      
+      <div class="modal-header">
+        <h3 id="modal-title">Объявления</h3>
+      </div>
+      
+      <div class="modal-body">
+        <div id="modal-loading" class="loading">
+          <div class="spinner_analitic"></div>
+          <p class="muted">Загружаем объявления...</p>
+        </div>
+        <div id="modal-content"></div>
+      </div>
+    </div>
+  </div>
 </body>
 </html>

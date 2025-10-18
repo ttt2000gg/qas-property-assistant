@@ -510,7 +510,50 @@
           window.addEventListener('scroll', onScroll, { passive: true });
           btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
         })();
-  
+        // Функция для обновления цветов диаграммы при смене темы
+        function updateChartTheme() {
+          if (!propertyTypesChart) return;
+          
+          // Получаем актуальные цвета
+          function getCSSColor(variable) {
+            const style = getComputedStyle(document.documentElement);
+            return style.getPropertyValue(variable).trim();
+          }
+          
+          const surfaceColor = getCSSColor('--surface');
+          const primaryColor = getCSSColor('--primary');
+          const textColor = getCSSColor('--text');
+          const borderColor = getCSSColor('--border');
+          
+          // Обновляем цвета обводки
+          propertyTypesChart.data.datasets[0].borderColor = surfaceColor;
+          propertyTypesChart.data.datasets[0].hoverBorderColor = primaryColor;
+          
+          // Обновляем цвета тултипов
+          propertyTypesChart.options.plugins.tooltip.backgroundColor = surfaceColor;
+          propertyTypesChart.options.plugins.tooltip.titleColor = textColor;
+          propertyTypesChart.options.plugins.tooltip.bodyColor = textColor;
+          propertyTypesChart.options.plugins.tooltip.borderColor = borderColor;
+          
+          // Обновляем hover цвета
+          propertyTypesChart.options.elements.arc.hoverBorderColor = primaryColor;
+          
+          propertyTypesChart.update('none'); // Обновляем без анимации
+        }
+
+        // Обработчик смены темы для диаграммы
+        document.addEventListener('DOMContentLoaded', function() {
+          const themeToggle = document.querySelector('.theme-toggle');
+          if (themeToggle) {
+            themeToggle.addEventListener('click', function() {
+              // Ждем немного чтобы тема успела примениться
+              setTimeout(updateChartTheme, 100);
+            });
+          }
+          
+          // Также обновляем при загрузке страницы на случай смены темы
+          setTimeout(updateChartTheme, 500);
+        });
         // Flatpickr (if available)
         try {
           if (window.flatpickr) {
@@ -803,29 +846,19 @@
             return style.getPropertyValue(variable).trim();
           }
         
-          // Получаем реальные цвета из CSS переменных
-          const primaryColor = getCSSColor('--primary') || '#8b5cf6';
-          const secondaryColor = getCSSColor('--secondary') || '#0ea5e9';
-          const accentColor = getCSSColor('--accent') || '#06b6d4';
-          const successColor = getCSSColor('--success') || '#1db954';
+          // Получаем цвет поверхности для обводки
           const surfaceColor = getCSSColor('--surface') || '#ffffff';
+          const primaryColor = getCSSColor('--primary') || '#8b5cf6';
           const textColor = getCSSColor('--text') || '#1e1b4b';
           const borderColor = getCSSColor('--border') || '#ddd6fe';
         
-          // Цвета из вашей палитры CSS (реальные значения)
+          // Цвета для секций диаграммы
           const backgroundColors = [
-            primaryColor,      // #5b7cfa / #8b5cf6
-            secondaryColor,    // #8a5cf6 / #0ea5e9  
-            accentColor,       // #22c1c3 / #06b6d4
-            successColor,      // #1db954
-            '#f59e0b',         // желтый для контраста
-            '#ec4899',         // розовый
-            '#8b5cf6',         // фиолетовый
-            '#3b82f6',         // синий
-            '#10b981',         // зеленый
-            '#f97316',         // оранжевый
-            '#6366f1',         // индиго
-            '#14b8a6'          // бирюзовый
+            primaryColor,
+            getCSSColor('--secondary') || '#0ea5e9',
+            getCSSColor('--accent') || '#06b6d4',
+            getCSSColor('--success') || '#1db954',
+            '#f59e0b', '#ec4899', '#8b5cf6', '#3b82f6', '#10b981', '#f97316'
           ];
         
           propertyTypesChart = new Chart(ctx, {
@@ -836,18 +869,18 @@
                 data: percentages,
                 backgroundColor: backgroundColors.slice(0, labels.length),
                 borderColor: surfaceColor,
-                borderWidth: 3, // Увеличиваем границу чтобы не было обрезки
-                hoverOffset: 8, // Уменьшаем смещение при ховере
-                hoverBorderWidth: 3, // Оставляем такой же как обычная граница
-                hoverBorderColor: surfaceColor // Граница при ховере остается такой же
+                borderWidth: 3,
+                hoverOffset: 15, // Увеличиваем смещение при ховере
+                hoverBorderWidth: 4, // Увеличиваем границу при ховере
+                hoverBorderColor: primaryColor // Подсвечиваем границу основным цветом
               }]
             },
             options: {
               responsive: true,
               maintainAspectRatio: true,
-              cutout: '50%', // Уменьшаем вырез чтобы было больше места
+              cutout: '55%',
               layout: {
-                padding: 10 // Добавляем отступы вокруг диаграммы
+                padding: 20 // Увеличиваем отступы чтобы было место для увеличения
               },
               plugins: {
                 legend: {
@@ -867,7 +900,7 @@
                       const label = context.label || '';
                       const value = context.parsed || 0;
                       const count = counts[context.dataIndex] || 0;
-                      return `${label}: ${value}% (${count} объявлений)`;
+                      return `${label}: ${value}% (${count} объявлений) - кликните для подробностей`;
                     },
                     title: function(tooltipItems) {
                       return 'Тип недвижимости';
@@ -882,64 +915,249 @@
                 easing: 'easeOutQuart'
               },
               hover: {
-                animationDuration: 200,
-                mode: 'nearest', // Более точное определение ховера
-                intersect: true
+                mode: 'nearest',
+                intersect: true,
+                animationDuration: 300 // Плавная анимация ховера
               },
               elements: {
                 arc: {
                   borderWidth: 3,
-                  hoverBorderWidth: 3, // Убираем увеличение границы при ховере
-                  hoverOffset: 8, // Минимальное смещение
-                  borderRadius: 2 // Легкое скругление углов секций
+                  hoverBorderWidth: 4,
+                  hoverOffset: 12, // Чуть меньше смещение для более плавного эффекта
+                  borderRadius: 3,
+                  hoverBackgroundColor: function(context) {
+                    const index = context.dataIndex;
+                    const originalColor = backgroundColors[index % backgroundColors.length];
+                    return lightenColor(originalColor, 15);
+                  },
+                  // Плавные переходы
+                  transitions: {
+                    hoverOffset: {
+                      animation: {
+                        duration: 200,
+                        easing: 'easeOutQuart'
+                      }
+                    },
+                    hoverBorderWidth: {
+                      animation: {
+                        duration: 200,
+                        easing: 'easeOutQuart'
+                      }
+                    },
+                    backgroundColor: {
+                      animation: {
+                        duration: 200,
+                        easing: 'easeOutQuart'
+                      }
+                    }
+                  }
+                }
+              },
+              // Добавляем обработчик клика
+              onClick: (evt, elements) => {
+                if (elements.length > 0) {
+                  const index = elements[0].index;
+                  const propertyType = labels[index];
+                  const count = counts[index];
+                  showPropertiesModal(propertyType, data.district, data.target_date, count);
                 }
               }
             }
           });
         
           // Создаем кастомную легенду
-          createCustomLegend(data.distribution, data.target_date, data.used_file);
+          createCustomLegend(data.distribution, data.target_date, data.used_file, data.district);
         }
         
-        function createCustomLegend(distribution, actualDate, usedFile) {
+        // Вспомогательная функция для осветления цвета
+        function lightenColor(color, percent) {
+          // Простая реализация для hex цветов
+          if (color.startsWith('#')) {
+            const num = parseInt(color.slice(1), 16);
+            const amt = Math.round(2.55 * percent);
+            const R = (num >> 16) + amt;
+            const G = (num >> 8 & 0x00FF) + amt;
+            const B = (num & 0x0000FF) + amt;
+            return "#" + (
+              0x1000000 +
+              (R < 255 ? R < 1 ? 0 : R : 255) * 0x10000 +
+              (G < 255 ? G < 1 ? 0 : G : 255) * 0x100 +
+              (B < 255 ? B < 1 ? 0 : B : 255)
+            ).toString(16).slice(1);
+          }
+          return color; // Для CSS переменных возвращаем как есть
+        }
+        
+        // Новая функция для показа модального окна
+        async function showPropertiesModal(propertyType, district, targetDate, count) {
+          
+          const modal = document.getElementById('property-modal');
+          const modalTitle = document.getElementById('modal-title');
+          const modalContent = document.getElementById('modal-content');
+          const modalLoading = document.getElementById('modal-loading');
+          const closeModal = document.getElementById('close-modal');
+        
+          // Устанавливаем заголовок
+          if (propertyType === "Другие") {
+            modalTitle.textContent = `Разные типы недвижимости в ${district} (${count} объявлений)`;
+          } else {
+            modalTitle.textContent = `${propertyType} в ${district} (${count} объявлений)`;
+          }
+        
+          // Показываем загрузку
+          modalLoading.style.display = 'block';
+          modalContent.innerHTML = '';
+          
+          // Важно: используем display: flex для центрирования
+          modal.style.display = 'flex';
+
+          try {
+            // Загружаем данные объявлений
+            const properties = await fetchPropertiesByType(propertyType, district, targetDate);
+            
+            // Скрываем загрузку
+            modalLoading.style.display = 'none';
+
+            if (properties && properties.length > 0) {
+              let contentHTML = `<div style="margin-bottom: 16px; color: var(--muted); font-size: 14px;">
+                Найдено ${properties.length} объявлений ${propertyType === "Другие" ? "в категории 'Другие'" : `типа "${propertyType}"`}
+              </div>`;
+
+              properties.forEach(property => {
+                // Для категории "Другие" показываем оригинальный тип, для остальных - выбранный тип
+                const displayType = propertyType === "Другие" ? (property.original_type || 'Неизвестно') : propertyType;
+                
+                contentHTML += `
+                  <div class="modal-property-item">
+                    <h4>${property.title || 'Без названия'}</h4>
+                    <div class="modal-property-meta">
+                      ${property.price ? `<span class="modal-property-chip"><strong>Цена:</strong> ${property.price}</span>` : ''}
+                      <span class="modal-property-chip"><strong>Тип:</strong> ${displayType}</span>
+                      ${property.area ? `<span class="modal-property-chip"><strong>Площадь:</strong> ${property.area}</span>` : ''}
+                      ${property.bedrooms ? `<span class="modal-property-chip"><strong>Спальни:</strong> ${property.bedrooms}</span>` : ''}
+                      ${property.bathrooms ? `<span class="modal-property-chip"><strong>Ванные:</strong> ${property.bathrooms}</span>` : ''}
+                    </div>
+                    ${property.location ? `<div style="margin-bottom: 8px; font-size: 13px; color: var(--muted);"><strong>Район:</strong> ${property.location}</div>` : ''}
+                    ${propertyType === "Другие" && property.original_type ? '' : property.original_type && property.original_type !== propertyType ? `<div style="margin-bottom: 8px; font-size: 12px; color: var(--muted);"><strong>Оригинальный тип:</strong> ${property.original_type}</div>` : ''}
+                    ${property.url && property.url !== '#' ? `<a href="${property.url}" target="_blank" class="modal-property-link">Ссылка на объявление</a>` : ''}
+                  </div>
+                `;
+              });
+
+              modalContent.innerHTML = contentHTML;
+            } else {
+              modalContent.innerHTML = `
+                <div class="modal-empty">
+                  <p>Не найдено объявлений ${propertyType === "Другие" ? "в категории 'Другие'" : `типа "${propertyType}"`}</p>
+                  <p style="font-size: 14px; margin-top: 10px;">Попробуйте выбрать другую дату или район</p>
+                </div>
+              `;
+            }
+          } catch (error) {
+            modalLoading.style.display = 'none';
+            console.error('Ошибка при загрузке объявлений:', error);
+            
+            let errorMessage = error.message;
+            if (errorMessage.includes('Файл данных не найден')) {
+              errorMessage = 'Данные за выбранную дату не найдены';
+            } else if (errorMessage.includes('отсутствуют необходимые колонки')) {
+              errorMessage = 'В данных отсутствует информация о типах недвижимости';
+            }
+            
+            modalContent.innerHTML = `
+              <div class="modal-empty" style="color: var(--danger);">
+                <p>Ошибка при загрузке объявлений</p>
+                <p style="font-size: 14px; margin-top: 10px;">${errorMessage}</p>
+                <p style="font-size: 12px; margin-top: 8px; opacity: 0.7;">Тип: ${propertyType}, Район: ${district}, Дата: ${targetDate}</p>
+              </div>
+            `;
+          }
+
+          // Обработчик закрытия модального окна
+          closeModal.onclick = () => {
+            modal.style.display = 'none';
+          };
+
+          // Закрытие при клике вне модального окна
+          modal.onclick = (e) => {
+            if (e.target === modal) {
+              modal.style.display = 'none';
+            }
+          };
+
+          // Закрытие по клавише Escape
+          document.addEventListener('keydown', function closeOnEscape(e) {
+            if (e.key === 'Escape') {
+              modal.style.display = 'none';
+              document.removeEventListener('keydown', closeOnEscape);
+            }
+          });
+        }
+        
+        // Функция для загрузки объявлений по типу недвижимости
+        async function fetchPropertiesByType(propertyType, district, targetDate) {
+          try {
+            const response = await fetch('/api/properties-by-type', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                property_type: propertyType,
+                district: district,
+                target_date: targetDate
+              })
+            });
+            
+            if (!response.ok) {
+              const error = await response.json().catch(() => ({}));
+              throw new Error(error.detail || 'Ошибка при загрузке объявлений');
+            }
+            
+            return await response.json();
+          } catch (error) {
+            throw error;
+          }
+        }
+        
+        function createCustomLegend(distribution, actualDate, usedFile, district) {
           const legendContainer = document.getElementById('property-types-legend');
           if (!legendContainer) return;
         
-          // Получаем реальные цвета
+          // Получаем реальные цвета для кружков
           function getCSSColor(variable) {
             const style = getComputedStyle(document.documentElement);
             return style.getPropertyValue(variable).trim();
           }
         
-          const primaryColor = getCSSColor('--primary') || '#8b5cf6';
-          const secondaryColor = getCSSColor('--secondary') || '#0ea5e9';
-          const accentColor = getCSSColor('--accent') || '#06b6d4';
-          const successColor = getCSSColor('--success') || '#1db954';
-          const surfaceColor = getCSSColor('--surface') || '#ffffff';
-          const surface2Color = getCSSColor('--surface-2') || '#f3f4f6';
-          const textColor = getCSSColor('--text') || '#1e1b4b';
-          const mutedColor = getCSSColor('--muted') || '#6b7280';
-          const borderColor = getCSSColor('--border') || '#ddd6fe';
-        
           const colors = [
-            primaryColor, secondaryColor, accentColor, successColor,
+            getCSSColor('--primary'),
+            getCSSColor('--secondary'),
+            getCSSColor('--accent'),
+            getCSSColor('--success'),
             '#f59e0b', '#ec4899', '#8b5cf6', '#3b82f6', '#10b981', '#f97316'
           ];
         
           let legendHTML = '<div class="property-types-legend">';
-          legendHTML += `<h4 style="margin-bottom: 12px; color: ${textColor}; font-weight: 600;">Типы недвижимости</h4>`;
-          legendHTML += `<div style="font-size: 0.8em; color: ${mutedColor}; margin-bottom: 16px; padding: 8px 12px; background: ${surface2Color}; border-radius: 8px;">`;
-          legendHTML += `</div>`;
+          legendHTML += '<h4 style="margin-bottom: 12px; color: var(--text); font-weight: 600;">Типы недвижимости</h4>';
           
+          // Информация о данных
+          legendHTML += `
+            <div class="property-types-info-panel">
+              <div class="property-types-info-date">Данные за: ${actualDate}</div>
+              ${usedFile ? `<div class="property-types-info-file">файл: ${usedFile}</div>` : ''}
+              <div class="property-types-info-total">Всего объявлений: <strong>${distribution.reduce((sum, item) => sum + item.count, 0)}</strong></div>
+            </div>
+          `;
+          
+          // Элементы легенды
           distribution.forEach((item, index) => {
             const color = colors[index % colors.length];
             
             legendHTML += `
-              <div class="legend-item" style="display: flex; align-items: center; margin-bottom: 10px; padding: 6px 8px; border-radius: 8px; transition: all 0.2s ease; background: ${surface2Color};">
-                <div class="legend-color" style="width: 16px; height: 16px; background-color: ${color}; border-radius: 4px; margin-right: 10px; border: 2px solid ${surfaceColor}; box-shadow: 0 4px 12px rgba(139, 92, 246, 0.08);"></div>
+              <div class="legend-item-card" data-type="${item.type}" data-count="${item.count}">
+                <div class="legend-color" style="background-color: ${color};"></div>
                 <div style="flex: 1;">
-                  <div style="font-weight: 600; color: ${textColor}; font-size: 0.9em;">${item.type}</div>
-                  <div style="font-size: 0.8em; color: ${mutedColor}; display: flex; justify-content: space-between; margin-top: 2px;">
+                  <div style="font-weight: 600; color: var(--text); font-size: 0.9em;">${item.type}</div>
+                  <div style="font-size: 0.8em; color: var(--muted); display: flex; justify-content: space-between; margin-top: 2px;">
                     <span>${item.percentage}%</span>
                     <span style="font-weight: 500;">${item.count} шт.</span>
                   </div>
@@ -948,23 +1166,13 @@
             `;
           });
           
-          // Общая статистика
-          const totalCount = distribution.reduce((sum, item) => sum + item.count, 0);
-          legendHTML += `
-            <div style="margin-top: 16px; padding: 10px 12px; background: ${surfaceColor}; border-radius: 8px; border: 1px solid ${borderColor};">
-              <div style="display: flex; justify-content: space-between; font-size: 0.85em;">
-                <span style="color: ${textColor}; font-weight: 600;">Всего объявлений: </span>
-                <span style="color: ${primaryColor}; font-weight: 700;">${totalCount}</span>
-              </div>
-            </div>
-          `;
-          
           legendHTML += '</div>';
           legendContainer.innerHTML = legendHTML;
         
-          // Добавляем обработчики hover для элементов легенды
-          const legendItems = legendContainer.querySelectorAll('.legend-item');
+          // Обработчики событий
+          const legendItems = legendContainer.querySelectorAll('.legend-item-card');
           legendItems.forEach((item, index) => {
+            // Hover эффект для диаграммы
             item.addEventListener('mouseenter', function() {
               if (propertyTypesChart) {
                 propertyTypesChart.setActiveElements([{ datasetIndex: 0, index: index }]);
@@ -977,6 +1185,13 @@
                 propertyTypesChart.setActiveElements([]);
                 propertyTypesChart.update();
               }
+            });
+        
+            // Клик для открытия модального окна
+            item.addEventListener('click', function() {
+              const propertyType = this.getAttribute('data-type');
+              const count = parseInt(this.getAttribute('data-count'));
+              showPropertiesModal(propertyType, district, actualDate, count);
             });
           });
         }
