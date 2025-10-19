@@ -118,7 +118,6 @@
       "type": "urltest",
       "tag": "auto",
       "outbounds": [
-        "🇩🇪 Германия VLESS [✅ - ∞ days left]",
         "🇩🇪 Германия 2 VLESS [✅ - ∞ days left]",
         "🇷🇺 🎦Youtube+Discord+Tg ✅",
         "🇫🇮 Финляндия VLESS [✅ - ∞ days left]",
@@ -159,31 +158,6 @@
       "url": "http://connectivitycheck.gstatic.com/generate_204",
       "interval": "10m0s",
       "idle_timeout": "1h40m0s"
-    },
-    {
-      "type": "vless",
-      "tag": "🇩🇪 Германия VLESS [✅ - ∞ days left]",
-      "server": "89.208.96.180",
-      "server_port": 8080,
-      "uuid": "3049f557-1f8e-410d-8b60-b53557c6067a",
-      "flow": "xtls-rprx-vision",
-      "tls": {
-        "enabled": true,
-        "server_name": "yandex.com",
-        "utls": {
-          "enabled": true,
-          "fingerprint": "chrome"
-        },
-        "reality": {
-          "enabled": true,
-          "public_key": "iPjWLvXWt7ABJaSRRwzjgLrvlJlwoYQZN8zF-G3D-Qs",
-          "short_id": "27cfa05000c23cc4"
-        }
-      },
-      "multiplex": {
-        "protocol": "h2mux",
-        "max_streams": 8
-      }
     },
     {
       "type": "vless",
