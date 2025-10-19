@@ -14,3 +14,4 @@ property-finders.html
 *.xlsx
 *.log
 *.pbf
+ip_geo_cache.json

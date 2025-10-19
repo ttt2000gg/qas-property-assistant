@@ -41,4 +41,4 @@ RUN sing-box version && \
     python -c "import socks; print('PySocks OK')" && \
     python -c "import requests; print('requests OK')"
 
-CMD ["python", "new_parsing.py"]
+CMD ["python", "backend.py"]

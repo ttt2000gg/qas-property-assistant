@@ -23,7 +23,7 @@ ExecStart=docker run --rm -e no_proxy="localhost,127.0.0.0/8,::1" \
 -e ALL_PROXY="socks://127.0.0.1:12334/" \
 -e all_proxy="socks://127.0.0.1:12334/" \
 --network host --name qas-shmurik --volume /var/qas/:/qas \
---volume /var/log/qas:/var/log/qas qas:0.1 python new_parsing.py
+--volume /var/log/qas:/var/log/qas qas:0.1 python async_new_parsing.py
 
 ExecStop=/usr/bin/docker stop qas-shmurik
 Restart=on-failure
