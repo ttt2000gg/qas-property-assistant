@@ -64,7 +64,27 @@
       <div class="grid" id="results" style="display:none;">
         <div class="center" id="period-info" style="color:var(--muted);"></div>
 
-        <div class="stats" id="stats"></div>
+        <div class="stats" id="stats">
+          <div class="stat-card">
+            <h3>Актуальные объявления</h3>
+            <p id="current-ads-count">0</p>
+          </div>
+          <div class="stat-card">
+            <h3>Проданные</h3>
+            <p id="disappeared-count">0</p>
+          </div>
+          <div class="stat-card">
+            <h3>Изменения цен</h3>
+            <p id="changes-count">0</p>
+          </div>
+          <div class="stat-card">
+            <h3>Среднее изменение</h3>
+            <div class="trend" id="avg-change-trend">
+              <span>→</span>
+              <span>0%</span>
+            </div>
+          </div>
+        </div>
 
         <div class="card" style="margin-top: 20px;">
           <h2 style="text-align: center; margin-bottom: 8px;">
@@ -108,12 +128,12 @@
         
 
         <div class="tabs" role="tablist">
-          <div class="tab active" data-tab="new" role="tab">Новые <span class="count" id="new-count">0</span></div>
-          <div class="tab" data-tab="disappeared" role="tab">Проданные <span class="count" id="disappeared-count">0</span></div>
-          <div class="tab" data-tab="changes" role="tab">Изменения цен <span class="count" id="changes-count">0</span></div>
+          <div class="tab active" data-tab="current" role="tab">Актуальные <span class="count" id="current-tab-count">0</span></div>
+          <div class="tab" data-tab="disappeared" role="tab">Проданные <span class="count" id="disappeared-tab-count">0</span></div>
+          <div class="tab" data-tab="changes" role="tab">Изменения цен <span class="count" id="changes-tab-count">0</span></div>
         </div>
 
-        <div class="tab-content active" id="new-content"></div>
+        <div class="tab-content active" id="current-content"></div>
         <div class="tab-content" id="disappeared-content"></div>
         <div class="tab-content" id="changes-content"></div>
       </div>

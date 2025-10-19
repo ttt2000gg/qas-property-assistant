@@ -39,58 +39,57 @@
        ========================= */
     function safeEl(id) { return document.getElementById(id); }
   
-    /* =========================
-      MAP (index.html)
-      Wrap in check: only run if #map exists
-      ========================= */
-      if (document.getElementById('map')) {
-        // All variables scoped to this block
-        (function mapModule(){
-          const map = L.map('map', {
-            preferCanvas: true,
-            zoomControl: false,
-            attributionControl: false,
-            // ИЗМЕНЕНИЕ: Новые границы только для Дубая
-            maxBounds: L.latLngBounds(
-              L.latLng(24.8, 55.0),   // Юго-западная точка (нижний левый угол)
-              L.latLng(25.4, 55.6)    // Северо-восточная точка (верхний правый угол)
-            ),
-            maxBoundsViscosity: 1.0 
-          }).setView([25.2048, 55.2708], 11); // Центр Дубая
-      
-          L.control.zoom({ position: 'topright' }).addTo(map);
-          // ИЗМЕНЕНИЕ: Увеличиваем минимальный zoom для лучшего отображения Дубая
-          map.setMinZoom(10);
-          map.setMaxZoom(19);
-          
-          // Остальной код остается без изменений...
-          map.on('drag', function() {
-            map.panInsideBounds(map.options.maxBounds, { animate: false });
-          });
-      
-          L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
-            subdomains: 'abcd',
-            maxZoom: 19
-          }).addTo(map);
+  /* =========================
+    MAP (index.html)
+    Wrap in check: only run if #map exists
+    ========================= */
+    if (document.getElementById('map')) {
+      // All variables scoped to this block
+      (function mapModule(){
+        const map = L.map('map', {
+          preferCanvas: true,
+          zoomControl: false,
+          attributionControl: false,
+          // ИЗМЕНЕНИЕ: Новые границы только для Дубая
+          maxBounds: L.latLngBounds(
+            L.latLng(24.8, 55.0),   // Юго-западная точка (нижний левый угол)
+            L.latLng(25.4, 55.6)    // Северо-восточная точка (верхний правый угол)
+          ),
+          maxBoundsViscosity: 1.0 
+        }).setView([25.2048, 55.2708], 11); // Центр Дубая
     
-  
+        L.control.zoom({ position: 'topright' }).addTo(map);
+        // ИЗМЕНЕНИЕ: Увеличиваем минимальный zoom для лучшего отображения Дубая
+        map.setMinZoom(10);
+        map.setMaxZoom(19);
+        
+        // Остальной код остается без изменений...
+        map.on('drag', function() {
+          map.panInsideBounds(map.options.maxBounds, { animate: false });
+        });
+    
+        L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+          attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
+          subdomains: 'abcd',
+          maxZoom: 19
+        }).addTo(map);
+    
         // State
         let districts = [];
         let districtLayers = [];
         let highlightedDistricts = [];
         let drawnRectangle = null;
         let autoCompleteJS = null;
-  
+    
         const drawRectBtn = document.getElementById('draw-rect-btn');
         const clearBtn = document.getElementById('clear-btn');
         const searchButton = document.getElementById('search-button');
         const locateBtn = document.getElementById('locate-btn');
         const spinner = document.getElementById('spinner');
-  
+    
         /* Helpers to avoid errors when elements are missing */
         function setDisplayIfExists(el, val) { if (el) el.style.display = val; }
-  
+    
         function convertGeoJSONCoords(geojsonCoords) {
           if (!geojsonCoords) return [];
           if (Array.isArray(geojsonCoords[0]) && Array.isArray(geojsonCoords[0][0])) {
@@ -98,7 +97,105 @@
           }
           return geojsonCoords.map(coord => [coord[1], coord[0]]);
         }
-  
+    
+        function calculatePolygonArea(coordinates) {
+          // Вычисляем площадь полигона в условных единицах
+          if (!coordinates || coordinates.length === 0) return 0;
+          
+          let area = 0;
+          const coords = coordinates[0]; // Берем внешнее кольцо полигона
+          
+          for (let i = 0; i < coords.length - 1; i++) {
+            const [x1, y1] = coords[i];
+            const [x2, y2] = coords[i + 1];
+            area += (x1 * y2 - x2 * y1);
+          }
+          
+          return Math.abs(area) / 2;
+        }
+    
+        function isPolygonInsidePolygon(innerPolygon, outerPolygon) {
+          // Проверяем, находится ли innerPolygon внутри outerPolygon
+          // Для простоты проверяем несколько точек внутреннего полигона
+          const innerCoords = innerPolygon.boundary.coordinates[0];
+          const outerCoords = outerPolygon.boundary.coordinates[0];
+          
+          // Проверяем несколько точек внутреннего полигона
+          const testPoints = [
+            innerCoords[0], // первая точка
+            innerCoords[Math.floor(innerCoords.length / 2)], // средняя точка
+            innerCoords[innerCoords.length - 2] // последняя точка (предпоследняя, т.к. последняя равна первой)
+          ];
+          
+          for (const point of testPoints) {
+            if (!isPointInPolygon(point, outerCoords)) {
+              return false;
+            }
+          }
+          
+          return true;
+        }
+    
+        function isPointInPolygon(point, polygon) {
+          // Алгоритм ray casting для проверки нахождения точки в полигоне
+          const [x, y] = point;
+          let inside = false;
+          
+          for (let i = 0, j = polygon.length - 1; i < polygon.length; j = i++) {
+            const [xi, yi] = polygon[i];
+            const [xj, yj] = polygon[j];
+            
+            const intersect = ((yi > y) !== (yj > y)) &&
+              (x < (xj - xi) * (y - yi) / (yj - yi) + xi);
+            
+            if (intersect) inside = !inside;
+          }
+          
+          return inside;
+        }
+    
+        function filterMainDistricts(allDistricts) {
+          // Сортируем районы по площади (от большего к меньшему)
+          const districtsWithArea = allDistricts.map(district => {
+            if (!district.boundary || district.boundary.type !== "Polygon") {
+              return { ...district, area: 0 };
+            }
+            
+            const area = calculatePolygonArea(district.boundary.coordinates);
+            return { ...district, area };
+          }).filter(d => d.area > 0); // Игнорируем районы без площади
+          
+          // Сортируем по убыванию площади
+          districtsWithArea.sort((a, b) => b.area - a.area);
+          
+          const mainDistricts = [];
+          
+          for (let i = 0; i < districtsWithArea.length; i++) {
+            const currentDistrict = districtsWithArea[i];
+            let isContained = false;
+            
+            // Проверяем, не содержится ли текущий район в каком-либо уже добавленном большом районе
+            for (let j = 0; j < mainDistricts.length; j++) {
+              const mainDistrict = mainDistricts[j];
+              
+              // Если текущий район значительно меньше и находится внутри главного района
+              if (currentDistrict.area < mainDistrict.area * 0.3 && 
+                  isPolygonInsidePolygon(currentDistrict, mainDistrict)) {
+                isContained = true;
+                break;
+              }
+            }
+            
+            // Если район не содержится в других главных районах, добавляем его
+            if (!isContained) {
+              mainDistricts.push(currentDistrict);
+            }
+          }
+          
+          console.log(`Отфильтровано: ${allDistricts.length} -> ${mainDistricts.length} главных районов`);
+          return mainDistricts;
+        }
+    
         function createDistrictPolygon(district) {
           if (!district.boundary || !district.boundary.coordinates) {
             console.warn(`Пропускаем ${district.name} - нет координат`);
@@ -132,7 +229,7 @@
             return null;
           }
         }
-  
+    
         function updateSelectedAreasList(highlighted) {
           const selectedDistrictsList = document.getElementById('selectedDistrictsList');
           if (!selectedDistrictsList) return; // if not present, don't try to update
@@ -153,12 +250,12 @@
             }
           });
         }
-  
+    
         function highlightDistrict(layer, color = '#5b7cfa') {
           layer.setStyle({ color, fillColor: color, fillOpacity: 0.3, weight: 3, dashArray: null });
           layer.bringToFront();
         }
-  
+    
         function clearHighlights() {
           districtLayers.forEach(dl => {
             if (dl && dl.polygon) dl.polygon.setStyle({ color: '#999', weight: 1, fillOpacity: 0 });
@@ -173,20 +270,20 @@
             drawnRectangle = null;
           }
         }
-  
+    
         function searchDistrict() {
           const input = document.getElementById('autocomplete');
           if (!input) return;
           const nameRaw = input.value.trim();
           if (!nameRaw) return;
           const normalizedQuery = nameRaw.toLowerCase().replace(/\s+/g, '-').replace(/[^\w-]/g, '');
-  
+    
           let match = districtLayers.find(dl => {
             if (!dl.data || !dl.data.name) return false;
             const normalizedName = dl.data.name.toLowerCase().replace(/\s+/g, '-').replace(/[^\w-]/g, '');
             return normalizedName === normalizedQuery || normalizedName.includes(normalizedQuery) || normalizedQuery.includes(normalizedName);
           });
-  
+    
           if (match) {
             clearHighlights();
             highlightDistrict(match.polygon);
@@ -196,11 +293,11 @@
             if (clearBtn) clearBtn.disabled = false;
             return;
           }
-  
+    
           const event = new CustomEvent('autoComplete_noResult', { detail: { query: nameRaw, results: [] } });
           document.dispatchEvent(event);
         }
-  
+    
         // Draw rectangle
         if (drawRectBtn) {
           drawRectBtn.addEventListener('click', () => {
@@ -228,23 +325,23 @@
             });
           });
         }
-  
+    
         if (clearBtn) {
           clearBtn.addEventListener('click', () => clearHighlights());
         }
-  
+    
         if (searchButton) searchButton.addEventListener('click', searchDistrict);
         const acInputEl = document.getElementById('autocomplete');
         if (acInputEl) {
           acInputEl.addEventListener('keypress', (e) => { if (e.key === 'Enter') searchDistrict(); });
         }
-  
+    
         const uaeBounds = L.latLngBounds(L.latLng(22.5, 51.5), L.latLng(26.5, 56.5));
         if (locateBtn) {
           locateBtn.addEventListener('click', () => {
             if (spinner) setDisplayIfExists(spinner, 'block');
             locateBtn.classList.add('loading');
-  
+    
             map.locate({ setView: false, maxZoom: 15, enableHighAccuracy: true, timeout: 10000 })
               .on('locationfound', e => {
                 if (spinner) setDisplayIfExists(spinner, 'none');
@@ -273,15 +370,18 @@
               });
           });
         }
-  
+    
         // Load districts.json
         if (spinner) setDisplayIfExists(spinner, 'block');
         fetch('/districts.json')
           .then(res => res.json())
           .then(data => {
             districts = data;
-            const names = data.map(d => d.name);
-  
+            
+            // ФИЛЬТРАЦИЯ: Оставляем только главные районы
+            const mainDistricts = filterMainDistricts(data);
+            const names = mainDistricts.map(d => d.name);
+    
             // Initialize autocomplete only if autoComplete library is present
             try {
               if (window.autoComplete) {
@@ -329,17 +429,17 @@
                     }
                   }
                 });
-  
+    
                 map.on('click', () => { try { autoCompleteJS.close(); } catch (e) {} });
               }
             } catch (err) {
               console.warn('autoComplete init failed', err);
             }
-  
-            // Filter valid polygons
-            const validDistricts = data.filter(d => d.boundary && (d.boundary.type === "Polygon" || d.boundary.type === "MultiPolygon"));
-            console.log(`Загружено ${data.length} районов, из них ${validDistricts.length} валидных полигонов`);
-  
+    
+            // Filter valid polygons from main districts
+            const validDistricts = mainDistricts.filter(d => d.boundary && (d.boundary.type === "Polygon" || d.boundary.type === "MultiPolygon"));
+            console.log(`Загружено ${data.length} районов, отфильтровано до ${validDistricts.length} главных районов`);
+    
             validDistricts.forEach((d, index) => {
               setTimeout(() => {
                 const polygon = createDistrictPolygon(d);
@@ -363,7 +463,7 @@
                       </button>
                     </div>
                   `);
-  
+    
                   polygon.on('click', () => {
                     clearHighlights();
                     highlightDistrict(polygon);
@@ -374,12 +474,12 @@
                     const acEl = document.querySelector("#autocomplete");
                     if (acEl) acEl.value = '';
                   });
-  
+    
                   districtLayers.push({ polygon, data: d });
                 }
               }, index * 5);
             });
-  
+    
             if (spinner) setDisplayIfExists(spinner, 'none');
           })
           .catch(error => {
@@ -390,7 +490,7 @@
             }
             if (spinner) setDisplayIfExists(spinner, 'none');
           });
-  
+    
         // Remove district from highlighted set (delegated)
         document.addEventListener('click', function(e) {
           if (e.target.classList.contains('remove-district-btn')) {
@@ -408,7 +508,7 @@
             }
           }
         });
-  
+    
         // District page loader (if path /district/...)
         document.addEventListener('DOMContentLoaded', function() {
           const path = decodeURIComponent(window.location.pathname || '');
@@ -426,7 +526,7 @@
             } else {
               showNotFound();
             }
-  
+    
             const header = document.querySelector('.header');
             if (header) header.style.display = 'none';
             const appEl = document.getElementById('app');
@@ -437,7 +537,7 @@
             if (districtPage) districtPage.style.display = 'block';
           }
         });
-  
+    
         function renderDistrict(data) {
           const container = document.getElementById('districtContent');
           if (!container) return;
@@ -469,14 +569,14 @@
           const notFoundEl = document.getElementById('districtNotFound');
           if (notFoundEl) notFoundEl.style.display = 'none';
         }
-  
+    
         function showNotFound() {
           const container = document.getElementById('districtContent');
           if (container) container.innerHTML = '';
           const notFoundEl = document.getElementById('districtNotFound');
           if (notFoundEl) notFoundEl.style.display = 'block';
         }
-  
+    
         // Modal helpers used by rendered district gallery
         window.openModal = function(src) {
           const modal = document.getElementById('imageModal');
@@ -485,13 +585,13 @@
           modal.style.display = 'block';
           modalImg.src = src;
         };
-  
+    
         window.closeModal = function() {
           const modal = document.getElementById('imageModal');
           if (!modal) return;
           modal.style.display = 'none';
         };
-  
+    
       })(); // end mapModule
     } // end if map exists
   
@@ -563,7 +663,7 @@
         } catch (e) { console.warn('flatpickr init failed', e); }
   
         // State
-        let currentData = null; let currentTab = 'new'; let currentPage = 1; const perPage = 25; let selectedDistrict = '';
+        let currentData = null; let currentTab = 'current'; let currentPage = 1; const perPage = 25; let selectedDistrict = '';
         const districtsCache = new Map();
   
         // District autocomplete for analyst page
@@ -900,7 +1000,7 @@
                       const label = context.label || '';
                       const value = context.parsed || 0;
                       const count = counts[context.dataIndex] || 0;
-                      return `${label}: ${value}% (${count} объявлений)`;
+                      return `${label}: ${value}% (${count} объявлений) - кликните для подробностей`;
                     },
                     title: function(tooltipItems) {
                       return 'Тип недвижимости';
@@ -1341,15 +1441,39 @@
           const avgPriceChange = changeCount > 0 ? totalChangePercent / changeCount : 0;
         
           const stats = {
-            total_ads: (data.new_ads?.total || 0) + (data.disappeared_ads?.total || 0) + (data.price_changes?.total || 0),
-            new_ads: data.new_ads?.total || 0,
+            current_ads: data.current_ads?.total || 0,
             disappeared_ads: data.disappeared_ads?.total || 0,
-            // note: we'll recalc price_changes total below based on filtered items
-            price_changes: 0,
+            price_changes: data.price_changes?.total || 0,
             avg_price_change: avgPriceChange
           };
         
-          const mapAd = (raw) => {
+          const mapCurrentAd = (raw) => {
+            const title = raw.title || raw.Title || raw.name || raw.header || '';
+            const type = raw.property_type || raw['Property type'] || raw.type || '';
+            const location = raw.location || raw.Location || raw.region || '';
+            const areaStr = formatSizeFromItem(raw);
+            const bedrooms = raw.bedrooms ?? raw.Bedrooms ?? raw.rooms ?? '';
+            const bathrooms = raw.bathrooms ?? raw.Bathrooms ?? raw.baths ?? '';
+            const url = raw.url || raw.Link || raw.link || raw.href || '#';
+            const price = formatPriceFromItem(raw);
+            const date = raw.date || endDate;
+            
+            return { 
+              title, 
+              type, 
+              district: location, 
+              area: areaStr, 
+              size: areaStr, 
+              bedrooms, 
+              bathrooms, 
+              url, 
+              price,
+              date,
+              _raw: raw 
+            };
+          };
+        
+          const mapDisappearedAd = (raw) => {
             const title = raw.title || raw.Title || raw.name || raw.header || '';
             const type = raw.property_type || raw['Property type'] || raw.type || '';
             const location = raw.location || raw.Location || raw.region || '';
@@ -1359,13 +1483,26 @@
             const url = raw.url || raw.Link || raw.link || raw.href || '#';
             const initial_price = formatPriceFromItem(raw);
             const date_change = raw.date_change || raw['Date Change'] || raw.DateChange || '';
-            return { title, type, district: location, area: areaStr, size: areaStr, bedrooms, bathrooms, url, initial_price, appeared_date: date_change, _raw: raw };
+            
+            return { 
+              title, 
+              type, 
+              district: location, 
+              area: areaStr, 
+              size: areaStr, 
+              bedrooms, 
+              bathrooms, 
+              url, 
+              initial_price, 
+              disappeared_date: date_change, 
+              _raw: raw 
+            };
           };
         
           const mapChangeItem = (raw) => {
-            const base = mapAd(raw);
+            const base = mapCurrentAd(raw);
             const currency = raw.currency || raw.Currency || '';
-            // filter history to only valid changes
+            
             const rawHistory = (raw.history || []);
             const filteredHistory = rawHistory.map(h => {
               const cp = (h.change_percent !== undefined) ? (typeof h.change_percent === 'number' ? h.change_percent : parseFloat(String(h.change_percent).replace(',', '.'))) : NaN;
@@ -1379,70 +1516,85 @@
                 change_percent: h.change_percent
               }));
         
-            return { ...base, price: formatPriceFromItem(raw), history: filteredHistory };
+            return { ...base, history: filteredHistory };
           };
         
-          // Build result sets, but for price_changes only include items with at least one valid history row
-          const new_ads = {
-            data: (data.new_ads?.data || []).map(mapAd),
-            pagination: { page: data.new_ads?.page || 1, per_page: data.new_ads?.per_page || 25, total_pages: data.new_ads?.total_pages || 1, total: data.new_ads?.total || 0 }
+          // Build result sets
+          const current_ads = {
+            data: (data.current_ads?.data || []).map(mapCurrentAd),
+            pagination: { 
+              page: data.current_ads?.page || 1, 
+              per_page: data.current_ads?.per_page || 25, 
+              total_pages: data.current_ads?.total_pages || 1, 
+              total: data.current_ads?.total || 0 
+            }
           };
         
           const disappeared_ads = {
-            data: (data.disappeared_ads?.data || []).map(mapAd).map(item => ({ ...item, last_price: item.initial_price, disappeared_date: item.appeared_date })),
-            pagination: { page: data.disappeared_ads?.page || 1, per_page: data.disappeared_ads?.per_page || 25, total_pages: data.disappeared_ads?.total_pages || 1, total: data.disappeared_ads?.total || 0 }
+            data: (data.disappeared_ads?.data || []).map(mapDisappearedAd),
+            pagination: { 
+              page: data.disappeared_ads?.page || 1, 
+              per_page: data.disappeared_ads?.per_page || 25, 
+              total_pages: data.disappeared_ads?.total_pages || 1, 
+              total: data.disappeared_ads?.total || 0 
+            }
           };
         
-          const rawPriceChanges = (data.price_changes?.data || []);
-          const mappedPriceChanges = rawPriceChanges.map(mapChangeItem).filter(item => (item.history && item.history.length > 0));
-          const priceChangesPagination = { page: data.price_changes?.page || 1, per_page: data.price_changes?.per_page || 25, total_pages: data.price_changes?.total_pages || 1, total: mappedPriceChanges.length };
-        
-          stats.price_changes = mappedPriceChanges.length;
+          const price_changes = {
+            data: (data.price_changes?.data || []).map(mapChangeItem).filter(item => (item.history && item.history.length > 0)),
+            pagination: { 
+              page: data.price_changes?.page || 1, 
+              per_page: data.price_changes?.per_page || 25, 
+              total_pages: data.price_changes?.total_pages || 1, 
+              total: data.price_changes?.total || 0 
+            }
+          };
         
           return {
             period: { start: startDate, end: endDate },
             district,
             stats,
-            new_ads,
+            current_ads,
             disappeared_ads,
-            price_changes: {
-              data: mappedPriceChanges,
-              pagination: priceChangesPagination
-            }
+            price_changes
           };
         }
         
   
         function displayResults(data) {
-          currentData = data; currentPage = 1;
+          currentData = data; 
+          currentPage = 1;
           const periodInfo = document.getElementById('period-info');
           if (periodInfo) periodInfo.textContent = `Анализ района: ${data.district} (с ${data.period.start} по ${data.period.end})`;
+          
           // Показать выбранный район над графиком
           const chartDistrictEl = document.getElementById('chart-district-name');
           if (chartDistrictEl) chartDistrictEl.textContent = data.district || 'Дубай';
+          
           const statsEl = document.getElementById('stats');
           if (statsEl) {
             statsEl.innerHTML = `
-              <div class="stat-card"><h3>Всего объявлений</h3><p>${data.stats.total_ads}</p></div>
-              <div class="stat-card"><h3>Новые объявления</h3><p>${data.stats.new_ads}</p></div>
-              <div class="stat-card"><h3>Проданные</h3><p>${data.stats.disappeared_ads}</p></div>
-              <div class="stat-card"><h3>Изменения цен</h3><p>${data.stats.price_changes}</p></div>
+              <div class="stat-card"><h3>Актуальные объявления</h3><p id="current-ads-count">${data.stats.current_ads}</p></div>
+              <div class="stat-card"><h3>Проданные</h3><p id="disappeared-ads-count">${data.stats.disappeared_ads}</p></div>
+              <div class="stat-card"><h3>Изменения цен</h3><p id="changes-ads-count">${data.stats.price_changes}</p></div>
               <div class="stat-card">
                 <h3>Среднее изменение</h3>
-                <div class="trend ${data.stats.avg_price_change >= 0 ? 'up' : 'down'}">
+                <div class="trend ${data.stats.avg_price_change >= 0 ? 'up' : 'down'}" id="avg-change-trend">
                   <span>${data.stats.avg_price_change >= 0 ? '▲' : '▼'}</span>
                   <span>${data.stats.avg_price_change >= 0 ? '+' : ''}${data.stats.avg_price_change.toFixed(2)}%</span>
                 </div>
               </div>`;
           }
-  
-          const newCount = document.getElementById('new-count');
-          const disCount = document.getElementById('disappeared-count');
-          const chCount = document.getElementById('changes-count');
-          if (newCount) newCount.textContent = data.stats.new_ads;
+        
+          // Обновляем счетчики вкладок
+          const currentCount = document.getElementById('current-tab-count');
+          const disCount = document.getElementById('disappeared-tab-count');
+          const chCount = document.getElementById('changes-tab-count');
+          
+          if (currentCount) currentCount.textContent = data.stats.current_ads;
           if (disCount) disCount.textContent = data.stats.disappeared_ads;
           if (chCount) chCount.textContent = data.stats.price_changes;
-  
+        
           updateTabContent();
           const resultsEl = document.getElementById('results');
           if (resultsEl) resultsEl.style.display = 'block';
@@ -1451,46 +1603,75 @@
         function updateTabContent() {
           if (!currentData) return;
           let contentData = [], paginationData = { total: 0, total_pages: 1 };
-          if (currentTab === 'new') { contentData = currentData.new_ads.data; paginationData = currentData.new_ads.pagination; }
-          else if (currentTab === 'disappeared') { contentData = currentData.disappeared_ads.data; paginationData = currentData.disappeared_ads.pagination; }
-          else if (currentTab === 'changes') { contentData = currentData.price_changes.data; paginationData = currentData.price_changes.pagination; }
-  
+          
+          if (currentTab === 'current') { 
+            contentData = currentData.current_ads.data; 
+            paginationData = currentData.current_ads.pagination; 
+          }
+          else if (currentTab === 'disappeared') { 
+            contentData = currentData.disappeared_ads.data; 
+            paginationData = currentData.disappeared_ads.pagination; 
+          }
+          else if (currentTab === 'changes') { 
+            contentData = currentData.price_changes.data; 
+            paginationData = currentData.price_changes.pagination; 
+          }
+        
           const contentElement = document.getElementById(`${currentTab}-content`);
           if (!contentElement) return;
           contentElement.innerHTML = '';
+          
           const paginationInfo = document.createElement('div');
           paginationInfo.className = 'pagination-info';
           paginationInfo.textContent = `Показано ${contentData.length} из ${paginationData.total} записей (страница ${currentPage} из ${paginationData.total_pages})`;
           contentElement.appendChild(paginationInfo);
-  
+        
           if (!contentData || contentData.length === 0) {
             const empty = document.createElement('div');
             empty.className = 'result-item';
-            empty.innerHTML = '<div class="meta">Нет данных в выбранном периоде</div>';
+            
+            let emptyMessage = 'Нет данных в выбранном периоде';
+            if (currentTab === 'current') {
+              emptyMessage = 'Нет актуальных объявлений для выбранного района и даты';
+            } else if (currentTab === 'disappeared') {
+              emptyMessage = 'Нет проданных объявлений в выбранном периоде';
+            } else if (currentTab === 'changes') {
+              emptyMessage = 'Нет изменений цен в выбранном периоде';
+            }
+            
+            empty.innerHTML = `<div class="meta">${emptyMessage}</div>`;
             contentElement.appendChild(empty);
           } else {
             contentData.forEach(item => {
-              if (currentTab === 'new') {
+              if (currentTab === 'current') {
                 contentElement.innerHTML += `
                   <div class="result-item">
-                    <h3>${item.type} — ${item.district}</h3>
+                    <h3>${item.title || 'Без названия'}</h3>
                     <div class="meta">
-                      <span class="chip"><b>Цена:</b> ${item.initial_price}</span>
-                      <span class="chip"><b>Площадь:</b> ${item.area}</span>
-                      <span class="chip"><b>Новое:</b> ${item.appeared_date}</span>
+                      <span class="chip"><b>Тип:</b> ${item.type || 'Не указан'}</span>
+                      <span class="chip"><b>Район:</b> ${item.district || 'Не указан'}</span>
+                      ${item.price ? `<span class="chip"><b>Цена:</b> ${item.price}</span>` : ''}
+                      ${item.area ? `<span class="chip"><b>Площадь:</b> ${item.area}</span>` : ''}
+                      ${item.bedrooms ? `<span class="chip"><b>Спальни:</b> ${item.bedrooms}</span>` : ''}
+                      ${item.bathrooms ? `<span class="chip"><b>Ванные:</b> ${item.bathrooms}</span>` : ''}
+                      ${item.date ? `<span class="chip"><b>Дата:</b> ${item.date}</span>` : ''}
                     </div>
-                    <a class="link" href="${item.url}" target="_blank" rel="noopener">Ссылка на объявление</a>
+                    ${item.url && item.url !== '#' ? `<a class="link" href="${item.url}" target="_blank" rel="noopener">Ссылка на объявление</a>` : ''}
                   </div>`;
               } else if (currentTab === 'disappeared') {
                 contentElement.innerHTML += `
                   <div class="result-item">
-                    <h3>${item.type} — ${item.district}</h3>
+                    <h3>${item.title || 'Без названия'}</h3>
                     <div class="meta">
-                      <span class="chip"><b>Цена:</b> ${item.last_price}</span>
-                      <span class="chip"><b>Площадь:</b> ${item.area}</span>
-                      <span class="chip"><b>Продано:</b> ${item.disappeared_date}</span>
+                      <span class="chip"><b>Тип:</b> ${item.type || 'Не указан'}</span>
+                      <span class="chip"><b>Район:</b> ${item.district || 'Не указан'}</span>
+                      ${item.initial_price ? `<span class="chip"><b>Цена:</b> ${item.initial_price}</span>` : ''}
+                      ${item.area ? `<span class="chip"><b>Площадь:</b> ${item.area}</span>` : ''}
+                      ${item.bedrooms ? `<span class="chip"><b>Спальни:</b> ${item.bedrooms}</span>` : ''}
+                      ${item.bathrooms ? `<span class="chip"><b>Ванные:</b> ${item.bathrooms}</span>` : ''}
+                      ${item.disappeared_date ? `<span class="chip"><b>Продано:</b> ${item.disappeared_date}</span>` : ''}
                     </div>
-                    <a class="link" href="${item.url}" target="_blank" rel="noopener">Ссылка на объявление</a>
+                    ${item.url && item.url !== '#' ? `<a class="link" href="${item.url}" target="_blank" rel="noopener">Ссылка на объявление</a>` : ''}
                   </div>`;
               } else if (currentTab === 'changes') {
                 let changesHTML = '';
@@ -1506,43 +1687,67 @@
                 }
                 contentElement.innerHTML += `
                   <div class="result-item">
-                    <h3>${item.type} — ${item.district}</h3>
+                    <h3>${item.title || 'Без названия'}</h3>
                     <div class="meta">
-                      <span class="chip"><b>Площадь:</b> ${item.area}</span>
+                      <span class="chip"><b>Тип:</b> ${item.type || 'Не указан'}</span>
+                      <span class="chip"><b>Район:</b> ${item.district || 'Не указан'}</span>
+                      ${item.area ? `<span class="chip"><b>Площадь:</b> ${item.area}</span>` : ''}
                     </div>
                     <div class="meta">${changesHTML}</div>
-                    <a class="link" href="${item.url}" target="_blank" rel="noopener">Ссылка на объявление</a>
+                    ${item.url && item.url !== '#' ? `<a class="link" href="${item.url}" target="_blank" rel="noopener">Ссылка на объявление</a>` : ''}
                   </div>`;
               }
             });
           }
-  
+        
           if (paginationData.total_pages > 1) {
             const pagination = document.createElement('div');
             pagination.className = 'pagination';
-  
+        
             const prevLink = document.createElement('a');
-            prevLink.className = `page-link ${currentPage === 1 ? 'disabled' : ''}`; prevLink.href = '#'; prevLink.textContent = '«';
-            prevLink.addEventListener('click', (e) => { e.preventDefault(); if (currentPage > 1) { currentPage--; loadPage(currentPage); } });
+            prevLink.className = `page-link ${currentPage === 1 ? 'disabled' : ''}`; 
+            prevLink.href = '#'; 
+            prevLink.textContent = '«';
+            prevLink.addEventListener('click', (e) => { 
+              e.preventDefault(); 
+              if (currentPage > 1) { 
+                currentPage--; 
+                loadPage(currentPage); 
+              } 
+            });
             pagination.appendChild(prevLink);
-  
+        
             const startPage = Math.max(1, currentPage - 2);
             const endPage = Math.min(paginationData.total_pages, currentPage + 2);
             for (let i = startPage; i <= endPage; i++) {
               const pageLink = document.createElement('a');
-              pageLink.className = `page-link ${i === currentPage ? 'active' : ''}`; pageLink.href = '#'; pageLink.textContent = i;
-              pageLink.addEventListener('click', (e) => { e.preventDefault(); currentPage = i; loadPage(currentPage); });
+              pageLink.className = `page-link ${i === currentPage ? 'active' : ''}`; 
+              pageLink.href = '#'; 
+              pageLink.textContent = i;
+              pageLink.addEventListener('click', (e) => { 
+                e.preventDefault(); 
+                currentPage = i; 
+                loadPage(currentPage); 
+              });
               pagination.appendChild(pageLink);
             }
-  
+        
             const nextLink = document.createElement('a');
-            nextLink.className = `page-link ${currentPage === paginationData.total_pages ? 'disabled' : ''}`; nextLink.href = '#'; nextLink.textContent = '»';
-            nextLink.addEventListener('click', (e) => { e.preventDefault(); if (currentPage < paginationData.total_pages) { currentPage++; loadPage(currentPage); } });
+            nextLink.className = `page-link ${currentPage === paginationData.total_pages ? 'disabled' : ''}`; 
+            nextLink.href = '#'; 
+            nextLink.textContent = '»';
+            nextLink.addEventListener('click', (e) => { 
+              e.preventDefault(); 
+              if (currentPage < paginationData.total_pages) { 
+                currentPage++; 
+                loadPage(currentPage); 
+              } 
+            });
             pagination.appendChild(nextLink);
-  
+        
             contentElement.appendChild(pagination);
           }
-  
+        
           async function loadPage(page) {
             const startDate = (document.getElementById('start-date') || {}).value;
             const endDate = (document.getElementById('end-date') || {}).value;
@@ -1551,20 +1756,43 @@
             if (loading) loading.style.display = 'block';
             try {
               const response = await fetch('/api/analyze', {
-                method: 'POST', headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ start_date: startDate, end_date: endDate, district, page, per_page: perPage })
+                method: 'POST', 
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ 
+                  start_date: startDate, 
+                  end_date: endDate, 
+                  district, 
+                  page, 
+                  per_page: perPage 
+                })
               });
-              if (!response.ok) { const errorData = await response.json().catch(()=>({})); throw new Error(errorData.detail || 'Ошибка сервера'); }
+              if (!response.ok) { 
+                const errorData = await response.json().catch(()=>({})); 
+                throw new Error(errorData.detail || 'Ошибка сервера'); 
+              }
               const data = await response.json();
               const displayData = prepareDisplayData(data.data, data.period.start, data.period.end, data.district);
+              
+              // Обновляем только соответствующий раздел данных
               switch (currentTab) {
-                case 'new': currentData.new_ads = displayData.new_ads; break;
-                case 'disappeared': currentData.disappeared_ads = displayData.disappeared_ads; break;
-                case 'changes': currentData.price_changes = displayData.price_changes; break;
+                case 'current': 
+                  currentData.current_ads = displayData.current_ads; 
+                  break;
+                case 'disappeared': 
+                  currentData.disappeared_ads = displayData.disappeared_ads; 
+                  break;
+                case 'changes': 
+                  currentData.price_changes = displayData.price_changes; 
+                  break;
               }
               updateTabContent();
-            } catch (error) { showError(error.message); console.error(error); }
-            finally { if (loading) loading.style.display = 'none'; }
+            } catch (error) { 
+              showError(error.message); 
+              console.error(error); 
+            }
+            finally { 
+              if (loading) loading.style.display = 'none'; 
+            }
           }
         }
   

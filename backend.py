@@ -15,6 +15,7 @@ from datetime import date, timedelta, datetime
 import math
 import requests
 import time
+import glob
 
 # Кэш для геоданных
 ip_geo_cache = {}
@@ -233,6 +234,153 @@ def get_districts():
     
     return districts_display, districts_file
 
+def get_latest_data_file(target_date: date, data_dir: str = "./csv_data") -> tuple[date, str]:
+    """Находит ближайший доступный файл данных к указанной дате"""
+    try:
+        # Если файл за указанную дату существует, используем его
+        target_file = f"{target_date}.csv"
+        target_path = os.path.join(data_dir, target_file)
+        
+        if os.path.exists(target_path):
+            return target_date, target_file
+        
+        # Иначе ищем ближайший доступный файл
+        all_files = [f for f in os.listdir(data_dir) if f.endswith('.csv')]
+        if not all_files:
+            raise HTTPException(status_code=404, detail="Нет доступных файлов с данными")
+        
+        file_dates = []
+        for file in all_files:
+            try:
+                date_str = file.replace('.csv', '')
+                file_date = datetime.strptime(date_str, '%Y-%m-%d').date()
+                file_dates.append((file_date, file))
+            except ValueError:
+                continue
+        
+        if not file_dates:
+            raise HTTPException(status_code=404, detail="Не найдено файлов с корректными датами")
+        
+        # Сортируем по близости к целевой дате
+        file_dates.sort(key=lambda x: abs((x[0] - target_date).days))
+        
+        return file_dates[0]  # Самый близкий файл
+    
+    except Exception as e:
+        raise HTTPException(status_code=404, detail=f"Ошибка поиска файла данных: {str(e)}")
+
+def get_current_ads_for_district(district: str, target_date: date, request: Request = None) -> List[Dict[str, Any]]:
+    """Получает актуальные объявления для района на указанную дату"""
+    try:
+        # Нормализуем название района
+        normalized_district = None
+        for display_name in PALM_KEYWORDS_DISPLAY:
+            if normalize_district_name(display_name) == normalize_district_name(district):
+                normalized_district = display_name
+                break
+        
+        if not normalized_district:
+            normalized_district = district
+        
+        # Получаем файловое название района
+        if normalized_district in DISPLAY_TO_FILE_MAPPING:
+            file_district = DISPLAY_TO_FILE_MAPPING[normalized_district]
+        else:
+            file_district = re.sub(r'[^\w]', '_', normalized_district)
+            file_district = re.sub(r'_+', '_', file_district)
+            file_district = file_district.strip('_')
+        
+        # Находим подходящий файл данных
+        actual_date, used_file = get_latest_data_file(target_date)
+        data_path = os.path.join("./csv_data", used_file)
+        
+        if not os.path.exists(data_path):
+            if request:
+                log_with_client_info(logger.error, f"Файл данных не найден: {data_path}", request)
+            raise HTTPException(status_code=404, detail=f"Файл данных не найден: {used_file}")
+        
+        # Загружаем данные
+        df = pd.read_csv(data_path)
+        
+        # Ищем колонку с локацией
+        location_columns = ['location', 'Location', 'region', 'Region', 'district', 'District', 'area', 'Area']
+        location_column = next((col for col in location_columns if col in df.columns), None)
+        
+        if not location_column:
+            raise HTTPException(status_code=400, detail="В данных отсутствует информация о локациях")
+        
+        # Ищем объявления по району (используем file_district для поиска)
+        district_pattern = re.compile(re.escape(file_district), re.IGNORECASE)
+        district_data = df[df[location_column].astype(str).str.contains(district_pattern, na=False)]
+        
+        # Если не нашли, пробуем оригинальное название
+        if len(district_data) == 0:
+            original_pattern = re.compile(re.escape(normalized_district), re.IGNORECASE)
+            district_data = df[df[location_column].astype(str).str.contains(original_pattern, na=False)]
+        
+        # Если все еще не нашли, пробуем поискать по частям названия
+        if len(district_data) == 0 and ' ' in normalized_district:
+            words = normalized_district.split()
+            for word in words:
+                if len(word) > 3:
+                    word_pattern = re.compile(re.escape(word), re.IGNORECASE)
+                    word_data = df[df[location_column].astype(str).str.contains(word_pattern, na=False)]
+                    if len(word_data) > 0:
+                        district_data = word_data
+                        break
+        
+        if len(district_data) == 0:
+            return []
+        
+        # Преобразуем в нужный формат
+        current_ads = []
+        for idx, row in district_data.iterrows():
+            try:
+                # Форматируем цену
+                price = ''
+                price_candidates = [row.get('price'), row.get('Price'), row.get('initial_price'), row.get('amount')]
+                for price_val in price_candidates:
+                    if price_val and str(price_val).strip() and str(price_val).strip().lower() != 'nan':
+                        currency = row.get('currency') or row.get('Currency') or 'AED'
+                        price = f"{price_val} {currency}"
+                        break
+                
+                # Форматируем площадь
+                area = ''
+                area_candidates = [row.get('size'), row.get('Size'), row.get('area'), row.get('Area'), row.get('Area (sqft)')]
+                for area_val in area_candidates:
+                    if area_val and str(area_val).strip() and str(area_val).strip().lower() != 'nan':
+                        area = str(area_val).strip()
+                        if area.replace('.', '').isdigit():
+                            area = f"{area} sqft"
+                        break
+                
+                ad_item = {
+                    'title': str(row.get('title') or row.get('Title') or row.get('name') or row.get('header') or 'Без названия').strip(),
+                    'price': price,
+                    'area': area,
+                    'bedrooms': str(row.get('bedrooms') or row.get('Bedrooms') or row.get('rooms') or ''),
+                    'bathrooms': str(row.get('bathrooms') or row.get('Bathrooms') or row.get('baths') or ''),
+                    'location': str(row.get('location') or row.get('Location') or row.get('region') or row.get('Region') or ''),
+                    'property_type': str(row.get('property_type') or row.get('Property type') or row.get('type') or row.get('Type') or ''),
+                    'url': str(row.get('url') or row.get('Link') or row.get('link') or row.get('href') or '#'),
+                    'date': actual_date.isoformat()
+                }
+                current_ads.append(ad_item)
+            except Exception as e:
+                if request:
+                    log_with_client_info(logger.debug, f"Ошибка при обработке строки {idx}: {str(e)}", request)
+                continue
+        
+        return current_ads
+        
+    except HTTPException:
+        raise
+    except Exception as e:
+        if request:
+            log_with_client_info(logger.error, f"Ошибка при загрузке актуальных объявлений: {str(e)}", request)
+        raise HTTPException(status_code=500, detail=f"Ошибка при загрузке актуальных объявлений: {str(e)}")
+
 def initialize_districts():
     """Инициализирует глобальные переменные районов"""
     global PALM_KEYWORDS_DISPLAY, PALM_KEYWORDS_FILE, DISPLAY_TO_FILE_MAPPING
@@ -279,9 +427,26 @@ def log_with_client_info(logger_func, message: str, request: Request):
 
 def get_district_file_path(district: str, file_type: str) -> str:
     """Получает путь к файлу для указанного района и типа данных"""
-    # Преобразуем отображаемое название в файловое
-    if district in DISPLAY_TO_FILE_MAPPING:
-        file_district = DISPLAY_TO_FILE_MAPPING[district]
+    # Нормализуем ввод пользователя
+    normalized_district = normalize_district_name(district)
+    
+    # Ищем подходящее название в списке отображаемых названий
+    matching_district = None
+    for display_name in PALM_KEYWORDS_DISPLAY:
+        if normalize_district_name(display_name) == normalized_district:
+            matching_district = display_name
+            break
+    
+    # Если не нашли точного совпадения, пробуем найти похожее
+    if not matching_district:
+        for display_name in PALM_KEYWORDS_DISPLAY:
+            if normalized_district in normalize_district_name(display_name):
+                matching_district = display_name
+                break
+    
+    # Если нашли подходящее название, используем его файловое представление
+    if matching_district and matching_district in DISPLAY_TO_FILE_MAPPING:
+        file_district = DISPLAY_TO_FILE_MAPPING[matching_district]
     else:
         # Если название не найдено, пытаемся преобразовать пробелы и специальные символы в подчеркивания
         file_district = re.sub(r'[^\w]', '_', district)
@@ -524,29 +689,39 @@ async def analyze_data(date_range: DateRange, request: Request) -> Dict[str, Any
     client_info = get_client_info(request)
     
     try:
-        # Получаем пути к файлам для выбранного района
-        disappeared_path = get_district_file_path(date_range.district, "disappeared")
-        new_path = get_district_file_path(date_range.district, "new")
-        changes_path = get_district_file_path(date_range.district, "changes")
+        # Нормализуем название района для поиска
+        normalized_district = None
+        for display_name in PALM_KEYWORDS_DISPLAY:
+            if normalize_district_name(display_name) == normalize_district_name(date_range.district):
+                normalized_district = display_name
+                break
         
-        # Загружаем данные
+        # Если не нашли точного совпадения, используем оригинальное название
+        if not normalized_district:
+            normalized_district = date_range.district
+        
+        # Получаем пути к файлам для выбранного района
+        disappeared_path = get_district_file_path(normalized_district, "disappeared")
+        changes_path = get_district_file_path(normalized_district, "changes")
+        
+        # Загружаем данные для исчезнувших объявлений и изменений цен
         disappeared_df = load_csv_data(disappeared_path, request)
-        new_df = load_csv_data(new_path, request)
         price_changes_df = load_csv_data(changes_path, request)
         
-        # Фильтруем по дате
+        # Получаем актуальные объявления на конечную дату периода
+        current_ads = get_current_ads_for_district(normalized_district, date_range.end_date, request)
+        
+        # Фильтруем исчезнувшие объявления по дате
         disappeared_ads = filter_by_date(disappeared_df, "date_change", date_range.start_date, date_range.end_date, request)
-        new_ads = filter_by_date(new_df, "date_change", date_range.start_date, date_range.end_date, request)
         
         # Обрабатываем изменения цен
         price_changes = process_price_changes_data(price_changes_df, date_range.start_date, date_range.end_date, request)
         
         # Преобразуем данные
         processed_disappeared = disappeared_ads.fillna("").to_dict(orient="records")
-        processed_new = new_ads.fillna("").to_dict(orient="records")
         
         result = {
-            "new_ads": paginate_data(processed_new, date_range.page, date_range.per_page),
+            "current_ads": paginate_data(current_ads, date_range.page, date_range.per_page),
             "disappeared_ads": paginate_data(processed_disappeared, date_range.page, date_range.per_page),
             "price_changes": paginate_data(price_changes, date_range.page, date_range.per_page)
         }
@@ -554,9 +729,9 @@ async def analyze_data(date_range: DateRange, request: Request) -> Dict[str, Any
         # Логируем ВСЁ в одной строке
         log_with_client_info(
             logger.info,
-            f"Анализ данных: район={date_range.district}, "
+            f"Анализ данных: район={normalized_district} (оригинал: {date_range.district}), "
             f"период={date_range.start_date} до {date_range.end_date}: "
-            f"новых={len(processed_new)}, "
+            f"актуальных={len(current_ads)}, "
             f"исчезнувших={len(processed_disappeared)}, "
             f"изменений_цен={len(price_changes)}, "
             f"тип_клиента={client_info['client_type']}",
@@ -568,7 +743,7 @@ async def analyze_data(date_range: DateRange, request: Request) -> Dict[str, Any
                 "start": date_range.start_date.isoformat(),
                 "end": date_range.end_date.isoformat()
             },
-            "district": date_range.district,
+            "district": normalized_district,
             "data": result
         }
     except HTTPException:
@@ -576,12 +751,16 @@ async def analyze_data(date_range: DateRange, request: Request) -> Dict[str, Any
     except Exception as e:
         log_with_client_info(
             logger.error,
-            f"Ошибка анализа: район={date_range.district}, "
+            f"Ошибка анализа: район={date_range.district} (нормализован: {normalized_district}), "
             f"ошибка={str(e)}, "
             f"тип_клиента={client_info['client_type']}",
             request
         )
         raise HTTPException(status_code=500, detail=str(e))
+
+def normalize_district_name(district_name: str) -> str:
+    """Нормализует название района для поиска (приводит к нижнему регистру)"""
+    return district_name.lower().strip()
 
 def process_price_changes_data(df: pd.DataFrame, start_date: date, end_date: date, request: Request = None) -> List[Dict[str, Any]]:
     """
@@ -670,33 +849,32 @@ async def search_districts(query: str = "", limit: int = 0):
             return JSONResponse(content=PALM_KEYWORDS_DISPLAY[:limit])
         return JSONResponse(content=PALM_KEYWORDS_DISPLAY)
     
-    query = query.lower().replace('_', ' ')  # Преобразуем подчеркивания в пробелы для поиска
+    query_normalized = normalize_district_name(query)
     
     # Создаем список с информацией о релевантности
     scored_districts = []
     
     for district in PALM_KEYWORDS_DISPLAY:
-        district_lower = district.lower()
-        query_lower = query.lower()
+        district_normalized = normalize_district_name(district)
         
         # Вычисляем оценку релевантности
         score = 0
         
         # Полное совпадение - максимальный приоритет
-        if district_lower == query_lower:
+        if district_normalized == query_normalized:
             score = 1000
         # Начинается с запроса - высокий приоритет
-        elif district_lower.startswith(query_lower):
+        elif district_normalized.startswith(query_normalized):
             score = 900 - len(district)  # Более короткие названия получают чуть более высокий приоритет
         # Содержит запрос - средний приоритет
-        elif query_lower in district_lower:
+        elif query_normalized in district_normalized:
             # Чем меньше "лишних" символов, тем выше приоритет
             extra_chars = len(district) - len(query)
             score = 800 - extra_chars
         # Частичное совпадение (по словам) - низкий приоритет
         else:
-            query_words = query_lower.split()
-            district_words = district_lower.split()
+            query_words = query_normalized.split()
+            district_words = district_normalized.split()
             matched_words = sum(1 for q_word in query_words if any(d_word.startswith(q_word) for d_word in district_words))
             if matched_words > 0:
                 score = 700 + (matched_words * 10) - len(district)
@@ -831,18 +1009,21 @@ async def get_price_dynamics(date_range: ChartDateRange, request: Request):
         districts_to_process = PALM_KEYWORDS_DISPLAY
         # Если указали конкретный район — пробуем работать только с ним
         if date_range.district:
-            # если передали "file-like" имя, маппинг уже есть — пытаемся привести к отображаемому имени
-            if date_range.district in PALM_KEYWORDS_DISPLAY:
-                districts_to_process = [date_range.district]
+            # Нормализуем ввод пользователя и ищем совпадение
+            normalized_input = normalize_district_name(date_range.district)
+            matching_districts = [d for d in PALM_KEYWORDS_DISPLAY if normalize_district_name(d) == normalized_input]
+            
+            if matching_districts:
+                districts_to_process = [matching_districts[0]]
             else:
-                # попытаемся найти похожее название (например пользователь ввёл подстроки)
-                candidate = next((d for d in PALM_KEYWORDS_DISPLAY if d.lower() == date_range.district.lower()), None)
-                if candidate:
-                    districts_to_process = [candidate]
+                # Если не нашли точного совпадения, ищем частичное
+                similar_districts = [d for d in PALM_KEYWORDS_DISPLAY if normalized_input in normalize_district_name(d)]
+                if similar_districts:
+                    districts_to_process = [similar_districts[0]]
                 else:
-                    # Если не нашли точного совпадения — всё равно попробуем использовать значение как file-name
                     districts_to_process = [date_range.district]
 
+        # Остальной код функции остается без изменений...
         for district in districts_to_process:
             try:
                 changes_path = get_district_file_path(district, "changes")
@@ -968,6 +1149,25 @@ async def get_property_types_distribution(request_data: PropertyTypesRequest, re
     client_info = get_client_info(request)
     
     try:
+        # Нормализуем название района для поиска
+        normalized_input = normalize_district_name(request_data.district)
+        matching_district = None
+        
+        # Ищем точное совпадение
+        for display_name in PALM_KEYWORDS_DISPLAY:
+            if normalize_district_name(display_name) == normalized_input:
+                matching_district = display_name
+                break
+        
+        # Если не нашли, ищем частичное совпадение
+        if not matching_district:
+            for display_name in PALM_KEYWORDS_DISPLAY:
+                if normalized_input in normalize_district_name(display_name):
+                    matching_district = display_name
+                    break
+        
+        # Используем найденное название или оригинальное, если не нашли
+        search_district = matching_district or request_data.district
         
         # Путь к папке с данными (исправленный путь)
         data_dir = "./csv_data"
@@ -1030,24 +1230,13 @@ async def get_property_types_distribution(request_data: PropertyTypesRequest, re
         df = pd.read_csv(target_path)
         
         # ИСПРАВЛЕНИЕ: Используем ту же логику преобразования названий районов, что и в аналитике
-        search_district = request_data.district
-        
-        # Пробуем найти точное совпадение с отображаемым названием
+        # Получаем файловое название района
         if search_district in PALM_KEYWORDS_DISPLAY:
-            # Используем файловое название из маппинга
             file_district = DISPLAY_TO_FILE_MAPPING[search_district]
         else:
-            # Пробуем найти похожий район в списке отображаемых названий
-            similar_districts = [d for d in PALM_KEYWORDS_DISPLAY if search_district.lower() in d.lower()]
-            if similar_districts:
-                # Берем первый похожий район
-                search_district = similar_districts[0]
-                file_district = DISPLAY_TO_FILE_MAPPING[search_district]
-            else:
-                # Используем ту же логику преобразования, что и в get_district_file_path
-                file_district = re.sub(r'[^\w]', '_', search_district)
-                file_district = re.sub(r'_+', '_', file_district)
-                file_district = file_district.strip('_')
+            file_district = re.sub(r'[^\w]', '_', search_district)
+            file_district = re.sub(r'_+', '_', file_district)
+            file_district = file_district.strip('_')
         
         # Ищем район в данных (пробуем разные варианты колонок)
         location_columns = ['location', 'Location', 'region', 'Region', 'district', 'District', 'area', 'Area']
@@ -1077,7 +1266,6 @@ async def get_property_types_distribution(request_data: PropertyTypesRequest, re
         
         # Если все еще не нашли, пробуем поискать по частям названия
         if len(district_data) == 0 and ' ' in search_district:
-            # Для составных названий типа "Palm Jumeirah" пробуем искать по отдельным словам
             words = search_district.split()
             for word in words:
                 if len(word) > 3:  # Ищем только слова длиннее 3 символов
@@ -1160,30 +1348,38 @@ async def get_property_types_distribution(request_data: PropertyTypesRequest, re
             elif any(word in prop_type_lower for word in ['land', 'участок', 'земл']):
                 return 'Land'
             else:
-                return prop_type
+                return 'Другие'  # Все остальное попадает в "Другие"
         
         normalized_types = property_types.apply(normalize_type)
         type_counts = normalized_types.value_counts()
         
-        # Группируем редкие типы в "Другие"
+        # Логируем распределение типов для отладки
+        log_with_client_info(
+            logger.info,
+            f"Распределение типов для {search_district}: {type_counts.to_dict()}",
+            request
+        )
+        
+        # Группируем редкие типы в "Другие" (если они еще есть)
         total_count = len(district_data)
-        threshold = max(2, total_count * 0.02)  # минимум 2 объявления или 2%
-        
-        main_types = type_counts[type_counts >= threshold]
-        other_count = type_counts[type_counts < threshold].sum()
-        
+        threshold = 10  # показываем отдельно только типы с 5+ объявлениями
+
         result_data = []
-        
-        # Добавляем основные типы
-        for prop_type, count in main_types.items():
-            percentage = (count / total_count) * 100
-            result_data.append({
-                "type": str(prop_type),
-                "count": int(count),
-                "percentage": round(percentage, 2)
-            })
-        
-        # Добавляем "Другие" если есть
+        other_count = 0
+        other_types = []
+
+        for prop_type, count in type_counts.items():
+            if count >= threshold:
+                percentage = (count / total_count) * 100
+                result_data.append({
+                    "type": str(prop_type),
+                    "count": int(count),
+                    "percentage": round(percentage, 2)
+                })
+            else:
+                other_count += count
+                other_types.append(f"{prop_type}({count})")
+
         if other_count > 0:
             other_percentage = (other_count / total_count) * 100
             result_data.append({
@@ -1195,6 +1391,11 @@ async def get_property_types_distribution(request_data: PropertyTypesRequest, re
         # Сортируем по убыванию количества
         result_data.sort(key=lambda x: x["count"], reverse=True)
         
+        log_with_client_info(
+            logger.info,
+            f"Итоговое распределение: {len(result_data)} категорий, всего объявлений: {total_count}",
+            request
+        )
         
         return {
             "district": search_district,
@@ -1228,49 +1429,54 @@ async def get_properties_by_type(request_data: PropertiesByTypeRequest, request:
     client_info = get_client_info(request)
     
     try:
-        # Используем тот же источник данных, что и для статистики property-types
+        log_with_client_info(
+            logger.info,
+            f"Запрос объявлений по типу: тип={request_data.property_type}, "
+            f"район={request_data.district}, дата={request_data.target_date}, "
+            f"тип_клиента={client_info['client_type']}",
+            request
+        )
+        
+        # Путь к папке с данными
         data_dir = "./csv_data"
         
         # Ищем файл за указанную дату
         target_file = f"{request_data.target_date}.csv"
         target_path = os.path.join(data_dir, target_file)
         
+        # Если файл не существует, ищем ближайший
         actual_date = request_data.target_date
         used_file = target_file
         
         if not os.path.exists(target_path):
-            # Ищем ближайший доступный файл
-            try:
-                all_files = [f for f in os.listdir(data_dir) if f.endswith('.csv')]
-                if not all_files:
-                    return []
-                
-                file_dates = []
-                for file in all_files:
-                    try:
-                        date_str = file.replace('.csv', '')
-                        file_date = datetime.strptime(date_str, '%Y-%m-%d').date()
-                        file_dates.append((file_date, file))
-                    except ValueError:
-                        continue
-                
-                if not file_dates:
-                    return []
-                
+            all_files = [f for f in os.listdir(data_dir) if f.endswith('.csv')]
+            file_dates = []
+            for file in all_files:
+                try:
+                    date_str = file.replace('.csv', '')
+                    file_date = datetime.strptime(date_str, '%Y-%m-%d').date()
+                    file_dates.append((file_date, file))
+                except ValueError:
+                    continue
+            
+            if file_dates:
                 file_dates.sort(key=lambda x: abs((x[0] - request_data.target_date).days))
                 actual_date, used_file = file_dates[0]
                 target_path = os.path.join(data_dir, used_file)
-                
-            except Exception:
-                return []
+                log_with_client_info(
+                    logger.info,
+                    f"Используем файл {used_file} вместо {target_file}",
+                    request
+                )
+        
+        if not os.path.exists(target_path):
+            raise HTTPException(status_code=404, detail="Файл данных не найден")
         
         # Загружаем данные
         df = pd.read_csv(target_path)
         
-        # Используем ту же логику поиска района, что и в get_property_types_distribution
+        # Преобразуем название района для поиска
         search_district = request_data.district
-        
-        # Преобразуем название района
         if search_district in PALM_KEYWORDS_DISPLAY:
             file_district = DISPLAY_TO_FILE_MAPPING[search_district]
         else:
@@ -1283,21 +1489,26 @@ async def get_properties_by_type(request_data: PropertiesByTypeRequest, request:
                 file_district = re.sub(r'_+', '_', file_district)
                 file_district = file_district.strip('_')
         
-        # Ищем район в данных
+        # Ищем колонки
         location_columns = ['location', 'Location', 'region', 'Region', 'district', 'District', 'area', 'Area']
         location_column = next((col for col in location_columns if col in df.columns), None)
         
-        if not location_column:
-            return []
+        type_columns = ['property_type', 'Property type', 'type', 'Type', 'category', 'Category', 'propertyType', 'property_type_en']
+        type_column = next((col for col in type_columns if col in df.columns), None)
         
-        # Поиск по району
+        if not location_column or not type_column:
+            raise HTTPException(status_code=400, detail="В данных отсутствуют необходимые колонки")
+        
+        # Фильтруем по району
         district_pattern = re.compile(re.escape(file_district), re.IGNORECASE)
         district_data = df[df[location_column].astype(str).str.contains(district_pattern, na=False)]
         
+        # Если не нашли, пробуем оригинальное название
         if len(district_data) == 0:
             original_pattern = re.compile(re.escape(search_district), re.IGNORECASE)
             district_data = df[df[location_column].astype(str).str.contains(original_pattern, na=False)]
         
+        # Если все еще не нашли, пробуем поискать по частям названия
         if len(district_data) == 0 and ' ' in search_district:
             words = search_district.split()
             for word in words:
@@ -1311,77 +1522,137 @@ async def get_properties_by_type(request_data: PropertiesByTypeRequest, request:
         if len(district_data) == 0:
             return []
         
-        # Определяем колонку с типом недвижимости
-        type_columns = ['property_type', 'Property type', 'type', 'Type', 'category', 'Category', 'propertyType', 'property_type_en']
-        type_column = next((col for col in type_columns if col in df.columns), None)
-        
-        if not type_column:
-            return []
-        
-        # Функция для нормализации типов недвижимости
-        def normalize_type(prop_type):
+        # Функция для нормализации типов недвижимости (такая же как в property-types)
+        def normalize_search_type(prop_type):
             if not isinstance(prop_type, str):
                 return 'Неизвестно'
-            
             prop_type_lower = prop_type.lower().strip()
             
-            if any(word in prop_type_lower for word in ['apartment', 'апартамент', 'квартир']):
+            # Апартаменты
+            if any(word in prop_type_lower for word in ['apartment', 'апартамент', 'квартир', 'flat']):
                 return 'Apartment'
+            # Виллы
             elif any(word in prop_type_lower for word in ['villa', 'вилл', 'вила']):
                 return 'Villa'
-            elif any(word in prop_type_lower for word in ['townhouse', 'таунхаус']):
+            # Таунхаусы
+            elif any(word in prop_type_lower for word in ['townhouse', 'таунхаус', 'town house']):
                 return 'Townhouse'
-            elif any(word in prop_type_lower for word in ['penthouse', 'пентхаус']):
+            # Пентхаусы
+            elif any(word in prop_type_lower for word in ['penthouse', 'пентхаус', 'pent house']):
                 return 'Penthouse'
+            # Офисы
             elif any(word in prop_type_lower for word in ['office', 'офис']):
                 return 'Office'
+            # Коммерческая
             elif any(word in prop_type_lower for word in ['commercial', 'коммерч']):
                 return 'Commercial'
+            # Участки
             elif any(word in prop_type_lower for word in ['land', 'участок', 'земл']):
                 return 'Land'
             else:
-                return prop_type
+                return 'Другие'
         
-        # Нормализуем типы недвижимости
-        normalized_types = district_data[type_column].fillna('Неизвестно').apply(normalize_type)
+        # Нормализуем типы недвижимости в данных
+        normalized_types = district_data[type_column].apply(normalize_search_type)
         
-        # Для категории "Другие" - используем ту же логику что и в property-types
+        # Для категории "Другие" - используем ТУ ЖЕ ЛОГИКУ, что и в диаграмме!
         if request_data.property_type == "Другие":
+            # Сначала получим распределение типов как в диаграмме
             type_counts = normalized_types.value_counts()
             total_count = len(district_data)
-            threshold = max(2, total_count * 0.02)
+            threshold = 10  # Тот же порог, что и в диаграмме!
             
-            main_types = type_counts[type_counts >= threshold].index.tolist()
-            filtered_data = district_data[~normalized_types.isin(main_types)]
+            # Находим типы, которые попадают в "Другие" (те, у которых количество меньше порога)
+            other_types_list = []
+            for prop_type, count in type_counts.items():
+                if count < threshold:
+                    other_types_list.append(prop_type)
+            
+            # Создаем маску для "Других" типов - ВКЛЮЧАЕМ ВСЕ типы с малым количеством
+            other_mask = normalized_types.isin(other_types_list)
+            
+            filtered_data = district_data[other_mask]
+            
+            log_with_client_info(
+                logger.info,
+                f"Категория 'Другие': найдено {len(filtered_data)} объявлений "
+                f"(типы с количеством < {threshold}: {other_types_list})",
+                request
+            )
+            
         else:
-            # Для конкретного типа
+            # Для конкретного типа - ищем точное совпадение с нормализованным типом
             filtered_data = district_data[normalized_types == request_data.property_type]
+            
+            # Если не нашли по нормализованному типу, пробуем поиск по подстроке в оригинальных данных
+            if len(filtered_data) == 0:
+                type_pattern = re.compile(re.escape(request_data.property_type), re.IGNORECASE)
+                filtered_data = district_data[district_data[type_column].astype(str).str.contains(type_pattern, na=False)]
         
         # Преобразуем в нужный формат
         properties = []
         for idx, row in filtered_data.iterrows():
             try:
+                # Форматируем цену
+                price = ''
+                price_candidates = [row.get('price'), row.get('Price'), row.get('initial_price'), row.get('amount')]
+                for price_val in price_candidates:
+                    if price_val and str(price_val).strip() and str(price_val).strip().lower() != 'nan':
+                        currency = row.get('currency') or row.get('Currency') or 'AED'
+                        price = f"{price_val} {currency}"
+                        break
+                
+                # Форматируем площадь
+                area = ''
+                area_candidates = [row.get('size'), row.get('Size'), row.get('area'), row.get('Area'), row.get('Area (sqft)')]
+                for area_val in area_candidates:
+                    if area_val and str(area_val).strip() and str(area_val).strip().lower() != 'nan':
+                        area = str(area_val).strip()
+                        if area.replace('.', '').isdigit():
+                            area = f"{area} sqft"
+                        break
+                
+                # Получаем оригинальный тип недвижимости
                 original_type = str(row.get(type_column) or 'Неизвестно')
                 
                 property_item = {
-                    'title': str(row.get('title') or row.get('Title') or 'Без названия').strip(),
-                    'price': str(row.get('price') or row.get('Price') or ''),
-                    'area': str(row.get('size') or row.get('Size') or row.get('area') or ''),
-                    'bedrooms': str(row.get('bedrooms') or row.get('Bedrooms') or ''),
-                    'bathrooms': str(row.get('bathrooms') or row.get('Bathrooms') or ''),
-                    'location': str(row.get('location') or row.get('Location') or ''),
-                    'url': str(row.get('url') or row.get('Link') or '#'),
+                    'title': str(row.get('title') or row.get('Title') or row.get('name') or row.get('header') or 'Без названия').strip(),
+                    'price': price,
+                    'area': area,
+                    'bedrooms': str(row.get('bedrooms') or row.get('Bedrooms') or row.get('rooms') or ''),
+                    'bathrooms': str(row.get('bathrooms') or row.get('Bathrooms') or row.get('baths') or ''),
+                    'location': str(row.get('location') or row.get('Location') or row.get('region') or row.get('Region') or ''),
+                    'url': str(row.get('url') or row.get('Link') or row.get('link') or row.get('href') or '#'),
                     'original_type': original_type,
-                    'normalized_type': normalize_type(original_type)
+                    'normalized_type': normalize_search_type(original_type)
                 }
                 properties.append(property_item)
-            except Exception:
+            except Exception as e:
+                log_with_client_info(
+                    logger.debug,
+                    f"Ошибка при обработке строки {idx}: {str(e)}",
+                    request
+                )
                 continue
+        
+        log_with_client_info(
+            logger.info,
+            f"Найдено {len(properties)} объявлений типа '{request_data.property_type}' в районе {search_district} "
+            f"(файл: {used_file}, дата: {actual_date})",
+            request
+        )
         
         return properties
         
-    except Exception:
-        return []
+    except HTTPException:
+        raise
+    except Exception as e:
+        log_with_client_info(
+            logger.error,
+            f"Ошибка при загрузке объявлений: {str(e)}",
+            request
+        )
+        raise HTTPException(status_code=500, detail=f"Ошибка при загрузке объявлений: {str(e)}")
 
 # Fallback маршрут для SPA (должен быть последним)
 @app.get("/{full_path:path}")
