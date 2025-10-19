@@ -10,39 +10,58 @@
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
+  <div class="cosmic-bg"></div>
+  <div class="floating-particles" id="particles-container"></div>
   <div class="orb o1" aria-hidden="true"></div>
   <div class="orb o2" aria-hidden="true"></div>
   <div class="noise" aria-hidden="true"></div>
 
   <div class="container">
-    <div class="topbar">
-      <div class="brand">
-        <a href="/" class="btn-primary">Назад к карте</a>
-      </div>
+    <div class="enhanced-topbar">
+      <a href="/" class="glow-button">
+        <i class="fas fa-arrow-left"></i> Назад к карте
+      </a>
+      
+      <h1 class="brand-title">ESTATE LENS PRO</h1>
+      
       <div class="actions_analitic">
-        <button class="icon-btn theme-toggle" id="theme-toggle" title="Переключить тему">🌓 Тема</button>
-        <button class="icon-btn" id="scrollTopBtn" title="Наверх" style="display:none;">⬆️ Наверх</button>
+        <button class="icon-btn theme-toggle" id="theme-toggle" title="Переключить тему">
+          <i class="fas fa-palette"></i> Тема
+        </button>
+        <button class="icon-btn" id="scrollTopBtn" title="Наверх" style="display:none;">
+          <i class="fas fa-arrow-up"></i> Наверх
+        </button>
       </div>
     </div>
 
-    <div class="card">
-      <h1>Общая статистика рынка недвижимости Дубая</h1>
+    <div class="enhanced-card">
+      <h1>Аналитика рынка недвижимости Дубая</h1>
+      <p style="text-align: center; color: var(--muted); margin-top: -10px; margin-bottom: 20px;">
+        Расширенная статистика и динамика цен в реальном времени
+      </p>
 
       <!-- Выбор периода -->
       <div class="form-container">
         <div class="form-row">
           <div class="field">
             <label class="label">Период анализа</label>
-            <div class="period-selector">
-              <button class="period-btn active" data-days="3">3 дня</button>
-              <button class="period-btn" data-days="7">7 дней</button>
-              <button class="period-btn" data-days="14">14 дней</button>
-              <button class="period-btn" id="custom-period-btn">Произвольный период</button>
+            <div class="period-selector-enhanced">
+              <button class="period-btn-enhanced active" data-days="3">
+                <i class="fas fa-calendar-day"></i> 3 дня
+              </button>
+              <button class="period-btn-enhanced" data-days="7">
+                <i class="fas fa-calendar-week"></i> 7 дней
+              </button>
+              <button class="period-btn-enhanced" data-days="14">
+                <i class="fas fa-calendar-alt"></i> 14 дней
+              </button>
+              <button class="period-btn-enhanced" id="custom-period-btn">
+                <i class="fas fa-cogs"></i> Произвольный период
+              </button>
             </div>
-          </div>
         </div>
 
-        <div class="custom-period" id="custom-period" style="display: none;">
+        <div class="custom-period-enhanced" id="custom-period" style="display: none;">
           <div class="field">
             <label for="start-date" class="label">Дата начала</label>
             <input type="text" id="start-date" class="date-input" placeholder="Выберите дату" />
@@ -52,42 +71,74 @@
             <input type="text" id="end-date" class="date-input" placeholder="Выберите дату" />
           </div>
           <div class="field">
-            <label class="label" style="opacity:0;">.</label>
-            <button class="btn-primary" onclick="loadStatisticsWithCustomPeriod()">Применить период</button>
+            <button class="glow-button" onclick="loadStatisticsWithCustomPeriod()">
+              <i class="fas fa-chart-line"></i> Применить период
+            </button>
           </div>
         </div>
       </div>
 
-      <div class="loading" id="loading">
-        <div class="spinner_analitic"></div>
+      <div class="loading-enhanced" id="loading">
+        <div class="spinner-enhanced"></div>
         <p class="muted">Загружаем статистику, пожалуйста подождите…</p>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
       </div>
 
       <div class="grid" id="results" style="display:none;">
         <div class="center" id="period-info" style="color:var(--muted); margin-bottom: 20px;"></div>
 
-        <!-- Основная статистика -->
-        <div class="stats" id="stats">
-          <div class="stat-card">
-            <h3>Среднее изменение цен</h3>
-            <div id="dubai-average-change">0%</div>
+        <!-- Вкладки -->
+        <div class="tab-enhanced">
+          <div class="tab-btn active" data-tab="overview">
+            <i class="fas fa-chart-pie"></i> Обзор
           </div>
-          <div class="stat-card">
-            <h3>Значимых районов</h3>
-            <div id="significant-districts-count">0</div>
+          <div class="tab-btn" data-tab="districts">
+            <i class="fas fa-map-marked-alt"></i> Районы
           </div>
-          <div class="stat-card">
-            <h3>Всего районов</h3>
-            <div id="all-districts-count">0</div>
-          </div>
-          <div class="stat-card">
-            <h3>Всего изменений</h3>
-            <div id="total-changes-count">0</div>
+          <div class="tab-btn" data-tab="trends">
+            <i class="fas fa-trending-up"></i> Тренды
           </div>
         </div>
 
-        <!-- Топы районов -->
-        <div class="card" style="margin-top: 20px;">
+        <!-- Контент вкладок -->
+        <div class="tab-content active" id="overview-tab">
+          <!-- Основная статистика -->
+          <div class="animated-stats" id="stats">
+            <div class="stat-item">
+              <div class="stat-label">Среднее изменение цен</div>
+              <div class="stat-number" id="dubai-average-change">0%</div>
+              <div id="dubai-trend"></div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-label">Значимых районов</div>
+              <div class="stat-number" id="significant-districts-count">0</div>
+              <div>с ≥20 изменениями</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-label">Всего районов</div>
+              <div class="stat-number" id="all-districts-count">0</div>
+              <div>проанализировано</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-label">Всего изменений</div>
+              <div class="stat-number" id="total-changes-count">0</div>
+              <div>цен</div>
+            </div>
+          </div>
+
+          <!-- График (заглушка) -->
+          <div class="chart-container">
+            <div class="chart-placeholder">
+              <i class="fas fa-chart-bar" style="font-size: 2rem; margin-right: 10px;"></i>
+              Интерактивный график динамики цен
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-content" id="districts-tab">
+          <!-- Топы районов -->
           <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
             <!-- Растущие районы -->
             <div>
@@ -110,7 +161,29 @@
             </div>
           </div>
         </div>
+
+        <div class="tab-content" id="trends-tab">
+          <div class="chart-container">
+            <div class="chart-placeholder">
+              <i class="fas fa-project-diagram" style="font-size: 2rem; margin-right: 10px;"></i>
+              График рыночных трендов и прогнозов
+            </div>
+          </div>
+        </div>
       </div>
+    </div>
+  </div>
+
+  <!-- Плавающая кнопка действий -->
+  <div class="floating-action-btn" id="action-btn">
+    <i class="fas fa-bolt"></i>
+  </div>
+
+  <!-- Уведомление -->
+  <div class="notification" id="notification">
+    <div id="notification-message">Уведомление</div>
+    <div class="progress-bar">
+      <div class="progress-fill" id="notification-progress"></div>
     </div>
   </div>
 
@@ -120,22 +193,95 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
 
   <script>
+    // Создание частиц для фона
+    function createParticles() {
+      const container = document.getElementById('particles-container');
+      const particleCount = 30;
+      
+      for (let i = 0; i < particleCount; i++) {
+        const particle = document.createElement('div');
+        particle.classList.add('particle');
+        
+        // Случайные свойства
+        const size = Math.random() * 5 + 2;
+        const posX = Math.random() * 100;
+        const posY = Math.random() * 100;
+        const color = `rgba(${Math.floor(Math.random() * 100 + 155)}, ${Math.floor(Math.random() * 100 + 155)}, 255, 0.5)`;
+        const delay = Math.random() * 20;
+        const duration = Math.random() * 20 + 20;
+        
+        particle.style.width = `${size}px`;
+        particle.style.height = `${size}px`;
+        particle.style.left = `${posX}%`;
+        particle.style.top = `${posY}%`;
+        particle.style.background = color;
+        particle.style.animationDelay = `${delay}s`;
+        particle.style.animationDuration = `${duration}s`;
+        
+        container.appendChild(particle);
+      }
+    }
+
+    // Показать уведомление
+    function showNotification(message, duration = 5000) {
+      const notification = document.getElementById('notification');
+      const messageEl = document.getElementById('notification-message');
+      const progress = document.getElementById('notification-progress');
+      
+      messageEl.textContent = message;
+      notification.classList.add('show');
+      
+      // Анимация прогресса
+      progress.style.width = '100%';
+      progress.style.transition = `width ${duration}ms linear`;
+      
+      setTimeout(() => {
+        progress.style.width = '0%';
+        setTimeout(() => {
+          notification.classList.remove('show');
+        }, 300);
+      }, duration);
+    }
+
+    // Анимация чисел
+    function animateValue(element, start, end, duration) {
+      let startTimestamp = null;
+      const step = (timestamp) => {
+        if (!startTimestamp) startTimestamp = timestamp;
+        const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+        const value = Math.floor(progress * (end - start) + start);
+        element.textContent = value;
+        if (progress < 1) {
+          window.requestAnimationFrame(step);
+        }
+      };
+      window.requestAnimationFrame(step);
+    }
+
     let currentPeriod = { days: 3 };
     let flatpickrStart, flatpickrEnd;
 
     // Инициализация при загрузке
     document.addEventListener('DOMContentLoaded', function() {
       console.log('Страница статистики загружена');
+      createParticles();
       initPeriodSelector();
       initDatePickers();
+      initTabs();
+      initFloatingButton();
       loadStatistics();
+      
+      // Показать приветственное уведомление
+      setTimeout(() => {
+        showNotification('Добро пожаловать в расширенную аналитику Estate Lens Dubai!', 4000);
+      }, 1000);
     });
 
     function initPeriodSelector() {
       // Обработчики для кнопок периода
-      document.querySelectorAll('.period-btn[data-days]').forEach(btn => {
+      document.querySelectorAll('.period-btn-enhanced[data-days]').forEach(btn => {
         btn.addEventListener('click', function() {
-          document.querySelectorAll('.period-btn').forEach(b => b.classList.remove('active'));
+          document.querySelectorAll('.period-btn-enhanced').forEach(b => b.classList.remove('active'));
           this.classList.add('active');
           currentPeriod = { days: parseInt(this.dataset.days) };
           document.getElementById('custom-period').style.display = 'none';
@@ -145,9 +291,9 @@
 
       // Обработчик для кастомного периода
       document.getElementById('custom-period-btn').addEventListener('click', function() {
-        document.querySelectorAll('.period-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.period-btn-enhanced').forEach(b => b.classList.remove('active'));
         this.classList.add('active');
-        document.getElementById('custom-period').style.display = 'block';
+        document.getElementById('custom-period').style.display = 'flex';
       });
     }
 
@@ -170,6 +316,39 @@
       });
     }
 
+    function initTabs() {
+      const tabBtns = document.querySelectorAll('.tab-btn');
+      const tabContents = document.querySelectorAll('.tab-content');
+      
+      tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const tabId = btn.getAttribute('data-tab');
+          
+          // Деактивируем все кнопки и контент
+          tabBtns.forEach(b => b.classList.remove('active'));
+          tabContents.forEach(c => c.classList.remove('active'));
+          
+          // Активируем выбранные
+          btn.classList.add('active');
+          document.getElementById(`${tabId}-tab`).classList.add('active');
+        });
+      });
+    }
+
+    function initFloatingButton() {
+      const actionBtn = document.getElementById('action-btn');
+      
+      actionBtn.addEventListener('click', () => {
+        // Показать меню действий
+        showNotification('Экспорт данных в процессе...', 3000);
+        
+        // Имитация экспорта
+        setTimeout(() => {
+          showNotification('Данные успешно экспортированы!', 3000);
+        }, 3200);
+      });
+    }
+
     function loadStatistics() {
       console.log('🔄 Загрузка статистики для периода:', currentPeriod);
       fetchStatistics(currentPeriod);
@@ -180,12 +359,12 @@
       const endDate = document.getElementById('end-date').value;
       
       if (!startDate || !endDate) {
-        alert('Пожалуйста, выберите обе даты');
+        showNotification('Пожалуйста, выберите обе даты', 3000);
         return;
       }
 
       if (new Date(startDate) > new Date(endDate)) {
-        alert('Дата начала не может быть позже даты окончания');
+        showNotification('Дата начала не может быть позже даты окончания', 3000);
         return;
       }
 
@@ -196,9 +375,20 @@
     async function fetchStatistics(periodData) {
       console.log('🔄 Начало загрузки статистики...');
       
-      // Показываем загрузку
+      // Показываем загрузку с анимацией прогресса
       document.getElementById('loading').style.display = 'block';
       document.getElementById('results').style.display = 'none';
+      
+      const progressFill = document.getElementById('progress-fill');
+      progressFill.style.width = '0%';
+      
+      // Имитация прогресса загрузки
+      let progress = 0;
+      const progressInterval = setInterval(() => {
+        progress += Math.random() * 10;
+        if (progress > 90) progress = 90;
+        progressFill.style.width = `${progress}%`;
+      }, 200);
       
       // Обновляем статус
       updateElement('period-info', '<div class="muted">🔄 Загрузка данных...</div>');
@@ -220,13 +410,23 @@
         
         const data = await response.json();
         console.log('📊 Данные получены:', data);
-        displayPriceChangesStatistics(data);
+        
+        // Завершаем анимацию прогресса
+        clearInterval(progressInterval);
+        progressFill.style.width = '100%';
+        
+        setTimeout(() => {
+          displayPriceChangesStatistics(data);
+        }, 500);
         
       } catch (error) {
         console.error('❌ Ошибка загрузки статистики:', error);
+        clearInterval(progressInterval);
         showError('Не удалось загрузить статистику: ' + error.message);
       } finally {
-        document.getElementById('loading').style.display = 'none';
+        setTimeout(() => {
+          document.getElementById('loading').style.display = 'none';
+        }, 500);
       }
     }
 
@@ -241,77 +441,58 @@
         ? `${data.period.start_date} - ${data.period.end_date}`
         : `Последние ${data.period.days} дней`;
       
-      updateElement('period-info', `
-        <div style="font-size: 1.1em; font-weight: 600; color: var(--text);">
-          ${periodText}
-        </div>
-        <div style="font-size: 0.9em; color: var(--muted); margin-top: 5px;">
-          ${data.period.start_date} - ${data.period.end_date}
-        </div>
-      `);
+        updateElement('period-info', `
+          <div class="period-info-enhanced">
+            <div class="period-main-text">${periodText}</div>
+            <div class="period-dates">${data.period.start_date} — ${data.period.end_date}</div>
+          </div>
+        `);
 
       // Среднее по Дубаю
       if (data.dubai_average_change !== null && data.dubai_average_change !== undefined) {
         const change = data.dubai_average_change;
-        const trendClass = change >= 0 ? 'up' : 'down';
+        const trendClass = change >= 0 ? 'trend-up' : 'trend-down';
         const trendIcon = change >= 0 ? '▲' : '▼';
         
         updateElement('dubai-average-change', `
-          <div class="trend ${trendClass}" style="font-size: 1.8em; font-weight: bold;">
+          <div style="font-size: 2.5rem; font-weight: 800;">
+            ${change >= 0 ? '+' : ''}${change}%
+          </div>
+        `);
+        
+        updateElement('dubai-trend', `
+          <span class="trend-badge ${trendClass}">
             <span>${trendIcon}</span>
-            <span>${change >= 0 ? '+' : ''}${change}%</span>
-          </div>
-          <div style="font-size: 0.8em; color: var(--muted); margin-top: 5px;">
-            на основе ${data.all_changes_count} изменений
-          </div>
+            <span>${change >= 0 ? 'Рост' : 'Снижение'}</span>
+          </span>
         `);
       } else {
         updateElement('dubai-average-change', '<div class="muted">Нет данных</div>');
       }
 
       // Значимые районы
-      updateElement('significant-districts-count', `
-        <div style="font-size: 1.8em; font-weight: bold; color: var(--primary);">
-          ${data.total_districts_analyzed}
-        </div>
-        <div style="font-size: 0.8em; color: var(--muted); margin-top: 5px;">
-          с ≥20 изменениями
-        </div>
-      `);
+      const significantDistrictsEl = document.getElementById('significant-districts-count');
+      animateValue(significantDistrictsEl, 0, data.total_districts_analyzed, 1000);
 
       // Все районы
-      updateElement('all-districts-count', `
-        <div style="font-size: 1.8em; font-weight: bold; color: var(--accent);">
-          ${data.all_districts_count}
-        </div>
-        <div style="font-size: 0.8em; color: var(--muted); margin-top: 5px;">
-          всего проанализировано
-        </div>
-      `);
+      const allDistrictsEl = document.getElementById('all-districts-count');
+      animateValue(allDistrictsEl, 0, data.all_districts_count, 1000);
 
       // Всего изменений
-      updateElement('total-changes-count', `
-        <div style="font-size: 1.8em; font-weight: bold; color: var(--secondary);">
-          ${data.all_changes_count}
-        </div>
-        <div style="font-size: 0.8em; color: var(--muted); margin-top: 5px;">
-          изменений цен
-        </div>
-      `);
+      const totalChangesEl = document.getElementById('total-changes-count');
+      animateValue(totalChangesEl, 0, data.all_changes_count, 1000);
 
       // Растущие районы
       if (data.growing_districts && data.growing_districts.length > 0) {
         let html = '';
         data.growing_districts.forEach((district, index) => {
           html += `
-            <div class="district-item growing-item">
+            <div class="district-card district-growing">
               <div>
-                <strong>${index + 1}. ${district.district}</strong>
-                <div style="font-size: 0.8em; color: var(--muted);">
-                  ${district.changes_count} изменений
-                </div>
+                <div class="district-name">${index + 1}. ${district.district}</div>
+                <div class="district-count">${district.changes_count} изменений</div>
               </div>
-              <div style="color: #10b981; font-weight: bold; font-size: 1.1em;">
+              <div class="district-change change-positive">
                 +${district.avg_change}%
               </div>
             </div>
@@ -327,14 +508,12 @@
         let html = '';
         data.declining_districts.forEach((district, index) => {
           html += `
-            <div class="district-item declining-item">
+            <div class="district-card district-declining">
               <div>
-                <strong>${index + 1}. ${district.district}</strong>
-                <div style="font-size: 0.8em; color: var(--muted);">
-                  ${district.changes_count} изменений
-                </div>
+                <div class="district-name">${index + 1}. ${district.district}</div>
+                <div class="district-count">${district.changes_count} изменений</div>
               </div>
-              <div style="color: #ef4444; font-weight: bold; font-size: 1.1em;">
+              <div class="district-change change-negative">
                 ${district.avg_change}%
               </div>
             </div>
@@ -344,60 +523,46 @@
       } else {
         updateElement('decliningDistricts', '<div class="muted" style="text-align: center; padding: 20px;">Нет падающих районов с ≥20 изменениями</div>');
       }
-    }
 
-    function updateElement(id, content) {
-      const element = document.getElementById(id);
-      if (element) {
-        element.innerHTML = content;
-      }
+      // Показываем уведомление об успешной загрузке
+      showNotification('Статистика успешно загружена!', 3000);
     }
 
     function showError(message) {
-      const errorHtml = `
-        <div class="error">
-          <h4><i class="fas fa-exclamation-triangle"></i> Ошибка</h4>
-          <p>${message}</p>
-          <button class="btn-primary" onclick="loadStatistics()" style="margin-top: 10px;">
-            <i class="fas fa-sync-alt"></i> Попробовать снова
-          </button>
-        </div>
-      `;
-      
-      document.getElementById('results').innerHTML = errorHtml;
-      document.getElementById('results').style.display = 'block';
+      updateElement('period-info', `<div class="error">${message}</div>`);
       document.getElementById('loading').style.display = 'none';
+      document.getElementById('results').style.display = 'block';
+      showNotification('Ошибка загрузки данных', 3000);
     }
 
-    // Инициализация темы
-    (function themeInit(){
-      const root = document.documentElement;
-      let saved = null;
-      try { saved = localStorage.getItem('theme'); } catch (e) { /* ignore */ }
-      if (!saved) {
-        saved = root.getAttribute('data-theme') || 'dark';
-        try { localStorage.setItem('theme', saved); } catch (e) {}
+    function updateElement(id, html) {
+      const element = document.getElementById(id);
+      if (element) {
+        element.innerHTML = html;
       }
-      root.setAttribute('data-theme', saved);
+    }
 
-      document.querySelectorAll('.theme-toggle').forEach(tgl => {
-        tgl.addEventListener('click', () => {
-          const current = root.getAttribute('data-theme') || 'dark';
-          const next = current === 'light' ? 'dark' : 'light';
-          root.setAttribute('data-theme', next);
-          try { localStorage.setItem('theme', next); } catch (e) {}
-        });
-      });
-    })();
+    // Кнопка "Наверх"
+    window.addEventListener('scroll', function() {
+      const scrollTopBtn = document.getElementById('scrollTopBtn');
+      if (window.pageYOffset > 300) {
+        scrollTopBtn.style.display = 'block';
+      } else {
+        scrollTopBtn.style.display = 'none';
+      }
+    });
 
-    // Scroll to top
-    (function scrollTopInit(){
-      const btn = document.getElementById('scrollTopBtn');
-      if (!btn) return;
-      const onScroll = () => { btn.style.display = window.scrollY > 300 ? 'inline-flex' : 'none'; };
-      window.addEventListener('scroll', onScroll, { passive: true });
-      btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-    })();
+    document.getElementById('scrollTopBtn').addEventListener('click', function() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // Переключение темы
+    document.getElementById('theme-toggle').addEventListener('click', function() {
+      const currentTheme = document.documentElement.getAttribute('data-theme');
+      const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', newTheme);
+      showNotification(`Тема изменена на ${newTheme === 'dark' ? 'тёмную' : 'светлую'}`, 2000);
+    });
   </script>
 </body>
 </html>

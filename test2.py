@@ -1,337 +1,2062 @@
+from fastapi import FastAPI, Request, HTTPException
+from fastapi.staticfiles import StaticFiles
+from fastapi.responses import FileResponse, JSONResponse
+from fastapi.middleware.cors import CORSMiddleware
+from pydantic import BaseModel
+from datetime import date
+import pandas as pd
+import os
+import logging
 import json
-from typing import List, Dict, Any
+import re
+from typing import List, Dict, Any, Optional
+from pathlib import Path
+from datetime import date, timedelta, datetime
+import math
+import requests
+import time
+import glob
+from collections import defaultdict
 
-class DistrictHierarchy:
-    def __init__(self, districts_data: List[Dict]):
-        self.districts = districts_data
-        
-    def get_district_identifier(self, district: Dict) -> str:
-        """Создает уникальный идентификатор для района"""
-        name = district.get('name', '')
-        center = district.get('center', [])
-        if center and len(center) == 2:
-            return f"{name}_{center[0]}_{center[1]}"
-        return name
-    
-    def point_in_polygon(self, point: List[float], polygon: List[List[List[float]]]) -> bool:
-        """
-        Проверяет, находится ли точка внутри полигона
-        """
-        try:
-            if not polygon or not polygon[0]:
-                return False
-                
-            x, y = point
-            n = len(polygon[0])
-            inside = False
-            
-            p1x, p1y = polygon[0][0]
-            for i in range(n + 1):
-                p2x, p2y = polygon[0][i % n]
-                if y > min(p1y, p2y):
-                    if y <= max(p1y, p2y):
-                        if x <= max(p1x, p2x):
-                            if p1y != p2y:
-                                xinters = (y - p1y) * (p2x - p1x) / (p2y - p1y) + p1x
-                            if p1x == p2x or x <= xinters:
-                                inside = not inside
-                p1x, p1y = p2x, p2y
-                
-            return inside
-        except:
-            return False
-    
-    def is_subdistrict(self, parent: Dict, child: Dict) -> bool:
-        """
-        Проверяет, находится ли дочерний район внутри родительского
-        """
-        try:
-            if parent == child:
-                return False
-                
-            parent_boundary = parent.get('boundary', {}).get('coordinates', [])
-            child_center = child.get('center', [])
-            
-            if not parent_boundary or not child_center or len(child_center) != 2:
-                return False
-                
-            return self.point_in_polygon(child_center, parent_boundary)
-        except:
-            return False
+# Кэш для геоданных
+ip_geo_cache = {}
+GEO_CACHE_FILE = "ip_geo_cache.json"
 
-def create_simple_hierarchy(districts_data):
-    """
-    Простая иерархия на основе общих паттернов в названиях
-    """
-    hierarchy = {}
+def load_geo_cache():
+    """Загружаем кэш геоданных из файла"""
+    global ip_geo_cache
+    try:
+        if os.path.exists(GEO_CACHE_FILE):
+            with open(GEO_CACHE_FILE, 'r', encoding='utf-8') as f:
+                ip_geo_cache = json.load(f)
+    except Exception as e:
+        ip_geo_cache = {}
+
+def save_geo_cache():
+    """Сохраняем кэш геоданных в файл"""
+
+    with open(GEO_CACHE_FILE, 'w', encoding='utf-8') as f:
+        json.dump(ip_geo_cache, f, ensure_ascii=False, indent=2)
+
+
+def get_geo_info(ip: str) -> Dict[str, str]:
+    """Получаем геоинформацию по IP адресу"""
+    if not ip or ip == "unknown" or ip.startswith("127.") or ip == "localhost":
+        return {"country": "Локальный", "city": "Локальный", "provider": "Локальная сеть"}
     
-    print("Анализ структуры данных...")
-    if districts_data:
-        sample = districts_data[0]
-        print("Поля в данных:", list(sample.keys()))
+    # Проверяем кэш
+    if ip in ip_geo_cache:
+        return ip_geo_cache[ip]
     
-    # Сначала группируем по общим корневым названиям
-    root_districts = {}
+    geo_info = {"country": "Неизвестно", "city": "Неизвестно", "provider": "Неизвестно"}
     
-    for district in districts_data:
-        name = district.get('name', 'Unnamed')
-        
-        # Определяем корневое имя
-        root_name = name
-        
-        # Убираем common suffixes
-        suffixes = ['Phase', 'Frond', 'Villas', 'Residence', 'Community', 'Sector', 'District', 'Area']
-        for suffix in suffixes:
-            if f" {suffix}" in name:
-                # Находим корневое имя до суффикса
-                parts = name.split(f" {suffix}")
-                if parts[0]:
-                    root_name = parts[0].strip()
-                    break
-        
-        # Если не нашли суффикс, пробуем другие паттерны
-        if root_name == name:
-            parts = name.split()
-            if len(parts) > 2:
-                # Берем первые 2-3 слова как корневое имя
-                for i in range(2, 0, -1):
-                    potential_root = ' '.join(parts[:i])
-                    # Проверяем, есть ли уже такой корневой район
-                    if any(potential_root in existing_root for existing_root in root_districts.keys()):
-                        root_name = potential_root
-                        break
-        
-        # Создаем идентификатор
-        district_id = f"dist_{len(root_districts)}_{hash(name) % 10000:04d}"
-        
-        # Создаем или обновляем корневой район
-        if root_name not in root_districts:
-            root_districts[root_name] = {
-                'id': district_id,
-                'name': root_name,
-                'center': district.get('center', []),
-                'boundary': district.get('boundary', {}),
-                'subdistricts': {}
+    try:
+        # Способ 1: ipapi.co (бесплатно, 1000 запросов в день)
+        response = requests.get(f"http://ipapi.co/{ip}/json/", timeout=3)
+        if response.status_code == 200:
+            data = response.json()
+            geo_info = {
+                "country": data.get("country_name", "Неизвестно"),
+                "city": data.get("city", "Неизвестно"),
+                "provider": data.get("org", "Неизвестно"),
+                "region": data.get("region", "Неизвестно"),
+                "timezone": data.get("timezone", "Неизвестно")
             }
         
-        # Добавляем как подрайон, если это не корневой район
-        if name != root_name:
-            subdistrict_id = f"sub_{len(root_districts[root_name]['subdistricts'])}_{hash(name) % 10000:04d}"
-            root_districts[root_name]['subdistricts'][subdistrict_id] = {
-                'id': subdistrict_id,
-                'name': name,
-                'center': district.get('center', []),
-                'boundary': district.get('boundary', {})
-            }
-        else:
-            # Обновляем данные корневого района
-            root_districts[root_name]['center'] = district.get('center', [])
-            root_districts[root_name]['boundary'] = district.get('boundary', {})
+        # Если первый сервис не сработал, пробуем ip-api.com
+        elif not geo_info.get("country") or geo_info["country"] == "Неизвестно":
+            response = requests.get(f"http://ip-api.com/json/{ip}", timeout=3)
+            if response.status_code == 200:
+                data = response.json()
+                if data.get("status") == "success":
+                    geo_info = {
+                        "country": data.get("country", "Неизвестно"),
+                        "city": data.get("city", "Неизвестно"),
+                        "provider": data.get("isp", "Неизвестно"),
+                        "region": data.get("regionName", "Неизвестно"),
+                        "timezone": data.get("timezone", "Неизвестно")
+                    }
+        
+        # Сохраняем в кэш
+        ip_geo_cache[ip] = geo_info
+        save_geo_cache()
+        
+        # Задержка чтобы не превысить лимиты бесплатных API
+        time.sleep(0.05)
+        
+    except requests.exceptions.Timeout:
+        geo_info = {"country": "Таймаут", "city": "Таймаут", "provider": "Таймаут запроса"}
+    except Exception as e:
+        geo_info = {"country": "Ошибка", "city": "Ошибка запроса", "provider": f"Ошибка: {str(e)[:50]}"}
     
-    # Конвертируем в нужный формат
-    return {data['id']: data for data in root_districts.values()}
+    return geo_info
 
-def create_enhanced_hierarchy(districts_data):
-    """
-    Улучшенная иерархия на основе анализа имен и ключевых слов
-    """
-    hierarchy = {}
+def format_geo_info(geo_info: Dict[str, str]) -> str:
+    """Форматируем геоинформацию для логов"""
+    parts = []
+    if geo_info.get("country") and geo_info["country"] not in ["Неизвестно", "Ошибка", "Таймаут"]:
+        parts.append(geo_info["country"])
+    if geo_info.get("city") and geo_info["city"] not in ["Неизвестно", "Ошибка", "Таймаут"]:
+        parts.append(geo_info["city"])
+    if geo_info.get("provider") and geo_info["provider"] not in ["Неизвестно", "Ошибка", "Таймаут"]:
+        # Обрезаем длинное название провайдера
+        provider = geo_info["provider"]
+        if len(provider) > 30:
+            provider = provider[:27] + "..."
+        parts.append(f"провайдер: {provider}")
     
-    # Основные районы Дубая
-    dubai_major_areas = [
-        'Palm Jumeirah', 'Downtown Dubai', 'Dubai Marina', 'Jumeirah', 
-        'Al Barsha', 'Business Bay', 'Dubai Hills', 'Arabian Ranches',
-        'Jebel Ali', 'Al Furjan', 'Motor City', 'Sports City',
-        'Jumeirah Village', 'Jumeirah Lakes Towers', 'JLT',
-        'Dubai Creek', 'Deira', 'Bur Dubai', 'Karama', 'Satwa',
-        'Discovery Gardens', 'International City', 'Silicon Oasis',
-        'Production City', 'Academic City', 'Healthcare City'
+    return ", ".join(parts) if parts else "геолокация недоступна"
+
+# Настройка основного логгера для системных сообщений
+logging.basicConfig(
+    level=logging.INFO,
+    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s',
+    handlers=[
+        logging.FileHandler("/var/log/qas/real_estate_analysis.log", encoding='utf-8'),
+        logging.StreamHandler()
     ]
+)
+
+# Создаем кастомный логгер для HTTP запросов с дополнительными полями
+class CustomFormatter(logging.Formatter):
+    def format(self, record):
+        # Если есть дополнительные поля, используем кастомный формат
+        if hasattr(record, 'client_ip') and hasattr(record, 'geo_info'):
+            self._style._fmt = '%(asctime)s - %(name)s - %(levelname)s - [%(client_ip)s] - [%(geo_info)s] - %(message)s'
+        else:
+            # Стандартный формат для системных сообщений
+            self._style._fmt = '%(asctime)s - %(name)s - %(levelname)s - %(message)s'
+        return super().format(record)
+
+# Применяем кастомный форматтер ко всем хендлерам
+for handler in logging.getLogger().handlers:
+    handler.setFormatter(CustomFormatter())
+
+logger = logging.getLogger(__name__)
+
+app = FastAPI()
+
+# Загружаем кэш при старте
+load_geo_cache()
+
+# CORS middleware
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+# Middleware для логирования с геолокацией
+@app.middleware("http")
+async def add_client_info_to_logs(request: Request, call_next):
+    client_ip = request.client.host if request.client else "unknown"
     
-    # Создаем основные узлы для известных районов
-    major_nodes = {}
-    for major_area in dubai_major_areas:
-        major_id = f"major_{hash(major_area) % 10000:04d}"
-        major_nodes[major_area] = {
-            'id': major_id,
-            'name': major_area,
-            'center': [],
-            'boundary': {},
-            'subdistricts': {}
-        }
+    # Получаем заголовки для дополнительной информации
+    user_agent = request.headers.get("user-agent", "unknown")
+    referer = request.headers.get("referer", "direct")
     
-    # Распределяем районы по основным узлам
-    for district in districts_data:
-        name = district.get('name', 'Unnamed')
-        district_id = f"dist_{hash(name) % 100000:05d}"
+    # Определяем тип клиента по User-Agent
+    client_type = "Unknown"
+    ua_lower = user_agent.lower()
+    if "mobile" in ua_lower:
+        client_type = "Mobile"
+    elif "bot" in ua_lower or "crawler" in ua_lower or "spider" in ua_lower:
+        client_type = "Bot"
+    elif "python" in ua_lower or "requests" in ua_lower or "curl" in ua_lower:
+        client_type = "Script"
+    else:
+        client_type = "Browser"
+    
+    # Получаем геоинформацию
+    geo_info = get_geo_info(client_ip)
+    geo_info_str = format_geo_info(geo_info)
+    
+    # Сохраняем всю информацию в state
+    request.state.client_ip = client_ip
+    request.state.geo_info = geo_info
+    request.state.geo_info_str = geo_info_str
+    request.state.client_type = client_type
+    request.state.user_agent = user_agent[:100]  # Обрезаем длинные UA
+    
+    response = await call_next(request)
+    return response
+
+# Пути к файлам
+DISTRICTS_JSON_PATH = "./districts_data.json"
+BASE_ANALYTICS_PATH = "./csv_data/csv_analytics"
+PHOTOS_DIR = "./photos"
+
+# Монтирование статических файлов
+app.mount("/static", StaticFiles(directory="."), name="static")
+app.mount("/photos", StaticFiles(directory=PHOTOS_DIR), name="photos")
+
+# Глобальные переменные для районов
+PALM_KEYWORDS_DISPLAY = []
+PALM_KEYWORDS_FILE = []
+DISPLAY_TO_FILE_MAPPING = {}
+
+def load_districts_from_json():
+    """Загружает список районов из JSON файла"""
+    try:
+        if not os.path.exists(DISTRICTS_JSON_PATH):
+            logger.error(f"JSON файл с районами не найден: {DISTRICTS_JSON_PATH}")
+            return []
         
-        # Ищем подходящий основной район
-        parent_node = None
-        for major_area in dubai_major_areas:
-            if major_area.lower() in name.lower():
-                parent_node = major_nodes[major_area]
+        with open(DISTRICTS_JSON_PATH, 'r', encoding='utf-8') as f:
+            districts = json.load(f)
+        
+        logger.info(f"Загружено {len(districts)} районов из JSON файла")
+        return districts
+        
+    except Exception as e:
+        logger.error(f"Ошибка при загрузке районов из JSON: {str(e)}")
+        return []
+
+def get_districts():
+    """Возвращает списки районов для отображения и для файлов"""
+    districts_display = load_districts_from_json()
+    
+    # Создаем файловые названия (заменяем пробелы и специальные символы на подчеркивания)
+    districts_file = []
+    for district in districts_display:
+        # Заменяем пробелы и не-ASCII символы на подчеркивания
+        file_name = re.sub(r'[^\w]', '_', district)
+        # Убираем множественные подчеркивания
+        file_name = re.sub(r'_+', '_', file_name)
+        # Убираем подчеркивания в начале и конце
+        file_name = file_name.strip('_')
+        districts_file.append(file_name)
+    
+    return districts_display, districts_file
+
+def get_latest_data_file(target_date: date, data_dir: str = "./csv_data") -> tuple[date, str]:
+    """Находит ближайший доступный файл данных к указанной дате"""
+    try:
+        # Если файл за указанную дату существует, используем его
+        target_file = f"{target_date}.csv"
+        target_path = os.path.join(data_dir, target_file)
+        
+        if os.path.exists(target_path):
+            return target_date, target_file
+        
+        # Иначе ищем ближайший доступный файл
+        all_files = [f for f in os.listdir(data_dir) if f.endswith('.csv')]
+        if not all_files:
+            raise HTTPException(status_code=404, detail="Нет доступных файлов с данными")
+        
+        file_dates = []
+        for file in all_files:
+            try:
+                date_str = file.replace('.csv', '')
+                file_date = datetime.strptime(date_str, '%Y-%m-%d').date()
+                file_dates.append((file_date, file))
+            except ValueError:
+                continue
+        
+        if not file_dates:
+            raise HTTPException(status_code=404, detail="Не найдено файлов с корректными датами")
+        
+        # Сортируем по близости к целевой дате
+        file_dates.sort(key=lambda x: abs((x[0] - target_date).days))
+        
+        return file_dates[0]  # Самый близкий файл
+    
+    except Exception as e:
+        raise HTTPException(status_code=404, detail=f"Ошибка поиска файла данных: {str(e)}")
+
+def get_current_ads_for_district(district: str, target_date: date, request: Request = None) -> List[Dict[str, Any]]:
+    """Получает актуальные объявления для района на указанную дату"""
+    try:
+        # Нормализуем название района
+        normalized_district = None
+        for display_name in PALM_KEYWORDS_DISPLAY:
+            if normalize_district_name(display_name) == normalize_district_name(district):
+                normalized_district = display_name
                 break
         
-        # Если не нашли, создаем новый узел
-        if parent_node is None:
-            hierarchy[district_id] = {
-                'id': district_id,
-                'name': name,
-                'center': district.get('center', []),
-                'boundary': district.get('boundary', {}),
-                'subdistricts': {}
-            }
-        else:
-            # Добавляем как подрайон
-            parent_node['subdistricts'][district_id] = {
-                'id': district_id,
-                'name': name,
-                'center': district.get('center', []),
-                'boundary': district.get('boundary', {})
-            }
-    
-    # Добавляем основные узлы в иерархию
-    for major_node in major_nodes.values():
-        if major_node['subdistricts']:  # Только если есть подрайоны
-            hierarchy[major_node['id']] = major_node
-    
-    return hierarchy
-
-def process_districts_hierarchy(json_data: List[Dict]) -> Dict:
-    """
-    Основная функция для обработки районов
-    """
-    print("Строим иерархию районов...")
-    
-    # Проверяем структуру данных
-    if not json_data:
-        return {'hierarchy': {}, 'flat_hierarchy': {}, 'root_districts': []}
-    
-    # Пробуем улучшенный метод
-    try:
-        hierarchy = create_enhanced_hierarchy(json_data)
-        print("Успешно использован улучшенный метод на основе анализа имен")
-    except Exception as e:
-        print(f"Ошибка в улучшенном методе: {e}")
-        # Создаем базовую структуру как запасной вариант
-        hierarchy = {}
-        for i, district in enumerate(json_data):
-            district_id = f"dist_{i:04d}"
-            hierarchy[district_id] = {
-                'id': district_id,
-                'name': district.get('name', f'District_{i}'),
-                'center': district.get('center', []),
-                'boundary': district.get('boundary', {}),
-                'subdistricts': {}
-            }
-    
-    # Создаем плоскую структуру для удобства
-    flat_hierarchy = {}
-    
-    def flatten_traverse(node, path=None):
-        if path is None:
-            path = []
-            
-        current_path = path + [node['name']]
-        flat_hierarchy[node['id']] = {
-            'full_path': ' -> '.join(current_path),
-            'path': current_path,
-            'is_leaf': len(node.get('subdistricts', {})) == 0,
-            'center': node.get('center', []),
-            'boundary': node.get('boundary', {})
-        }
+        if not normalized_district:
+            normalized_district = district
         
-        for subdistrict in node.get('subdistricts', {}).values():
-            flatten_traverse(subdistrict, current_path)
-    
-    for root in hierarchy.values():
-        flatten_traverse(root)
-    
-    # Находим корневые районы (те, у которых есть подрайоны)
-    root_districts = []
-    for district in hierarchy.values():
-        subdistricts_count = len(district.get('subdistricts', {}))
-        if subdistricts_count > 0:
-            root_districts.append({
-                'id': district['id'],
-                'name': district['name'],
-                'center': district.get('center', []),
-                'boundary': district.get('boundary', {}),
-                'subdistrict_count': subdistricts_count
-            })
-    
-    print(f"Найдено {len(root_districts)} корневых районов с подрайонами")
-    print(f"Всего записей в плоской иерархии: {len(flat_hierarchy)}")
-    
+        # Получаем файловое название района
+        if normalized_district in DISPLAY_TO_FILE_MAPPING:
+            file_district = DISPLAY_TO_FILE_MAPPING[normalized_district]
+        else:
+            file_district = re.sub(r'[^\w]', '_', normalized_district)
+            file_district = re.sub(r'_+', '_', file_district)
+            file_district = file_district.strip('_')
+        
+        # Находим подходящий файл данных
+        actual_date, used_file = get_latest_data_file(target_date)
+        data_path = os.path.join("./csv_data", used_file)
+        
+        if not os.path.exists(data_path):
+            if request:
+                log_with_client_info(logger.error, f"Файл данных не найден: {data_path}", request)
+            raise HTTPException(status_code=404, detail=f"Файл данных не найден: {used_file}")
+        
+        # Загружаем данные
+        df = pd.read_csv(data_path)
+        
+        # Ищем колонку с локацией
+        location_columns = ['location', 'Location', 'region', 'Region', 'district', 'District', 'area', 'Area']
+        location_column = next((col for col in location_columns if col in df.columns), None)
+        
+        if not location_column:
+            raise HTTPException(status_code=400, detail="В данных отсутствует информация о локациях")
+        
+        # Ищем объявления по району (используем file_district для поиска)
+        district_pattern = re.compile(re.escape(file_district), re.IGNORECASE)
+        district_data = df[df[location_column].astype(str).str.contains(district_pattern, na=False)]
+        
+        # Если не нашли, пробуем оригинальное название
+        if len(district_data) == 0:
+            original_pattern = re.compile(re.escape(normalized_district), re.IGNORECASE)
+            district_data = df[df[location_column].astype(str).str.contains(original_pattern, na=False)]
+        
+        # Если все еще не нашли, пробуем поискать по частям названия
+        if len(district_data) == 0 and ' ' in normalized_district:
+            words = normalized_district.split()
+            for word in words:
+                if len(word) > 3:
+                    word_pattern = re.compile(re.escape(word), re.IGNORECASE)
+                    word_data = df[df[location_column].astype(str).str.contains(word_pattern, na=False)]
+                    if len(word_data) > 0:
+                        district_data = word_data
+                        break
+        
+        if len(district_data) == 0:
+            return []
+        
+        # Преобразуем в нужный формат
+        current_ads = []
+        for idx, row in district_data.iterrows():
+            try:
+                # Форматируем цену
+                price = ''
+                price_candidates = [row.get('price'), row.get('Price'), row.get('initial_price'), row.get('amount')]
+                for price_val in price_candidates:
+                    if price_val and str(price_val).strip() and str(price_val).strip().lower() != 'nan':
+                        currency = row.get('currency') or row.get('Currency') or 'AED'
+                        price = f"{price_val} {currency}"
+                        break
+                
+                # Форматируем площадь
+                area = ''
+                area_candidates = [row.get('size'), row.get('Size'), row.get('area'), row.get('Area'), row.get('Area (sqft)')]
+                for area_val in area_candidates:
+                    if area_val and str(area_val).strip() and str(area_val).strip().lower() != 'nan':
+                        area = str(area_val).strip()
+                        if area.replace('.', '').isdigit():
+                            area = f"{area} sqft"
+                        break
+                
+                ad_item = {
+                    'title': str(row.get('title') or row.get('Title') or row.get('name') or row.get('header') or 'Без названия').strip(),
+                    'price': price,
+                    'area': area,
+                    'bedrooms': str(row.get('bedrooms') or row.get('Bedrooms') or row.get('rooms') or ''),
+                    'bathrooms': str(row.get('bathrooms') or row.get('Bathrooms') or row.get('baths') or ''),
+                    'location': str(row.get('location') or row.get('Location') or row.get('region') or row.get('Region') or ''),
+                    'property_type': str(row.get('property_type') or row.get('Property type') or row.get('type') or row.get('Type') or ''),
+                    'url': str(row.get('url') or row.get('Link') or row.get('link') or row.get('href') or '#'),
+                    'date': actual_date.isoformat()
+                }
+                current_ads.append(ad_item)
+            except Exception as e:
+                if request:
+                    log_with_client_info(logger.debug, f"Ошибка при обработке строки {idx}: {str(e)}", request)
+                continue
+        
+        return current_ads
+        
+    except HTTPException:
+        raise
+    except Exception as e:
+        if request:
+            log_with_client_info(logger.error, f"Ошибка при загрузке актуальных объявлений: {str(e)}", request)
+        raise HTTPException(status_code=500, detail=f"Ошибка при загрузке актуальных объявлений: {str(e)}")
+
+def initialize_districts():
+    """Инициализирует глобальные переменные районов"""
+    global PALM_KEYWORDS_DISPLAY, PALM_KEYWORDS_FILE, DISPLAY_TO_FILE_MAPPING
+    PALM_KEYWORDS_DISPLAY, PALM_KEYWORDS_FILE = get_districts()
+    DISPLAY_TO_FILE_MAPPING = {display: file for display, file in zip(PALM_KEYWORDS_DISPLAY, PALM_KEYWORDS_FILE)}
+    logger.info(f"Инициализировано {len(PALM_KEYWORDS_DISPLAY)} районов")
+
+# Инициализация при старте
+initialize_districts()
+
+class DateRange(BaseModel):
+    start_date: date
+    end_date: date
+    district: str
+    page: Optional[int] = 1
+    per_page: Optional[int] = 25
+
+class ChartDateRange(BaseModel):
+    start_date: date
+    end_date: date
+    district: Optional[str] = None
+
+# Вспомогательные функции для логирования
+def get_client_info(request: Request) -> Dict[str, str]:
+    """Получаем полную информацию о клиенте"""
     return {
-        'hierarchy': hierarchy,
-        'flat_hierarchy': flat_hierarchy,
-        'root_districts': root_districts
+        'client_ip': getattr(request.state, 'client_ip', 'unknown'),
+        'geo_info': getattr(request.state, 'geo_info_str', 'неизвестно'),
+        'client_type': getattr(request.state, 'client_type', 'unknown'),
+        'country': getattr(request.state, 'geo_info', {}).get('country', 'неизвестно'),
+        'city': getattr(request.state, 'geo_info', {}).get('city', 'неизвестно')
     }
 
-def analyze_data_structure(districts_data):
-    """Анализирует структуру данных"""
-    print("\n=== АНАЛИЗ СТРУКТУРЫ ДАННЫХ ===")
-    print(f"Всего элементов: {len(districts_data)}")
-    
-    if districts_data:
-        sample = districts_data[0]
-        print("Поля в данных:", list(sample.keys()))
-        
-        # Показываем несколько примеров
-        print("\nПримеры названий районов:")
-        for i in range(min(5, len(districts_data))):
-            district = districts_data[i]
-            name = district.get('name', 'No Name')
-            center = district.get('center', [])
-            boundary = district.get('boundary', {})
-            print(f"  {i+1}. {name}")
-            print(f"     Центр: {center}")
-            print(f"     Граница: {list(boundary.keys()) if boundary else 'Нет'}")
+def log_with_client_info(logger_func, message: str, request: Request):
+    """Логирует сообщение с информацией о клиенте"""
+    client_info = get_client_info(request)
+    logger_func(
+        message,
+        extra={
+            'client_ip': client_info['client_ip'],
+            'geo_info': client_info['geo_info']
+        }
+    )
 
-def main():
+def get_district_file_path(district: str, file_type: str) -> str:
+    """Получает путь к файлу для указанного района и типа данных"""
+    # Нормализуем ввод пользователя
+    normalized_district = normalize_district_name(district)
+    
+    # Ищем подходящее название в списке отображаемых названий
+    matching_district = None
+    for display_name in PALM_KEYWORDS_DISPLAY:
+        if normalize_district_name(display_name) == normalized_district:
+            matching_district = display_name
+            break
+    
+    # Если не нашли точного совпадения, пробуем найти похожее
+    if not matching_district:
+        for display_name in PALM_KEYWORDS_DISPLAY:
+            if normalized_district in normalize_district_name(display_name):
+                matching_district = display_name
+                break
+    
+    # Если нашли подходящее название, используем его файловое представление
+    if matching_district and matching_district in DISPLAY_TO_FILE_MAPPING:
+        file_district = DISPLAY_TO_FILE_MAPPING[matching_district]
+    else:
+        # Если название не найдено, пытаемся преобразовать пробелы и специальные символы в подчеркивания
+        file_district = re.sub(r'[^\w]', '_', district)
+        file_district = re.sub(r'_+', '_', file_district)
+        file_district = file_district.strip('_')
+    
+    file_map = {
+        "disappeared": f"disappeared_ads--{file_district}--.csv",
+        "new": f"new_ads--{file_district}--.csv",
+        "changes": f"price_changes--{file_district}--.csv",
+        "chart": f"price_changes--{file_district}--.csv"  # Для совместимости
+    }
+    return os.path.join(BASE_ANALYTICS_PATH, file_map[file_type])
+
+def load_csv_data(path: str, request: Request = None) -> pd.DataFrame:
     try:
-        # Загрузка вашего JSON
-        print("Загрузка данных...")
-        with open('/home/t2g/Codes/work/qas_property/districts.json', 'r', encoding='utf-8') as f:
-            districts_data = json.load(f)
+        if not os.path.exists(path):
+            if request:
+                log_with_client_info(logger.error, f"Файл не найден: {path}", request)
+            else:
+                logger.error(f"Файл не найден: {path}")
+            raise HTTPException(status_code=404, detail=f"File not found: {path}")
         
-        print(f"Загружено {len(districts_data)} районов")
-        
-        # Анализируем структуру данных
-        analyze_data_structure(districts_data)
-        
-        # Обработка данных
-        result = process_districts_hierarchy(districts_data)
-        
-        # Сохраняем результат
-        output_file = 'dubai_districts_hierarchy.json'
-        with open(output_file, 'w', encoding='utf-8') as f:
-            json.dump(result, f, ensure_ascii=False, indent=2)
-        
-        # Выводим корневые районы (самые крупные)
-        print(f"\nТоп-20 корневых районов по количеству подрайонов:")
-        sorted_roots = sorted(result['root_districts'], key=lambda x: x['subdistrict_count'], reverse=True)[:20]
-        for district in sorted_roots:
-            print(f"- {district['name']} (подрайонов: {district['subdistrict_count']})")
-        
-        # Примеры полных путей
-        print(f"\nПримеры полных путей (первые 10):")
-        flat_items = list(result['flat_hierarchy'].items())
-        for district_id, info in flat_items[:10]:
-            print(f"  {info['full_path']}")
-            
-        print(f"\nРезультат сохранен в {output_file}")
-        
-    except FileNotFoundError:
-        print("Ошибка: Файл dubai_districts.json не найден")
-        print("Убедитесь, что файл находится в правильной директории")
-    except json.JSONDecodeError as e:
-        print(f"Ошибка чтения JSON: {e}")
+        df = pd.read_csv(path)
+        if request:
+            log_with_client_info(logger.debug, f"Загружено {len(df)} записей из {path}", request)
+        else:
+            logger.debug(f"Загружено {len(df)} записей из {path}")
+        return df
     except Exception as e:
-        print(f"Неожиданная ошибка: {e}")
+        if request:
+            log_with_client_info(logger.error, f"Ошибка при загрузке файла {path}: {str(e)}", request)
+        else:
+            logger.error(f"Ошибка при загрузке файла {path}: {str(e)}")
+        raise HTTPException(status_code=500, detail=f"Error loading file: {str(e)}")
+
+def parse_date_price_pairs(changes_str):
+    """
+    Ищет в строке все вхождения формата 'YYYY-MM-DD - <price>' и возвращает
+    список кортежей (date(datetime.date), price(float)).
+    """
+    pairs = []
+    if not isinstance(changes_str, str) or not changes_str.strip():
+        return pairs
+
+
+    # Убираем лишние пробелы и нормализуем разделители
+    cleaned_str = re.sub(r'\s+', ' ', changes_str.strip())
+    
+    # Разные возможные разделители между парами дата-цена
+    # Разделяем по ; или , но только если они не внутри чисел
+    segments = re.split(r'[;,](?=\s*\d{4}-\d{2}-\d{2})', cleaned_str)
+    
+    
+    for segment in segments:
+        segment = segment.strip()
+        if not segment:
+            continue
+            
+        # Ищем шаблоны типа 2025-10-05 - 700000 (может быть разное форматирование)
+        pattern = re.compile(r'(\d{4}-\d{2}-\d{2})\s*[-\u2013\u2014]\s*([\d\s,.\u00A0]+)')
+        matches = pattern.finditer(segment)
+        
+        for m in matches:
+            date_str = m.group(1)
+            price_str = m.group(2)
+            
+            try:
+                dt = pd.to_datetime(date_str).date()
+                price_val = extract_price_value(price_str)
+                if price_val is not None:
+                    pairs.append((dt, price_val))
+            except Exception as e:
+                continue
+    
+    # Сортируем по дате
+    pairs.sort(key=lambda x: x[0])
+    
+    return pairs
+
+def parse_percentage_str(percent_str: str):
+    """Парсит строку вида '-2.86%' или '2.5%' и возвращает float (например -2.86)."""
+    if percent_str is None:
+        return None
+    if not isinstance(percent_str, str):
+        return None
+    s = percent_str.strip().replace('%', '').replace(' ', '')
+    if s == '':
+        return None
+    try:
+        return float(s)
+    except Exception:
+        # Попытка заменить запятую на точку
+        try:
+            return float(s.replace(',', '.'))
+        except Exception:
+            return None
+
+def process_chart_data(df: pd.DataFrame, start_date: date, end_date: date, request: Request = None) -> List[Dict[str, Any]]:
+    """
+    Пробегает по строкам DataFrame (файл price_changes) и собирает список
+    изменений в формате {"date": date, "change_percent": float, "property_id": str}.
+    """
+    daily_changes = []
+    processed = 0
+    filtered_out = 0
+
+    for idx, row in df.iterrows():
+        try:
+            changes_str = row.get("changes", "") or row.get("date_changes", "") or ""
+            pairs = parse_date_price_pairs(changes_str)
+
+            # Получаем проценты изменений если есть
+            percentages = []
+            if 'procentage' in df.columns and row.get('procentage'):
+                perc_str = str(row.get('procentage', ''))
+                perc_parts = re.split(r'[;,]\s*', perc_str)
+                for part in perc_parts:
+                    perc = parse_percentage_str(part.strip())
+                    if perc is not None:
+                        percentages.append(perc)
+
+            # Если есть как минимум одна пара old->new, пробегаем по ним
+            if len(pairs) >= 2:
+                for i in range(1, len(pairs)):
+                    prev_date, prev_price = pairs[i-1]
+                    curr_date, curr_price = pairs[i]
+
+                    # работаем только если to_date входит в запрошенный диапазон
+                    if not (start_date <= curr_date <= end_date):
+                        continue
+
+                    # Определяем процент изменения:
+                    if i-1 < len(percentages) and percentages[i-1] is not None:
+                        change_percent = percentages[i-1]
+                    else:
+                        # вычисляем по ценам, защищаемся от деления на 0
+                        if prev_price is None or prev_price == 0 or curr_price is None:
+                            continue
+                        change_percent = ((curr_price - prev_price) / prev_price) * 100
+
+                    # УБИРАЕМ ФИЛЬТРАЦИЮ по 150%
+                    # if change_percent < -150 or change_percent > 150:
+                    #     filtered_out += 1
+                    #     continue
+
+                    daily_changes.append({
+                        "date": curr_date,
+                        "change_percent": change_percent,
+                        "property_id": f"{row.get('title','')}_{idx}_{i}"
+                    })
+                    processed += 1
+
+        except Exception as e:
+            if request:
+                log_with_client_info(logger.debug, f"Ошибка при обработке строки {idx}: {e}", request)
+            else:
+                logger.debug(f"Ошибка при обработке строки {idx}: {e}")
+            continue
+
+    if request:
+        log_with_client_info(logger.debug, f"Собрано {processed} изменений для расчёта по периоду (отфильтровано {filtered_out} объявлений)", request)
+    else:
+        logger.debug(f"Собрано {processed} изменений для расчёта по периоду (отфильтровано {filtered_out} объявлений)")
+
+    if not daily_changes:
+        return []
+
+    changes_df = pd.DataFrame(daily_changes)
+    changes_df['date'] = pd.to_datetime(changes_df['date']).dt.date
+
+    # Группируем по дате и считаем среднее по объявлениям (mean of percents)
+    daily_avg = changes_df.groupby('date')['change_percent'].mean().reset_index()
+    daily_avg = daily_avg.sort_values('date')
+
+    result = []
+    for _, r in daily_avg.iterrows():
+        result.append({
+            "date": r['date'].strftime('%Y-%m-%d'),
+            "avg_price_change": round(float(r['change_percent']), 2)
+        })
+
+    if request:
+        log_with_client_info(logger.debug, f"Сгенерировано {len(result)} точек для графика", request)
+    else:
+        logger.debug(f"Сгенерировано {len(result)} точек для графика")
+    return result
+
+def filter_by_date(df: pd.DataFrame, date_column: str, start_date: date, end_date: date, request: Request = None) -> pd.DataFrame:
+    try:
+        if date_column not in df.columns:
+            if request:
+                log_with_client_info(logger.warning, f"Колонка {date_column} не найдена", request)
+            else:
+                logger.warning(f"Колонка {date_column} не найдена")
+            return df
+        
+        # Преобразуем даты
+        df[date_column] = pd.to_datetime(df[date_column]).dt.date
+        mask = (df[date_column] >= start_date) & (df[date_column] <= end_date)
+        filtered = df[mask]
+        if request:
+            log_with_client_info(logger.debug, f"После фильтрации осталось {len(filtered)} записей", request)
+        else:
+            logger.debug(f"После фильтрации осталось {len(filtered)} записей")
+        return filtered
+    except Exception as e:
+        if request:
+            log_with_client_info(logger.error, f"Ошибка при фильтрации по дате: {str(e)}", request)
+        else:
+            logger.error(f"Ошибка при фильтрации по дате: {str(e)}")
+        raise
+
+def paginate_data(data: List[Any], page: int, per_page: int) -> Dict[str, Any]:
+    total = len(data)
+    total_pages = (total + per_page - 1) // per_page
+    start = (page - 1) * per_page
+    end = start + per_page
+    return {
+        "data": data[start:end],
+        "total": total,
+        "page": page,
+        "per_page": per_page,
+        "total_pages": total_pages
+    }
+
+# Маршруты для HTML страниц
+@app.get("/")
+async def serve_main_page():
+    """Главная страница"""
+    return FileResponse("index.html")
+
+@app.get("/analyst")
+async def serve_analyst_page():
+    """Альтернативный путь к странице анализа"""
+    return FileResponse("./analyst.html")
+
+# API маршруты
+@app.post("/api/analyze")
+async def analyze_data(date_range: DateRange, request: Request) -> Dict[str, Any]:
+    client_info = get_client_info(request)
+    
+    try:
+        # Нормализуем название района для поиска
+        normalized_district = None
+        for display_name in PALM_KEYWORDS_DISPLAY:
+            if normalize_district_name(display_name) == normalize_district_name(date_range.district):
+                normalized_district = display_name
+                break
+        
+        # Если не нашли точного совпадения, используем оригинальное название
+        if not normalized_district:
+            normalized_district = date_range.district
+        
+        # Получаем пути к файлам для выбранного района
+        disappeared_path = get_district_file_path(normalized_district, "disappeared")
+        changes_path = get_district_file_path(normalized_district, "changes")
+        
+        # Загружаем данные для исчезнувших объявлений и изменений цен
+        disappeared_df = load_csv_data(disappeared_path, request)
+        price_changes_df = load_csv_data(changes_path, request)
+        
+        # Получаем актуальные объявления на конечную дату периода
+        current_ads = get_current_ads_for_district(normalized_district, date_range.end_date, request)
+        
+        # Фильтруем исчезнувшие объявления по дате
+        disappeared_ads = filter_by_date(disappeared_df, "date_change", date_range.start_date, date_range.end_date, request)
+        
+        # Обрабатываем изменения цен
+        price_changes = process_price_changes_data(price_changes_df, date_range.start_date, date_range.end_date, request)
+        
+        # Преобразуем данные
+        processed_disappeared = disappeared_ads.fillna("").to_dict(orient="records")
+        
+        result = {
+            "current_ads": paginate_data(current_ads, date_range.page, date_range.per_page),
+            "disappeared_ads": paginate_data(processed_disappeared, date_range.page, date_range.per_page),
+            "price_changes": paginate_data(price_changes, date_range.page, date_range.per_page)
+        }
+        
+        # Логируем ВСЁ в одной строке
+        log_with_client_info(
+            logger.info,
+            f"Анализ данных: район={normalized_district} (оригинал: {date_range.district}), "
+            f"период={date_range.start_date} до {date_range.end_date}: "
+            f"актуальных={len(current_ads)}, "
+            f"исчезнувших={len(processed_disappeared)}, "
+            f"изменений_цен={len(price_changes)}, "
+            f"тип_клиента={client_info['client_type']}",
+            request
+        )
+        
+        return {
+            "period": {
+                "start": date_range.start_date.isoformat(),
+                "end": date_range.end_date.isoformat()
+            },
+            "district": normalized_district,
+            "data": result
+        }
+    except HTTPException:
+        raise
+    except Exception as e:
+        log_with_client_info(
+            logger.error,
+            f"Ошибка анализа: район={date_range.district} (нормализован: {normalized_district}), "
+            f"ошибка={str(e)}, "
+            f"тип_клиента={client_info['client_type']}",
+            request
+        )
+        raise HTTPException(status_code=500, detail=str(e))
+
+def normalize_district_name(district_name: str) -> str:
+    """Нормализует название района для поиска (приводит к нижнему регистру)"""
+    return district_name.lower().strip()
+
+def process_price_changes_data(df: pd.DataFrame, start_date: date, end_date: date, request: Request = None) -> List[Dict[str, Any]]:
+    """
+    Обрабатывает DataFrame и возвращает детализированные записи для /api/analyze,
+    где для каждой записи есть история изменений (каждое изменение с процентом и датой).
+    """
+    processed = []
+    filtered_out = 0
+
+    for idx, row in df.iterrows():
+        try:
+            changes_str = row.get("changes", "") or row.get("date_changes", "") or ""
+            pairs = parse_date_price_pairs(changes_str)
+            
+            # Получаем проценты изменений если есть
+            percentages = []
+            if 'procentage' in df.columns and row.get('procentage'):
+                perc_str = str(row.get('procentage', ''))
+                # Разделяем проценты по запятым или другим разделителям
+                perc_parts = re.split(r'[;,]\s*', perc_str)
+                for part in perc_parts:
+                    perc = parse_percentage_str(part.strip())
+                    if perc is not None:
+                        percentages.append(perc)
+
+            history = []
+            if len(pairs) >= 2:
+                for i in range(1, len(pairs)):
+                    prev_date, prev_price = pairs[i-1]
+                    curr_date, curr_price = pairs[i]
+
+                    # Проверяем, попадает ли изменение в нужный период
+                    if not (start_date <= curr_date <= end_date):
+                        continue
+
+                    # Вычисляем процент изменения
+                    if prev_price is None or prev_price == 0 or curr_price is None:
+                        continue
+                        
+                    change_percent = ((curr_price - prev_price) / prev_price) * 100
+
+                    # Используем процент из колонки если доступен и соответствует по индексу
+                    if i-1 < len(percentages) and percentages[i-1] is not None:
+                        # Проверяем, что проценты примерно совпадают (в пределах 5%)
+                        calculated_percent = ((curr_price - prev_price) / prev_price) * 100
+                        if abs(percentages[i-1] - calculated_percent) < 5:
+                            change_percent = percentages[i-1]
+
+                    # Фильтрация аномальных изменений - УБИРАЕМ фильтр на 150%
+                    # change_percent = change_percent  # Без фильтрации
+
+                    direction = "↑" if change_percent >= 0 else "↓"
+
+                    history.append({
+                        "from_date": prev_date.strftime('%Y-%m-%d'),
+                        "to_date": curr_date.strftime('%Y-%m-%d'),
+                        "old_price": prev_price,
+                        "new_price": curr_price,
+                        "change_percent": round(change_percent, 2),
+                        "direction": direction
+                    })
+
+            # Если есть изменения в периоде — добавляем запись
+            if history:
+                processed.append({
+                    "title": row.get("title", ""),
+                    "location": row.get("location", ""),
+                    "bedrooms": row.get("bedrooms", ""),
+                    "bathrooms": row.get("bathrooms", ""),
+                    "size": row.get("size", ""),
+                    "property_type": row.get("property_type", ""),
+                    "url": row.get("url", ""),
+                    "history": history
+                })
+
+        except Exception as e:
+            if request:
+                log_with_client_info(logger.debug, f"Ошибка при обработке записи {idx}: {e}", request)
+            else:
+                logger.debug(f"Ошибка при обработке записи {idx}: {e}")
+            continue
+
+    if request:
+        log_with_client_info(
+            logger.debug,
+            f"Обработано изменений цен: успешно={len(processed)}, отфильтровано={filtered_out}",
+            request
+        )
+    else:
+        logger.debug(f"Обработано изменений цен: успешно={len(processed)}, отфильтровано={filtered_out}")
+    return processed
+
+@app.get("/api/districts")
+async def search_districts(query: str = "", limit: int = 0):
+    """Поиск районов по запросу пользователя с сортировкой по релевантности"""
+    if not query:
+        # Если запрос пустой, возвращаем все районы или пустой список
+        if limit > 0:
+            return JSONResponse(content=PALM_KEYWORDS_DISPLAY[:limit])
+        return JSONResponse(content=PALM_KEYWORDS_DISPLAY)
+    
+    query_normalized = normalize_district_name(query)
+    
+    # Создаем список с информацией о релевантности
+    scored_districts = []
+    
+    for district in PALM_KEYWORDS_DISPLAY:
+        district_normalized = normalize_district_name(district)
+        
+        # Вычисляем оценку релевантности
+        score = 0
+        
+        # Полное совпадение - максимальный приоритет
+        if district_normalized == query_normalized:
+            score = 1000
+        # Начинается с запроса - высокий приоритет
+        elif district_normalized.startswith(query_normalized):
+            score = 900 - len(district)  # Более короткие названия получают чуть более высокий приоритет
+        # Содержит запрос - средний приоритет
+        elif query_normalized in district_normalized:
+            # Чем меньше "лишних" символов, тем выше приоритет
+            extra_chars = len(district) - len(query)
+            score = 800 - extra_chars
+        # Частичное совпадение (по словам) - низкий приоритет
+        else:
+            query_words = query_normalized.split()
+            district_words = district_normalized.split()
+            matched_words = sum(1 for q_word in query_words if any(d_word.startswith(q_word) for d_word in district_words))
+            if matched_words > 0:
+                score = 700 + (matched_words * 10) - len(district)
+        
+        if score > 0:
+            scored_districts.append((district, score))
+    
+    # Сортируем по убыванию релевантности, затем по алфавиту
+    scored_districts.sort(key=lambda x: (-x[1], x[0]))
+    
+    # Извлекаем только названия районов
+    matched = [district for district, score in scored_districts]
+    
+    # Если limit = 0, возвращаем все результаты
+    if limit == 0:
+        return JSONResponse(content=matched)
+    
+    # Иначе возвращаем ограниченное количество
+    return JSONResponse(content=matched[:limit])
+
+@app.get("/api/districts/all")
+async def get_all_districts():
+    """Получить все районы"""
+    return JSONResponse(content=PALM_KEYWORDS_DISPLAY)
+
+async def find_available_chart_data(start_date: date, end_date: date, request: Request = None) -> List[Dict[str, Any]]:
+    """Ищет доступные данные за ближайший период"""
+    try:
+        if request:
+            log_with_client_info(logger.info, "Поиск доступных данных за ближайшие периоды", request)
+        else:
+            logger.info("Поиск доступных данных за ближайшие периоды")
+        
+        all_changes = []
+        
+        # Пробуем разные периоды: последние 30, 60, 90 дней
+        periods = [
+            (date.today() - timedelta(days=30), date.today()),
+            (date.today() - timedelta(days=60), date.today()),
+            (date.today() - timedelta(days=90), date.today()),
+            (date.today() - timedelta(days=180), date.today())
+        ]
+        
+        for period_start, period_end in periods:
+            if all_changes:  # Если уже нашли данные, выходим
+                break
+                
+            if request:
+                log_with_client_info(logger.info, f"Проверка периода {period_start} - {period_end}", request)
+            else:
+                logger.info(f"Проверка периода {period_start} - {period_end}")
+            
+            for district in PALM_KEYWORDS_DISPLAY:
+                try:
+                    changes_path = get_district_file_path(district, "changes")
+                    
+                    if not os.path.exists(changes_path):
+                        continue
+                    
+                    df = load_csv_data(changes_path, request)
+                    district_changes = process_chart_data(df, period_start, period_end, request)
+                    
+                    if district_changes:
+                        all_changes.extend(district_changes)
+                        if request:
+                            log_with_client_info(logger.info, f"Найдены данные для {district} за период {period_start} - {period_end}", request)
+                        else:
+                            logger.info(f"Найдены данные для {district} за период {period_start} - {period_end}")
+                        
+                except Exception as e:
+                    if request:
+                        log_with_client_info(logger.debug, f"Ошибка при проверке района {district}: {str(e)}", request)
+                    else:
+                        logger.debug(f"Ошибка при проверке района {district}: {str(e)}")
+                    continue
+        
+        return all_changes
+        
+    except Exception as e:
+        if request:
+            log_with_client_info(logger.error, f"Ошибка при поиске доступных данных: {str(e)}", request)
+        else:
+            logger.error(f"Ошибка при поиске доступных данных: {str(e)}")
+        return []
+
+def fill_missing_dates(df: pd.DataFrame, start_date: date, end_date: date) -> pd.DataFrame:
+    """Заполняет пропущенные даты в данных"""
+    try:
+        if df.empty:
+            return df
+            
+        # Создаем полный диапазон дат
+        full_date_range = pd.date_range(start=start_date, end=end_date, freq='D')
+        full_df = pd.DataFrame({'date': full_date_range})
+        
+        # Объединяем с нашими данными
+        merged = pd.merge(full_df, df, on='date', how='left')
+        
+        # Заполняем пропущенные значения нулями или интерполяцией
+        merged['avg_price_change'] = merged['avg_price_change'].fillna(0)
+        
+        return merged
+        
+    except Exception as e:
+        logger.warning(f"Ошибка при заполнении пропущенных дат: {str(e)}")
+        return df
+
+@app.post("/api/price-dynamics")
+async def get_price_dynamics(date_range: ChartDateRange, request: Request):
+    """Получить данные для графика динамики цен по всем районам Дубая"""
+    client_info = get_client_info(request)
+    
+    try:
+        # helper: безопасно привести значение к float, возвращает None при ошибке
+        def to_float(val):
+            try:
+                if val is None:
+                    return None
+                if isinstance(val, (int, float)):
+                    return float(val)
+                s = str(val).strip()
+                # unify comma decimal separators
+                s = s.replace(',', '.')
+                return float(s)
+            except Exception:
+                return None
+
+        # Собираем данные из всех доступных районов
+        all_changes = []
+        processed_districts = 0
+        
+        districts_to_process = PALM_KEYWORDS_DISPLAY
+        # Если указали конкретный район — пробуем работать только с ним
+        if date_range.district:
+            # Нормализуем ввод пользователя и ищем совпадение
+            normalized_input = normalize_district_name(date_range.district)
+            matching_districts = [d for d in PALM_KEYWORDS_DISPLAY if normalize_district_name(d) == normalized_input]
+            
+            if matching_districts:
+                districts_to_process = [matching_districts[0]]
+            else:
+                # Если не нашли точного совпадения, ищем частичное
+                similar_districts = [d for d in PALM_KEYWORDS_DISPLAY if normalized_input in normalize_district_name(d)]
+                if similar_districts:
+                    districts_to_process = [similar_districts[0]]
+                else:
+                    districts_to_process = [date_range.district]
+
+        # Остальной код функции остается без изменений...
+        for district in districts_to_process:
+            try:
+                changes_path = get_district_file_path(district, "changes")
+                if not os.path.exists(changes_path):
+                    log_with_client_info(logger.debug, f"Файл не найден для района {district}: {changes_path}", request)
+                    continue
+                df = load_csv_data(changes_path, request)
+                district_changes = process_chart_data(df, date_range.start_date, date_range.end_date, request)
+
+                # если process_chart_data вернул что-то — фильтруем аномалии ±150%
+                if district_changes:
+                    before_cnt = len(district_changes)
+                    filtered = []
+                    dropped_cnt = 0
+                    for item in district_changes:
+                        # допускаем варианты: ключ 'avg_price_change' или похожие
+                        raw_val = item.get('avg_price_change', None)
+                        num = to_float(raw_val)
+                        # если не удалось распарсить в число — пропускаем запись
+                        if num is None or (not isinstance(num, float) and not isinstance(num, int)):
+                            dropped_cnt += 1
+                            continue
+                        # фильтрация по пределу ±150%
+                        if abs(num) > 150:
+                            dropped_cnt += 1
+                            continue
+                        # нормализуем значение в записи (чтобы дальше везде было число)
+                        item['avg_price_change'] = float(round(num, 6))
+                        filtered.append(item)
+
+                    if filtered:
+                        all_changes.extend(filtered)
+                        processed_districts += 1
+                        log_with_client_info(logger.debug, f"Обработан район {district}: {len(filtered)} изменений (из {before_cnt}, отброшено {dropped_cnt})", request)
+                    else:
+                        log_with_client_info(logger.debug, f"После фильтрации аномалий в районе {district} не осталось данных (отброшено {dropped_cnt})", request)
+                else:
+                    log_with_client_info(logger.debug, f"Нет данных изменений для района {district} в указанный период", request)
+            except Exception as e:
+                log_with_client_info(logger.warning, f"Ошибка при обработке района {district}: {str(e)}", request)
+                continue
+            
+        # Если нет данных, пытаемся найти данные за ближайший доступный период
+        if not all_changes:
+            log_with_client_info(logger.warning, "Нет данных для указанного периода, пытаемся найти ближайшие доступные данные", request)
+            all_changes = await find_available_chart_data(date_range.start_date, date_range.end_date, request)
+        
+        # Если все еще нет данных, возвращаем пустой список
+        if not all_changes:
+            log_with_client_info(logger.warning, "Не удалось найти данные для построения графика", request)
+            return JSONResponse(content=[])
+        
+        # Группируем все изменения по дате
+        all_changes_df = pd.DataFrame(all_changes)
+
+        # Защита: убедимся, что колонка date и avg_price_change существуют и корректны
+        if 'date' not in all_changes_df.columns:
+            log_with_client_info(logger.error, "В данных отсутствует колонка 'date'", request)
+            return JSONResponse(content=[])
+        if 'avg_price_change' not in all_changes_df.columns:
+            log_with_client_info(logger.error, "В данных отсутствует колонка 'avg_price_change'", request)
+            return JSONResponse(content=[])
+
+        # Приводим к datetime и к числу, удаляем NaN
+        all_changes_df['date'] = pd.to_datetime(all_changes_df['date'], errors='coerce')
+        all_changes_df['avg_price_change'] = pd.to_numeric(all_changes_df['avg_price_change'], errors='coerce')
+        all_changes_df = all_changes_df.dropna(subset=['date', 'avg_price_change'])
+
+        # Дополнительная защита: повторная фильтрация на уровне DataFrame (на случай, если что-то просочилось)
+        all_changes_df = all_changes_df[all_changes_df['avg_price_change'].abs() <= 150]
+
+        # Группируем по дате и вычисляем общее среднее
+        final_avg = all_changes_df.groupby('date')['avg_price_change'].mean().reset_index()
+        final_avg = final_avg.sort_values('date')
+        
+        # Заполняем пропущенные даты (если нужно)
+        final_avg = fill_missing_dates(final_avg, date_range.start_date, date_range.end_date)
+        
+        # Преобразуем в финальный формат
+        result = []
+        for _, row in final_avg.iterrows():
+            result.append({
+                "date": row['date'].strftime('%Y-%m-%d'),
+                "avg_price_change": round(row['avg_price_change'], 2)
+            })
+        
+        return JSONResponse(content=result)
+        
+    except Exception as e:
+        log_with_client_info(
+            logger.error,
+            f"Ошибка генерации графика: {str(e)}, "
+            f"тип_клиента={client_info['client_type']}",
+            request
+        )
+        raise HTTPException(status_code=500, detail=f"Error generating chart data: {str(e)}")
+
+# Вспомогательные функции
+def extract_price_value(price_str: str) -> Optional[float]:
+    if not price_str or "Ask for price" in price_str:
+        return None
+    try:
+        # Убираем все не-цифровые символы кроме точки и запятой
+        cleaned = re.sub(r'[^\d,.]', '', str(price_str))
+        if not cleaned:
+            return None
+            
+        # Если есть и точка и запятая - определяем какой разделитель десятичных
+        if ',' in cleaned and '.' in cleaned:
+            # Скорее всего запятая - разделитель тысяч, точка - десятичный
+            # Убираем запятые
+            cleaned = cleaned.replace(',', '')
+        elif ',' in cleaned:
+            # Проверяем является ли запятая разделителем десятичных
+            parts = cleaned.split(',')
+            if len(parts) == 2 and len(parts[1]) <= 2:
+                # Запятая как разделитель десятичных (например 123,45)
+                cleaned = cleaned.replace(',', '.')
+            else:
+                # Запятая как разделитель тысяч (например 1,234)
+                cleaned = cleaned.replace(',', '')
+        
+        return float(cleaned) if cleaned else None
+    except Exception:
+        return None
+
+class PropertyTypesRequest(BaseModel):
+    district: str
+    target_date: date
+
+@app.post("/api/property-types")
+async def get_property_types_distribution(request_data: PropertyTypesRequest, request: Request):
+    """Получить распределение типов недвижимости для района на указанную дату"""
+    client_info = get_client_info(request)
+    
+    try:
+        # Нормализуем название района для поиска
+        normalized_input = normalize_district_name(request_data.district)
+        matching_district = None
+        
+        # Ищем точное совпадение
+        for display_name in PALM_KEYWORDS_DISPLAY:
+            if normalize_district_name(display_name) == normalized_input:
+                matching_district = display_name
+                break
+        
+        # Если не нашли, ищем частичное совпадение
+        if not matching_district:
+            for display_name in PALM_KEYWORDS_DISPLAY:
+                if normalized_input in normalize_district_name(display_name):
+                    matching_district = display_name
+                    break
+        
+        # Используем найденное название или оригинальное, если не нашли
+        search_district = matching_district or request_data.district
+        
+        # Путь к папке с данными (исправленный путь)
+        data_dir = "./csv_data"
+        
+        # Если файл за указанную дату не существует, ищем ближайший доступный файл
+        target_file = f"{request_data.target_date}.csv"
+        target_path = os.path.join(data_dir, target_file)
+        
+        actual_date = request_data.target_date
+        used_file = target_file
+        
+        if not os.path.exists(target_path):
+            log_with_client_info(
+                logger.warning,
+                f"Файл {target_file} не найден, ищем ближайший доступный файл",
+                request
+            )
+            
+            # Получаем список всех CSV файлов в папке
+            try:
+                all_files = [f for f in os.listdir(data_dir) if f.endswith('.csv')]
+                if not all_files:
+                    raise HTTPException(status_code=404, detail="Нет доступных файлов с данными")
+                
+                # Парсим даты из имен файлов
+                file_dates = []
+                for file in all_files:
+                    try:
+                        date_str = file.replace('.csv', '')
+                        file_date = datetime.strptime(date_str, '%Y-%m-%d').date()
+                        file_dates.append((file_date, file))
+                    except ValueError:
+                        continue
+                
+                if not file_dates:
+                    raise HTTPException(status_code=404, detail="Не найдено файлов с корректными датами")
+                
+                # Сортируем по близости к целевой дате
+                file_dates.sort(key=lambda x: abs((x[0] - request_data.target_date).days))
+                
+                # Берем самый близкий файл
+                actual_date, used_file = file_dates[0]
+                target_path = os.path.join(data_dir, used_file)
+                
+                log_with_client_info(
+                    logger.info,
+                    f"Используем файл {used_file} (ближайший к {request_data.target_date})",
+                    request
+                )
+                
+            except Exception as e:
+                log_with_client_info(
+                    logger.error,
+                    f"Ошибка при поиске ближайшего файла: {str(e)}",
+                    request
+                )
+                raise HTTPException(status_code=404, detail=f"Не найдено данных за указанную дату или близкие к ней")
+        
+        # Загружаем данные
+        df = pd.read_csv(target_path)
+        
+        # ИСПРАВЛЕНИЕ: Используем ту же логику преобразования названий районов, что и в аналитике
+        # Получаем файловое название района
+        if search_district in PALM_KEYWORDS_DISPLAY:
+            file_district = DISPLAY_TO_FILE_MAPPING[search_district]
+        else:
+            file_district = re.sub(r'[^\w]', '_', search_district)
+            file_district = re.sub(r'_+', '_', file_district)
+            file_district = file_district.strip('_')
+        
+        # Ищем район в данных (пробуем разные варианты колонок)
+        location_columns = ['location', 'Location', 'region', 'Region', 'district', 'District', 'area', 'Area']
+        location_column = None
+        
+        for col in location_columns:
+            if col in df.columns:
+                location_column = col
+                break
+        
+        if not location_column:
+            log_with_client_info(
+                logger.warning,
+                "Не найдена колонка с локацией в данных",
+                request
+            )
+            raise HTTPException(status_code=400, detail="В данных отсутствует информация о локациях")
+        
+        # Ищем по file_district (преобразованному названию)
+        district_pattern = re.compile(re.escape(file_district), re.IGNORECASE)
+        district_data = df[df[location_column].astype(str).str.contains(district_pattern, na=False)]
+        
+        # Если не нашли по file_district, пробуем искать по оригинальному названию
+        if len(district_data) == 0:
+            original_pattern = re.compile(re.escape(search_district), re.IGNORECASE)
+            district_data = df[df[location_column].astype(str).str.contains(original_pattern, na=False)]
+        
+        # Если все еще не нашли, пробуем поискать по частям названия
+        if len(district_data) == 0 and ' ' in search_district:
+            words = search_district.split()
+            for word in words:
+                if len(word) > 3:  # Ищем только слова длиннее 3 символов
+                    word_pattern = re.compile(re.escape(word), re.IGNORECASE)
+                    word_data = df[df[location_column].astype(str).str.contains(word_pattern, na=False)]
+                    if len(word_data) > 0:
+                        district_data = word_data
+                        log_with_client_info(
+                            logger.info,
+                            f"Найдены данные по части названия: '{word}' из '{search_district}'",
+                            request
+                        )
+                        break
+        
+        if len(district_data) == 0:
+            log_with_client_info(
+                logger.warning,
+                f"Не найдены объявления для района {search_district} (file_district: {file_district}) в файле {used_file}",
+                request
+            )
+            # Показываем какие районы вообще есть в данных для отладки
+            all_locations = df[location_column].dropna().unique()
+            similar_locations = [loc for loc in all_locations if search_district.lower() in str(loc).lower()]
+            
+            if similar_locations:
+                suggestion = f"Возможно вы имели в виду: {', '.join(similar_locations[:3])}"
+                raise HTTPException(status_code=404, detail=f"Не найдены объявления для района '{search_district}'. {suggestion}")
+            else:
+                # Для отладки покажем первые 10 доступных районов
+                available_locations = list(all_locations[:10])
+                available_info = f"Доступные районы (первые 10): {', '.join(map(str, available_locations))}"
+                raise HTTPException(status_code=404, detail=f"Не найдены объявления для района '{search_district}'. {available_info}")
+        
+        # Определяем колонку с типом недвижимости
+        type_columns = ['property_type', 'Property type', 'type', 'Type', 'category', 'Category', 'propertyType', 'property_type_en']
+        type_column = None
+        
+        for col in type_columns:
+            if col in df.columns:
+                type_column = col
+                break
+        
+        if not type_column:
+            log_with_client_info(
+                logger.warning,
+                "Не найдена колонка с типом недвижимости",
+                request
+            )
+            raise HTTPException(status_code=400, detail="В данных отсутствует информация о типах недвижимости")
+        
+        # Считаем распределение типов
+        property_types = district_data[type_column].fillna('Неизвестно')
+        
+        # Нормализуем названия типов (приводим к общему виду)
+        def normalize_type(prop_type):
+            if not isinstance(prop_type, str):
+                return 'Неизвестно'
+            
+            prop_type_lower = prop_type.lower().strip()
+            
+            # Апартаменты
+            if any(word in prop_type_lower for word in ['apartment', 'апартамент', 'квартир']):
+                return 'Apartment'
+            # Виллы
+            elif any(word in prop_type_lower for word in ['villa', 'вилл', 'вила']):
+                return 'Villa'
+            # Таунхаусы
+            elif any(word in prop_type_lower for word in ['townhouse', 'таунхаус']):
+                return 'Townhouse'
+            # Пентхаусы
+            elif any(word in prop_type_lower for word in ['penthouse', 'пентхаус']):
+                return 'Penthouse'
+            # Офисы
+            elif any(word in prop_type_lower for word in ['office', 'офис']):
+                return 'Office'
+            # Коммерческая
+            elif any(word in prop_type_lower for word in ['commercial', 'коммерч']):
+                return 'Commercial'
+            # Участки
+            elif any(word in prop_type_lower for word in ['land', 'участок', 'земл']):
+                return 'Land'
+            else:
+                return 'Другие'  # Все остальное попадает в "Другие"
+        
+        normalized_types = property_types.apply(normalize_type)
+        type_counts = normalized_types.value_counts()
+        
+        # Логируем распределение типов для отладки
+        log_with_client_info(
+            logger.info,
+            f"Распределение типов для {search_district}: {type_counts.to_dict()}",
+            request
+        )
+        
+        # Группируем редкие типы в "Другие" (если они еще есть)
+        total_count = len(district_data)
+        threshold = 10  # показываем отдельно только типы с 5+ объявлениями
+
+        result_data = []
+        other_count = 0
+        other_types = []
+
+        for prop_type, count in type_counts.items():
+            if count >= threshold:
+                percentage = (count / total_count) * 100
+                result_data.append({
+                    "type": str(prop_type),
+                    "count": int(count),
+                    "percentage": round(percentage, 2)
+                })
+            else:
+                other_count += count
+                other_types.append(f"{prop_type}({count})")
+
+        if other_count > 0:
+            other_percentage = (other_count / total_count) * 100
+            result_data.append({
+                "type": "Другие",
+                "count": int(other_count),
+                "percentage": round(other_percentage, 2)
+            })
+        
+        # Сортируем по убыванию количества
+        result_data.sort(key=lambda x: x["count"], reverse=True)
+        
+        log_with_client_info(
+            logger.info,
+            f"Итоговое распределение: {len(result_data)} категорий, всего объявлений: {total_count}",
+            request
+        )
+        
+        return {
+            "district": search_district,
+            "target_date": actual_date.isoformat(),
+            "used_file": used_file,
+            "file_district": file_district,
+            "total_count": total_count,
+            "distribution": result_data
+        }
+        
+    except HTTPException:
+        raise
+    except Exception as e:
+        log_with_client_info(
+            logger.error,
+            f"Ошибка анализа типов недвижимости: район={request_data.district}, "
+            f"ошибка={str(e)}, "
+            f"тип_клиента={client_info['client_type']}",
+            request
+        )
+        raise HTTPException(status_code=500, detail=f"Ошибка анализа типов недвижимости: {str(e)}")
+
+class PropertiesByTypeRequest(BaseModel):
+    property_type: str
+    district: str
+    target_date: date
+
+@app.post("/api/properties-by-type")
+async def get_properties_by_type(request_data: PropertiesByTypeRequest, request: Request):
+    """Получить объявления по типу недвижимости для района на указанную дату"""
+    client_info = get_client_info(request)
+    
+    try:
+        log_with_client_info(
+            logger.info,
+            f"Запрос объявлений по типу: тип={request_data.property_type}, "
+            f"район={request_data.district}, дата={request_data.target_date}, "
+            f"тип_клиента={client_info['client_type']}",
+            request
+        )
+        
+        # Путь к папке с данными
+        data_dir = "./csv_data"
+        
+        # Ищем файл за указанную дату
+        target_file = f"{request_data.target_date}.csv"
+        target_path = os.path.join(data_dir, target_file)
+        
+        # Если файл не существует, ищем ближайший
+        actual_date = request_data.target_date
+        used_file = target_file
+        
+        if not os.path.exists(target_path):
+            all_files = [f for f in os.listdir(data_dir) if f.endswith('.csv')]
+            file_dates = []
+            for file in all_files:
+                try:
+                    date_str = file.replace('.csv', '')
+                    file_date = datetime.strptime(date_str, '%Y-%m-%d').date()
+                    file_dates.append((file_date, file))
+                except ValueError:
+                    continue
+            
+            if file_dates:
+                file_dates.sort(key=lambda x: abs((x[0] - request_data.target_date).days))
+                actual_date, used_file = file_dates[0]
+                target_path = os.path.join(data_dir, used_file)
+                log_with_client_info(
+                    logger.info,
+                    f"Используем файл {used_file} вместо {target_file}",
+                    request
+                )
+        
+        if not os.path.exists(target_path):
+            raise HTTPException(status_code=404, detail="Файл данных не найден")
+        
+        # Загружаем данные
+        df = pd.read_csv(target_path)
+        
+        # Преобразуем название района для поиска
+        search_district = request_data.district
+        if search_district in PALM_KEYWORDS_DISPLAY:
+            file_district = DISPLAY_TO_FILE_MAPPING[search_district]
+        else:
+            similar_districts = [d for d in PALM_KEYWORDS_DISPLAY if search_district.lower() in d.lower()]
+            if similar_districts:
+                search_district = similar_districts[0]
+                file_district = DISPLAY_TO_FILE_MAPPING[search_district]
+            else:
+                file_district = re.sub(r'[^\w]', '_', search_district)
+                file_district = re.sub(r'_+', '_', file_district)
+                file_district = file_district.strip('_')
+        
+        # Ищем колонки
+        location_columns = ['location', 'Location', 'region', 'Region', 'district', 'District', 'area', 'Area']
+        location_column = next((col for col in location_columns if col in df.columns), None)
+        
+        type_columns = ['property_type', 'Property type', 'type', 'Type', 'category', 'Category', 'propertyType', 'property_type_en']
+        type_column = next((col for col in type_columns if col in df.columns), None)
+        
+        if not location_column or not type_column:
+            raise HTTPException(status_code=400, detail="В данных отсутствуют необходимые колонки")
+        
+        # Фильтруем по району
+        district_pattern = re.compile(re.escape(file_district), re.IGNORECASE)
+        district_data = df[df[location_column].astype(str).str.contains(district_pattern, na=False)]
+        
+        # Если не нашли, пробуем оригинальное название
+        if len(district_data) == 0:
+            original_pattern = re.compile(re.escape(search_district), re.IGNORECASE)
+            district_data = df[df[location_column].astype(str).str.contains(original_pattern, na=False)]
+        
+        # Если все еще не нашли, пробуем поискать по частям названия
+        if len(district_data) == 0 and ' ' in search_district:
+            words = search_district.split()
+            for word in words:
+                if len(word) > 3:
+                    word_pattern = re.compile(re.escape(word), re.IGNORECASE)
+                    word_data = df[df[location_column].astype(str).str.contains(word_pattern, na=False)]
+                    if len(word_data) > 0:
+                        district_data = word_data
+                        break
+        
+        if len(district_data) == 0:
+            return []
+        
+        # Функция для нормализации типов недвижимости (такая же как в property-types)
+        def normalize_search_type(prop_type):
+            if not isinstance(prop_type, str):
+                return 'Неизвестно'
+            prop_type_lower = prop_type.lower().strip()
+            
+            # Апартаменты
+            if any(word in prop_type_lower for word in ['apartment', 'апартамент', 'квартир', 'flat']):
+                return 'Apartment'
+            # Виллы
+            elif any(word in prop_type_lower for word in ['villa', 'вилл', 'вила']):
+                return 'Villa'
+            # Таунхаусы
+            elif any(word in prop_type_lower for word in ['townhouse', 'таунхаус', 'town house']):
+                return 'Townhouse'
+            # Пентхаусы
+            elif any(word in prop_type_lower for word in ['penthouse', 'пентхаус', 'pent house']):
+                return 'Penthouse'
+            # Офисы
+            elif any(word in prop_type_lower for word in ['office', 'офис']):
+                return 'Office'
+            # Коммерческая
+            elif any(word in prop_type_lower for word in ['commercial', 'коммерч']):
+                return 'Commercial'
+            # Участки
+            elif any(word in prop_type_lower for word in ['land', 'участок', 'земл']):
+                return 'Land'
+            else:
+                return 'Другие'
+        
+        # Нормализуем типы недвижимости в данных
+        normalized_types = district_data[type_column].apply(normalize_search_type)
+        
+        # Для категории "Другие" - используем ТУ ЖЕ ЛОГИКУ, что и в диаграмме!
+        if request_data.property_type == "Другие":
+            # Сначала получим распределение типов как в диаграмме
+            type_counts = normalized_types.value_counts()
+            total_count = len(district_data)
+            threshold = 10  # Тот же порог, что и в диаграмме!
+            
+            # Находим типы, которые попадают в "Другие" (те, у которых количество меньше порога)
+            other_types_list = []
+            for prop_type, count in type_counts.items():
+                if count < threshold:
+                    other_types_list.append(prop_type)
+            
+            # Создаем маску для "Других" типов - ВКЛЮЧАЕМ ВСЕ типы с малым количеством
+            other_mask = normalized_types.isin(other_types_list)
+            
+            filtered_data = district_data[other_mask]
+            
+            log_with_client_info(
+                logger.info,
+                f"Категория 'Другие': найдено {len(filtered_data)} объявлений "
+                f"(типы с количеством < {threshold}: {other_types_list})",
+                request
+            )
+            
+        else:
+            # Для конкретного типа - ищем точное совпадение с нормализованным типом
+            filtered_data = district_data[normalized_types == request_data.property_type]
+            
+            # Если не нашли по нормализованному типу, пробуем поиск по подстроке в оригинальных данных
+            if len(filtered_data) == 0:
+                type_pattern = re.compile(re.escape(request_data.property_type), re.IGNORECASE)
+                filtered_data = district_data[district_data[type_column].astype(str).str.contains(type_pattern, na=False)]
+        
+        # Преобразуем в нужный формат
+        properties = []
+        for idx, row in filtered_data.iterrows():
+            try:
+                # Форматируем цену
+                price = ''
+                price_candidates = [row.get('price'), row.get('Price'), row.get('initial_price'), row.get('amount')]
+                for price_val in price_candidates:
+                    if price_val and str(price_val).strip() and str(price_val).strip().lower() != 'nan':
+                        currency = row.get('currency') or row.get('Currency') or 'AED'
+                        price = f"{price_val} {currency}"
+                        break
+                
+                # Форматируем площадь
+                area = ''
+                area_candidates = [row.get('size'), row.get('Size'), row.get('area'), row.get('Area'), row.get('Area (sqft)')]
+                for area_val in area_candidates:
+                    if area_val and str(area_val).strip() and str(area_val).strip().lower() != 'nan':
+                        area = str(area_val).strip()
+                        if area.replace('.', '').isdigit():
+                            area = f"{area} sqft"
+                        break
+                
+                # Получаем оригинальный тип недвижимости
+                original_type = str(row.get(type_column) or 'Неизвестно')
+                
+                property_item = {
+                    'title': str(row.get('title') or row.get('Title') or row.get('name') or row.get('header') or 'Без названия').strip(),
+                    'price': price,
+                    'area': area,
+                    'bedrooms': str(row.get('bedrooms') or row.get('Bedrooms') or row.get('rooms') or ''),
+                    'bathrooms': str(row.get('bathrooms') or row.get('Bathrooms') or row.get('baths') or ''),
+                    'location': str(row.get('location') or row.get('Location') or row.get('region') or row.get('Region') or ''),
+                    'url': str(row.get('url') or row.get('Link') or row.get('link') or row.get('href') or '#'),
+                    'original_type': original_type,
+                    'normalized_type': normalize_search_type(original_type)
+                }
+                properties.append(property_item)
+            except Exception as e:
+                log_with_client_info(
+                    logger.debug,
+                    f"Ошибка при обработке строки {idx}: {str(e)}",
+                    request
+                )
+                continue
+        
+        log_with_client_info(
+            logger.info,
+            f"Найдено {len(properties)} объявлений типа '{request_data.property_type}' в районе {search_district} "
+            f"(файл: {used_file}, дата: {actual_date})",
+            request
+        )
+        
+        return properties
+        
+    except HTTPException:
+        raise
+    except Exception as e:
+        log_with_client_info(
+            logger.error,
+            f"Ошибка при загрузке объявлений: {str(e)}",
+            request
+        )
+        raise HTTPException(status_code=500, detail=f"Ошибка при загрузке объявлений: {str(e)}")
+
+def calculate_average_price_change_for_district(district_file_path, start_date, end_date):
+    """Рассчитывает среднее изменение цены для конкретного района с правильной обработкой нескольких изменений"""
+    try:
+        if not os.path.exists(district_file_path):
+            return None
+        
+        df = pd.read_csv(district_file_path)
+        
+        # Преобразуем даты в datetime
+        start_date = pd.to_datetime(start_date).date()
+        end_date = pd.to_datetime(end_date).date()
+        
+        total_change = 0
+        change_count = 0
+        valid_changes = []  # Для отладки
+        
+        for idx, row in df.iterrows():
+            try:
+                changes_str = row.get("changes", "") or row.get("date_changes", "") or ""
+                if not changes_str or str(changes_str).lower() == 'nan':
+                    continue
+                    
+                pairs = parse_date_price_pairs(changes_str)
+                
+                if len(pairs) >= 2:
+                    for i in range(1, len(pairs)):
+                        prev_date, prev_price = pairs[i-1]
+                        curr_date, curr_price = pairs[i]
+                        
+                        # Проверяем, попадает ли изменение в нужный период
+                        if start_date <= curr_date <= end_date:
+                            if (prev_price is not None and prev_price > 0 and 
+                                curr_price is not None and curr_price > 0):
+                                
+                                change_percent = ((curr_price - prev_price) / prev_price) * 100
+                                
+                                # ФИЛЬТРАЦИЯ АНОМАЛЬНЫХ ЗНАЧЕНИЙ
+                                # Игнорируем изменения больше ±90% (вместо 150%)
+                                if -90 <= change_percent <= 90:
+                                    total_change += change_percent
+                                    change_count += 1
+                                    valid_changes.append({
+                                        'district': os.path.basename(district_file_path),
+                                        'change': change_percent,
+                                        'from_price': prev_price,
+                                        'to_price': curr_price,
+                                        'from_date': prev_date,
+                                        'to_date': curr_date
+                                    })
+                
+            except Exception as e:
+                continue
+        
+        if change_count > 0:
+            avg_change = total_change / change_count
+            return avg_change, change_count
+        else:
+            return None, 0
+            
+    except Exception as e:
+        return None, 0
+
+def calculate_dubai_average_price_change(start_date, end_date, request: Request = None):
+    """Рассчитывает среднее изменение цены по всему Дубаю с правильной фильтрацией"""
+    try:
+        analytics_path = "./csv_data/csv_analytics"
+        price_changes_files = glob.glob(os.path.join(analytics_path, "price_changes--*.csv"))
+        
+        total_change_all = 0
+        total_count_all = 0
+        district_results = []
+        
+        for file_path in price_changes_files:
+            result = calculate_average_price_change_for_district(file_path, start_date, end_date)
+            if result and result[0] is not None:
+                avg_change, changes_count = result
+                
+                if changes_count > 0:
+                    total_change_all += avg_change * changes_count
+                    total_count_all += changes_count
+                    
+                    district_name = extract_district_name_from_filename(file_path)
+                    if district_name:
+                        district_results.append({
+                            'name': district_name,
+                            'avg_change': avg_change,
+                            'changes_count': changes_count
+                        })
+        
+        if total_count_all > 0:
+            dubai_avg = total_change_all / total_count_all
+            return dubai_avg
+        else:
+            return None
+            
+    except Exception as e:
+        if request:
+            log_with_client_info(logger.error, f"Ошибка расчета среднего по Дубаю: {str(e)}", request)
+        return None
+
+def count_changes_in_period(df, start_date, end_date):
+    """Считает количество изменений цены в указанный период с фильтрацией"""
+    try:
+        change_count = 0
+        start_date = pd.to_datetime(start_date).date()
+        end_date = pd.to_datetime(end_date).date()
+        
+        for idx, row in df.iterrows():
+            changes_str = row.get("changes", "") or row.get("date_changes", "") or ""
+            if not changes_str or str(changes_str).lower() == 'nan':
+                continue
+                
+            pairs = parse_date_price_pairs(changes_str)
+            
+            if len(pairs) >= 2:
+                for i in range(1, len(pairs)):
+                    prev_date, prev_price = pairs[i-1]
+                    curr_date, curr_price = pairs[i]
+                    
+                    if start_date <= curr_date <= end_date:
+                        if (prev_price is not None and prev_price > 0 and 
+                            curr_price is not None and curr_price > 0):
+                            
+                            change_percent = ((curr_price - prev_price) / prev_price) * 100
+                            # Та же фильтрация что и в calculate_average_price_change_for_district
+                            if -90 <= change_percent <= 90:
+                                change_count += 1
+        return change_count
+    except Exception as e:
+        return 0
+
+
+
+def extract_district_name_from_filename(filename):
+    """Извлекает название района из имени файла"""
+    try:
+        # Формат: price_changes--district_name--.csv
+        base_name = os.path.basename(filename)
+        
+        # Проверяем несколько возможных форматов
+        patterns = [
+            r"price_changes--(.+?)--\.csv",
+            r"price_changes_(.+)\.csv",
+            r"changes--(.+?)--\.csv"
+        ]
+        
+        for pattern in patterns:
+            match = re.search(pattern, base_name)
+            if match:
+                district_name = match.group(1)
+                # Заменяем подчеркивания обратно на пробелы и убираем лишние символы
+                district_name = district_name.replace('_', ' ').replace('--', '').strip()
+                # Убираем двойные пробелы
+                district_name = re.sub(r'\s+', ' ', district_name)
+                return district_name
+        
+        # Если не нашли по шаблонам, попробуем базовый метод
+        if base_name.startswith("price_changes--") and base_name.endswith("--.csv"):
+            district_name = base_name.replace("price_changes--", "").replace("--.csv", "")
+            district_name = district_name.replace('_', ' ').strip()
+            return district_name
+            
+        return None
+    except Exception as e:
+        return None
+
+class StatisticsDateRange(BaseModel):
+    days: Optional[int] = 3  # 3, 7, 14 дней
+    start_date: Optional[date] = None
+    end_date: Optional[date] = None
+
+@app.post("/api/statistics/price-changes")
+async def get_price_changes_statistics(date_range: StatisticsDateRange, request: Request):
+    """API для получения статистики изменений цен с выбором периода"""
+    try:
+        # Определяем даты периода
+        end_date = date.today()
+        
+        if date_range.start_date and date_range.end_date:
+            # Кастомный период
+            start_date = date_range.start_date
+            end_date = date_range.end_date
+            period_type = "custom"
+        else:
+            # Период по дням
+            days = date_range.days if date_range.days in [3, 7, 14] else 3
+            start_date = end_date - timedelta(days=days-1)  # Включая начальную дату
+            period_type = f"{days}_days"
+        
+        
+        analytics_path = "./csv_data/csv_analytics"
+        
+        # Проверяем существование пути
+        if not os.path.exists(analytics_path):
+            return JSONResponse(content={
+                "error": f"Путь к данным не найден: {analytics_path}",
+                "period": {
+                    'start_date': start_date.isoformat(),
+                    'end_date': end_date.isoformat(),
+                    'type': period_type
+                },
+                "dubai_average_change": None,
+                "growing_districts": [],
+                "declining_districts": [],
+                "total_districts_analyzed": 0,
+                "total_changes_count": 0,
+                "all_districts_count": 0
+            })
+        
+        price_changes_files = glob.glob(os.path.join(analytics_path, "price_changes--*.csv"))
+        
+        
+        district_changes = []
+        all_districts_data = []  # Все районы без фильтрации
+        processed_files = 0
+        skipped_files = 0
+        
+        # Считаем для каждого района
+        for file_path in price_changes_files:
+            district_name = extract_district_name_from_filename(file_path)
+            if not district_name:
+                skipped_files += 1
+                continue
+                
+            processed_files += 1
+
+                
+            result = calculate_average_price_change_for_district(file_path, start_date, end_date)
+            avg_change, changes_count = result
+            
+            # Сохраняем все районы для общей статистики
+            if avg_change is not None and changes_count >= 1:
+                district_data = {
+                    'district': district_name,
+                    'avg_change': round(avg_change, 2),
+                    'changes_count': changes_count
+                }
+                all_districts_data.append(district_data)
+                
+                # Для топов - только с ≥10 изменениями
+                if changes_count >= 10:
+                    district_changes.append(district_data)
+        
+
+        
+        # ФИЛЬТРАЦИЯ: Убираем районы с аномальными средними значениями
+        filtered_districts = [
+            d for d in district_changes 
+            if -50 <= d['avg_change'] <= 50
+        ]
+        
+        # Также фильтруем все районы для общего среднего
+        filtered_all_districts = [
+            d for d in all_districts_data 
+            if -50 <= d['avg_change'] <= 50
+        ]
+        
+        
+        # Сортируем районы по изменению цены
+        growing_districts = sorted([d for d in filtered_districts if d['avg_change'] > 0], 
+                                 key=lambda x: x['avg_change'], reverse=True)[:5]
+        
+        declining_districts = sorted([d for d in filtered_districts if d['avg_change'] < 0], 
+                                   key=lambda x: x['avg_change'])[:5]
+        
+        # Среднее по Дубаю (взвешенное по количеству изменений из ВСЕХ районов)
+        total_change_all = 0
+        total_count_all = 0
+        
+        for district in filtered_all_districts:
+            total_change_all += district['avg_change'] * district['changes_count']
+            total_count_all += district['changes_count']
+        
+        dubai_avg_change = total_change_all / total_count_all if total_count_all > 0 else None
+        
+        # Общее количество изменений для значимых районов
+        total_changes_count = sum(d['changes_count'] for d in filtered_districts)
+        
+        result = {
+            'period': {
+                'start_date': start_date.isoformat(),
+                'end_date': end_date.isoformat(),
+                'type': period_type,
+                'days': (end_date - start_date).days + 1
+            },
+            'dubai_average_change': round(dubai_avg_change, 2) if dubai_avg_change is not None else None,
+            'growing_districts': growing_districts,
+            'declining_districts': declining_districts,
+            'total_districts_analyzed': len(filtered_districts),  # Только значимые районы
+            'total_changes_count': total_changes_count,
+            'all_districts_count': len(filtered_all_districts),   # Все районы
+            'all_changes_count': total_count_all,                 # Все изменения
+            'min_changes_threshold': 10,
+            'debug_info': {
+                'total_files_found': len(price_changes_files),
+                'files_processed': processed_files,
+                'files_skipped': skipped_files,
+                'all_districts_before_filtering': len(all_districts_data),
+                'significant_districts_after_filtering': len(filtered_districts),
+                'all_districts_after_filtering': len(filtered_all_districts)
+            }
+        }      
+        return result
+        
+    except Exception as e:
         import traceback
         traceback.print_exc()
+        
+        return JSONResponse(
+            status_code=500,
+            content={
+                "error": f"Ошибка получения статистики: {str(e)}",
+                "period": {
+                    'start_date': (date.today() - timedelta(days=2)).isoformat(),
+                    'end_date': date.today().isoformat(),
+                    'type': '3_days'
+                },
+                "dubai_average_change": None,
+                "growing_districts": [],
+                "declining_districts": [],
+                "total_districts_analyzed": 0,
+                "total_changes_count": 0,
+                "all_districts_count": 0
+            }
+        )
+    
+@app.get("/api/statistics/debug-files")
+async def debug_files_info(request: Request):
+    """Отладочный эндпоинт для проверки файлов"""
+    try:
+        analytics_path = "./csv_data/csv_analytics"
+        
+        if not os.path.exists(analytics_path):
+            return {"error": f"Путь не существует: {analytics_path}"}
+        
+        price_changes_files = glob.glob(os.path.join(analytics_path, "price_changes--*.csv"))
+        
+        files_info = []
+        for file_path in price_changes_files[:10]:  # Первые 10 файлов
+            district_name = extract_district_name_from_filename(file_path)
+            file_size = os.path.getsize(file_path)
+            
+            # Читаем первую строку для проверки структуры
+            try:
+                df = pd.read_csv(file_path, nrows=1)
+                columns = list(df.columns)
+                rows_count = len(pd.read_csv(file_path))
+            except Exception as e:
+                columns = [f"Ошибка: {str(e)}"]
+                rows_count = 0
+            
+            files_info.append({
+                'filename': os.path.basename(file_path),
+                'district_name': district_name,
+                'file_size': file_size,
+                'rows_count': rows_count,
+                'columns': columns
+            })
+        
+        return {
+            'analytics_path': analytics_path,
+            'total_files': len(price_changes_files),
+            'files_sample': files_info
+        }
+        
+    except Exception as e:
+        return {"error": str(e)}
+
+@app.get("/statistics")
+async def serve_statistics_page():
+    """Страница общей статистики"""
+    return FileResponse("sait   .html")
+
+# Fallback маршрут для SPA (должен быть последним)
+@app.get("/{full_path:path}")
+async def serve_spa(request: Request, full_path: str):
+    if os.path.exists(full_path) and full_path != "main.py":
+        return FileResponse(full_path)
+    return FileResponse("index.html")
 
 if __name__ == "__main__":
-    main()
+    logger.info("Запуск объединенного сервера FastAPI")
+    import uvicorn
+    uvicorn.run(app, host="0.0.0.0", port=8080, log_level="info", access_log=False)

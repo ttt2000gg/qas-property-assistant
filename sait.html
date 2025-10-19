@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="ru" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Estate Lens — Продвинутая аналитика Дубая</title>
+  <meta name="description" content="Интерактивная аналитика рынка недвижимости Дубая — графики, топы районов, экспорты и уведомления в реальном времени." />
+  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+
+  <!-- Fonts & icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" defer></script>
+
+  <!-- Tailwind via CDN for fast prototyping + few custom vars (production: build CSS) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Design tokens */
+    :root{
+      --bg:#0f1724; /* dark fallback */
+      --surface: rgba(255,255,255,0.04);
+      --glass: rgba(255,255,255,0.03);
+      --accent1:#5b7cfa;
+      --accent2:#8a5cf6;
+      --accent3:#22c1c3;
+      --muted:rgba(255,255,255,0.6);
+      --radius:14px;
+      --radius-sm:8px;
+    }
+    [data-theme="light"]{ --bg:#f6f8fb; --surface:rgba(13,16,23,0.04); --glass:rgba(255,255,255,0.6); --muted:rgba(17,24,39,0.65); color-scheme:light }
+    [data-theme="dark"]{ --bg:#071022; color-scheme:dark }
+
+    html,body{height:100%;font-family:Inter,system-ui,Segoe UI,Roboto,"Helvetica Neue",Arial}
+    body{background: radial-gradient(1200px 600px at 10% 10%, rgba(91,124,250,0.08), transparent 8%), radial-gradient(900px 500px at 95% 90%, rgba(138,92,246,0.06), transparent 6%), var(--bg); color:var(--muted);}
+
+    /* Container */
+    .app{
+      max-width:1200px;margin:40px auto;padding:28px;
+      position:relative;z-index:2;
+    }
+
+    /* Glass card */
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));border-radius:var(--radius);padding:22px;border:1px solid rgba(255,255,255,0.04);box-shadow:0 8px 30px rgba(3,7,18,0.6)}
+
+    /* Fancy header */
+    .brand{display:flex;gap:14px;align-items:center}
+    .brand .logo{width:46px;height:46px;border-radius:12px;background:linear-gradient(135deg,var(--accent1),var(--accent2));display:flex;align-items:center;justify-content:center;color:white;font-weight:700;box-shadow:0 6px 30px rgba(91,124,250,0.18)}
+
+    /* Period buttons */
+    .period-btn{background:transparent;border:1px solid rgba(255,255,255,0.04);padding:8px 14px;border-radius:10px;cursor:pointer;font-weight:600}
+    .period-btn.active{background:linear-gradient(90deg,var(--accent1),var(--accent2));color:white;box-shadow:0 12px 40px rgba(91,124,250,0.14)}
+
+    /* Floating action */n
+    .fab{position:fixed;right:28px;bottom:28px;width:64px;height:64px;border-radius:999px;display:grid;place-items:center;color:white;background:linear-gradient(135deg,var(--accent1),var(--accent2));box-shadow:0 12px 30px rgba(91,124,250,0.22);z-index:60}
+    .fab:active{transform:scale(.98)}
+
+    /* Notification */
+    .toast{position:fixed;right:24px;top:24px;background:var(--glass);padding:12px 16px;border-radius:12px;border:1px solid rgba(255,255,255,0.04);box-shadow:0 8px 32px rgba(2,6,23,0.6);transform:translateX(30px);opacity:0;transition:all .36s}
+    .toast.show{transform:translateX(0);opacity:1}
+
+    /* Stat number */
+    .stat-number{font-size:28px;font-weight:800;background:linear-gradient(90deg,var(--accent1),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+    /* District item */
+    .district{display:flex;justify-content:space-between;align-items:center;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+
+    /* Tabs */
+    .tabs{display:flex;gap:8px;background:transparent;padding:6px;border-radius:12px}
+    .tab{padding:8px 12px;border-radius:10px;cursor:pointer}
+    .tab.active{background:var(--surface);box-shadow:0 6px 18px rgba(2,6,23,0.45);color:var(--accent1);}
+
+    /* Small helpers */
+    .muted{color:var(--muted)}
+
+    /* Responsive tweaks */
+    @media(max-width:900px){.app{padding:16px;margin:18px auto}.grid-3{grid-template-columns:1fr}.chart-area{height:260px}}
+
+    /* subtle floating */
+    .float-up{transform:translateY(0);transition:transform .5s cubic-bezier(.2,.9,.2,1)}
+    .float-up[data-visible="true"]{transform:translateY(-8px)}
+
+    /* accessible focus */
+    .focus-ring:focus{outline:3px solid rgba(90,120,250,0.18);outline-offset:3px}
+  </style>
+
+  <!-- Chart.js for modern interactive charts -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-annotation@1.3.0"></script>
+
+</head>
+<body>
+  <div class="app">
+    <header class="card mb-6" role="banner">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">EL</div>
+        <div>
+          <div style="font-weight:700;font-size:18px;color:var(--muted);">Estate Lens <span style="color:var(--muted);font-weight:500">PRO</span></div>
+          <div class="muted" style="font-size:13px">Интерактивная аналитика рынка недвижимости Дубая</div>
+        </div>
+      </div>
+
+      <div class="mt-4 flex items-center gap-3">
+        <div class="tabs" role="tablist" aria-label="Переключение секций">
+          <button class="tab active" data-tab="overview" role="tab">Обзор</button>
+          <button class="tab" data-tab="districts" role="tab">Районы</button>
+          <button class="tab" data-tab="trends" role="tab">Тренды</button>
+        </div>
+
+        <div class="ml-auto flex items-center gap-3">
+          <div class="relative">
+            <input id="search" class="focus-ring px-3 py-2 rounded-lg bg-transparent border border-white/5" placeholder="Поиск района или коллекции..." aria-label="Поиск" />
+            <button id="clear-search" class="absolute right-1 top-1 hidden p-1">✕</button>
+          </div>
+
+          <div class="inline-flex gap-2 items-center">
+            <button id="themeToggle" class="period-btn focus-ring" title="Переключить тему (T)">Тема</button>
+            <button id="exportCSV" class="period-btn" title="Экспорт CSV">Экспорт</button>
+          </div>
+        </div>
+      </div>
+
+    </header>
+
+    <main>
+      <section id="overview" class="card mb-6" aria-labelledby="overview-title">
+        <div class="flex items-start gap-6 md:gap-10">
+          <div style="flex:1">
+            <h2 id="overview-title" style="font-size:18px;font-weight:700;color:var(--muted)">Обзор рынка</h2>
+            <p class="muted text-sm">Среднее изменение цен, количество значимых районов и общая активность.</p>
+
+            <div class="grid grid-cols-3 gap-4 mt-4 grid-3">
+              <div class="card p-4">
+                <div class="muted text-sm">Среднее изменение</div>
+                <div class="stat-number" id="avgChange">—</div>
+                <div class="muted text-xs">по Дубаю</div>
+              </div>
+
+              <div class="card p-4">
+                <div class="muted text-sm">Значимых районов</div>
+                <div class="stat-number" id="significantCount">—</div>
+                <div class="muted text-xs">с ≥20 изменений</div>
+              </div>
+
+              <div class="card p-4">
+                <div class="muted text-sm">Всего изменений</div>
+                <div class="stat-number" id="totalChanges">—</div>
+                <div class="muted text-xs">за период</div>
+              </div>
+            </div>
+
+            <div class="mt-6 card p-3">
+              <div class="flex items-center justify-between mb-2">
+                <div class="muted">Период анализа</div>
+                <div class="muted text-xs" id="periodInfo">Последние 3 дня</div>
+              </div>
+
+              <div class="flex gap-2 mt-2">
+                <button class="period-btn active" data-days="3">3 дня</button>
+                <button class="period-btn" data-days="7">7 дней</button>
+                <button class="period-btn" data-days="14">14 дней</button>
+                <button class="period-btn" id="customBtn">Произвольный</button>
+              </div>
+
+              <div id="customPeriod" class="mt-4 hidden">
+                <input id="start" placeholder="Дата начала" class="px-3 py-2 rounded-md bg-transparent border border-white/5" />
+                <input id="end" placeholder="Дата окончания" class="px-3 py-2 rounded-md bg-transparent border border-white/5 ml-2" />
+                <button id="applyCustom" class="period-btn ml-2">Применить</button>
+              </div>
+            </div>
+
+          </div>
+
+          <div style="width:44%;min-width:320px" class="chart-area card p-2">
+            <canvas id="mainChart" aria-label="График динамики цен" role="img"></canvas>
+            <div class="mt-2 flex gap-2 justify-end">
+              <button id="downloadChart" class="period-btn">Скачать PNG</button>
+              <button id="copyImage" class="period-btn">Копировать</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="districts" class="card mb-6 hidden" aria-labelledby="districts-title">
+        <h3 id="districts-title" style="font-weight:700;color:var(--muted)">Топ районов</h3>
+        <div class="grid grid-cols-2 gap-4 mt-4">
+          <div>
+            <h4 class="text-sm text-green-400 font-semibold">Топ-5 растущих</h4>
+            <div id="growingList" class="mt-3 space-y-3"></div>
+          </div>
+          <div>
+            <h4 class="text-sm text-red-400 font-semibold">Топ-5 падающих</h4>
+            <div id="decliningList" class="mt-3 space-y-3"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="trends" class="card mb-6 hidden" aria-labelledby="trends-title">
+        <h3 id="trends-title" style="font-weight:700;color:var(--muted)">Тренды и прогнозы</h3>
+        <p class="muted text-sm">Здесь будет прогнозная модель (placeholder). Можно подключить ML endpoint и отрисовывать прогнозы с доверительными интервалами.</p>
+        <div class="mt-4 card p-4">
+          <div id="trendPlaceholder" class="muted">Загрузка трендов...</div>
+        </div>
+      </section>
+
+    </main>
+
+    <button class="fab" id="fab" aria-label="Действие">⚡</button>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  </div>
+
+  <script>
+    // --- Utilities ---
+    const $ = (s, root=document) => root.querySelector(s);
+    const $$ = (s, root=document) => [...root.querySelectorAll(s)];
+
+    // Theme persistence
+    const themeKey = 'estate_theme';
+    function setTheme(t){document.documentElement.setAttribute('data-theme', t);localStorage.setItem(themeKey,t)}
+    const initial = localStorage.getItem(themeKey) || document.documentElement.getAttribute('data-theme') || 'light';setTheme(initial);
+
+    // Toast
+    const toast = $('#toast');
+    function showToast(msg, time=3000){toast.textContent = msg;toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),time)}
+
+    // Small animation for numbers
+    function animateNum(el, from, to, ms=900){let start=null;const step=(ts)=>{if(!start)start=ts;const progress=Math.min((ts-start)/ms,1);el.textContent = Math.round(from + (to-from)*progress); if(progress<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
+
+    // --- Elements ---
+    const tabs = $$('.tab');
+    tabs.forEach(t => t.addEventListener('click', ()=>{tabs.forEach(x=>x.classList.remove('active'));t.classList.add('active');switchTab(t.dataset.tab)}));
+
+    function switchTab(tab){['overview','districts','trends'].forEach(id=>{const el=$('#'+id); if(!el) return; if(id===tab) el.classList.remove('hidden'); else el.classList.add('hidden')})}
+
+    // Period buttons
+    const periodBtns = $$('.period-btn[data-days]');
+    let currentPeriod = {days:3};
+    periodBtns.forEach(b=>b.addEventListener('click', ()=>{periodBtns.forEach(x=>x.classList.remove('active')); b.classList.add('active'); currentPeriod={days:parseInt(b.dataset.days)}; loadStats();}));
+    $('#customBtn').addEventListener('click', ()=>$('#customPeriod').classList.toggle('hidden'));
+
+    // Theme toggle
+    $('#themeToggle').addEventListener('click', ()=>{const cur=document.documentElement.getAttribute('data-theme');setTheme(cur==='dark'?'light':'dark');showToast('Тема переключена');});
+
+    // Keyboard shortcuts
+    window.addEventListener('keydown', (e)=>{
+      if(e.key === 't' || e.key === 'T'){e.preventDefault(); $('#themeToggle').click();}
+      if(e.key === '/' ){ e.preventDefault(); $('#search').focus(); }
+    });
+
+    // Search clear
+    $('#search').addEventListener('input',(e)=>{$('#clear-search').classList.toggle('hidden', !e.target.value)});
+    $('#clear-search').addEventListener('click', ()=>{$('#search').value='';$('#clear-search').classList.add('hidden');loadStats()});
+
+    // Floating action
+    $('#fab').addEventListener('click', ()=>{showToast('Экспорт CSV начат — генерируем...', 1800); exportCSV();});
+
+    // Export CSV: creates CSV from last fetched data
+    let lastData = null;
+    function exportCSV(){ if(!lastData){ showToast('Нет данных для экспорта',2000); return;} const rows=[]; rows.push(['district','changes_count','avg_change']); lastData.all_districts.forEach(d=>rows.push([d.district,d.changes_count,d.avg_change])); const csv = rows.map(r=>r.map(cell=>`"${String(cell).replace(/"/g,'""')}"`).join(',')).join('\n'); const blob = new Blob([csv],{type:'text/csv'}); const url = URL.createObjectURL(blob); const a=document.createElement('a'); a.href=url; a.download='estate_lens_export.csv'; a.click(); URL.revokeObjectURL(url); showToast('CSV скачан'); }
+
+    // Chart setup
+    const ctx = $('#mainChart').getContext('2d');
+    let mainChart = new Chart(ctx,{type:'line',data:{labels:[],datasets:[{label:'Среднее изменение %',data:[],fill:true,tension:0.35,pointRadius:3}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}}}});
+
+    // Download chart as PNG or copy to clipboard
+    $('#downloadChart').addEventListener('click', ()=>{const url = mainChart.toBase64Image(); const a=document.createElement('a'); a.href=url; a.download='chart.png'; a.click(); showToast('График скачан');});
+    $('#copyImage').addEventListener('click', async ()=>{try{const blob = await (await fetch(mainChart.toBase64Image())).blob(); await navigator.clipboard.write([new ClipboardItem({[blob.type]:blob})]); showToast('График скопирован в буфер');}catch(e){showToast('Не удалось скопировать (браузер не поддерживает)');}})
+
+    // Download and apply data from API
+    async function loadStats(){
+      showToast('Загружаем статистику...');
+      // UI: show loading placeholders
+      $('#avgChange').textContent='—'; $('#significantCount').textContent='—'; $('#totalChanges').textContent='—';
+      $('#growingList').innerHTML='Загрузка...'; $('#decliningList').innerHTML='Загрузка...';
+
+      // Progress simulation
+      try{
+        const payload = currentPeriod.start_date ? currentPeriod : {days: currentPeriod.days};
+        const res = await fetch('/api/statistics/price-changes', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+        if(!res.ok) throw new Error('Сервер вернул '+res.status);
+        const data = await res.json();
+        lastData = data;
+
+        // Update UI
+        $('#periodInfo').textContent = data.period && data.period.type === 'custom' ? `${data.period.start_date} — ${data.period.end_date}` : `Последние ${data.period.days} дня`;
+        const avg = data.dubai_average_change ?? 0;
+        animateNum($('#avgChange'),0,Math.round(avg*100)/100);
+        animateNum($('#significantCount'),0,data.total_districts_analyzed || 0);
+        animateNum($('#totalChanges'),0,data.all_changes_count || 0);
+
+        // Districts
+        if(data.growing_districts && data.growing_districts.length){ $('#growingList').innerHTML=''; data.growing_districts.slice(0,5).forEach((d,i)=>{ const el=document.createElement('div'); el.className='district'; el.innerHTML=`<div><div style="font-weight:700">${i+1}. ${d.district}</div><div class="muted text-xs">${d.changes_count} изменений</div></div><div class="text-green-400 font-bold">+${d.avg_change}%</div>`; $('#growingList').appendChild(el); }); } else { $('#growingList').innerHTML='<div class="muted">Нет данных</div>' }
+        if(data.declining_districts && data.declining_districts.length){ $('#decliningList').innerHTML=''; data.declining_districts.slice(0,5).forEach((d,i)=>{ const el=document.createElement('div'); el.className='district'; el.innerHTML=`<div><div style="font-weight:700">${i+1}. ${d.district}</div><div class="muted text-xs">${d.changes_count} изменений</div></div><div class="text-red-400 font-bold">${d.avg_change}%</div>`; $('#decliningList').appendChild(el); }); } else { $('#decliningList').innerHTML='<div class="muted">Нет данных</div>' }
+
+        // Chart
+        if(data.time_series && Array.isArray(data.time_series.labels)){
+          mainChart.data.labels = data.time_series.labels;
+          mainChart.data.datasets[0].data = data.time_series.values;
+          mainChart.update();
+        }
+
+        showToast('Статистика загружена',1800);
+      }catch(err){ console.error(err); showToast('Ошибка: '+err.message,3000); }
+    }
+
+    // Initial load
+    document.addEventListener('DOMContentLoaded', ()=>{ loadStats(); });
+
+    // Simple CSV export on FAB
+    function downloadExample(){ /* kept for future */ }
+
+    // Accessibility: focus outline when tabbing
+    document.body.addEventListener('keyup', (e)=>{ if(e.key==='Tab') document.body.classList.add('show-focus'); });
+
+    // Expose export for FAB
+    window.exportCSV = exportCSV;
+
+    // Save last data on unload (optional)
+    window.addEventListener('beforeunload', ()=>{ if(lastData) localStorage.setItem('lastEstateData', JSON.stringify(lastData)); });
+
+    // Restore lastData quickly
+    (function(){ try{ const ld = localStorage.getItem('lastEstateData'); if(ld) lastData = JSON.parse(ld); }catch(e){} })();
+
+  </script>
+
+</body>
+</html>

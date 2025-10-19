@@ -29,18 +29,15 @@ def load_geo_cache():
         if os.path.exists(GEO_CACHE_FILE):
             with open(GEO_CACHE_FILE, 'r', encoding='utf-8') as f:
                 ip_geo_cache = json.load(f)
-            print(f"Загружен кэш геоданных: {len(ip_geo_cache)} записей")
     except Exception as e:
-        print(f"Ошибка загрузки кэша геоданных: {e}")
         ip_geo_cache = {}
 
 def save_geo_cache():
     """Сохраняем кэш геоданных в файл"""
-    try:
-        with open(GEO_CACHE_FILE, 'w', encoding='utf-8') as f:
-            json.dump(ip_geo_cache, f, ensure_ascii=False, indent=2)
-    except Exception as e:
-        print(f"Ошибка сохранения кэша геоданных: {e}")
+
+    with open(GEO_CACHE_FILE, 'w', encoding='utf-8') as f:
+        json.dump(ip_geo_cache, f, ensure_ascii=False, indent=2)
+
 
 def get_geo_info(ip: str) -> Dict[str, str]:
     """Получаем геоинформацию по IP адресу"""
@@ -90,7 +87,6 @@ def get_geo_info(ip: str) -> Dict[str, str]:
     except requests.exceptions.Timeout:
         geo_info = {"country": "Таймаут", "city": "Таймаут", "provider": "Таймаут запроса"}
     except Exception as e:
-        print(f"Ошибка получения геоданных для IP {ip}: {e}")
         geo_info = {"country": "Ошибка", "city": "Ошибка запроса", "provider": f"Ошибка: {str(e)[:50]}"}
     
     return geo_info
@@ -493,7 +489,6 @@ def parse_date_price_pairs(changes_str):
     if not isinstance(changes_str, str) or not changes_str.strip():
         return pairs
 
-    print(f"Анализ строки изменений: '{changes_str}'")
 
     # Убираем лишние пробелы и нормализуем разделители
     cleaned_str = re.sub(r'\s+', ' ', changes_str.strip())
@@ -502,7 +497,6 @@ def parse_date_price_pairs(changes_str):
     # Разделяем по ; или , но только если они не внутри чисел
     segments = re.split(r'[;,](?=\s*\d{4}-\d{2}-\d{2})', cleaned_str)
     
-    print(f"Сегменты: {segments}")
     
     for segment in segments:
         segment = segment.strip()
@@ -516,24 +510,18 @@ def parse_date_price_pairs(changes_str):
         for m in matches:
             date_str = m.group(1)
             price_str = m.group(2)
-            print(f"  Найдена пара: Дата: {date_str}, Цена: {price_str}")
             
             try:
                 dt = pd.to_datetime(date_str).date()
                 price_val = extract_price_value(price_str)
                 if price_val is not None:
                     pairs.append((dt, price_val))
-                    print(f"  Добавлена пара: {dt} - {price_val}")
-                else:
-                    print(f"  Не удалось распарсить цену: {price_str}")
             except Exception as e:
-                print(f"  Ошибка парсинга: {e}")
                 continue
     
     # Сортируем по дате
     pairs.sort(key=lambda x: x[0])
     
-    print(f"Итоговые пары: {pairs}")
     return pairs
 
 def parse_percentage_str(percent_str: str):
@@ -1739,19 +1727,15 @@ def calculate_average_price_change_for_district(district_file_path, start_date, 
                                     })
                 
             except Exception as e:
-                print(f"❌ Ошибка в строке {idx} файла {district_file_path}: {e}")
                 continue
         
         if change_count > 0:
             avg_change = total_change / change_count
-            print(f"✅ {os.path.basename(district_file_path)}: {change_count} изменений, среднее: {avg_change:.2f}%")
             return avg_change, change_count
         else:
-            print(f"⚠️ {os.path.basename(district_file_path)}: нет валидных изменений")
             return None, 0
             
     except Exception as e:
-        print(f"❌ Ошибка при расчете для файла {district_file_path}: {str(e)}")
         return None, 0
 
 def calculate_dubai_average_price_change(start_date, end_date, request: Request = None):
@@ -1783,16 +1767,13 @@ def calculate_dubai_average_price_change(start_date, end_date, request: Request 
         
         if total_count_all > 0:
             dubai_avg = total_change_all / total_count_all
-            print(f"🏙️ Среднее по Дубаю: {dubai_avg:.2f}% на основе {total_count_all} изменений в {len(district_results)} районах")
             return dubai_avg
         else:
-            print("📊 Нет данных для расчета среднего по Дубаю")
             return None
             
     except Exception as e:
         if request:
             log_with_client_info(logger.error, f"Ошибка расчета среднего по Дубаю: {str(e)}", request)
-        print(f"❌ Ошибка расчета среднего по Дубаю: {str(e)}")
         return None
 
 def count_changes_in_period(df, start_date, end_date):
@@ -1824,7 +1805,6 @@ def count_changes_in_period(df, start_date, end_date):
                                 change_count += 1
         return change_count
     except Exception as e:
-        print(f"❌ Ошибка подсчета изменений: {e}")
         return 0
 
 
@@ -1860,7 +1840,6 @@ def extract_district_name_from_filename(filename):
             
         return None
     except Exception as e:
-        print(f"❌ Ошибка извлечения названия из {filename}: {str(e)}")
         return None
 
 class StatisticsDateRange(BaseModel):
@@ -1886,13 +1865,11 @@ async def get_price_changes_statistics(date_range: StatisticsDateRange, request:
             start_date = end_date - timedelta(days=days-1)  # Включая начальную дату
             period_type = f"{days}_days"
         
-        print(f"🔍 Начало расчета статистики за период: {start_date} - {end_date} ({period_type})")
         
         analytics_path = "./csv_data/csv_analytics"
         
         # Проверяем существование пути
         if not os.path.exists(analytics_path):
-            print(f"❌ Путь не существует: {analytics_path}")
             return JSONResponse(content={
                 "error": f"Путь к данным не найден: {analytics_path}",
                 "period": {
@@ -1910,7 +1887,6 @@ async def get_price_changes_statistics(date_range: StatisticsDateRange, request:
         
         price_changes_files = glob.glob(os.path.join(analytics_path, "price_changes--*.csv"))
         
-        print(f"📁 Найдено файлов: {len(price_changes_files)}")
         
         district_changes = []
         all_districts_data = []  # Все районы без фильтрации
@@ -1925,8 +1901,7 @@ async def get_price_changes_statistics(date_range: StatisticsDateRange, request:
                 continue
                 
             processed_files += 1
-            if processed_files % 50 == 0:
-                print(f"📊 Обработано {processed_files}/{len(price_changes_files)} файлов...")
+
                 
             result = calculate_average_price_change_for_district(file_path, start_date, end_date)
             avg_change, changes_count = result
@@ -1944,9 +1919,7 @@ async def get_price_changes_statistics(date_range: StatisticsDateRange, request:
                 if changes_count >= 10:
                     district_changes.append(district_data)
         
-        print(f"📈 Всего районов с данными: {len(all_districts_data)}")
-        print(f"🏆 Районов с ≥10 изменениями: {len(district_changes)}")
-        print(f"⏩ Пропущено файлов: {skipped_files}")
+
         
         # ФИЛЬТРАЦИЯ: Убираем районы с аномальными средними значениями
         filtered_districts = [
@@ -1960,7 +1933,6 @@ async def get_price_changes_statistics(date_range: StatisticsDateRange, request:
             if -50 <= d['avg_change'] <= 50
         ]
         
-        print(f"🎯 После фильтрации аномалий: {len(filtered_districts)} из {len(filtered_all_districts)} районов")
         
         # Сортируем районы по изменению цены
         growing_districts = sorted([d for d in filtered_districts if d['avg_change'] > 0], 
@@ -2005,29 +1977,10 @@ async def get_price_changes_statistics(date_range: StatisticsDateRange, request:
                 'significant_districts_after_filtering': len(filtered_districts),
                 'all_districts_after_filtering': len(filtered_all_districts)
             }
-        }
-        
-        print(f"🎯 Статистика готова:")
-        print(f"   📍 Среднее по Дубаю: {dubai_avg_change:.2f}% (на основе {total_count_all} изменений в {len(filtered_all_districts)} районах)")
-        print(f"   🏆 Значимых районов (≥10 изменений): {len(filtered_districts)}")
-        print(f"   📈 Растущие районы: {len(growing_districts)}")
-        print(f"   📉 Падающие районы: {len(declining_districts)}")
-        print(f"   📊 Всего изменений в значимых районах: {total_changes_count}")
-        
-        if growing_districts:
-            print(f"   🏆 Топ растущий: {growing_districts[0]['district']} (+{growing_districts[0]['avg_change']}%, {growing_districts[0]['changes_count']} измен.)")
-        else:
-            print("   📊 Нет растущих районов с ≥10 изменениями")
-            
-        if declining_districts:
-            print(f"   📉 Топ падающий: {declining_districts[0]['district']} ({declining_districts[0]['avg_change']}%, {declining_districts[0]['changes_count']} измен.)")
-        else:
-            print("   📊 Нет падающих районов с ≥10 изменениями")
-        
+        }      
         return result
         
     except Exception as e:
-        print(f"💥 Ошибка получения статистики цен: {str(e)}")
         import traceback
         traceback.print_exc()
         
