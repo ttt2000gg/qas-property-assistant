@@ -1576,3 +1576,66 @@
         gap: 10px;
       }
     }
+
+    /* Statistics specific styles */
+    .period-selector {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 15px;
+      flex-wrap: wrap;
+    }
+
+    .period-btn {
+      padding: 10px 20px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-size: 14px;
+    }
+
+    .period-btn:hover {
+      background: var(--primary);
+      color: white;
+    }
+
+    .period-btn.active {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+
+    .custom-period {
+      display: flex;
+      gap: 15px;
+      align-items: flex-end;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+
+    .district-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px;
+      margin: 8px 0;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .district-item:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .growing-item {
+      border-left: 4px solid #10b981;
+    }
+
+    .declining-item {
+      border-left: 4px solid #ef4444;
+    }

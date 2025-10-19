@@ -16,6 +16,7 @@ import math
 import requests
 import time
 import glob
+from collections import defaultdict
 
 # Кэш для геоданных
 ip_geo_cache = {}
@@ -483,7 +484,7 @@ def load_csv_data(path: str, request: Request = None) -> pd.DataFrame:
             logger.error(f"Ошибка при загрузке файла {path}: {str(e)}")
         raise HTTPException(status_code=500, detail=f"Error loading file: {str(e)}")
 
-def parse_date_price_pairs(changes_str: str):
+def parse_date_price_pairs(changes_str):
     """
     Ищет в строке все вхождения формата 'YYYY-MM-DD - <price>' и возвращает
     список кортежей (date(datetime.date), price(float)).
@@ -492,20 +493,47 @@ def parse_date_price_pairs(changes_str: str):
     if not isinstance(changes_str, str) or not changes_str.strip():
         return pairs
 
-    # Ищем шаблоны типа 2025-10-05 - 700000 (может быть разделение ';' или ',' между парами)
-    # Регексп берёт дату и всё, что похоже на цену (цифры, пробелы, запятые, точки)
-    import re
-    pattern = re.compile(r'(\d{4}-\d{2}-\d{2})\s*-\s*([\d\s,.\u00A0]+)')  # поддержка NBSP
-    for m in pattern.finditer(changes_str):
-        date_str = m.group(1)
-        price_str = m.group(2)
-        try:
-            dt = pd.to_datetime(date_str).date()
-            price_val = extract_price_value(price_str)
-            if price_val is not None:
-                pairs.append((dt, price_val))
-        except Exception:
+    print(f"Анализ строки изменений: '{changes_str}'")
+
+    # Убираем лишние пробелы и нормализуем разделители
+    cleaned_str = re.sub(r'\s+', ' ', changes_str.strip())
+    
+    # Разные возможные разделители между парами дата-цена
+    # Разделяем по ; или , но только если они не внутри чисел
+    segments = re.split(r'[;,](?=\s*\d{4}-\d{2}-\d{2})', cleaned_str)
+    
+    print(f"Сегменты: {segments}")
+    
+    for segment in segments:
+        segment = segment.strip()
+        if not segment:
             continue
+            
+        # Ищем шаблоны типа 2025-10-05 - 700000 (может быть разное форматирование)
+        pattern = re.compile(r'(\d{4}-\d{2}-\d{2})\s*[-\u2013\u2014]\s*([\d\s,.\u00A0]+)')
+        matches = pattern.finditer(segment)
+        
+        for m in matches:
+            date_str = m.group(1)
+            price_str = m.group(2)
+            print(f"  Найдена пара: Дата: {date_str}, Цена: {price_str}")
+            
+            try:
+                dt = pd.to_datetime(date_str).date()
+                price_val = extract_price_value(price_str)
+                if price_val is not None:
+                    pairs.append((dt, price_val))
+                    print(f"  Добавлена пара: {dt} - {price_val}")
+                else:
+                    print(f"  Не удалось распарсить цену: {price_str}")
+            except Exception as e:
+                print(f"  Ошибка парсинга: {e}")
+                continue
+    
+    # Сортируем по дате
+    pairs.sort(key=lambda x: x[0])
+    
+    print(f"Итоговые пары: {pairs}")
     return pairs
 
 def parse_percentage_str(percent_str: str):
@@ -533,21 +561,25 @@ def process_chart_data(df: pd.DataFrame, start_date: date, end_date: date, reque
     """
     daily_changes = []
     processed = 0
-    filtered_out = 0  # счетчик отфильтрованных объявлений
+    filtered_out = 0
 
     for idx, row in df.iterrows():
         try:
             changes_str = row.get("changes", "") or row.get("date_changes", "") or ""
             pairs = parse_date_price_pairs(changes_str)
 
+            # Получаем проценты изменений если есть
+            percentages = []
+            if 'procentage' in df.columns and row.get('procentage'):
+                perc_str = str(row.get('procentage', ''))
+                perc_parts = re.split(r'[;,]\s*', perc_str)
+                for part in perc_parts:
+                    perc = parse_percentage_str(part.strip())
+                    if perc is not None:
+                        percentages.append(perc)
+
             # Если есть как минимум одна пара old->new, пробегаем по ним
             if len(pairs) >= 2:
-                # пытаемся взять процент из колонки 'procentage' если есть
-                perc_col_val = None
-                if 'procentage' in df.columns:
-                    perc_col_val = parse_percentage_str(row.get('procentage', None))
-
-                # Для каждой пары old->new:
                 for i in range(1, len(pairs)):
                     prev_date, prev_price = pairs[i-1]
                     curr_date, curr_price = pairs[i]
@@ -557,47 +589,25 @@ def process_chart_data(df: pd.DataFrame, start_date: date, end_date: date, reque
                         continue
 
                     # Определяем процент изменения:
-                    if perc_col_val is not None:
-                        change_percent = perc_col_val
+                    if i-1 < len(percentages) and percentages[i-1] is not None:
+                        change_percent = percentages[i-1]
                     else:
                         # вычисляем по ценам, защищаемся от деления на 0
                         if prev_price is None or prev_price == 0 or curr_price is None:
                             continue
                         change_percent = ((curr_price - prev_price) / prev_price) * 100
 
-                    # ФИЛЬТРАЦИЯ: пропускаем объявления с изменением цены больше чем ±150%
-                    if change_percent < -150 or change_percent > 150:
-                        filtered_out += 1
-                        continue
+                    # УБИРАЕМ ФИЛЬТРАЦИЮ по 150%
+                    # if change_percent < -150 or change_percent > 150:
+                    #     filtered_out += 1
+                    #     continue
 
                     daily_changes.append({
                         "date": curr_date,
                         "change_percent": change_percent,
-                        "property_id": f"{row.get('title','')}_{idx}"
+                        "property_id": f"{row.get('title','')}_{idx}_{i}"
                     })
                     processed += 1
-            else:
-                # Если нет пар дат, но есть колонка 'procentage' и где-то есть дата в строке — попробуем
-                if 'procentage' in df.columns and row.get('procentage'):
-                    perc = parse_percentage_str(row.get('procentage'))
-                    
-                    # ФИЛЬТРАЦИЯ: пропускаем объявления с изменением цены больше чем ±150%
-                    if perc is not None and (perc < -150 or perc > 150):
-                        filtered_out += 1
-                        continue
-                    
-                    # Попробуем взять любую дату из changes_str (например первый найденный)
-                    pairs_any = parse_date_price_pairs(changes_str)
-                    if perc is not None and pairs_any:
-                        # ассоциируем процент с последней датой, если она в диапазоне
-                        last_date = pairs_any[-1][0]
-                        if start_date <= last_date <= end_date:
-                            daily_changes.append({
-                                "date": last_date,
-                                "change_percent": perc,
-                                "property_id": f"{row.get('title','')}_{idx}"
-                            })
-                            processed += 1
 
         except Exception as e:
             if request:
@@ -774,9 +784,17 @@ def process_price_changes_data(df: pd.DataFrame, start_date: date, end_date: dat
         try:
             changes_str = row.get("changes", "") or row.get("date_changes", "") or ""
             pairs = parse_date_price_pairs(changes_str)
-            perc_col_val = None
-            if 'procentage' in df.columns:
-                perc_col_val = parse_percentage_str(row.get('procentage', None))
+            
+            # Получаем проценты изменений если есть
+            percentages = []
+            if 'procentage' in df.columns and row.get('procentage'):
+                perc_str = str(row.get('procentage', ''))
+                # Разделяем проценты по запятым или другим разделителям
+                perc_parts = re.split(r'[;,]\s*', perc_str)
+                for part in perc_parts:
+                    perc = parse_percentage_str(part.strip())
+                    if perc is not None:
+                        percentages.append(perc)
 
             history = []
             if len(pairs) >= 2:
@@ -784,20 +802,25 @@ def process_price_changes_data(df: pd.DataFrame, start_date: date, end_date: dat
                     prev_date, prev_price = pairs[i-1]
                     curr_date, curr_price = pairs[i]
 
+                    # Проверяем, попадает ли изменение в нужный период
                     if not (start_date <= curr_date <= end_date):
                         continue
 
-                    if perc_col_val is not None:
-                        change_percent = perc_col_val
-                    else:
-                        if prev_price is None or prev_price == 0 or curr_price is None:
-                            continue
-                        change_percent = ((curr_price - prev_price) / prev_price) * 100
-
-                    # Фильтрация аномальных изменений
-                    if change_percent < -150 or change_percent > 150:
-                        filtered_out += 1
+                    # Вычисляем процент изменения
+                    if prev_price is None or prev_price == 0 or curr_price is None:
                         continue
+                        
+                    change_percent = ((curr_price - prev_price) / prev_price) * 100
+
+                    # Используем процент из колонки если доступен и соответствует по индексу
+                    if i-1 < len(percentages) and percentages[i-1] is not None:
+                        # Проверяем, что проценты примерно совпадают (в пределах 5%)
+                        calculated_percent = ((curr_price - prev_price) / prev_price) * 100
+                        if abs(percentages[i-1] - calculated_percent) < 5:
+                            change_percent = percentages[i-1]
+
+                    # Фильтрация аномальных изменений - УБИРАЕМ фильтр на 150%
+                    # change_percent = change_percent  # Без фильтрации
 
                     direction = "↑" if change_percent >= 0 else "↓"
 
@@ -1126,15 +1149,26 @@ def extract_price_value(price_str: str) -> Optional[float]:
     if not price_str or "Ask for price" in price_str:
         return None
     try:
-        cleaned = re.sub(r'[^\d.,]', '', price_str)
+        # Убираем все не-цифровые символы кроме точки и запятой
+        cleaned = re.sub(r'[^\d,.]', '', str(price_str))
+        if not cleaned:
+            return None
+            
+        # Если есть и точка и запятая - определяем какой разделитель десятичных
         if ',' in cleaned and '.' in cleaned:
+            # Скорее всего запятая - разделитель тысяч, точка - десятичный
+            # Убираем запятые
             cleaned = cleaned.replace(',', '')
         elif ',' in cleaned:
+            # Проверяем является ли запятая разделителем десятичных
             parts = cleaned.split(',')
             if len(parts) == 2 and len(parts[1]) <= 2:
+                # Запятая как разделитель десятичных (например 123,45)
                 cleaned = cleaned.replace(',', '.')
             else:
+                # Запятая как разделитель тысяч (например 1,234)
                 cleaned = cleaned.replace(',', '')
+        
         return float(cleaned) if cleaned else None
     except Exception:
         return None
@@ -1653,6 +1687,414 @@ async def get_properties_by_type(request_data: PropertiesByTypeRequest, request:
             request
         )
         raise HTTPException(status_code=500, detail=f"Ошибка при загрузке объявлений: {str(e)}")
+
+def calculate_average_price_change_for_district(district_file_path, start_date, end_date):
+    """Рассчитывает среднее изменение цены для конкретного района с правильной обработкой нескольких изменений"""
+    try:
+        if not os.path.exists(district_file_path):
+            return None
+        
+        df = pd.read_csv(district_file_path)
+        
+        # Преобразуем даты в datetime
+        start_date = pd.to_datetime(start_date).date()
+        end_date = pd.to_datetime(end_date).date()
+        
+        total_change = 0
+        change_count = 0
+        valid_changes = []  # Для отладки
+        
+        for idx, row in df.iterrows():
+            try:
+                changes_str = row.get("changes", "") or row.get("date_changes", "") or ""
+                if not changes_str or str(changes_str).lower() == 'nan':
+                    continue
+                    
+                pairs = parse_date_price_pairs(changes_str)
+                
+                if len(pairs) >= 2:
+                    for i in range(1, len(pairs)):
+                        prev_date, prev_price = pairs[i-1]
+                        curr_date, curr_price = pairs[i]
+                        
+                        # Проверяем, попадает ли изменение в нужный период
+                        if start_date <= curr_date <= end_date:
+                            if (prev_price is not None and prev_price > 0 and 
+                                curr_price is not None and curr_price > 0):
+                                
+                                change_percent = ((curr_price - prev_price) / prev_price) * 100
+                                
+                                # ФИЛЬТРАЦИЯ АНОМАЛЬНЫХ ЗНАЧЕНИЙ
+                                # Игнорируем изменения больше ±90% (вместо 150%)
+                                if -90 <= change_percent <= 90:
+                                    total_change += change_percent
+                                    change_count += 1
+                                    valid_changes.append({
+                                        'district': os.path.basename(district_file_path),
+                                        'change': change_percent,
+                                        'from_price': prev_price,
+                                        'to_price': curr_price,
+                                        'from_date': prev_date,
+                                        'to_date': curr_date
+                                    })
+                
+            except Exception as e:
+                print(f"❌ Ошибка в строке {idx} файла {district_file_path}: {e}")
+                continue
+        
+        if change_count > 0:
+            avg_change = total_change / change_count
+            print(f"✅ {os.path.basename(district_file_path)}: {change_count} изменений, среднее: {avg_change:.2f}%")
+            return avg_change, change_count
+        else:
+            print(f"⚠️ {os.path.basename(district_file_path)}: нет валидных изменений")
+            return None, 0
+            
+    except Exception as e:
+        print(f"❌ Ошибка при расчете для файла {district_file_path}: {str(e)}")
+        return None, 0
+
+def calculate_dubai_average_price_change(start_date, end_date, request: Request = None):
+    """Рассчитывает среднее изменение цены по всему Дубаю с правильной фильтрацией"""
+    try:
+        analytics_path = "./csv_data/csv_analytics"
+        price_changes_files = glob.glob(os.path.join(analytics_path, "price_changes--*.csv"))
+        
+        total_change_all = 0
+        total_count_all = 0
+        district_results = []
+        
+        for file_path in price_changes_files:
+            result = calculate_average_price_change_for_district(file_path, start_date, end_date)
+            if result and result[0] is not None:
+                avg_change, changes_count = result
+                
+                if changes_count > 0:
+                    total_change_all += avg_change * changes_count
+                    total_count_all += changes_count
+                    
+                    district_name = extract_district_name_from_filename(file_path)
+                    if district_name:
+                        district_results.append({
+                            'name': district_name,
+                            'avg_change': avg_change,
+                            'changes_count': changes_count
+                        })
+        
+        if total_count_all > 0:
+            dubai_avg = total_change_all / total_count_all
+            print(f"🏙️ Среднее по Дубаю: {dubai_avg:.2f}% на основе {total_count_all} изменений в {len(district_results)} районах")
+            return dubai_avg
+        else:
+            print("📊 Нет данных для расчета среднего по Дубаю")
+            return None
+            
+    except Exception as e:
+        if request:
+            log_with_client_info(logger.error, f"Ошибка расчета среднего по Дубаю: {str(e)}", request)
+        print(f"❌ Ошибка расчета среднего по Дубаю: {str(e)}")
+        return None
+
+def count_changes_in_period(df, start_date, end_date):
+    """Считает количество изменений цены в указанный период с фильтрацией"""
+    try:
+        change_count = 0
+        start_date = pd.to_datetime(start_date).date()
+        end_date = pd.to_datetime(end_date).date()
+        
+        for idx, row in df.iterrows():
+            changes_str = row.get("changes", "") or row.get("date_changes", "") or ""
+            if not changes_str or str(changes_str).lower() == 'nan':
+                continue
+                
+            pairs = parse_date_price_pairs(changes_str)
+            
+            if len(pairs) >= 2:
+                for i in range(1, len(pairs)):
+                    prev_date, prev_price = pairs[i-1]
+                    curr_date, curr_price = pairs[i]
+                    
+                    if start_date <= curr_date <= end_date:
+                        if (prev_price is not None and prev_price > 0 and 
+                            curr_price is not None and curr_price > 0):
+                            
+                            change_percent = ((curr_price - prev_price) / prev_price) * 100
+                            # Та же фильтрация что и в calculate_average_price_change_for_district
+                            if -90 <= change_percent <= 90:
+                                change_count += 1
+        return change_count
+    except Exception as e:
+        print(f"❌ Ошибка подсчета изменений: {e}")
+        return 0
+
+
+
+def extract_district_name_from_filename(filename):
+    """Извлекает название района из имени файла"""
+    try:
+        # Формат: price_changes--district_name--.csv
+        base_name = os.path.basename(filename)
+        
+        # Проверяем несколько возможных форматов
+        patterns = [
+            r"price_changes--(.+?)--\.csv",
+            r"price_changes_(.+)\.csv",
+            r"changes--(.+?)--\.csv"
+        ]
+        
+        for pattern in patterns:
+            match = re.search(pattern, base_name)
+            if match:
+                district_name = match.group(1)
+                # Заменяем подчеркивания обратно на пробелы и убираем лишние символы
+                district_name = district_name.replace('_', ' ').replace('--', '').strip()
+                # Убираем двойные пробелы
+                district_name = re.sub(r'\s+', ' ', district_name)
+                return district_name
+        
+        # Если не нашли по шаблонам, попробуем базовый метод
+        if base_name.startswith("price_changes--") and base_name.endswith("--.csv"):
+            district_name = base_name.replace("price_changes--", "").replace("--.csv", "")
+            district_name = district_name.replace('_', ' ').strip()
+            return district_name
+            
+        return None
+    except Exception as e:
+        print(f"❌ Ошибка извлечения названия из {filename}: {str(e)}")
+        return None
+
+class StatisticsDateRange(BaseModel):
+    days: Optional[int] = 3  # 3, 7, 14 дней
+    start_date: Optional[date] = None
+    end_date: Optional[date] = None
+
+@app.post("/api/statistics/price-changes")
+async def get_price_changes_statistics(date_range: StatisticsDateRange, request: Request):
+    """API для получения статистики изменений цен с выбором периода"""
+    try:
+        # Определяем даты периода
+        end_date = date.today()
+        
+        if date_range.start_date and date_range.end_date:
+            # Кастомный период
+            start_date = date_range.start_date
+            end_date = date_range.end_date
+            period_type = "custom"
+        else:
+            # Период по дням
+            days = date_range.days if date_range.days in [3, 7, 14] else 3
+            start_date = end_date - timedelta(days=days-1)  # Включая начальную дату
+            period_type = f"{days}_days"
+        
+        print(f"🔍 Начало расчета статистики за период: {start_date} - {end_date} ({period_type})")
+        
+        analytics_path = "./csv_data/csv_analytics"
+        
+        # Проверяем существование пути
+        if not os.path.exists(analytics_path):
+            print(f"❌ Путь не существует: {analytics_path}")
+            return JSONResponse(content={
+                "error": f"Путь к данным не найден: {analytics_path}",
+                "period": {
+                    'start_date': start_date.isoformat(),
+                    'end_date': end_date.isoformat(),
+                    'type': period_type
+                },
+                "dubai_average_change": None,
+                "growing_districts": [],
+                "declining_districts": [],
+                "total_districts_analyzed": 0,
+                "total_changes_count": 0,
+                "all_districts_count": 0
+            })
+        
+        price_changes_files = glob.glob(os.path.join(analytics_path, "price_changes--*.csv"))
+        
+        print(f"📁 Найдено файлов: {len(price_changes_files)}")
+        
+        district_changes = []
+        all_districts_data = []  # Все районы без фильтрации
+        processed_files = 0
+        skipped_files = 0
+        
+        # Считаем для каждого района
+        for file_path in price_changes_files:
+            district_name = extract_district_name_from_filename(file_path)
+            if not district_name:
+                skipped_files += 1
+                continue
+                
+            processed_files += 1
+            if processed_files % 50 == 0:
+                print(f"📊 Обработано {processed_files}/{len(price_changes_files)} файлов...")
+                
+            result = calculate_average_price_change_for_district(file_path, start_date, end_date)
+            avg_change, changes_count = result
+            
+            # Сохраняем все районы для общей статистики
+            if avg_change is not None and changes_count >= 1:
+                district_data = {
+                    'district': district_name,
+                    'avg_change': round(avg_change, 2),
+                    'changes_count': changes_count
+                }
+                all_districts_data.append(district_data)
+                
+                # Для топов - только с ≥10 изменениями
+                if changes_count >= 10:
+                    district_changes.append(district_data)
+        
+        print(f"📈 Всего районов с данными: {len(all_districts_data)}")
+        print(f"🏆 Районов с ≥10 изменениями: {len(district_changes)}")
+        print(f"⏩ Пропущено файлов: {skipped_files}")
+        
+        # ФИЛЬТРАЦИЯ: Убираем районы с аномальными средними значениями
+        filtered_districts = [
+            d for d in district_changes 
+            if -50 <= d['avg_change'] <= 50
+        ]
+        
+        # Также фильтруем все районы для общего среднего
+        filtered_all_districts = [
+            d for d in all_districts_data 
+            if -50 <= d['avg_change'] <= 50
+        ]
+        
+        print(f"🎯 После фильтрации аномалий: {len(filtered_districts)} из {len(filtered_all_districts)} районов")
+        
+        # Сортируем районы по изменению цены
+        growing_districts = sorted([d for d in filtered_districts if d['avg_change'] > 0], 
+                                 key=lambda x: x['avg_change'], reverse=True)[:5]
+        
+        declining_districts = sorted([d for d in filtered_districts if d['avg_change'] < 0], 
+                                   key=lambda x: x['avg_change'])[:5]
+        
+        # Среднее по Дубаю (взвешенное по количеству изменений из ВСЕХ районов)
+        total_change_all = 0
+        total_count_all = 0
+        
+        for district in filtered_all_districts:
+            total_change_all += district['avg_change'] * district['changes_count']
+            total_count_all += district['changes_count']
+        
+        dubai_avg_change = total_change_all / total_count_all if total_count_all > 0 else None
+        
+        # Общее количество изменений для значимых районов
+        total_changes_count = sum(d['changes_count'] for d in filtered_districts)
+        
+        result = {
+            'period': {
+                'start_date': start_date.isoformat(),
+                'end_date': end_date.isoformat(),
+                'type': period_type,
+                'days': (end_date - start_date).days + 1
+            },
+            'dubai_average_change': round(dubai_avg_change, 2) if dubai_avg_change is not None else None,
+            'growing_districts': growing_districts,
+            'declining_districts': declining_districts,
+            'total_districts_analyzed': len(filtered_districts),  # Только значимые районы
+            'total_changes_count': total_changes_count,
+            'all_districts_count': len(filtered_all_districts),   # Все районы
+            'all_changes_count': total_count_all,                 # Все изменения
+            'min_changes_threshold': 10,
+            'debug_info': {
+                'total_files_found': len(price_changes_files),
+                'files_processed': processed_files,
+                'files_skipped': skipped_files,
+                'all_districts_before_filtering': len(all_districts_data),
+                'significant_districts_after_filtering': len(filtered_districts),
+                'all_districts_after_filtering': len(filtered_all_districts)
+            }
+        }
+        
+        print(f"🎯 Статистика готова:")
+        print(f"   📍 Среднее по Дубаю: {dubai_avg_change:.2f}% (на основе {total_count_all} изменений в {len(filtered_all_districts)} районах)")
+        print(f"   🏆 Значимых районов (≥10 изменений): {len(filtered_districts)}")
+        print(f"   📈 Растущие районы: {len(growing_districts)}")
+        print(f"   📉 Падающие районы: {len(declining_districts)}")
+        print(f"   📊 Всего изменений в значимых районах: {total_changes_count}")
+        
+        if growing_districts:
+            print(f"   🏆 Топ растущий: {growing_districts[0]['district']} (+{growing_districts[0]['avg_change']}%, {growing_districts[0]['changes_count']} измен.)")
+        else:
+            print("   📊 Нет растущих районов с ≥10 изменениями")
+            
+        if declining_districts:
+            print(f"   📉 Топ падающий: {declining_districts[0]['district']} ({declining_districts[0]['avg_change']}%, {declining_districts[0]['changes_count']} измен.)")
+        else:
+            print("   📊 Нет падающих районов с ≥10 изменениями")
+        
+        return result
+        
+    except Exception as e:
+        print(f"💥 Ошибка получения статистики цен: {str(e)}")
+        import traceback
+        traceback.print_exc()
+        
+        return JSONResponse(
+            status_code=500,
+            content={
+                "error": f"Ошибка получения статистики: {str(e)}",
+                "period": {
+                    'start_date': (date.today() - timedelta(days=2)).isoformat(),
+                    'end_date': date.today().isoformat(),
+                    'type': '3_days'
+                },
+                "dubai_average_change": None,
+                "growing_districts": [],
+                "declining_districts": [],
+                "total_districts_analyzed": 0,
+                "total_changes_count": 0,
+                "all_districts_count": 0
+            }
+        )
+    
+@app.get("/api/statistics/debug-files")
+async def debug_files_info(request: Request):
+    """Отладочный эндпоинт для проверки файлов"""
+    try:
+        analytics_path = "./csv_data/csv_analytics"
+        
+        if not os.path.exists(analytics_path):
+            return {"error": f"Путь не существует: {analytics_path}"}
+        
+        price_changes_files = glob.glob(os.path.join(analytics_path, "price_changes--*.csv"))
+        
+        files_info = []
+        for file_path in price_changes_files[:10]:  # Первые 10 файлов
+            district_name = extract_district_name_from_filename(file_path)
+            file_size = os.path.getsize(file_path)
+            
+            # Читаем первую строку для проверки структуры
+            try:
+                df = pd.read_csv(file_path, nrows=1)
+                columns = list(df.columns)
+                rows_count = len(pd.read_csv(file_path))
+            except Exception as e:
+                columns = [f"Ошибка: {str(e)}"]
+                rows_count = 0
+            
+            files_info.append({
+                'filename': os.path.basename(file_path),
+                'district_name': district_name,
+                'file_size': file_size,
+                'rows_count': rows_count,
+                'columns': columns
+            })
+        
+        return {
+            'analytics_path': analytics_path,
+            'total_files': len(price_changes_files),
+            'files_sample': files_info
+        }
+        
+    except Exception as e:
+        return {"error": str(e)}
+
+@app.get("/statistics")
+async def serve_statistics_page():
+    """Страница общей статистики"""
+    return FileResponse("statistics.html")
 
 # Fallback маршрут для SPA (должен быть последним)
 @app.get("/{full_path:path}")

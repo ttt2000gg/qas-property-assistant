@@ -581,6 +581,44 @@ def changes():
     logger.info(f"Всего обработано ключевых слов: {len(palm_keywords)}")
     logger.info(f"Папка с результатами: {output_dir}")
 
+def filter_2025_prices(listings):
+    """
+    Фильтрует объявления с ценами, заканчивающимися на 2025
+    Возвращает отфильтрованный список и статистику
+    """
+    if not listings:
+        return [], {"total_before": 0, "filtered_out": 0, "total_after": 0}
+    
+    total_before = len(listings)
+    filtered_listings = []
+    filtered_out_count = 0
+    
+    for listing in listings:
+        price = listing.get('price', '')
+        price_str = str(price).strip()
+        
+        # Проверяем, заканчивается ли цена на 2025
+        if price_str.endswith('2025'):
+            filtered_out_count += 1
+            logger.info(f"Отфильтровано объявление с ценой 2025: '{listing.get('title', 'Unknown')}' - цена: {price}")
+        else:
+            filtered_listings.append(listing)
+    
+    total_after = len(filtered_listings)
+    
+    logger.info("=== ФИЛЬТРАЦИЯ ЦЕН 2025 ===")
+    logger.info(f"Всего объявлений до фильтрации: {total_before}")
+    logger.info(f"Отфильтровано объявлений с ценой 2025: {filtered_out_count}")
+    logger.info(f"Осталось объявлений после фильтрации: {total_after}")
+    logger.info("============================")
+    
+    return filtered_listings, {
+        "total_before": total_before,
+        "filtered_out": filtered_out_count, 
+        "total_after": total_after
+    }
+
+
 async def run_fast_parsing_cycle():
     try:
         stats['total_start_time'] = time.time()
@@ -591,6 +629,11 @@ async def run_fast_parsing_cycle():
         
         parser = AsyncPropertyFinderParser(max_concurrent_requests=8)
         listings = await parser.get_propertyfinder_listings_async(base_url)
+        
+        # ДОБАВЛЕННЫЙ КОД: Фильтрация цен с 2025
+        logger.info("Запуск фильтрации объявлений с ценами, заканчивающимися на 2025...")
+        filtered_listings, filter_stats = filter_2025_prices(listings)
+        listings = filtered_listings  # Заменяем исходные данные на отфильтрованные
         
         current_date = datetime.now().strftime("%Y-%m-%d")
         csv_filename = f'csv_data/{current_date}.csv'

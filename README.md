@@ -96,7 +96,7 @@ qas-shmurik запуститься по расписанию в cron
 `
 Создать архив базы данных и загрузить локально:
 
-`tar xzf csv_data.tgz`
+`tar -czf csv_data.tgz csv_data/`
 `scp 44.236.73.58:/var/qas/csv_data.tgz .`
 `tar xzf csv_data.tgz`
 
