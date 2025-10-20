@@ -10,13 +10,13 @@ import logging
 import json
 import re
 from typing import List, Dict, Any, Optional
-from pathlib import Path
+# from pathlib import Path
 from datetime import date, timedelta, datetime
-import math
+# import math
 import requests
 import time
 import glob
-from collections import defaultdict
+# from collections import defaultdict
 
 # Кэш для геоданных
 ip_geo_cache = {}
@@ -2043,6 +2043,147 @@ async def debug_files_info(request: Request):
         
     except Exception as e:
         return {"error": str(e)}
+
+class DistrictPropertiesRequest(BaseModel):
+    district: str
+    days: Optional[int] = None
+    start_date: Optional[date] = None
+    end_date: Optional[date] = None
+
+@app.post("/api/statistics/district-properties")
+async def get_district_properties(request_data: DistrictPropertiesRequest, request: Request):
+    """Получить объявления с изменениями цен для конкретного района за период"""
+    client_info = get_client_info(request)
+    
+    try:
+        # Определяем период
+        if request_data.start_date and request_data.end_date:
+            start_date = request_data.start_date
+            end_date = request_data.end_date
+            period_type = "custom"
+        else:
+            days = request_data.days if request_data.days else 3
+            end_date = date.today()
+            start_date = end_date - timedelta(days=days-1)
+            period_type = f"{days}_days"
+        
+        # Нормализуем название района
+        normalized_district = None
+        for display_name in PALM_KEYWORDS_DISPLAY:
+            if normalize_district_name(display_name) == normalize_district_name(request_data.district):
+                normalized_district = display_name
+                break
+        
+        if not normalized_district:
+            normalized_district = request_data.district
+        
+        # Получаем путь к файлу изменений цен
+        changes_path = get_district_file_path(normalized_district, "changes")
+        
+        if not os.path.exists(changes_path):
+            log_with_client_info(
+                logger.warning,
+                f"Файл изменений цен не найден для района {normalized_district}: {changes_path}",
+                request
+            )
+            return JSONResponse(content=[])
+        
+        # Загружаем данные
+        df = load_csv_data(changes_path, request)
+        
+        # Обрабатываем данные для получения объявлений с изменениями
+        properties = process_district_properties(df, start_date, end_date, request)
+        
+        log_with_client_info(
+            logger.info,
+            f"Загружены объявления для {normalized_district}: {len(properties)} объявлений "
+            f"за период {start_date} - {end_date}",
+            request
+        )
+        
+        return JSONResponse(content=properties)
+        
+    except Exception as e:
+        log_with_client_info(
+            logger.error,
+            f"Ошибка загрузки объявлений для района {request_data.district}: {str(e)}",
+            request
+        )
+        raise HTTPException(status_code=500, detail=f"Ошибка загрузки объявлений: {str(e)}")
+
+def process_district_properties(df: pd.DataFrame, start_date: date, end_date: date, request: Request = None) -> List[Dict[str, Any]]:
+    """Обрабатывает DataFrame и возвращает объявления с изменениями цен за период"""
+    properties = []
+    
+    for idx, row in df.iterrows():
+        try:
+            changes_str = row.get("changes", "") or row.get("date_changes", "") or ""
+            pairs = parse_date_price_pairs(changes_str)
+            
+            # Получаем проценты изменений если есть
+            percentages = []
+            if 'procentage' in df.columns and row.get('procentage'):
+                perc_str = str(row.get('procentage', ''))
+                perc_parts = re.split(r'[;,]\s*', perc_str)
+                for part in perc_parts:
+                    perc = parse_percentage_str(part.strip())
+                    if perc is not None:
+                        percentages.append(perc)
+            
+            # Фильтруем изменения по периоду
+            price_changes = []
+            if len(pairs) >= 2:
+                for i in range(1, len(pairs)):
+                    prev_date, prev_price = pairs[i-1]
+                    curr_date, curr_price = pairs[i]
+                    
+                    # Проверяем, попадает ли изменение в нужный период
+                    if not (start_date <= curr_date <= end_date):
+                        continue
+                    
+                    # Вычисляем процент изменения
+                    if prev_price is None or prev_price == 0 or curr_price is None:
+                        continue
+                    
+                    change_percent = ((curr_price - prev_price) / prev_price) * 100
+                    
+                    # Используем процент из колонки если доступен
+                    if i-1 < len(percentages) and percentages[i-1] is not None:
+                        # Проверяем, что проценты примерно совпадают
+                        calculated_percent = ((curr_price - prev_price) / prev_price) * 100
+                        if abs(percentages[i-1] - calculated_percent) < 5:
+                            change_percent = percentages[i-1]
+                    
+                    # Фильтрация аномальных изменений
+                    if abs(change_percent) > 150:
+                        continue
+                    
+                    price_changes.append({
+                        "date_from": prev_date.strftime('%Y-%m-%d'),
+                        "date_to": curr_date.strftime('%Y-%m-%d'),
+                        "price_from": prev_price,
+                        "price_to": curr_price,
+                        "change_percent": round(change_percent, 2)
+                    })
+            
+            # Если есть изменения в периоде - добавляем объявление
+            if price_changes:
+                property_data = {
+                    "title": row.get("title", ""),
+                    "type": row.get("property_type", ""),
+                    "district_full": row.get("location", ""),
+                    "area": row.get("size", ""),
+                    "url": row.get("url", ""),
+                    "price_changes": price_changes
+                }
+                properties.append(property_data)
+                
+        except Exception as e:
+            if request:
+                log_with_client_info(logger.debug, f"Ошибка при обработке объявления {idx}: {e}", request)
+            continue
+    
+    return properties
 
 @app.get("/statistics")
 async def serve_statistics_page():
