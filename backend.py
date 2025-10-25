@@ -451,10 +451,8 @@ def get_district_file_path(district: str, file_type: str) -> str:
         file_district = file_district.strip('_')
     
     file_map = {
-        "disappeared": f"disappeared_ads--{file_district}--.csv",
-        "new": f"new_ads--{file_district}--.csv",
-        "changes": f"price_changes--{file_district}--.csv",
-        "chart": f"price_changes--{file_district}--.csv"  # Для совместимости
+        "changes": f"price_changes--{file_district}.csv",
+        "chart": f"price_changes--{file_district}.csv"  # Для совместимости
     }
     return os.path.join(BASE_ANALYTICS_PATH, file_map[file_type])
 
@@ -489,35 +487,46 @@ def parse_date_price_pairs(changes_str):
     if not isinstance(changes_str, str) or not changes_str.strip():
         return pairs
 
-
     # Убираем лишние пробелы и нормализуем разделители
     cleaned_str = re.sub(r'\s+', ' ', changes_str.strip())
     
-    # Разные возможные разделители между парами дата-цена
-    # Разделяем по ; или , но только если они не внутри чисел
-    segments = re.split(r'[;,](?=\s*\d{4}-\d{2}-\d{2})', cleaned_str)
+    # РАЗДЕЛЯЕМ ПО ТОЧКЕ С ЗАПЯТОЙ - это ключевое изменение!
+    # Каждая часть между ; это отдельный период изменений
+    periods = re.split(r';\s*', cleaned_str)
     
-    
-    for segment in segments:
-        segment = segment.strip()
-        if not segment:
+    for period in periods:
+        period = period.strip()
+        if not period:
             continue
             
-        # Ищем шаблоны типа 2025-10-05 - 700000 (может быть разное форматирование)
-        pattern = re.compile(r'(\d{4}-\d{2}-\d{2})\s*[-\u2013\u2014]\s*([\d\s,.\u00A0]+)')
-        matches = pattern.finditer(segment)
+        # В каждом периоде ищем пары дата-цена
+        # Пары разделены запятыми внутри периода
+        pairs_in_period = re.split(r',\s*(?=\d{4}-\d{2}-\d{2})', period)
         
-        for m in matches:
-            date_str = m.group(1)
-            price_str = m.group(2)
-            
-            try:
-                dt = pd.to_datetime(date_str).date()
-                price_val = extract_price_value(price_str)
-                if price_val is not None:
-                    pairs.append((dt, price_val))
-            except Exception as e:
+        period_pairs = []
+        for pair_str in pairs_in_period:
+            pair_str = pair_str.strip()
+            if not pair_str:
                 continue
+                
+            # Ищем шаблоны типа 2025-10-05 - 700000
+            pattern = re.compile(r'(\d{4}-\d{2}-\d{2})\s*[-\u2013\u2014]\s*([\d\s,.\u00A0]+)')
+            matches = pattern.finditer(pair_str)
+            
+            for m in matches:
+                date_str = m.group(1)
+                price_str = m.group(2)
+                
+                try:
+                    dt = pd.to_datetime(date_str).date()
+                    price_val = extract_price_value(price_str)
+                    if price_val is not None:
+                        period_pairs.append((dt, price_val))
+                except Exception as e:
+                    continue
+        
+        # Добавляем все пары из этого периода
+        pairs.extend(period_pairs)
     
     # Сортируем по дате
     pairs.sort(key=lambda x: x[0])
@@ -554,48 +563,58 @@ def process_chart_data(df: pd.DataFrame, start_date: date, end_date: date, reque
     for idx, row in df.iterrows():
         try:
             changes_str = row.get("changes", "") or row.get("date_changes", "") or ""
-            pairs = parse_date_price_pairs(changes_str)
+            
+            # РАЗДЕЛЯЕМ НА ПЕРИОДЫ
+            periods = re.split(r';\s*', changes_str.strip()) if changes_str else []
 
             # Получаем проценты изменений если есть
             percentages = []
             if 'procentage' in df.columns and row.get('procentage'):
                 perc_str = str(row.get('procentage', ''))
-                perc_parts = re.split(r'[;,]\s*', perc_str)
+                perc_parts = re.split(r',\s*', perc_str)
                 for part in perc_parts:
                     perc = parse_percentage_str(part.strip())
                     if perc is not None:
                         percentages.append(perc)
 
-            # Если есть как минимум одна пара old->new, пробегаем по ним
-            if len(pairs) >= 2:
-                for i in range(1, len(pairs)):
-                    prev_date, prev_price = pairs[i-1]
-                    curr_date, curr_price = pairs[i]
+            percent_index = 0
+            
+            # Обрабатываем каждый период отдельно
+            for period in periods:
+                period = period.strip()
+                if not period:
+                    continue
+                    
+                # Парсим пары в этом периоде
+                pairs_in_period = parse_date_price_pairs(period)
+                
+                # Если есть как минимум одна пара old->new, пробегаем по ним
+                if len(pairs_in_period) >= 2:
+                    for i in range(1, len(pairs_in_period)):
+                        prev_date, prev_price = pairs_in_period[i-1]
+                        curr_date, curr_price = pairs_in_period[i]
 
-                    # работаем только если to_date входит в запрошенный диапазон
-                    if not (start_date <= curr_date <= end_date):
-                        continue
-
-                    # Определяем процент изменения:
-                    if i-1 < len(percentages) and percentages[i-1] is not None:
-                        change_percent = percentages[i-1]
-                    else:
-                        # вычисляем по ценам, защищаемся от деления на 0
-                        if prev_price is None or prev_price == 0 or curr_price is None:
+                        # работаем только если to_date входит в запрошенный диапазон
+                        if not (start_date <= curr_date <= end_date):
                             continue
-                        change_percent = ((curr_price - prev_price) / prev_price) * 100
 
-                    # УБИРАЕМ ФИЛЬТРАЦИЮ по 150%
-                    # if change_percent < -150 or change_percent > 150:
-                    #     filtered_out += 1
-                    #     continue
+                        # Определяем процент изменения:
+                        if percent_index < len(percentages) and percentages[percent_index] is not None:
+                            change_percent = percentages[percent_index]
+                        else:
+                            # вычисляем по ценам, защищаемся от деления на 0
+                            if prev_price is None or prev_price == 0 or curr_price is None:
+                                continue
+                            change_percent = ((curr_price - prev_price) / prev_price) * 100
 
-                    daily_changes.append({
-                        "date": curr_date,
-                        "change_percent": change_percent,
-                        "property_id": f"{row.get('title','')}_{idx}_{i}"
-                    })
-                    processed += 1
+                        percent_index += 1
+
+                        daily_changes.append({
+                            "date": curr_date,
+                            "change_percent": change_percent,
+                            "property_id": f"{row.get('title','')}_{idx}_{i}"
+                        })
+                        processed += 1
 
         except Exception as e:
             if request:
@@ -699,28 +718,23 @@ async def analyze_data(date_range: DateRange, request: Request) -> Dict[str, Any
             normalized_district = date_range.district
         
         # Получаем пути к файлам для выбранного района
-        disappeared_path = get_district_file_path(normalized_district, "disappeared")
         changes_path = get_district_file_path(normalized_district, "changes")
         
         # Загружаем данные для исчезнувших объявлений и изменений цен
-        disappeared_df = load_csv_data(disappeared_path, request)
         price_changes_df = load_csv_data(changes_path, request)
         
         # Получаем актуальные объявления на конечную дату периода
         current_ads = get_current_ads_for_district(normalized_district, date_range.end_date, request)
         
         # Фильтруем исчезнувшие объявления по дате
-        disappeared_ads = filter_by_date(disappeared_df, "date_change", date_range.start_date, date_range.end_date, request)
         
         # Обрабатываем изменения цен
         price_changes = process_price_changes_data(price_changes_df, date_range.start_date, date_range.end_date, request)
         
         # Преобразуем данные
-        processed_disappeared = disappeared_ads.fillna("").to_dict(orient="records")
         
         result = {
             "current_ads": paginate_data(current_ads, date_range.page, date_range.per_page),
-            "disappeared_ads": paginate_data(processed_disappeared, date_range.page, date_range.per_page),
             "price_changes": paginate_data(price_changes, date_range.page, date_range.per_page)
         }
         
@@ -730,7 +744,6 @@ async def analyze_data(date_range: DateRange, request: Request) -> Dict[str, Any
             f"Анализ данных: район={normalized_district} (оригинал: {date_range.district}), "
             f"период={date_range.start_date} до {date_range.end_date}: "
             f"актуальных={len(current_ads)}, "
-            f"исчезнувших={len(processed_disappeared)}, "
             f"изменений_цен={len(price_changes)}, "
             f"тип_клиента={client_info['client_type']}",
             request
@@ -771,55 +784,70 @@ def process_price_changes_data(df: pd.DataFrame, start_date: date, end_date: dat
     for idx, row in df.iterrows():
         try:
             changes_str = row.get("changes", "") or row.get("date_changes", "") or ""
-            pairs = parse_date_price_pairs(changes_str)
+            
+            # РАЗДЕЛЯЕМ НА ПЕРИОДЫ по точке с запятой
+            periods = re.split(r';\s*', changes_str.strip()) if changes_str else []
             
             # Получаем проценты изменений если есть
             percentages = []
             if 'procentage' in df.columns and row.get('procentage'):
                 perc_str = str(row.get('procentage', ''))
-                # Разделяем проценты по запятым или другим разделителям
-                perc_parts = re.split(r'[;,]\s*', perc_str)
+                # Разделяем проценты по запятым
+                perc_parts = re.split(r',\s*', perc_str)
                 for part in perc_parts:
                     perc = parse_percentage_str(part.strip())
                     if perc is not None:
                         percentages.append(perc)
 
             history = []
-            if len(pairs) >= 2:
-                for i in range(1, len(pairs)):
-                    prev_date, prev_price = pairs[i-1]
-                    curr_date, curr_price = pairs[i]
+            percent_index = 0
+            
+            # Обрабатываем каждый период отдельно
+            for period in periods:
+                period = period.strip()
+                if not period:
+                    continue
+                    
+                # Парсим пары дата-цена в этом периоде
+                pairs_in_period = parse_date_price_pairs(period)  # Используем ту же функцию
+                
+                if len(pairs_in_period) >= 2:
+                    for i in range(1, len(pairs_in_period)):
+                        prev_date, prev_price = pairs_in_period[i-1]
+                        curr_date, curr_price = pairs_in_period[i]
 
-                    # Проверяем, попадает ли изменение в нужный период
-                    if not (start_date <= curr_date <= end_date):
-                        continue
+                        # Проверяем, попадает ли изменение в нужный период
+                        if not (start_date <= curr_date <= end_date):
+                            continue
 
-                    # Вычисляем процент изменения
-                    if prev_price is None or prev_price == 0 or curr_price is None:
-                        continue
+                        # Вычисляем процент изменения
+                        if prev_price is None or prev_price == 0 or curr_price is None:
+                            continue
+                            
+                        change_percent = ((curr_price - prev_price) / prev_price) * 100
+
+                        # Используем процент из колонки если доступен и соответствует по индексу
+                        if percent_index < len(percentages) and percentages[percent_index] is not None:
+                            # Проверяем, что проценты примерно совпадают (в пределах 5%)
+                            calculated_percent = ((curr_price - prev_price) / prev_price) * 100
+                            if abs(percentages[percent_index] - calculated_percent) < 5:
+                                change_percent = percentages[percent_index]
                         
-                    change_percent = ((curr_price - prev_price) / prev_price) * 100
+                        percent_index += 1
 
-                    # Используем процент из колонки если доступен и соответствует по индексу
-                    if i-1 < len(percentages) and percentages[i-1] is not None:
-                        # Проверяем, что проценты примерно совпадают (в пределах 5%)
-                        calculated_percent = ((curr_price - prev_price) / prev_price) * 100
-                        if abs(percentages[i-1] - calculated_percent) < 5:
-                            change_percent = percentages[i-1]
+                        # Фильтрация аномальных изменений - УБИРАЕМ фильтр на 150%
+                        # change_percent = change_percent  # Без фильтрации
 
-                    # Фильтрация аномальных изменений - УБИРАЕМ фильтр на 150%
-                    # change_percent = change_percent  # Без фильтрации
+                        direction = "↑" if change_percent >= 0 else "↓"
 
-                    direction = "↑" if change_percent >= 0 else "↓"
-
-                    history.append({
-                        "from_date": prev_date.strftime('%Y-%m-%d'),
-                        "to_date": curr_date.strftime('%Y-%m-%d'),
-                        "old_price": prev_price,
-                        "new_price": curr_price,
-                        "change_percent": round(change_percent, 2),
-                        "direction": direction
-                    })
+                        history.append({
+                            "from_date": prev_date.strftime('%Y-%m-%d'),
+                            "to_date": curr_date.strftime('%Y-%m-%d'),
+                            "old_price": prev_price,
+                            "new_price": curr_price,
+                            "change_percent": round(change_percent, 2),
+                            "direction": direction
+                        })
 
             # Если есть изменения в периоде — добавляем запись
             if history:
@@ -1817,9 +1845,9 @@ def extract_district_name_from_filename(filename):
         
         # Проверяем несколько возможных форматов
         patterns = [
-            r"price_changes--(.+?)--\.csv",
+            r"price_changes--(.+?)\.csv",
             r"price_changes_(.+)\.csv",
-            r"changes--(.+?)--\.csv"
+            r"changes--(.+?)\.csv"
         ]
         
         for pattern in patterns:

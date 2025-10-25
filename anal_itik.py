@@ -1,241 +1,297 @@
-import os
 import pandas as pd
-from datetime import datetime
+import glob
+import os
+from pathlib import Path
 from tqdm import tqdm
+import logging
+import json
 
-def calculate_price_change(old_price, new_price):
+logging.basicConfig(
+    level=logging.INFO,
+    format='%(asctime)s - %(levelname)s - %(message)s',
+    handlers=[
+        logging.FileHandler('/var/log/qas/parser_scheduler.log', encoding='utf-8'),
+        logging.StreamHandler()
+    ]
+)
+
+logger = logging.getLogger(__name__)
+
+def load_keywords_from_json(json_file_path):
     try:
-        old = float(''.join(filter(str.isdigit, str(old_price))))
-        new = float(''.join(filter(str.isdigit, str(new_price))))
-        if old == 0:
-            return 0
-        return ((new - old) / old) * 100
-    except:
-        return 0
-
-def format_price_history(price_history):
-    sorted_dates = sorted(price_history.keys())
-    changes = []
-    prev_price = None
-    prev_date = None
-    
-    for date in sorted_dates:
-        current_price = price_history[date]
-        if prev_price is not None and current_price != prev_price:
-            changes.append(f"{prev_date} - {prev_price}; {date} - {current_price}")
-        prev_price = current_price
-        prev_date = date
-    
-    return ", ".join(changes) if changes else "No price changes"
-
-def format_percentage_changes(price_history):
-    sorted_dates = sorted(price_history.keys())
-    percentages = []
-    prev_price = None
-    
-    for date in sorted_dates:
-        current_price = price_history[date]
-        if prev_price is not None and current_price != prev_price:
-            change = calculate_price_change(prev_price, current_price)
-            percentages.append(f"{change:.2f}%")
-        prev_price = current_price
-    
-    return ", ".join(percentages) if percentages else "No changes"
-
-def analyze_property_data():
-    directory = "excel_data/"
-    try:
-        files = os.listdir(directory)
+        with open(json_file_path, 'r', encoding='utf-8') as f:
+            keywords = json.load(f)
+        return keywords
     except FileNotFoundError:
-        print(f"Директория {directory} не найдена.")
-        return
+        logger.error(f"Файл {json_file_path} не найден")
+        return []
     except Exception as e:
-        print(f"Ошибка при доступе к директории: {e}")
-        return
+        logger.error(f"Ошибка при загрузке ключевых слов: {str(e)}")
+        return []
+
+def is_valid_price_change(percentage_change):
+    """
+    Проверяет, является ли изменение цены допустимым
+    Возвращает False для изменений от -0.1% до +0.1% и для изменений >= 200% или <= -200%
+    """
+    if percentage_change is None:
+        return False
     
-    date_files = []
-    for file in files:
-        if file.endswith(('.xlsx', '.xls')):
-            try:
-                date_str = file.split('.')[0]
-                file_date = datetime.strptime(date_str, "%Y-%m-%d")
-                ignore_date = "2025-06-28"
-                if file_date != datetime.strptime(ignore_date, "%Y-%m-%d"):
-                    date_files.append(file)
-            except ValueError:
-                continue
+    # Игнорируем изменения от -0.1% до +0.1%
+    if -0.1 <= percentage_change <= 0.1:
+        return False
     
-    if not date_files:
-        print("В директории не найдено файлов с данными в формате YYYY-MM-DD.")
-        return
+    # Игнорируем изменения >= 200% или <= -200%
+    if percentage_change >= 200 or percentage_change <= -200:
+        return False
     
-    print("\nДоступные даты для анализа (примерно):")
-    print(", ".join(sorted([f.split('.')[0] for f in date_files][:5])) + ", ...")
+    return True
+
+def analyze_price_changes(csv_directory):
+    """
+    Анализирует CSV файлы с объявлениями и находит те, у которых менялась цена
+    """
     
-    while True:
-        start_date = "2025-05-10"
-        end_date = "2025-10-10"
+    # Находим все CSV файлы в директории
+    csv_files = glob.glob(os.path.join(csv_directory, "*.csv"))
+    csv_files.sort()  # Сортируем по дате для правильной последовательности
+    
+    print(f"Найдено {len(csv_files)} CSV файлов")
+    
+    # Словарь для хранения истории цен по объявлениям
+    property_history = {}
+    
+    # Читаем все файлы и собираем историю цен с прогресс баром
+    print("Чтение файлов и сбор данных...")
+    for file_path in tqdm(csv_files, desc="Обработка файлов"):
         try:
-            start_dt = datetime.strptime(start_date, "%Y-%m-%d")
-            end_dt = datetime.strptime(end_date, "%Y-%m-%d")
-            if start_dt > end_dt:
-                print("Начальная дата должна быть раньше конечной. Попробуйте снова.")
-                continue
-            break
-        except ValueError:
-            print("Неверный формат даты. Используйте формат YYYY-MM-DD.")
-    
-    date_files_sorted = sorted(date_files, key=lambda x: datetime.strptime(x.split('.')[0], "%Y-%m-%d"))
-    filtered_files = []
-    for file in date_files_sorted:
-        file_date_str = file.split('.')[0]
-        file_date = datetime.strptime(file_date_str, "%Y-%m-%d")
-        if start_dt <= file_date <= end_dt:
-            filtered_files.append(file)
-    
-    if not filtered_files:
-        print("\nВ указанном диапазоне дат не найдено файлов с данными.")
-        return
-    
-    print(f"\nНайдено {len(filtered_files)} файлов для анализа. Обработка...")
-    all_data = {}
-    
-    for file in tqdm(filtered_files, desc="Обработка файлов"):
-        date = file.split('.')[0]
-        try:
-            df = pd.read_excel(os.path.join(directory, file))
+            # Извлекаем дату из имени файла
+            file_date = Path(file_path).stem
             
-            prop_type_col = None
-            for col in df.columns:
-                col_lower = str(col).lower()
-                if 'property' in col_lower and 'type' in col_lower:
-                    prop_type_col = col
-                    break
-                elif 'type' in col_lower:
-                    prop_type_col = col
+            # Читаем CSV файл
+            df = pd.read_csv(file_path)
             
-            if prop_type_col is None:
-                continue
-            
-            required_columns = ['Location:', 'Price:', 'Area:', 'Link:']
-            if not all(col in df.columns for col in required_columns):
-                continue
-            
-            df_processed = df.copy()
-            df_processed['Price:'] = df_processed['Price:'].astype(str).str.replace(',', '').str.strip()
-            df_processed['Area:'] = df_processed['Area:'].astype(str).str.replace(',', '').str.strip()
-            df_processed['Property_Type_Clean'] = df_processed[prop_type_col].astype(str).str.strip()
-            
-            all_data[date] = df_processed
+            # Обрабатываем каждое объявление в файле
+            for _, row in df.iterrows():
+                url = row['url']  # Используем URL как уникальный идентификатор
+                
+                if url not in property_history:
+                    property_history[url] = {
+                        'title': row['title'],
+                        'currency': row['currency'],
+                        'location': row['location'],
+                        'bedrooms': row['bedrooms'],
+                        'bathrooms': row['bathrooms'],
+                        'size': row['size'],
+                        'property_type': row['property_type'],
+                        'lat': row['lat'],
+                        'lon': row['lon'],
+                        'price_history': []  # Список для хранения истории цен
+                    }
+                
+                # Добавляем текущую цену в историю
+                current_price = row['price']
+                property_history[url]['price_history'].append({
+                    'date': file_date,
+                    'price': current_price
+                })
+                
         except Exception as e:
+            print(f"\nОшибка при обработке файла {file_path}: {e}")
             continue
     
-    if not all_data:
-        print("\nНе удалось загрузить данные.")
-        return
+    print(f"Собраны данные по {len(property_history)} объявлениям")
     
-    ads_info = {}
-    sorted_dates = sorted(all_data.keys())
+    # Сортируем историю цен по дате для каждого объявления
+    print("Сортировка данных...")
+    for url in tqdm(property_history, desc="Сортировка"):
+        property_history[url]['price_history'].sort(key=lambda x: x['date'])
     
-    for date in tqdm(sorted_dates, desc="Анализ изменений"):
-        df = all_data[date]
-        for _, row in df.iterrows():
-            link = row['Link:']
-            if pd.isna(link):
-                continue
-            
-            prop_type = row['Property_Type_Clean'] if 'Property_Type_Clean' in row and pd.notna(row['Property_Type_Clean']) else 'Unknown'
-            location = row.get('Location:', 'Unknown')
-            
-            if link not in ads_info:
-                ads_info[link] = {
-                    'first_seen': date,
-                    'last_seen': date,
-                    'price_history': {date: row['Price:']},
-                    'property_type': prop_type,
-                    'location': location,
-                    'area': row.get('Area:', 'Unknown'),
-                    'phone': row.get('Phone number:', 'Unknown')
-                }
-            else:
-                ads_info[link]['last_seen'] = date
-                ads_info[link]['price_history'][date] = row['Price:']
+    # Формируем результат только для объявлений с изменением цены
+    result_data = []
     
-    new_ads_data = []
-    disappeared_ads_data = []
-    price_changes_data = []
-    
-    start_date_str = sorted_dates[0]
-    end_date_str = sorted_dates[-1]
-    
-    for link, info in ads_info.items():
-        if info['first_seen'] != start_date_str:
-            new_ads_data.append({
-                'Property type': info['property_type'],
-                'Location': info['location'],
-                'Area': info['area'],
-                'Phone number': info['phone'],
-                'Link': link,
-                'Price': info['price_history'][info['first_seen']],
-                'Date Change': info['first_seen']
-            })
+    print("Анализ изменений цен...")
+    for url, data in tqdm(property_history.items(), desc="Анализ цен"):
+        price_history = data['price_history']
         
-        if info['last_seen'] != end_date_str:
-            disappeared_ads_data.append({
-                'Property type': info['property_type'],
-                'Location': info['location'],
-                'Area': info['area'],
-                'Phone number': info['phone'],
-                'Link': link,
-                'Price': info['price_history'][info['last_seen']],
-                'Date Change': info['last_seen']
-            })
+        # Пропускаем объявления только с одной записью
+        if len(price_history) <= 1:
+            continue
         
-        price_history = info['price_history']
-        if len(price_history) > 1:
-            # Проверяем, есть ли реальные изменения цены
-            unique_prices = set(price_history.values())
-            if len(unique_prices) > 1:
-                formatted_changes = format_price_history(price_history)
-                formatted_percentages = format_percentage_changes(price_history)
+        # Фильтруем только моменты изменения цены
+        filtered_history = []
+        last_price = None
+        
+        for record in price_history:
+            current_price = record['price']
+            if last_price is None or current_price != last_price:
+                filtered_history.append(record)
+                last_price = current_price
+        
+        # Если после фильтрации осталась только одна запись - значит изменений не было
+        if len(filtered_history) <= 1:
+            continue
+        
+        # Формируем строку с изменениями и процентами с фильтрацией
+        changes_periods = []  # Периоды изменений
+        percentages = []      # Процентные изменения
+        
+        # Проходим по всем изменениям и формируем периоды с фильтрацией
+        for i in range(1, len(filtered_history)):
+            prev_record = filtered_history[i-1]
+            curr_record = filtered_history[i]
+            
+            # Рассчитываем процент изменения для этого периода
+            if prev_record['price'] > 0:
+                percentage_change = ((curr_record['price'] - prev_record['price']) / prev_record['price']) * 100
                 
-                if formatted_changes != "No price changes":
-                    price_changes_data.append({
-                        'Property type': info['property_type'],
-                        'Location': info['location'],
-                        'Area': info['area'],
-                        'Phone number': info['phone'],
-                        'Link': link,
-                        'Changes': formatted_changes,
-                        'Procentage': formatted_percentages
-                    })
+                # Проверяем, является ли изменение допустимым
+                if is_valid_price_change(percentage_change):
+                    # Формируем период изменения только для допустимых изменений
+                    period_str = f"{prev_record['date']} - {prev_record['price']}, {curr_record['date']} - {curr_record['price']}"
+                    changes_periods.append(period_str)
+                    percentages.append(f"{percentage_change:+.2f}%")
+        
+        # Если после фильтрации не осталось допустимых изменений - пропускаем объявление
+        if not changes_periods:
+            continue
+        
+        # Объединяем все периоды через точку с запятой
+        changes_str = "; ".join(changes_periods)
+        percentages_str = ", ".join(percentages)
+        
+        # Берем последнюю цену
+        latest_price = price_history[-1]['price']
+        
+        # Добавляем в результат
+        result_data.append({
+            'title': data['title'],
+            'price': latest_price,
+            'currency': data['currency'],
+            'location': data['location'],
+            'bedrooms': data['bedrooms'],
+            'bathrooms': data['bathrooms'],
+            'size': data['size'],
+            'property_type': data['property_type'],
+            'url': url,
+            'lat': data['lat'],
+            'lon': data['lon'],
+            'changes': changes_str,
+            'procentage': percentages_str
+        })
     
-    # Сохраняем в три отдельных файла Excel
-    timestamp = datetime.now().strftime('%Y%m%d_%H%M%S')
-    
-    if len(new_ads_data) > 0:
-        df_new_ads = pd.DataFrame(new_ads_data)
-        new_ads_filename = f"new_ads.xlsx"
-        df_new_ads.to_excel(new_ads_filename, index=False)
-        print(f"\nФайл с новыми объявлениями сохранен: {new_ads_filename}")
+    return result_data
+
+def save_results_to_csv(result_data, output_file):
+    """
+    Сохраняет результаты в CSV файл
+    """
+    if result_data:
+        df_result = pd.DataFrame(result_data)
+        df_result.to_csv(output_file, index=False)
+        print(f"\nРезультаты сохранены в файл: {output_file}")
+        print(f"Найдено объявлений с изменением цены: {len(result_data)}")
+        
+        # Выводим статистику
+        total_changes = sum(len(item['procentage'].split(',')) if item['procentage'] else 0 for item in result_data)
+        print(f"Всего изменений цен: {total_changes}")
+        
+        # Статистика по количеству изменений
+        change_counts = {}
+        for item in result_data:
+            count = len(item['procentage'].split(',')) if item['procentage'] else 0
+            change_counts[count] = change_counts.get(count, 0) + 1
+        
+        print("Распределение по количеству изменений:")
+        for count, freq in sorted(change_counts.items()):
+            print(f"  {count} изменение(ий): {freq} объявлений")
+        
     else:
-        print("\nНет данных для сохранения в файл новых объявлений")
+        print("\nОбъявлений с изменением цены не найдено")
+
+def print_examples(result_data, count=5):
+    """
+    Выводит примеры результатов
+    """
+    if result_data:
+        print(f"\nПримеры найденных изменений (первые {count}):")
+        for i, item in enumerate(result_data[:count]):
+            print(f"\n{i+1}. {item['title'][:50]}...")
+            print(f"   URL: {item['url'][:50]}...")
+            print(f"   Текущая цена: {item['price']} {item['currency']}")
+            print(f"   Изменения: {item['changes']}")
+            print(f"   Проценты: {item['procentage']}")
+
+def main():
+    # Директория с CSV файлами
+    csv_directory = "/home/t2g/Codes/work/qas_property/csv_data"
     
-    if len(disappeared_ads_data) > 0:
-        df_disappeared_ads = pd.DataFrame(disappeared_ads_data)
-        disappeared_ads_filename = f"disappeared_ads.xlsx"
-        df_disappeared_ads.to_excel(disappeared_ads_filename, index=False)
-        print(f"Файл с исчезнувшими объявлениями сохранен: {disappeared_ads_filename}")
-    else:
-        print("Нет данных для сохранения в файл исчезнувших объявлений")
+    # Выходной файл
+    output_file = "/home/t2g/Codes/work/qas_property/csv_data/changes/price_changes.csv"
     
-    if len(price_changes_data) > 0:
-        df_price_changes = pd.DataFrame(price_changes_data)
-        price_changes_filename = f"price_changes.xlsx"
-        df_price_changes.to_excel(price_changes_filename, index=False)
-        print(f"Файл с изменениями цен сохранен: {price_changes_filename}")
-    else:
-        print("Нет данных для сохранения в файл изменений цен")
+    print("Анализ изменения цен в объявлениях...")
+    print("=" * 50)
+    
+    # Анализируем данные
+    result_data = analyze_price_changes(csv_directory)
+    
+    # Сохраняем результаты
+    save_results_to_csv(result_data, output_file)
+    
+    # Выводим примеры
+    print_examples(result_data)
+
+def create_empty_csv_files():
+    changes_dir = "csv_data/changes"
+    os.makedirs(changes_dir, exist_ok=True)
+    files_columns = {
+        'new_ads.csv': ['title', 'price', 'currency', 'location', 'bedrooms', 'bathrooms', 'size', 'property_type', 'url', 'lat', 'lon', 'date_change'],
+        'disappeared_ads.csv': ['title', 'price', 'currency', 'location', 'bedrooms', 'bathrooms', 'size', 'property_type', 'url', 'lat', 'lon', 'date_change'],
+        'price_changes.csv': ['title', 'price', 'currency', 'location', 'bedrooms', 'bathrooms', 'size', 'property_type', 'url', 'lat', 'lon', 'changes', 'procentage']
+    }
+    for filename, columns in files_columns.items():
+        filepath = os.path.join(changes_dir, filename)
+        if not os.path.exists(filepath):
+            try:
+                df = pd.DataFrame(columns=columns)
+                df.to_csv(filepath, index=False, encoding='utf-8')
+                logger.info(f"Создан пустой файл: {filepath}")
+            except Exception as e:
+                logger.error(f"Ошибка при создании файла {filepath}: {str(e)}")
+
+def filter_by_keyword(df, keyword):
+    if "location" not in df.columns:
+        return pd.DataFrame()
+    mask = df["location"].str.contains(keyword, case=False, na=False, regex=False)
+    return df[mask].copy()
+
+def changes():
+    create_empty_csv_files()
+    palm_keywords = load_keywords_from_json("./districts_data.json")
+    if not palm_keywords:
+        logger.error("Нет ключевых слов для фильтрации")
+        return
+    logger.info("Загрузка исходных таблиц...")
+    changes_dir = "csv_data/changes"
+    try:
+        df_updated = pd.read_csv(os.path.join(changes_dir, "price_changes.csv"))
+    except (pd.errors.EmptyDataError, FileNotFoundError):
+        df_updated = pd.DataFrame(columns=['title', 'price', 'currency', 'location', 'bedrooms', 'bathrooms', 'size', 'property_type', 'url', 'lat', 'lon', 'changes', 'procentage'])
+    output_dir = "./csv_data/csv_analytics"
+    os.makedirs(output_dir, exist_ok=True)
+    logger.info(f"Папка для результатов: {output_dir}")
+    logger.info(f"Начинаем обработку {len(palm_keywords)} ключевых слов...")
+    for keyword in tqdm(palm_keywords, desc="Обработка ключевых слов", unit="keyword"):
+        filtered_updated = filter_by_keyword(df_updated, keyword)
+        file_suffix = keyword.replace(" ", "_").replace("/", "_").replace("\\", "_")
+        updated_file = os.path.join(output_dir, f"price_changes--{file_suffix}.csv")
+        if not filtered_updated.empty:
+            filtered_updated.to_csv(updated_file, index=False, encoding='utf-8')
+    logger.info("Фильтрация завершена! Результаты сохранены в отдельные файлы для каждого ключевого слова.")
+    logger.info(f"\nСтатистика:")
+    logger.info(f"Всего обработано ключевых слов: {len(palm_keywords)}")
+    logger.info(f"Папка с результатами: {output_dir}")
 
 if __name__ == "__main__":
-    analyze_property_data()
+    main()
+    changes()

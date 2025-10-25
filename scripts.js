@@ -1000,7 +1000,7 @@
                     const label = context.label || '';
                     const value = context.parsed || 0;
                     const count = counts[context.dataIndex] || 0;
-                    return `${label}: ${value}% (${count} объявлений) - кликните для подробностей`;
+                    return `${label}: ${value}% (${count} объявлений)`;
                   },
                   title: function(tooltipItems) {
                     return 'Тип недвижимости';

@@ -547,14 +547,6 @@ def changes():
     logger.info("Загрузка исходных таблиц...")
     changes_dir = "csv_data/changes"
     try:
-        df_new = pd.read_csv(os.path.join(changes_dir, "new_ads.csv"))
-    except (pd.errors.EmptyDataError, FileNotFoundError):
-        df_new = pd.DataFrame(columns=['title', 'price', 'currency', 'location', 'bedrooms', 'bathrooms', 'size', 'property_type', 'url', 'lat', 'lon', 'date_change'])
-    try:
-        df_removed = pd.read_csv(os.path.join(changes_dir, "disappeared_ads.csv"))
-    except (pd.errors.EmptyDataError, FileNotFoundError):
-        df_removed = pd.DataFrame(columns=['title', 'price', 'currency', 'location', 'bedrooms', 'bathrooms', 'size', 'property_type', 'url', 'lat', 'lon', 'date_change'])
-    try:
         df_updated = pd.read_csv(os.path.join(changes_dir, "price_changes.csv"))
     except (pd.errors.EmptyDataError, FileNotFoundError):
         df_updated = pd.DataFrame(columns=['title', 'price', 'currency', 'location', 'bedrooms', 'bathrooms', 'size', 'property_type', 'url', 'lat', 'lon', 'changes', 'procentage'])
@@ -563,61 +555,15 @@ def changes():
     logger.info(f"Папка для результатов: {output_dir}")
     logger.info(f"Начинаем обработку {len(palm_keywords)} ключевых слов...")
     for keyword in tqdm(palm_keywords, desc="Обработка ключевых слов", unit="keyword"):
-        filtered_new = filter_by_keyword(df_new, keyword)
-        filtered_removed = filter_by_keyword(df_removed, keyword)
         filtered_updated = filter_by_keyword(df_updated, keyword)
         file_suffix = keyword.replace(" ", "_").replace("/", "_").replace("\\", "_")
-        new_file = os.path.join(output_dir, f"new_ads--{file_suffix}--.csv")
-        removed_file = os.path.join(output_dir, f"disappeared_ads--{file_suffix}--.csv")
-        updated_file = os.path.join(output_dir, f"price_changes--{file_suffix}--.csv")
-        if not filtered_new.empty:
-            filtered_new.to_csv(new_file, index=False, encoding='utf-8')
-        if not filtered_removed.empty:
-            filtered_removed.to_csv(removed_file, index=False, encoding='utf-8')
+        updated_file = os.path.join(output_dir, f"price_changes--{file_suffix}.csv")
         if not filtered_updated.empty:
             filtered_updated.to_csv(updated_file, index=False, encoding='utf-8')
     logger.info("Фильтрация завершена! Результаты сохранены в отдельные файлы для каждого ключевого слова.")
     logger.info(f"\nСтатистика:")
     logger.info(f"Всего обработано ключевых слов: {len(palm_keywords)}")
     logger.info(f"Папка с результатами: {output_dir}")
-
-def filter_2025_prices(listings):
-    """
-    Фильтрует объявления с ценами, заканчивающимися на 2025
-    Возвращает отфильтрованный список и статистику
-    """
-    if not listings:
-        return [], {"total_before": 0, "filtered_out": 0, "total_after": 0}
-    
-    total_before = len(listings)
-    filtered_listings = []
-    filtered_out_count = 0
-    
-    for listing in listings:
-        price = listing.get('price', '')
-        price_str = str(price).strip()
-        
-        # Проверяем, заканчивается ли цена на 2025
-        if price_str.endswith('2025'):
-            filtered_out_count += 1
-            logger.info(f"Отфильтровано объявление с ценой 2025: '{listing.get('title', 'Unknown')}' - цена: {price}")
-        else:
-            filtered_listings.append(listing)
-    
-    total_after = len(filtered_listings)
-    
-    logger.info("=== ФИЛЬТРАЦИЯ ЦЕН 2025 ===")
-    logger.info(f"Всего объявлений до фильтрации: {total_before}")
-    logger.info(f"Отфильтровано объявлений с ценой 2025: {filtered_out_count}")
-    logger.info(f"Осталось объявлений после фильтрации: {total_after}")
-    logger.info("============================")
-    
-    return filtered_listings, {
-        "total_before": total_before,
-        "filtered_out": filtered_out_count, 
-        "total_after": total_after
-    }
-
 
 async def run_fast_parsing_cycle():
     try:
@@ -629,11 +575,6 @@ async def run_fast_parsing_cycle():
         
         parser = AsyncPropertyFinderParser(max_concurrent_requests=8)
         listings = await parser.get_propertyfinder_listings_async(base_url)
-        
-        # ДОБАВЛЕННЫЙ КОД: Фильтрация цен с 2025
-        logger.info("Запуск фильтрации объявлений с ценами, заканчивающимися на 2025...")
-        filtered_listings, filter_stats = filter_2025_prices(listings)
-        listings = filtered_listings  # Заменяем исходные данные на отфильтрованные
         
         current_date = datetime.now().strftime("%Y-%m-%d")
         csv_filename = f'csv_data/{current_date}.csv'
