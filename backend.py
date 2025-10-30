@@ -726,13 +726,20 @@ async def analyze_data(date_range: DateRange, request: Request) -> Dict[str, Any
         # Получаем актуальные объявления на конечную дату периода
         current_ads = get_current_ads_for_district(normalized_district, date_range.end_date, request)
         
-        # Фильтруем исчезнувшие объявления по дате
-        
         # Обрабатываем изменения цен
         price_changes = process_price_changes_data(price_changes_df, date_range.start_date, date_range.end_date, request)
         
-        # Преобразуем данные
+        # РАСЧЕТ СРЕДНЕГО ИЗМЕНЕНИЯ ПО ГРАФИКУ
+        chart_data = process_chart_data(price_changes_df, date_range.start_date, date_range.end_date, request)
+        avg_chart_change = 0
         
+        if chart_data:
+            # Суммируем все изменения из точек графика
+            total_change = sum(point["avg_price_change"] for point in chart_data)
+            # Делим на количество точек
+            avg_chart_change = total_change / len(chart_data)
+        
+        # Преобразуем данные
         result = {
             "current_ads": paginate_data(current_ads, date_range.page, date_range.per_page),
             "price_changes": paginate_data(price_changes, date_range.page, date_range.per_page)
@@ -745,6 +752,8 @@ async def analyze_data(date_range: DateRange, request: Request) -> Dict[str, Any
             f"период={date_range.start_date} до {date_range.end_date}: "
             f"актуальных={len(current_ads)}, "
             f"изменений_цен={len(price_changes)}, "
+            f"среднее_по_графику={round(avg_chart_change, 2)}%, "
+            f"точек_на_графике={len(chart_data)}, "
             f"тип_клиента={client_info['client_type']}",
             request
         )
@@ -755,6 +764,8 @@ async def analyze_data(date_range: DateRange, request: Request) -> Dict[str, Any
                 "end": date_range.end_date.isoformat()
             },
             "district": normalized_district,
+            "chart_avg_change": round(avg_chart_change, 2),  # Добавляем среднее по графику
+            "chart_points_count": len(chart_data),  # Количество точек на графике
             "data": result
         }
     except HTTPException:
@@ -1410,25 +1421,41 @@ async def get_property_types_distribution(request_data: PropertyTypesRequest, re
             request
         )
         
-        # Группируем редкие типы в "Другие" (если они еще есть)
+        # Группируем редкие типы в "Другие" - топ-3 типа, остальные в "Другие"
         total_count = len(district_data)
-        threshold = 10  # показываем отдельно только типы с 5+ объявлениями
+
+        # Сортируем по убыванию количества
+        sorted_types = type_counts.sort_values(ascending=False)
+
+        # Берем топ-3 типа
+        top_types = sorted_types.head(3)
 
         result_data = []
         other_count = 0
-        other_types = []
 
-        for prop_type, count in type_counts.items():
-            if count >= threshold:
-                percentage = (count / total_count) * 100
-                result_data.append({
-                    "type": str(prop_type),
-                    "count": int(count),
-                    "percentage": round(percentage, 2)
-                })
-            else:
-                other_count += count
-                other_types.append(f"{prop_type}({count})")
+        # Добавляем топ-3 типа
+        for prop_type, count in top_types.items():
+            percentage = (count / total_count) * 100
+            result_data.append({
+                "type": str(prop_type),
+                "count": int(count),
+                "percentage": round(percentage, 2)
+            })
+
+        # Все остальные типы объединяем в "Другие"
+        other_types = sorted_types.iloc[3:]  # Все после топ-3
+        other_count = other_types.sum() if not other_types.empty else 0
+
+        if other_count > 0:
+            other_percentage = (other_count / total_count) * 100
+            result_data.append({
+                "type": "Другие",
+                "count": int(other_count),
+                "percentage": round(other_percentage, 2)
+            })
+        else:
+            other_count += count
+            other_types.append(f"{prop_type}({count})")
 
         if other_count > 0:
             other_percentage = (other_count / total_count) * 100
@@ -1605,20 +1632,23 @@ async def get_properties_by_type(request_data: PropertiesByTypeRequest, request:
         # Нормализуем типы недвижимости в данных
         normalized_types = district_data[type_column].apply(normalize_search_type)
         
-        # Для категории "Другие" - используем ТУ ЖЕ ЛОГИКУ, что и в диаграмме!
-        if request_data.property_type == "Другие":
+        # Для категории "Другие" - используем ТОЧНО ТУ ЖЕ ЛОГИКУ, что и в диаграмме!
+        if request_data.property_type == "Другие" or request_data.property_type == "others":
             # Сначала получим распределение типов как в диаграмме
             type_counts = normalized_types.value_counts()
             total_count = len(district_data)
-            threshold = 10  # Тот же порог, что и в диаграмме!
             
-            # Находим типы, которые попадают в "Другие" (те, у которых количество меньше порога)
-            other_types_list = []
-            for prop_type, count in type_counts.items():
-                if count < threshold:
-                    other_types_list.append(prop_type)
+            # ВАЖНО: Используем ТОЧНО ТУ ЖЕ ЛОГИКУ что и в get_property_types_distribution!
+            # Сортируем по убыванию и берем топ-3 типа, остальное - в "Другие"
+            sorted_types = type_counts.sort_values(ascending=False)
             
-            # Создаем маску для "Других" типов - ВКЛЮЧАЕМ ВСЕ типы с малым количеством
+            # Берем топ-3 типа (как в диаграмме)
+            top_types = sorted_types.head(3).index.tolist()
+            
+            # Все остальные типы попадают в "Другие"
+            other_types_list = [t for t in sorted_types.index if t not in top_types]
+            
+            # Создаем маску для "Других" типов
             other_mask = normalized_types.isin(other_types_list)
             
             filtered_data = district_data[other_mask]
@@ -1626,7 +1656,8 @@ async def get_properties_by_type(request_data: PropertiesByTypeRequest, request:
             log_with_client_info(
                 logger.info,
                 f"Категория 'Другие': найдено {len(filtered_data)} объявлений "
-                f"(типы с количеством < {threshold}: {other_types_list})",
+                f"(топ-3 типы: {top_types}), "
+                f"другие типы: {other_types_list}",
                 request
             )
             

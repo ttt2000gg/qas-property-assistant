@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dubai Real Estate AI</title>
+    <style>
+        body { font-family: Arial; max-width: 800px; margin: 0 auto; padding: 20px; }
+        .chat-container { border: 1px solid #ccc; border-radius: 10px; padding: 20px; }
+        .messages { height: 300px; overflow-y: auto; border: 1px solid #eee; padding: 10px; margin-bottom: 10px; }
+        .user-msg { background: #e3f2fd; padding: 8px; margin: 5px; border-radius: 5px; }
+        .ai-msg { background: #f5f5f5; padding: 8px; margin: 5px; border-radius: 5px; }
+        .error-msg { background: #ffebee; color: #c62828; padding: 8px; margin: 5px; border-radius: 5px; }
+        .input-area { display: flex; gap: 10px; }
+        input { flex: 1; padding: 10px; border: 1px solid #ddd; border-radius: 5px; }
+        button { padding: 10px 20px; background: #007bff; color: white; border: none; border-radius: 5px; cursor: pointer; }
+        button:disabled { background: #ccc; cursor: not-allowed; }
+        .loading { color: #666; font-style: italic; }
+    </style>
+</head>
+<body>
+    <h1>🏢 Dubai Real Estate AI</h1>
+    <div class="chat-container">
+        <div id="messages" class="messages">
+            <div class="ai-msg">Привет! Я AI-консультант по недвижимости Дубая. Спроси меня о ценах, районах, процессе покупки или инвестициях.</div>
+        </div>
+        <div class="input-area">
+            <input type="text" id="questionInput" placeholder="Ваш вопрос о недвижимости Дубая..." onkeypress="if(event.key=='Enter')askQuestion()">
+            <button id="askButton" onclick="askQuestion()">Спросить</button>
+        </div>
+    </div>
+
+    <script>
+        async function askQuestion() {
+            const input = document.getElementById('questionInput');
+            const button = document.getElementById('askButton');
+            const question = input.value.trim();
+            
+            if (!question) return;
+            
+            // Блокируем кнопку и показываем вопрос
+            button.disabled = true;
+            addMessage('user', question);
+            addMessage('ai', '<span class="loading">Думаю...</span>');
+            input.value = '';
+            
+            try {
+                const response = await fetch('http://localhost:8000/ask', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({question: question})
+                });
+                
+                const data = await response.json();
+                
+                // Удаляем сообщение "Думаю..."
+                removeLastMessage();
+                
+                if (data.success) {
+                    addMessage('ai', data.answer);
+                } else {
+                    addMessage('error', data.answer);
+                }
+                
+            } catch (error) {
+                removeLastMessage();
+                addMessage('error', '❌ Ошибка подключения к серверу. Убедись что сервер запущен на localhost:8000');
+            } finally {
+                button.disabled = false;
+            }
+        }
+        
+        function addMessage(type, text) {
+            const messagesDiv = document.getElementById('messages');
+            const msgDiv = document.createElement('div');
+            msgDiv.className = type + '-msg';
+            msgDiv.innerHTML = `<strong>${type === 'user' ? 'Вы' : type === 'error' ? 'Ошибка' : 'AI'}:</strong> ${text}`;
+            messagesDiv.appendChild(msgDiv);
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+        }
+        
+        function removeLastMessage() {
+            const messagesDiv = document.getElementById('messages');
+            if (messagesDiv.lastChild) {
+                messagesDiv.removeChild(messagesDiv.lastChild);
+            }
+        }
+    </script>
+</body>
+</html>

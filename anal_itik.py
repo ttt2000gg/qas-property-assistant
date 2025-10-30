@@ -186,6 +186,12 @@ def save_results_to_csv(result_data, output_file):
     """
     Сохраняет результаты в CSV файл
     """
+    # Создаем директорию, если она не существует
+    output_dir = os.path.dirname(output_file)
+    if output_dir and not os.path.exists(output_dir):
+        os.makedirs(output_dir, exist_ok=True)
+        print(f"Создана директория: {output_dir}")
+    
     if result_data:
         df_result = pd.DataFrame(result_data)
         df_result.to_csv(output_file, index=False)
@@ -245,8 +251,6 @@ def create_empty_csv_files():
     changes_dir = "csv_data/changes"
     os.makedirs(changes_dir, exist_ok=True)
     files_columns = {
-        'new_ads.csv': ['title', 'price', 'currency', 'location', 'bedrooms', 'bathrooms', 'size', 'property_type', 'url', 'lat', 'lon', 'date_change'],
-        'disappeared_ads.csv': ['title', 'price', 'currency', 'location', 'bedrooms', 'bathrooms', 'size', 'property_type', 'url', 'lat', 'lon', 'date_change'],
         'price_changes.csv': ['title', 'price', 'currency', 'location', 'bedrooms', 'bathrooms', 'size', 'property_type', 'url', 'lat', 'lon', 'changes', 'procentage']
     }
     for filename, columns in files_columns.items():
