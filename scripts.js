@@ -15,7 +15,6 @@
       ========================= */
       (function globalThemeManager() {
         console.log('=== GLOBAL THEME MANAGER INITIALIZED ===');
-        
         const root = document.documentElement;
         
         // Function to apply theme
@@ -97,7 +96,93 @@
           }, 100);
         });
       })();
-    
+      
+      /* =========================
+      FLOATING PARTICLES - for all pages
+      ========================= */
+      (function initParticles() {
+        console.log('=== FLOATING PARTICLES INITIALIZED ===');
+        
+        function createParticles() {
+          const container = document.getElementById('particles-container');
+          if (!container) {
+            console.log('No particles container found on this page');
+            return;
+          }
+          
+          const particleCount = 30;
+          
+          for (let i = 0; i < particleCount; i++) {
+            const particle = document.createElement('div');
+            particle.classList.add('particle');
+            
+            // Случайные свойства
+            const size = Math.random() * 5 + 2;
+            const posX = Math.random() * 100;
+            const posY = Math.random() * 100;
+            const delay = Math.random() * 20;
+            const duration = Math.random() * 20 + 20;
+            
+            // Разные цвета для светлой и темной темы
+            const isDarkTheme = document.documentElement.getAttribute('data-theme') === 'dark';
+            let color;
+            
+            if (isDarkTheme) {
+              // Для темной темы - светлые фиолетовые частицы
+              color = `rgba(${Math.floor(Math.random() * 100 + 155)}, ${Math.floor(Math.random() * 100 + 155)}, 255, 0.5)`;
+            } else {
+              // Для светлой темы - темные синие/фиолетовые частицы
+              // Для светлой темы - более контрастные темные цвета
+              const colors = [
+                'rgba(55, 65, 81, 0.5)',    // Серый
+                'rgba(79, 70, 229, 0.6)',   // Яркий индиго
+                'rgba(99, 102, 241, 0.6)',  // Яркий синий
+                'rgba(139, 92, 246, 0.6)',  // Яркий фиолетовый
+                'rgba(59, 130, 246, 0.6)'   // Яркий голубой
+              ];
+              color = colors[Math.floor(Math.random() * colors.length)];
+            }
+            
+            particle.style.width = `${size}px`;
+            particle.style.height = `${size}px`;
+            particle.style.left = `${posX}%`;
+            particle.style.top = `${posY}%`;
+            particle.style.background = color;
+            particle.style.animationDelay = `${delay}s`;
+            particle.style.animationDuration = `${duration}s`;
+            
+            container.appendChild(particle);
+          }
+          
+          console.log(`Created ${particleCount} particles for ${isDarkTheme ? 'dark' : 'light'} theme`);
+        }
+        
+        // Создаем частицы когда DOM загружен
+        document.addEventListener('DOMContentLoaded', function() {
+          createParticles();
+        });
+        // Обновляем частицы при смене темы
+        const observer = new MutationObserver(function(mutations) {
+          mutations.forEach(function(mutation) {
+            if (mutation.attributeName === 'data-theme') {
+              console.log('Theme changed, updating particles...');
+              // Удаляем старые частицы
+              const container = document.getElementById('particles-container');
+              if (container) {
+                container.innerHTML = '';
+                // Создаем новые частицы с правильными цветами
+                createParticles();
+              }
+            }
+          });
+        });
+        
+        observer.observe(document.documentElement, {
+          attributes: true,
+          attributeFilter: ['data-theme']
+        });
+      })();
+
       /* =========================
           Utilities
           ========================= */

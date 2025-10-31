@@ -483,7 +483,6 @@
           const district = this.querySelector('.district-name').textContent;
           const changeText = this.querySelector('.district-change').textContent;
           const changesCount = parseInt(this.querySelector('.district-count').textContent);
-          
           openDistrictModalSimple({
             district: district.replace(/^\d+\.\s*/, ''),
             avg_change: parseFloat(changeText.replace('+', '')),
