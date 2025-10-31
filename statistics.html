@@ -150,22 +150,25 @@
               <h3 style="color: #10b981; margin-bottom: 15px;">
                 <i class="fas fa-arrow-up"></i> Топ-5 быстрорастущих районов
               </h3>
+              <div style="font-size: 12px; color: var(--muted); margin-bottom: 10px;">
+                Показываются районы с ≥10 изменениями цен
+              </div>
               <div id="growingDistricts" class="districts-list">
                 <div class="muted">Загрузка...</div>
               </div>
             </div>
             
-            <!-- Падающие районы -->
             <div>
               <h3 style="color: #ef4444; margin-bottom: 15px;">
                 <i class="fas fa-arrow-down"></i> Топ-5 быстропадающих районов
               </h3>
+              <div style="font-size: 12px; color: var(--muted); margin-bottom: 10px;">
+                Показываются районы с ≥10 изменениями цен
+              </div>
               <div id="decliningDistricts" class="districts-list">
                 <div class="muted">Загрузка...</div>
               </div>
             </div>
-          </div>
-        </div>
 
         <div class="tab-content" id="trends-tab">
           <div class="chart-container">
@@ -338,8 +341,10 @@
       document.getElementById('districtNameSimple').textContent = district;
       document.getElementById('districtChangeValueSimple').textContent = 
         `${avg_change >= 0 ? '+' : ''}${avg_change}%`;
+      
+      // Теперь показывает количество объявлений
       document.getElementById('districtChangesCountSimple').textContent = 
-        `${changes_count} изменений`;
+        `${changes_count} объявлений`;
       document.getElementById('districtPeriodSimple').textContent = 
         `${currentPeriod.days || '3'} дня`;
       
@@ -355,11 +360,11 @@
       modal.classList.add('active');
       
       // Load district properties
-      loadDistrictPropertiesSimple(district);
+      loadDistrictPropertiesSimple(district, changes_count);
     }
 
     // Load district properties from API
-    async function loadDistrictPropertiesSimple(districtName) {
+    async function loadDistrictPropertiesSimple(districtName, expectedChangesCount) {
       try {
         // Get the selected period
         const periodData = currentPeriod.days ? 
@@ -382,10 +387,20 @@
         }
         
         const properties = await response.json();
+        
+        // ОБНОВЛЯЕМ счетчик на реальное количество объявлений
+        document.getElementById('districtChangesCountSimple').textContent = 
+          `${properties.length} объявлений`;
+        
         displayPropertiesSimple(properties);
         
       } catch (error) {
         console.error('Error loading properties:', error);
+        
+        // В случае ошибки показываем ожидаемое количество
+        document.getElementById('districtChangesCountSimple').textContent = 
+          `${expectedChangesCount || 'неизвестно'} объявлений`;
+        
         document.getElementById('propertiesListSimple').innerHTML = `
           <div class="empty-properties-simple">
             <i class="fas fa-exclamation-triangle"></i>
@@ -399,66 +414,88 @@
     function displayPropertiesSimple(properties) {
       const container = document.getElementById('propertiesListSimple');
       
+      console.log('📋 Полученные свойства:', properties);
+      
       if (!properties || properties.length === 0) {
         container.innerHTML = `
           <div class="empty-properties-simple">
             <i class="fas fa-home"></i>
             <h3>Нет объявлений</h3>
-            <p>В этом районе нет изменений цен за выбранный период</p>
+            <p>В этом районе нет объявлений с полной информацией</p>
           </div>
         `;
         return;
       }
       
-      const propertiesHTML = properties.map(property => `
-        <div class="property-item-simple">
-          <h3 class="property-title-simple">${property.title || 'Название не указано'}</h3>
-          
-          <div class="property-details-simple">
-            <div class="property-detail-row">
-              <span class="property-detail-label">Тип:</span>
-              <span class="property-detail-value">${property.type || 'Не указан'}</span>
+      const propertiesHTML = properties.map((property, index) => {
+        // Используем правильные поля из данных
+        const title = property.title || 'Название не указано';
+        const price = property.price ? `${property.price} ${property.currency || 'AED'}` : 'Цена не указана';
+        const propertyType = property.property_type || 'Не указан';
+        const location = property.location || 'Не указан'; // ИСПРАВЛЕНИЕ: используем location из данных
+        const area = property.size ? `${property.size} sqft` : 'Не указана';
+        const bedrooms = property.bedrooms || 'Не указано';
+        const bathrooms = property.bathrooms || 'Не указано';
+        const url = property.url || '#';
+        
+        return `
+          <div class="property-item-simple" style="border: 1px solid var(--border); padding: 15px; border-radius: 8px; margin-bottom: 15px;">
+            <h3 class="property-title-simple" style="margin: 0 0 10px 0; color: var(--text);">
+              ${index + 1}. ${title}
+            </h3>
+            
+            <div class="property-details-simple" style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 14px;">
+              <div class="property-detail-row">
+                <span class="property-detail-label" style="font-weight: 600;">Цена:</span>
+                <span class="property-detail-value">${price}</span>
+              </div>
+              
+              <div class="property-detail-row">
+                <span class="property-detail-label" style="font-weight: 600;">Тип:</span>
+                <span class="property-detail-value">${propertyType}</span>
+              </div>
+              
+              <div class="property-detail-row">
+                <span class="property-detail-label" style="font-weight: 600;">Район:</span>
+                <span class="property-detail-value">${location}</span> <!-- ИСПРАВЛЕНИЕ: показываем полное название -->
+              </div>
+              
+              <div class="property-detail-row">
+                <span class="property-detail-label" style="font-weight: 600;">Площадь:</span>
+                <span class="property-detail-value">${area}</span>
+              </div>
+              
+              <div class="property-detail-row">
+                <span class="property-detail-label" style="font-weight: 600;">Спальни:</span>
+                <span class="property-detail-value">${bedrooms}</span>
+              </div>
+              
+              <div class="property-detail-row">
+                <span class="property-detail-label" style="font-weight: 600;">Ванные:</span>
+                <span class="property-detail-value">${bathrooms}</span>
+              </div>
             </div>
             
-            <div class="property-detail-row">
-              <span class="property-detail-label">Район:</span>
-              <span class="property-detail-value">${property.district_full || property.district || 'Не указан'}</span>
-            </div>
+            ${property.changes && property.changes !== 'nan' ? `
+              <div style="margin-top: 10px; padding: 8px; background: var(--surface-secondary); border-radius: 4px;">
+                <div style="font-weight: 600; font-size: 12px; margin-bottom: 5px;">История изменений цены:</div>
+                <div style="font-size: 12px; color: var(--muted);">${property.changes}</div>
+              </div>
+            ` : ''}
             
-            <div class="property-detail-row">
-              <span class="property-detail-label">Площадь:</span>
-              <span class="property-detail-value">${property.area || 'Не указана'}</span>
-            </div>
+            ${url && url !== '#' ? `
+              <div style="margin-top: 10px;">
+                <a href="${url}" target="_blank" class="property-link-simple" 
+                  style="color: var(--primary); text-decoration: none; font-size: 14px;">
+                  <i class="fas fa-external-link-alt"></i> Ссылка на объявление
+                </a>
+              </div>
+            ` : ''}
           </div>
-          
-          ${property.price_changes && property.price_changes.length > 0 ? `
-            <div class="price-changes-simple">
-              ${property.price_changes.map(change => `
-                <div class="price-change-item">
-                  <span class="price-dates">${change.date_from} → ${change.date_to}:</span>
-                  <div class="price-values">
-                    <span>${change.price_from} → ${change.price_to}</span>
-                    <span class="price-change ${change.change_percent >= 0 ? 'positive' : 'negative'}">
-                      (${change.change_percent >= 0 ? '↑' : '↓'}${Math.abs(change.change_percent)}%)
-                    </span>
-                  </div>
-                </div>
-              `).join('')}
-            </div>
-          ` : ''}
-          
-          ${property.url ? `
-            <a href="${property.url}" target="_blank" class="property-link-simple">
-              <i class="fas fa-external-link-alt"></i>
-              Ссылка на объявление
-            </a>
-          ` : ''}
-        </div>
-      `).join('');
+        `;
+      }).join('');
       
       container.innerHTML = propertiesHTML;
-      
-
     }
 
     // Добавляем обработчик для кнопки аналитики
@@ -506,11 +543,13 @@
       // Add click handlers to growing districts
       document.querySelectorAll('#growingDistricts .district-card').forEach((card, index) => {
         card.addEventListener('click', function() {
-          const district = this.querySelector('.district-name').textContent;
+          const district = this.querySelector('.district-name').textContent.replace(/^\d+\.\s*/, '');
           const changeText = this.querySelector('.district-change').textContent;
-          const changesCount = parseInt(this.querySelector('.district-count').textContent);
+          const countText = this.querySelector('.district-count').textContent;
+          const changesCount = parseInt(countText);
+          
           openDistrictModalSimple({
-            district: district.replace(/^\d+\.\s*/, ''),
+            district: district,
             avg_change: parseFloat(changeText.replace('+', '')),
             changes_count: changesCount
           });
@@ -520,12 +559,13 @@
       // Add click handlers to declining districts
       document.querySelectorAll('#decliningDistricts .district-card').forEach((card, index) => {
         card.addEventListener('click', function() {
-          const district = this.querySelector('.district-name').textContent;
+          const district = this.querySelector('.district-name').textContent.replace(/^\d+\.\s*/, '');
           const changeText = this.querySelector('.district-change').textContent;
-          const changesCount = parseInt(this.querySelector('.district-count').textContent);
+          const countText = this.querySelector('.district-count').textContent;
+          const changesCount = parseInt(countText);
           
           openDistrictModalSimple({
-            district: district.replace(/^\d+\.\s*/, ''),
+            district: district,
             avg_change: parseFloat(changeText),
             changes_count: changesCount
           });
@@ -744,7 +784,69 @@
       }
     }
 
-    function displayPriceChangesStatistics(data) {
+    // Функция для загрузки реального количества объявлений
+    async function loadRealPropertiesCount(districtName) {
+      try {
+        const periodData = currentPeriod.days ? 
+          { days: currentPeriod.days } : 
+          { start_date: currentPeriod.start_date, end_date: currentPeriod.end_date };
+        
+        const response = await fetch('/api/statistics/district-properties', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            district: districtName,
+            ...periodData
+          })
+        });
+        
+        if (response.ok) {
+          const properties = await response.json();
+          return properties.length;
+        }
+      } catch (error) {
+        console.error('Error loading properties count:', error);
+      }
+      return null;
+    }
+
+    function debugDistrictsData(data) {
+      console.log('🔍 ДЕТАЛЬНЫЙ ДЕБАГ РАЙОНОВ:');
+      
+      if (data.growing_districts && data.growing_districts.length > 0) {
+        const firstDistrict = data.growing_districts[0];
+        console.log('📈 ПЕРВЫЙ растущий район (все поля):', firstDistrict);
+        console.log('📈 Все поля первого района:', Object.keys(firstDistrict));
+        
+        // Проверим все возможные поля с количеством
+        const countFields = ['changes_count', 'total_price_changes', 'count', 'total_changes', 'price_changes_count'];
+        countFields.forEach(field => {
+          if (firstDistrict[field] !== undefined) {
+            console.log(`📈 Поле "${field}":`, firstDistrict[field]);
+          }
+        });
+      }
+      
+      if (data.all_districts_sorted && data.all_districts_sorted.length > 0) {
+        const firstAllDistrict = data.all_districts_sorted[0];
+        console.log('📊 ПЕРВЫЙ район из all_districts_sorted (все поля):', firstAllDistrict);
+        
+        // Посчитаем районы с разными порогами изменений
+        const thresholds = [1, 5, 10, 20, 50];
+        thresholds.forEach(threshold => {
+          const count = data.all_districts_sorted.filter(d => {
+            // Проверяем все возможные поля с количеством
+            const changes = d.changes_count || d.total_price_changes || d.count || d.total_changes || d.price_changes_count || 0;
+            return changes >= threshold;
+          }).length;
+          console.log(`📊 Районов с ≥${threshold} изменениями: ${count}`);
+        });
+      }
+    }
+
+    async function displayPriceChangesStatistics(data) {
       console.log('🎨 Отображение статистики:', data);
       
       // Показываем результаты
@@ -762,14 +864,12 @@
         </div>
       `);
 
-      // ВАЖНОЕ ИСПРАВЛЕНИЕ: Сохраняем период ДЛЯ ГРАФИКА правильно
+      // Сохраняем период для графика
       window.currentStatisticsPeriod = {
         start_date: data.period.start_date,
         end_date: data.period.end_date,
         days: data.period.days || data.period.days
       };
-
-      console.log('📅 Period saved for chart:', window.currentStatisticsPeriod);
 
       // Среднее по Дубаю
       if (data.dubai_average_change !== null && data.dubai_average_change !== undefined) {
@@ -793,56 +893,103 @@
         updateElement('dubai-average-change', '<div class="muted">Нет данных</div>');
       }
 
+      // ВАЖНОЕ ИСПРАВЛЕНИЕ: Считаем значимые районы из ВСЕХ районов с ≥10 изменениями
+      let significantDistrictsCount = 0;
+      let significantGrowingDistricts = [];
+      let significantDecliningDistricts = [];
+      
+      if (data.all_districts_sorted && data.all_districts_sorted.length > 0) {
+        // Фильтруем ВСЕ районы с ≥10 изменениями
+        const allSignificantDistricts = data.all_districts_sorted.filter(district => 
+          district.changes_count >= 10
+        );
+        
+        significantDistrictsCount = allSignificantDistricts.length;
+        
+        // Разделяем на растущие и падающие
+        significantGrowingDistricts = allSignificantDistricts.filter(district => district.avg_change > 0);
+        significantDecliningDistricts = allSignificantDistricts.filter(district => district.avg_change < 0);
+        
+        // Сортируем растущие по убыванию (самые растущие первые)
+        significantGrowingDistricts.sort((a, b) => b.avg_change - a.avg_change);
+        // Сортируем падающие по возрастанию (самые падающие первые)
+        significantDecliningDistricts.sort((a, b) => a.avg_change - b.avg_change);
+        
+        console.log(`📊 Значимые районы: ${significantDistrictsCount}`);
+        console.log(`📈 Значимые растущие: ${significantGrowingDistricts.length}`);
+        console.log(`📉 Значимые падающие: ${significantDecliningDistricts.length}`);
+      }
+
       // Значимые районы
       const significantDistrictsEl = document.getElementById('significant-districts-count');
-      animateValue(significantDistrictsEl, 0, data.total_districts_analyzed, 1000);
+      animateValue(significantDistrictsEl, 0, significantDistrictsCount, 1000);
 
       // Все районы
       const allDistrictsEl = document.getElementById('all-districts-count');
-      animateValue(allDistrictsEl, 0, data.all_districts_count, 1000);
+      animateValue(allDistrictsEl, 0, data.all_districts_count || 0, 1000);
 
       // Всего изменений
       const totalChangesEl = document.getElementById('total-changes-count');
-      animateValue(totalChangesEl, 0, data.all_changes_count, 1000);
+      animateValue(totalChangesEl, 0, data.all_changes_count || 0, 1000);
 
-      // Растущие районы
-      if (data.growing_districts && data.growing_districts.length > 0) {
-        let html = '';
-        data.growing_districts.forEach((district, index) => {
-          html += `
-            <div class="district-card district-growing">
+      // Растущие районы - используем ОТФИЛЬТРОВАННЫЕ значимые районы
+      if (significantGrowingDistricts.length > 0) {
+        // Берем топ-5 растущих
+        const topGrowingDistricts = significantGrowingDistricts.slice(0, 5);
+        
+        console.log(`📈 Топ растущие районы: ${topGrowingDistricts.length}`);
+        
+        // Создаем промисы для загрузки количества объявлений для каждого района
+        const districtPromises = topGrowingDistricts.map(async (district, index) => {
+          const propertiesCount = await loadRealPropertiesCount(district.district);
+          
+          return `
+            <div class="district-card district-growing" style="border-left: 4px solid #10b981;">
               <div>
                 <div class="district-name">${index + 1}. ${district.district}</div>
-                <div class="district-count">${district.changes_count} изменений</div>
+                <div class="district-count">${propertiesCount || district.changes_count} объявлений</div>
               </div>
-              <div class="district-change change-positive">
+              <div class="district-change change-positive" style="color: #10b981; font-weight: 600;">
                 +${district.avg_change}%
               </div>
             </div>
           `;
         });
-        updateElement('growingDistricts', html);
+        
+        // Ждем загрузки всех данных и отображаем
+        const districtsHTML = await Promise.all(districtPromises);
+        updateElement('growingDistricts', districtsHTML.join(''));
       } else {
         updateElement('growingDistricts', '<div class="muted" style="text-align: center; padding: 20px;">Нет растущих районов с ≥10 изменениями</div>');
       }
 
-      // Падающие районы
-      if (data.declining_districts && data.declining_districts.length > 0) {
-        let html = '';
-        data.declining_districts.forEach((district, index) => {
-          html += `
-            <div class="district-card district-declining">
+      // Падающие районы - используем ОТФИЛЬТРОВАННЫЕ значимые районы
+      if (significantDecliningDistricts.length > 0) {
+        // Берем топ-5 падающих
+        const topDecliningDistricts = significantDecliningDistricts.slice(0, 5);
+        
+        console.log(`📉 Топ падающие районы: ${topDecliningDistricts.length}`);
+        
+        // Создаем промисы для загрузки количества объявлений для каждого района
+        const districtPromises = topDecliningDistricts.map(async (district, index) => {
+          const propertiesCount = await loadRealPropertiesCount(district.district);
+          
+          return `
+            <div class="district-card district-declining" style="border-left: 4px solid #ef4444;">
               <div>
                 <div class="district-name">${index + 1}. ${district.district}</div>
-                <div class="district-count">${district.changes_count} изменений</div>
+                <div class="district-count">${propertiesCount || district.changes_count} объявлений</div>
               </div>
-              <div class="district-change change-negative">
+              <div class="district-change change-negative" style="color: #ef4444; font-weight: 600;">
                 ${district.avg_change}%
               </div>
             </div>
           `;
         });
-        updateElement('decliningDistricts', html);
+        
+        // Ждем загрузки всех данных и отображаем
+        const districtsHTML = await Promise.all(districtPromises);
+        updateElement('decliningDistricts', districtsHTML.join(''));
       } else {
         updateElement('decliningDistricts', '<div class="muted" style="text-align: center; padding: 20px;">Нет падающих районов с ≥10 изменениями</div>');
       }

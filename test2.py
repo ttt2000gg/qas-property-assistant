@@ -1,259 +1,336 @@
-import pandas as pd
+# analytics_generator_optimized.py
 import json
+import pandas as pd
+from datetime import date, timedelta, datetime
 import os
-from datetime import date, timedelta
+from typing import Dict, List, Any
+import logging
 import re
 
-# Пути
-CONSOLIDATED_CSV = "/home/t2g/Codes/work/qas_property/csv_data/changes/price_changes.csv"
-OUTPUT_DIR = "/home/t2g/Codes/work/qas_property/csv_data/changes"
+logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
+logger = logging.getLogger(__name__)
 
-def parse_date_price_pairs_fast(changes_str):
-    """Быстрый парсинг пар дата-цена"""
-    if not isinstance(changes_str, str) or not changes_str.strip():
-        return []
+class AnalyticsGenerator:
+    def __init__(self, consolidated_file: str = "/home/t2g/Codes/work/qas_property/csv_data/changes/price_changes.csv", 
+                 output_dir: str = "./analytics_cache"):
+        self.consolidated_file = consolidated_file
+        self.output_dir = output_dir
+        os.makedirs(output_dir, exist_ok=True)
+        
+        self.data_start_date = date(2025, 10, 5)
+        self.data_end_date = date.today()
+        
+    def generate_all_analytics(self):
+        """Генерирует только необходимую аналитику"""
+        logger.info("🚀 Запуск оптимизированной генерации аналитики...")
+        
+        if not os.path.exists(self.consolidated_file):
+            logger.error(f"❌ Файл не найден: {self.consolidated_file}")
+            return
+        
+        # 1. ТОЛЬКО полная daily аналитика (заменяет все отдельные периоды)
+        self.generate_complete_daily_analytics()
+        
+        # 2. Кэш данных по районам
+        self.generate_districts_cache()
+        
+        logger.info("✅ Оптимизированная генерация завершена")
     
-    pairs = []
-    cleaned_str = re.sub(r'\s+', ' ', changes_str.strip())
-    periods = re.split(r';\s*', cleaned_str)
+    def generate_complete_daily_analytics(self):
+        """Генерирует аналитику для ВСЕХ начальных дат с ВСЕМИ районами"""
+        daily_data = {}
+        
+        current_date = self.data_start_date
+        max_period_days = 90
+        
+        while current_date <= self.data_end_date:
+            period_days = min((self.data_end_date - current_date).days + 1, max_period_days)
+            end_date = current_date + timedelta(days=period_days - 1)
+            
+            if end_date > self.data_end_date:
+                end_date = self.data_end_date
+            
+            analytics_data = self.calculate_analytics_with_all_districts(current_date, end_date)
+            
+            daily_data[current_date.isoformat()] = {
+                'period_days': period_days,
+                'end_date': end_date.isoformat(),
+                'data': analytics_data
+            }
+            
+            growing_count = len(analytics_data.get('all_districts_sorted', []))
+            logger.info(f"📅 {current_date}: {period_days} дней, {growing_count} районов")
+            
+            current_date += timedelta(days=1)
+        
+        self.save_analytics("analytics_complete.json", daily_data)
+        logger.info(f"📊 Сгенерирована полная аналитика: {len(daily_data)} дней")
     
-    for period in periods:
-        period = period.strip()
-        if not period:
-            continue
+    def calculate_analytics_with_all_districts(self, start_date: date, end_date: date) -> Dict[str, Any]:
+        """Вычисляет аналитику со ВСЕМИ районами отсортированными по изменению"""
+        try:
+            df = pd.read_csv(self.consolidated_file)
             
-        # Ищем все даты и цены в периоде
-        pattern = r'(\d{4}-\d{2}-\d{2})\s*[-\u2013\u2014]\s*([\d\s,.\u00A0]+)'
-        matches = re.finditer(pattern, period)
-        
-        for m in matches:
-            date_str = m.group(1)
-            price_str = m.group(2)
+            district_changes = []
+            all_changes = []
             
-            try:
-                dt = pd.to_datetime(date_str).date()
-                price_val = extract_price_value(price_str)
-                if price_val is not None:
-                    pairs.append((dt, price_val))
-            except Exception:
-                continue
-    
-    # Сортируем по дате
-    pairs.sort(key=lambda x: x[0])
-    return pairs
-
-def extract_price_value(price_str):
-    """Извлекает числовое значение цены"""
-    if not price_str or "Ask for price" in price_str:
-        return None
-    try:
-        cleaned = re.sub(r'[^\d,.]', '', str(price_str))
-        if not cleaned:
-            return None
+            # Анализируем каждую запись
+            for idx, row in df.iterrows():
+                try:
+                    changes_str = str(row.get('changes', ''))
+                    location = str(row.get('location', ''))
+                    
+                    if not changes_str or changes_str.lower() == 'nan' or not location:
+                        continue
+                    
+                    changes = self.parse_changes_simple(changes_str, start_date, end_date)
+                    
+                    for change in changes:
+                        all_changes.append(change)
+                        
+                        # ИСПРАВЛЕНИЕ: Используем короткое название для группировки
+                        short_district = self.get_short_district_name(location)
+                        
+                        district_found = False
+                        for district_data in district_changes:
+                            if district_data['district'] == short_district:
+                                district_data['changes'].append(change)
+                                district_found = True
+                                break
+                        
+                        if not district_found:
+                            district_changes.append({
+                                'district': short_district,  # Короткое название для отображения
+                                'full_district': location,   # Полное название для данных
+                                'changes': [change]
+                            })
+                            
+                except Exception:
+                    continue
             
-        if ',' in cleaned and '.' in cleaned:
-            cleaned = cleaned.replace(',', '')
-        elif ',' in cleaned:
-            parts = cleaned.split(',')
-            if len(parts) == 2 and len(parts[1]) <= 2:
-                cleaned = cleaned.replace(',', '.')
-            else:
-                cleaned = cleaned.replace(',', '')
-        
-        return float(cleaned) if cleaned else None
-    except Exception:
-        return None
-
-def calculate_statistics_from_consolidated(start_date, end_date):
-    """Рассчитывает статистику из консолидированного CSV"""
-    try:
-        if not os.path.exists(CONSOLIDATED_CSV):
-            print(f"❌ Consolidated file not found: {CONSOLIDATED_CSV}")
-            return None, [], 0, 0, 0, 0
-        
-        # Читаем весь файл
-        df = pd.read_csv(CONSOLIDATED_CSV)
-        print(f"📊 Loaded {len(df)} records from consolidated CSV")
-        
-        start_date = pd.to_datetime(start_date).date()
-        end_date = pd.to_datetime(end_date).date()
-        
-        # Словари для агрегации
-        district_changes = {}  # {district: [changes]}
-        district_counts = {}   # {district: count}
-        
-        total_change_all = 0
-        total_count_all = 0
-        
-        # Обрабатываем каждую запись
-        for idx, row in df.iterrows():
-            try:
-                district = row.get('district') or row.get('location') or row.get('District') or 'Unknown'
-                changes_str = row.get("changes", "") or row.get("date_changes", "") or ""
+            # Анализируем ВСЕ районы
+            all_districts_stats = []
+            for district_data in district_changes:
+                changes = district_data['changes']
+                if len(changes) >= 1:  # Минимум 1 изменение
+                    avg_change = sum(c['percent'] for c in changes) / len(changes)
+                    all_districts_stats.append({
+                        'district': district_data['district'],  # Короткое название для отображения
+                        'full_district': district_data.get('full_district', district_data['district']),  # Полное название
+                        'avg_change': round(avg_change, 2),
+                        'changes_count': len(changes),
+                        'total_price_changes': len(changes)
+                    })
+            
+            # СОРТИРУЕМ ВСЕ РАЙОНЫ по изменению цены (по возрастанию)
+            all_districts_sorted = sorted(all_districts_stats, key=lambda x: x['avg_change'])
+            
+            # Разделяем на растущие и падающие для обратной совместимости
+            growing_districts = [d for d in all_districts_sorted if d['avg_change'] > 0]
+            declining_districts = [d for d in all_districts_sorted if d['avg_change'] < 0]
+            
+            # Переворачиваем растущие чтобы показывать от большего к меньшему
+            growing_districts.reverse()
+            
+            # Рассчитываем общую статистику
+            if all_changes:
+                dubai_avg = sum(c['percent'] for c in all_changes) / len(all_changes)
                 
-                if not changes_str or str(changes_str).lower() == 'nan':
+                return {
+                    'period': {
+                        'start_date': start_date.isoformat(),
+                        'end_date': end_date.isoformat(),
+                        'days': (end_date - start_date).days + 1
+                    },
+                    'dubai_average_change': round(dubai_avg, 2),
+                    
+                    # ДЛЯ ОБРАТНОЙ СОВМЕСТИМОСТИ - топы
+                    'growing_districts': growing_districts[:10],  # Топ-10 растущих
+                    'declining_districts': declining_districts[:10],  # Топ-10 падающих
+                    
+                    # НОВОЕ - ВСЕ районы отсортированные
+                    'all_districts_sorted': all_districts_sorted,  # ВСЕ районы по порядку
+                    'all_districts_count': len(all_districts_sorted),
+                    'growing_districts_count': len(growing_districts),
+                    'declining_districts_count': len(declining_districts),
+                    'neutral_districts_count': len([d for d in all_districts_sorted if d['avg_change'] == 0]),
+                    
+                    'total_changes_count': len(all_changes),
+                    'all_changes_count': len(all_changes),
+                    'generated_at': datetime.now().isoformat()
+                }
+            else:
+                return self.get_empty_analytics(start_date, end_date)
+                
+        except Exception as e:
+            logger.error(f"❌ Ошибка расчета аналитики: {e}")
+            return self.get_empty_analytics(start_date, end_date)
+    
+    def get_short_district_name(self, full_name):
+        """Извлекает короткое название района (до первой запятой)"""
+        if not full_name or not isinstance(full_name, str):
+            return full_name
+        
+        # Очищаем название
+        full_name = full_name.strip()
+        
+        # Если название уже короткое, возвращаем как есть
+        if len(full_name) <= 30 and full_name.count(',') <= 1:
+            return full_name
+        
+        # Берем только часть до первой запятой
+        short_name = full_name.split(',')[0].strip()
+        
+        # Если название слишком короткое, берем больше
+        if len(short_name) < 5 and ',' in full_name:
+            # Берем до второй запятой
+            parts = full_name.split(',', 2)
+            if len(parts) > 1:
+                short_name = ','.join(parts[:2]).strip()
+        
+        # Убираем лишние пробелы
+        short_name = ' '.join(short_name.split())
+        
+        return short_name
+
+    def generate_districts_cache(self):
+        """Создает кэш данных по районам с очисткой пустых значений"""
+        logger.info("🏘️ Генерация кэша районов...")
+        
+        try:
+            df = pd.read_csv(self.consolidated_file)
+            districts_cache = {}
+            
+            for idx, row in df.iterrows():
+                location = str(row.get('location', '')).strip()
+                if not location or location.lower() == 'nan':
                     continue
                 
-                # Парсим изменения
-                pairs = parse_date_price_pairs_fast(changes_str)
+                # ИСПРАВЛЕНИЕ: Используем полное название для кэша
+                # чтобы в модальном окне показывалось полное название
+                if location not in districts_cache:
+                    districts_cache[location] = []
                 
-                if len(pairs) >= 2:
-                    for i in range(1, len(pairs)):
-                        prev_date, prev_price = pairs[i-1]
-                        curr_date, curr_price = pairs[i]
-                        
-                        # Проверяем попадает ли в нужный период
-                        if start_date <= curr_date <= end_date:
-                            if (prev_price is not None and prev_price > 0 and 
-                                curr_price is not None and curr_price > 0):
-                                
-                                change_percent = ((curr_price - prev_price) / prev_price) * 100
-                                
-                                # Фильтрация аномальных значений
-                                if -90 <= change_percent <= 90:
-                                    # Агрегируем по районам
-                                    if district not in district_changes:
-                                        district_changes[district] = []
-                                        district_counts[district] = 0
-                                    
-                                    district_changes[district].append(change_percent)
-                                    district_counts[district] += 1
-                                    
-                                    total_change_all += change_percent
-                                    total_count_all += 1
+                # ОЧИЩАЕМ и ФОРМАТИРУЕМ данные
+                property_data = {
+                    'title': self.clean_value(row.get('title', '')),
+                    'price': self.clean_value(row.get('price', '')),
+                    'currency': self.clean_value(row.get('currency', '')),
+                    'bedrooms': self.clean_value(row.get('bedrooms', '')),
+                    'bathrooms': self.clean_value(row.get('bathrooms', '')),
+                    'size': self.clean_value(row.get('size', '')),
+                    'property_type': self.clean_value(row.get('property_type', '')),
+                    'url': self.clean_value(row.get('url', '')),
+                    'changes': self.clean_value(row.get('changes', '')),
+                    'procentage': self.clean_value(row.get('procentage', '')),
+                    'location': location  # ИСПРАВЛЕНИЕ: Сохраняем полное название района
+                }
                 
-            except Exception as e:
-                continue
-        
-        # Рассчитываем средние по районам
-        district_results = []
-        for district, changes in district_changes.items():
-            if changes:
-                avg_change = sum(changes) / len(changes)
-                changes_count = len(changes)
-                district_results.append({
-                    'name': district,
-                    'avg_change': avg_change,
-                    'changes_count': changes_count
-                })
-        
-        # Среднее по Дубаю
-        dubai_avg = total_change_all / total_count_all if total_count_all > 0 else None
-        
-        # Подсчет статистики
-        all_districts_count = len(district_changes)
-        all_changes_count = total_count_all
-        
-        # Значимые районы (≥10 изменений и нормальные значения)
-        significant_districts = 0
-        significant_changes_count = 0
-        
-        for district in district_results:
-            if (district['changes_count'] >= 10 and 
-                -50 <= district['avg_change'] <= 50):
-                significant_districts += 1
-                significant_changes_count += district['changes_count']
-        
-        return (dubai_avg, district_results, all_districts_count, 
-                all_changes_count, significant_districts, significant_changes_count)
-        
-    except Exception as e:
-        print(f"❌ Error processing consolidated CSV: {e}")
-        return None, [], 0, 0, 0, 0
+                # Добавляем только если есть хоть какая-то информация
+                if (property_data['title'] and property_data['title'] != 'Без названия' and
+                    property_data['price'] and property_data['price'] != 'AED'):
+                    districts_cache[location].append(property_data)
+            
+            # Удаляем районы без объявлений
+            districts_cache = {k: v for k, v in districts_cache.items() if v}
+            
+            self.save_analytics("districts_cache.json", districts_cache)
+            logger.info(f"🏘️ Создан кэш для {len(districts_cache)} районов")
+            
+        except Exception as e:
+            logger.error(f"❌ Ошибка создания кэша районов: {e}")
 
-def get_top_districts(district_results, count=5, growing=True):
-    """Возвращает топ районов по росту/падению"""
-    filtered_districts = [
-        d for d in district_results 
-        if d['changes_count'] >= 10 and -50 <= d['avg_change'] <= 50
-    ]
-    
-    if growing:
-        sorted_districts = sorted([d for d in filtered_districts if d['avg_change'] > 0], 
-                                key=lambda x: x['avg_change'], reverse=True)
-    else:
-        sorted_districts = sorted([d for d in filtered_districts if d['avg_change'] < 0], 
-                                key=lambda x: x['avg_change'])
-    
-    return sorted_districts[:count]
-
-def precompute_all_statistics():
-    """Предварительно вычисляет статистику из консолидированного файла"""
-    
-    # Создаем папку для результатов
-    os.makedirs(OUTPUT_DIR, exist_ok=True)
-    
-    # Периоды для расчета
-    periods = [
-        {"days": 3, "name": "3_days"},
-        {"days": 7, "name": "7_days"}, 
-        {"days": 14, "name": "14_days"}
-    ]
-    
-    today = date.today()
-    
-    for period in periods:
-        print(f"🔧 Calculating stats for {period['days']} days from consolidated CSV...")
+    def clean_value(self, value):
+        """Очищает и форматирует значение"""
+        if pd.isna(value) or value is None:
+            return ''
         
-        end_date = today
-        start_date = end_date - timedelta(days=period['days']-1)
+        str_value = str(value).strip()
         
-        # Рассчитываем статистику из одного файла
-        (dubai_avg, district_results, all_districts_count, 
-         all_changes_count, significant_districts, significant_changes_count) = calculate_statistics_from_consolidated(start_date, end_date)
+        # Заменяем пустые значения на читаемые
+        if not str_value or str_value.lower() in ['nan', 'none', 'null', '']:
+            return ''
         
-        if dubai_avg is None:
-            print(f"❌ No data for {period['days']} days period")
-            continue
+        # Очищаем от лишних пробелов
+        return ' '.join(str_value.split())
+    
+    def parse_changes_simple(self, changes_str: str, start_date: date, end_date: date) -> List[Dict]:
+        """Парсинг изменений цен"""
+        changes = []
         
-        # Получаем топ районов
-        growing_districts = get_top_districts(district_results, 5, growing=True)
-        declining_districts = get_top_districts(district_results, 5, growing=False)
+        try:
+            pairs = re.findall(r'(\d{4}-\d{2}-\d{2})\s*[-\u2013\u2014]\s*([\d,]+)', changes_str)
+            
+            parsed_pairs = []
+            for date_str, price_str in pairs:
+                try:
+                    dt = datetime.strptime(date_str, '%Y-%m-%d').date()
+                    price = float(price_str.replace(',', ''))
+                    parsed_pairs.append((dt, price))
+                except Exception:
+                    continue
+            
+            parsed_pairs.sort(key=lambda x: x[0])
+            
+            for i in range(1, len(parsed_pairs)):
+                prev_date, prev_price = parsed_pairs[i-1]
+                curr_date, curr_price = parsed_pairs[i]
+                
+                if start_date <= curr_date <= end_date and prev_price > 0:
+                    percent_change = ((curr_price - prev_price) / prev_price) * 100
+                    
+                    if -150 <= percent_change <= 150:
+                        changes.append({
+                            'from_date': prev_date.isoformat(),
+                            'to_date': curr_date.isoformat(),
+                            'from_price': prev_price,
+                            'to_price': curr_price,
+                            'percent': percent_change
+                        })
+                            
+        except Exception as e:
+            logger.debug(f"Ошибка парсинга: {e}")
         
-        # Формируем результат
-        stats = {
-            "period": {
-                "start_date": start_date.isoformat(),
-                "end_date": end_date.isoformat(),
-                "days": period['days'],
-                "type": f"{period['days']}_days"
+        return changes
+    
+    def get_empty_analytics(self, start_date: date, end_date: date) -> Dict[str, Any]:
+        """Пустая аналитика"""
+        return {
+            'period': {
+                'start_date': start_date.isoformat(),
+                'end_date': end_date.isoformat(),
+                'days': (end_date - start_date).days + 1
             },
-            "dubai_average_change": round(dubai_avg, 2),
-            "growing_districts": [
-                {
-                    "district": d['name'],
-                    "avg_change": round(d['avg_change'], 2),
-                    "changes_count": d['changes_count']
-                } for d in growing_districts
-            ],
-            "declining_districts": [
-                {
-                    "district": d['name'],
-                    "avg_change": round(d['avg_change'], 2),
-                    "changes_count": d['changes_count']
-                } for d in declining_districts
-            ],
-            "total_districts_analyzed": significant_districts,
-            "total_changes_count": significant_changes_count,
-            "all_districts_count": all_districts_count,
-            "all_changes_count": all_changes_count,
-            "min_changes_threshold": 10,
-            "computed_at": today.isoformat(),
-            "source_file": os.path.basename(CONSOLIDATED_CSV)
+            'dubai_average_change': None,
+            'growing_districts': [],
+            'declining_districts': [],
+            'all_districts_sorted': [],
+            'all_districts_count': 0,
+            'growing_districts_count': 0,
+            'declining_districts_count': 0,
+            'neutral_districts_count': 0,
+            'total_changes_count': 0,
+            'all_changes_count': 0,
+            'generated_at': datetime.now().isoformat()
         }
-        
-        # Сохраняем в JSON
-        filename = f"{OUTPUT_DIR}/stats_{period['name']}.json"
-        with open(filename, 'w', encoding='utf-8') as f:
-            json.dump(stats, f, ensure_ascii=False, indent=2)
-        
-        print(f"✅ Saved: {filename}")
-        print(f"📊 Stats: Dubai avg: {stats['dubai_average_change']}%, "
-              f"Districts: {stats['total_districts_analyzed']}, "
-              f"Changes: {stats['total_changes_count']}")
+    
+    def save_analytics(self, filename: str, data: Dict):
+        """Сохраняет данные в JSON"""
+        filepath = os.path.join(self.output_dir, filename)
+        with open(filepath, 'w', encoding='utf-8') as f:
+            json.dump(data, f, ensure_ascii=False, indent=2, default=str)
+        logger.info(f"💾 Сохранен: {filename}")
+    
+    def load_analytics(self, filename: str) -> Dict:
+        """Загружает данные из JSON"""
+        filepath = os.path.join(self.output_dir, filename)
+        if os.path.exists(filepath):
+            with open(filepath, 'r', encoding='utf-8') as f:
+                return json.load(f)
+        return None
 
 if __name__ == "__main__":
-    print("🚀 Starting statistics precomputation from consolidated CSV...")
-    print(f"📁 Using: {CONSOLIDATED_CSV}")
-    precompute_all_statistics()
-    print("🎉 All statistics precomputed successfully!")
+    print("🚀 Запуск оптимизированного генератора...")
+    generator = AnalyticsGenerator()
+    generator.generate_all_analytics()
+    print("✅ Генерация завершена!")
