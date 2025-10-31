@@ -110,35 +110,41 @@
             return;
           }
           
-          const particleCount = 30;
+          // УДАЛЯЕМ старые частицы перед созданием новых
+          container.innerHTML = '';
+          
+          const particleCount = 35;
+          const isDarkTheme = document.documentElement.getAttribute('data-theme') === 'dark';
           
           for (let i = 0; i < particleCount; i++) {
             const particle = document.createElement('div');
             particle.classList.add('particle');
             
             // Случайные свойства
-            const size = Math.random() * 5 + 2;
+            const size = Math.random() * 6 + 3;
             const posX = Math.random() * 100;
             const posY = Math.random() * 100;
             const delay = Math.random() * 20;
-            const duration = Math.random() * 20 + 20;
+            const duration = Math.random() * 15 + 15;
             
-            // Разные цвета для светлой и темной темы
-            const isDarkTheme = document.documentElement.getAttribute('data-theme') === 'dark';
             let color;
             
             if (isDarkTheme) {
-              // Для темной темы - светлые фиолетовые частицы
-              color = `rgba(${Math.floor(Math.random() * 100 + 155)}, ${Math.floor(Math.random() * 100 + 155)}, 255, 0.5)`;
-            } else {
-              // Для светлой темы - темные синие/фиолетовые частицы
-              // Для светлой темы - более контрастные темные цвета
               const colors = [
-                'rgba(55, 65, 81, 0.5)',    // Серый
-                'rgba(79, 70, 229, 0.6)',   // Яркий индиго
-                'rgba(99, 102, 241, 0.6)',  // Яркий синий
-                'rgba(139, 92, 246, 0.6)',  // Яркий фиолетовый
-                'rgba(59, 130, 246, 0.6)'   // Яркий голубой
+                'rgba(167, 139, 250, 0.7)', // Светло-фиолетовый
+                'rgba(139, 92, 246, 0.7)',  // Основной фиолетовый
+                'rgba(124, 58, 237, 0.7)',  // Насыщенный фиолетовый
+                'rgba(192, 132, 252, 0.7)', // Лавандовый
+                'rgba(147, 51, 234, 0.7)'   // Темный фиолетовый
+              ];
+              color = colors[Math.floor(Math.random() * colors.length)];
+            } else {
+              const colors = [
+                'rgba(79, 70, 229, 0.8)',   // Индиго
+                'rgba(67, 56, 202, 0.8)',   // Темный индиго
+                'rgba(109, 40, 217, 0.8)',  // Фиолетовый
+                'rgba(91, 33, 182, 0.8)',   // Темный фиолетовый
+                'rgba(124, 58, 237, 0.8)'   // Яркий фиолетовый
               ];
               color = colors[Math.floor(Math.random() * colors.length)];
             }
@@ -150,6 +156,7 @@
             particle.style.background = color;
             particle.style.animationDelay = `${delay}s`;
             particle.style.animationDuration = `${duration}s`;
+            particle.style.boxShadow = `0 0 10px ${color}`;
             
             container.appendChild(particle);
           }
@@ -957,7 +964,10 @@
             const canvas = document.getElementById('price-chart');
             if (!canvas || !window.Chart) return;
             const ctx = canvas.getContext('2d');
-            if (priceChart) priceChart.destroy();
+            if (priceChart) {
+              priceChart.destroy();
+              priceChart = null;
+            }
           
             // безопасная фильтрация и подготовка данных
             const safeChartData = (chartData || []).filter(item => {
@@ -1098,12 +1108,28 @@
             if (!canvas || !window.Chart) return;
             const ctx = canvas.getContext('2d');
             
+            // УНИЧТОЖАЕМ старую диаграмму если она существует
             if (propertyTypesChart) {
               propertyTypesChart.destroy();
+              propertyTypesChart = null;
             }
-          
+            
             // Группируем данные: оставляем топ-3 типа + "Другие"
             const allTypes = [...data.distribution];
+            
+            // Если только один тип - показываем его без группировки
+            if (allTypes.length === 1) {
+              const singleType = allTypes[0];
+              
+              // Подготовка данных для Chart.js
+              const labels = [singleType.type];
+              const counts = [singleType.count];
+              const percentages = [singleType.percentage];
+              
+              // Создаем диаграмму с одним типом
+              createSingleTypeChart(ctx, labels, counts, percentages, data);
+              return;
+            }
             
             // Сортируем по количеству (по убыванию)
             allTypes.sort((a, b) => b.count - a.count);
@@ -1118,34 +1144,43 @@
             
             // Создаем финальный массив данных
             const finalDistribution = [
-              ...topTypes,
-              {
+              ...topTypes
+            ];
+            
+            // Добавляем "Другие" только если есть что добавлять
+            if (otherTotalCount > 0) {
+              finalDistribution.push({
                 type: "Другие",
                 count: otherTotalCount,
                 percentage: otherTotalPercentage
-              }
-            ];
-          
-            // Фильтруем нулевые значения (если "Другие" = 0, не показываем)
+              });
+            }
+            
+            // Фильтруем нулевые значения
             const filteredDistribution = finalDistribution.filter(item => item.count > 0);
-          
+            
             // Подготовка данных для Chart.js
             const labels = filteredDistribution.map(item => item.type);
             const counts = filteredDistribution.map(item => item.count);
             const percentages = filteredDistribution.map(item => item.percentage);
+            
+            // Создаем диаграмму
+            createDoughnutChart(ctx, labels, counts, percentages, data);
+          }
           
+          // Функция для создания диаграммы с одним типом
+          function createSingleTypeChart(ctx, labels, counts, percentages, data) {
             // Функция для получения реальных цветов из CSS переменных
             function getCSSColor(variable) {
               const style = getComputedStyle(document.documentElement);
               return style.getPropertyValue(variable).trim();
             }
-          
-            // Получаем цвет поверхности для обводки
+
             const surfaceColor = getCSSColor('--surface') || '#ffffff';
             const primaryColor = getCSSColor('--primary') || '#8b5cf6';
             const textColor = getCSSColor('--text') || '#1e1b4b';
             const borderColor = getCSSColor('--border') || '#ddd6fe';
-          
+
             // Цвета для секций диаграммы
             const backgroundColors = [
               primaryColor,
@@ -1154,7 +1189,7 @@
               getCSSColor('--success') || '#1db954',
               '#f59e0b'
             ];
-          
+
             propertyTypesChart = new Chart(ctx, {
               type: 'doughnut',
               data: {
@@ -1252,7 +1287,6 @@
                     const propertyType = labels[index];
                     const count = counts[index];
                     
-                    // ИСПРАВЛЕНИЕ: Для "Другие" отправляем "Другие", а не "others"
                     const requestType = propertyType === "Другие" ? "Другие" : propertyType;
                     
                     console.log('Chart click:', { propertyType, requestType, count });
@@ -1261,11 +1295,151 @@
                 }
               }
             });
-          
-            // Создаем кастомную легенду с обновленными данными
-            createCustomLegend(filteredDistribution, data.target_date, data.used_file, data.district);
+
+            // Создаем кастомную легенду
+            createCustomLegend([{
+              type: labels[0],
+              count: counts[0],
+              percentage: percentages[0]
+            }], data.target_date, data.used_file, data.district);
           }
-          
+
+          // Функция для создания стандартной круговой диаграммы
+          function createDoughnutChart(ctx, labels, counts, percentages, data) {
+            // Функция для получения реальных цветов из CSS переменных
+            function getCSSColor(variable) {
+              const style = getComputedStyle(document.documentElement);
+              return style.getPropertyValue(variable).trim();
+            }
+
+            const surfaceColor = getCSSColor('--surface') || '#ffffff';
+            const primaryColor = getCSSColor('--primary') || '#8b5cf6';
+            const textColor = getCSSColor('--text') || '#1e1b4b';
+            const borderColor = getCSSColor('--border') || '#ddd6fe';
+
+            // Цвета для секций диаграммы
+            const backgroundColors = [
+              primaryColor,
+              getCSSColor('--secondary') || '#0ea5e9',
+              getCSSColor('--accent') || '#06b6d4',
+              getCSSColor('--success') || '#1db954',
+              '#f59e0b'
+            ];
+
+            propertyTypesChart = new Chart(ctx, {
+              type: 'doughnut',
+              data: {
+                labels: labels,
+                datasets: [{
+                  data: percentages,
+                  backgroundColor: backgroundColors.slice(0, labels.length),
+                  borderColor: surfaceColor,
+                  borderWidth: 3,
+                  hoverOffset: 15,
+                  hoverBorderWidth: 4,
+                  hoverBorderColor: primaryColor
+                }]
+              },
+              options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                cutout: '55%',
+                layout: {
+                  padding: 20
+                },
+                plugins: {
+                  legend: {
+                    display: false
+                  },
+                  tooltip: {
+                    backgroundColor: surfaceColor,
+                    titleColor: textColor,
+                    bodyColor: textColor,
+                    borderColor: borderColor,
+                    borderWidth: 1,
+                    boxShadow: '0 10px 28px rgba(14, 165, 233, 0.12)',
+                    padding: 12,
+                    cornerRadius: 8,
+                    callbacks: {
+                      label: function(context) {
+                        const label = context.label || '';
+                        const value = context.parsed || 0;
+                        const count = counts[context.dataIndex] || 0;
+                        return `${label}: ${value}% (${count} объявлений)`;
+                      },
+                      title: function(tooltipItems) {
+                        return 'Тип недвижимости';
+                      }
+                    }
+                  }
+                },
+                animation: {
+                  animateScale: true,
+                  animateRotate: true,
+                  duration: 800,
+                  easing: 'easeOutQuart'
+                },
+                hover: {
+                  mode: 'nearest',
+                  intersect: true,
+                  animationDuration: 300
+                },
+                elements: {
+                  arc: {
+                    borderWidth: 3,
+                    hoverBorderWidth: 4,
+                    hoverOffset: 12,
+                    borderRadius: 3,
+                    hoverBackgroundColor: function(context) {
+                      const index = context.dataIndex;
+                      const originalColor = backgroundColors[index % backgroundColors.length];
+                      return lightenColor(originalColor, 15);
+                    },
+                    transitions: {
+                      hoverOffset: {
+                        animation: {
+                          duration: 200,
+                          easing: 'easeOutQuart'
+                        }
+                      },
+                      hoverBorderWidth: {
+                        animation: {
+                          duration: 200,
+                          easing: 'easeOutQuart'
+                        }
+                      },
+                      backgroundColor: {
+                        animation: {
+                          duration: 200,
+                          easing: 'easeOutQuart'
+                        }
+                      }
+                    }
+                  }
+                },
+                onClick: (evt, elements) => {
+                  if (elements.length > 0) {
+                    const index = elements[0].index;
+                    const propertyType = labels[index];
+                    const count = counts[index];
+                    
+                    const requestType = propertyType === "Другие" ? "Другие" : propertyType;
+                    
+                    console.log('Chart click:', { propertyType, requestType, count });
+                    showPropertiesModal(requestType, data.district, data.target_date, count);
+                  }
+                }
+              }
+            });
+
+            // Создаем кастомную легенду
+            createCustomLegend(labels.map((label, index) => ({
+              type: label,
+              count: counts[index],
+              percentage: percentages[index]
+            })), data.target_date, data.used_file, data.district);
+          }
+
           // Вспомогательная функция для осветления цвета
           function lightenColor(color, percent) {
             // Простая реализация для hex цветов
@@ -2070,6 +2244,403 @@
           });
         })(); // end analystModule
       } // end if analyst page exists
-    
+        /* =========================
+        STATISTICS PAGE CHART FUNCTIONALITY
+        ========================= */
+        if (window.location.pathname.includes('/statistics')) {
+          (function statisticsChartModule() {
+            console.log('=== STATISTICS CHART MODULE INITIALIZED ===');
+            
+            let statisticsChart = null;
+            let currentStatisticsPeriod = null;
+            let chartDataCache = null; // Кэш данных графика
+            let isChartBuilt = false; // Флаг построения графикаnull;
+
+          // Функция для построения графика на странице статистики
+          async function generateStatisticsChart(startDate, endDate) {
+            console.log('🔄 Building statistics chart for period:', startDate, 'to', endDate);
+            
+            const chartLoading = document.getElementById('chart-loading');
+            const chartContainer = document.getElementById('chart-container');
+            const chartError = document.getElementById('chart-error-message');
+
+            // Проверяем даты
+            if (!startDate || !endDate) {
+              showChartError('Пожалуйста, выберите обе даты для графика');
+              return;
+            }
+
+            if (new Date(startDate) > new Date(endDate)) {
+              showChartError('Дата начала не может быть позже даты окончания');
+              return;
+            }
+
+            // Показываем загрузку
+            if (chartLoading) chartLoading.style.display = 'block';
+            if (chartError) chartError.style.display = 'none';
+            if (chartContainer) chartContainer.style.display = 'none';
+
+            try {
+              // Загружаем данные для всего Дубая (БЕЗ указания района)
+              const chartData = await fetchChartDataForStatistics(startDate, endDate);
+              console.log('📊 Chart data received:', chartData);
+              
+              if (chartData && chartData.length > 0) {
+                createStatisticsChart(chartData);
+                if (chartContainer) chartContainer.style.display = 'block';
+                console.log('✅ Chart created successfully');
+              } else {
+                showChartError('Нет данных для построения графика в выбранном периоде');
+                console.log('❌ No chart data available');
+              }
+            } catch (error) {
+              showChartError(error.message);
+              console.error('❌ Chart error:', error);
+            } finally {
+              if (chartLoading) chartLoading.style.display = 'none';
+            }
+          }
+
+          // Функция для загрузки данных графика (БЕЗ фильтрации по району)
+          async function fetchChartDataForStatistics(startDate, endDate) {
+            try {
+              console.log('📡 Fetching chart data from API...');
+              
+              const response = await fetch('/api/price-dynamics', {
+                method: 'POST',
+                headers: { 
+                  'Content-Type': 'application/json' 
+                },
+                body: JSON.stringify({
+                  start_date: startDate,
+                  end_date: endDate
+                  // ВАЖНО: не передаем district - значит берем ВСЕ данные Дубая
+                })
+              });
+              
+              console.log('📡 API response status:', response.status);
+              
+              if (!response.ok) {
+                const errorData = await response.json().catch(() => ({}));
+                throw new Error(errorData.detail || `Ошибка сервера: ${response.status}`);
+              }
+              
+              const data = await response.json();
+              console.log('📊 Data received, points count:', data.length);
+              return data;
+              
+            } catch (error) {
+              console.error('❌ Fetch error:', error);
+              throw error;
+            }
+          }
+
+          // Функция создания графика для статистики
+          function createStatisticsChart(chartData) {
+            const canvas = document.getElementById('price-chart');
+            if (!canvas) {
+              console.error('❌ Canvas element not found');
+              return;
+            }
+            
+            if (!window.Chart) {
+              console.error('❌ Chart.js library not loaded');
+              showChartError('Библиотека графиков не загружена');
+              return;
+            }
+            
+            const ctx = canvas.getContext('2d');
+            
+            // Уничтожаем старый график если существует
+            if (statisticsChart) {
+              console.log('🗑️ Destroying previous chart');
+              statisticsChart.destroy();
+              statisticsChart = null;
+            }
+          
+            // Сохраняем данные в кэш
+            chartDataCache = chartData;
+          
+            // Безопасная фильтрация данных
+            const safeChartData = (chartData || []).filter(item => {
+              const num = (typeof item.avg_price_change === 'number') 
+                ? item.avg_price_change 
+                : parseFloat(String(item.avg_price_change).replace(',', '.'));
+              
+              if (isNaN(num)) return false;
+              return Math.abs(num) <= 150;
+            });
+          
+            console.log('📈 Filtered chart data:', safeChartData.length, 'points');
+          
+            const labels = safeChartData.map(item => {
+              try {
+                const date = new Date(item.date);
+                return date.toLocaleDateString('ru-RU');
+              } catch (e) {
+                return item.date;
+              }
+            });
+            
+            const data = safeChartData.map(item => item.avg_price_change);
+          
+            // ВАЖНО: Принудительно показываем контейнер
+            const chartContainer = document.getElementById('chart-container');
+            if (chartContainer) {
+              chartContainer.style.display = 'block';
+            }
+          
+            // Создаем график с исправленными настройками
+            statisticsChart = new Chart(ctx, {
+              type: 'line',
+              data: {
+                labels: labels,
+                datasets: [{
+                  label: 'Среднее изменение цен (%)',
+                  data: data,
+                  borderColor: 'rgb(139, 92, 246)',
+                  backgroundColor: 'rgba(139, 92, 246, 0.1)',
+                  borderWidth: 3,
+                  fill: true,
+                  tension: 0.4,
+                  pointBackgroundColor: 'rgb(139, 92, 246)',
+                  pointBorderColor: 'white',
+                  pointBorderWidth: 2,
+                  pointRadius: 5,
+                  pointHoverRadius: 7
+                }]
+              },
+              options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                aspectRatio: 2,
+                layout: {
+                  padding: {
+                    top: 10,
+                    right: 15,
+                    bottom: 50,
+                    left: 15
+                  }
+                },
+                plugins: {
+                  title: {
+                    display: true,
+                    text: `Динамика среднего изменения цен на недвижимость в Дубае`,
+                    font: { 
+                      size: 16, 
+                      weight: 'bold' 
+                    },
+                    padding: {
+                      top: 0,
+                      bottom: 20
+                    }
+                  },
+                  tooltip: {
+                    callbacks: {
+                      label: function(context) {
+                        const value = context.parsed.y;
+                        return `Изменение: ${value > 0 ? '+' : ''}${value.toFixed(2)}%`;
+                      }
+                    }
+                  },
+                  legend: {
+                    display: true,
+                    position: 'top',
+                    labels: {
+                      padding: 15,
+                      boxWidth: 12
+                    }
+                  }
+                },
+                scales: {
+                  y: {
+                    beginAtZero: false,
+                    title: { 
+                      display: true, 
+                      text: 'Изменение цен (%)',
+                      padding: { top: 0, bottom: 0 }
+                    },
+                    ticks: {
+                      callback: function(value) {
+                        return (value > 0 ? '+' : '') + value.toFixed(1) + '%';
+                      },
+                      padding: 8
+                    },
+                    grid: {
+                      color: 'rgba(255, 255, 255, 0.1)',
+                      drawBorder: true
+                    }
+                  },
+                  x: {
+                    title: { 
+                      display: true, 
+                      text: 'Дата',
+                      padding: { top: 10, bottom: 0 }
+                    },
+                    ticks: {
+                      maxRotation: 45,
+                      minRotation: 45,
+                      padding: 10,
+                      autoSkip: true,
+                      maxTicksLimit: 20
+                    },
+                    grid: {
+                      color: 'rgba(255, 255, 255, 0.1)',
+                      drawBorder: true
+                    }
+                  }
+                },
+                interaction: {
+                  intersect: false,
+                  mode: 'index'
+                },
+                elements: {
+                  point: {
+                    hoverRadius: 8
+                  }
+                }
+              }
+            });
+          
+            // Устанавливаем флаг построения
+            isChartBuilt = true;
+            window.statisticsChart = statisticsChart; // Сохраняем в глобальной области
+          
+            console.log('✅ Chart created with', data.length, 'data points');
+            
+            // Принудительно обновляем размеры
+            setTimeout(() => {
+              if (statisticsChart) {
+                statisticsChart.resize();
+              }
+            }, 100);
+          }
+          
+          
+
+          function showChartError(message) {
+            const el = document.getElementById('chart-error-message');
+            if (el) {
+              el.textContent = message;
+              el.style.display = 'block';
+              console.error('❌ Chart error:', message);
+            }
+          }
+          
+          // Функция для восстановления графика при возврате на вкладку
+          function restoreChart() {
+            console.log('🔧 Restoring chart...');
+            
+            const chartContainer = document.getElementById('chart-container');
+            const chartLoading = document.getElementById('chart-loading');
+            const chartError = document.getElementById('chart-error-message');
+            
+            if (chartContainer) {
+              chartContainer.style.display = 'block';
+            }
+            if (chartLoading) {
+              chartLoading.style.display = 'none';
+            }
+            if (chartError) {
+              chartError.style.display = 'none';
+            }
+            
+            // Принудительно обновляем размеры
+            setTimeout(() => {
+              if (statisticsChart) {
+                statisticsChart.resize();
+                console.log('✅ Chart restored and resized');
+              }
+            }, 200);
+          }
+
+          // Функция для обновления графика при изменении периода
+          function updateChartForCurrentPeriod() {
+            console.log('🔄 Updating chart for current period...');
+            console.log('📊 Current period data:', window.currentStatisticsPeriod);
+            
+            if (!window.currentStatisticsPeriod) {
+              console.error('❌ No period data available');
+              return;
+            }
+            
+            let startDate, endDate;
+            
+            // ВСЕГДА используем даты из currentStatisticsPeriod
+            startDate = window.currentStatisticsPeriod.start_date;
+            endDate = window.currentStatisticsPeriod.end_date;
+            
+            console.log('📅 Using period from API:', startDate, 'to', endDate);
+            
+            // Форматируем даты для API
+            const formatDate = (date) => {
+              if (typeof date === 'string') return date;
+              if (date instanceof Date) return date.toISOString().split('T')[0];
+              return date;
+            };
+            
+            // Восстанавливаем отображение перед построением
+            restoreChart();
+            
+            generateStatisticsChart(formatDate(startDate), formatDate(endDate));
+          }
+
+          // Сохраняем функции в глобальной области видимости для использования в других функциях
+          window.updateChartForCurrentPeriod = updateChartForCurrentPeriod;
+          window.currentStatisticsPeriod = currentStatisticsPeriod;
+
+              // Функция для принудительного перестроения графика (только при изменении периода)
+          function rebuildChartForNewPeriod() {
+            console.log('🔄 Period changed, rebuilding chart...');
+            isChartBuilt = false; // Сбрасываем флаг
+            chartDataCache = null; // Очищаем кэш
+            
+            if (window.currentStatisticsPeriod && window.updateChartForCurrentPeriod) {
+              window.updateChartForCurrentPeriod();
+            }
+          }
+
+          // Перехватываем функцию loadStatisticsWithCustomPeriod чтобы перестраивать график при изменении периода
+          const originalLoadStatisticsWithCustomPeriod = window.loadStatisticsWithCustomPeriod;
+          if (originalLoadStatisticsWithCustomPeriod) {
+            window.loadStatisticsWithCustomPeriod = function() {
+              console.log('📅 Custom period changed, will rebuild chart');
+              rebuildChartForNewPeriod(); // Перестраиваем график
+              return originalLoadStatisticsWithCustomPeriod.apply(this, arguments);
+            };
+          }
+          // Инициализация при загрузке модуля
+          console.log('✅ Statistics chart module loaded');
+          // Отслеживаем видимость вкладки
+          function setupTabVisibilityHandler() {
+            // Используем MutationObserver для отслеживания изменений класса active
+            const overviewTab = document.getElementById('overview-tab');
+            
+            if (overviewTab) {
+              const observer = new MutationObserver(function(mutations) {
+                mutations.forEach(function(mutation) {
+                  if (mutation.attributeName === 'class') {
+                    const isActive = overviewTab.classList.contains('active');
+                    if (isActive && window.currentStatisticsPeriod && !statisticsChart) {
+                      console.log('👀 Overview tab became active, restoring chart...');
+                      setTimeout(() => {
+                        updateChartForCurrentPeriod();
+                      }, 300);
+                    }
+                  }
+                });
+              });
+              
+              observer.observe(overviewTab, {
+                attributes: true,
+                attributeFilter: ['class']
+              });
+            }
+          }
+
+          // Инициализируем при загрузке
+          setTimeout(setupTabVisibilityHandler, 1000);
+        })();
+      }
     })(); // end globalScope
     

@@ -7,6 +7,7 @@
   <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
@@ -22,7 +23,7 @@
         <i class="fas fa-arrow-left"></i> Назад к карте
       </a>
       
-      <h1 class="brand-title">ESTATE LENS PRO</h1>
+      <h1 class="brand-title" style="margin-left: -170px;">ESTATE LENS PRO</h1>
     </div>
 
     <div class="enhanced-card">
@@ -119,13 +120,26 @@
             </div>
           </div>
 
-          <!-- График (заглушка) -->
-          <div class="chart-container">
-            <div class="chart-placeholder">
-              <i class="fas fa-chart-bar" style="font-size: 2rem; margin-right: 10px;"></i>
-              Интерактивный график динамики цен
+          <!-- График динамики цен по всему Дубаю -->
+          <div class="chart-container-statistics">
+            <h3 style="text-align: center; margin-bottom: 20px; color: var(--text);">
+              <i class="fas fa-chart-line"></i> Динамика среднего изменения цен в Дубае
+            </h3>
+            
+            <div class="loading-enhanced" id="chart-loading" style="display:none;">
+              <div class="spinner-enhanced"></div>
+              <p class="muted">Строим график, пожалуйста подождите…</p>
             </div>
+
+            <div id="chart-container" style="display: none;">
+              <div class="chart-wrapper">
+                <canvas id="price-chart"></canvas>
+              </div>
+            </div>
+
+            <div class="error" id="chart-error-message" style="display:none; margin-top:12px;"></div>
           </div>
+        </div>
         </div>
 
         <div class="tab-content" id="districts-tab">
@@ -453,14 +467,26 @@
       
       fullAnalyticsBtn.addEventListener('click', function() {
         const districtName = document.getElementById('districtNameSimple').textContent;
-        const periodDays = currentPeriod.days || 3;
         
-        // Формируем URL для перехода на страницу аналитики
-        const endDate = new Date();
-        const startDate = new Date();
-        startDate.setDate(endDate.getDate() - (periodDays - 1));
+        // ОПРЕДЕЛЯЕМ период правильно
+        let startDate, endDate;
         
-        const formatDate = (date) => date.toISOString().split('T')[0];
+        if (currentPeriod.start_date && currentPeriod.end_date) {
+          // Если выбран произвольный период - используем его
+          startDate = currentPeriod.start_date;
+          endDate = currentPeriod.end_date;
+        } else {
+          // Если выбран период по дням - вычисляем даты
+          const periodDays = currentPeriod.days || 3;
+          endDate = new Date();
+          startDate = new Date();
+          startDate.setDate(endDate.getDate() - (periodDays - 1));
+        }
+        
+        const formatDate = (date) => {
+          if (typeof date === 'string') return date; // Уже отформатирована
+          return date.toISOString().split('T')[0];
+        };
         
         const url = `/analyst?district=${encodeURIComponent(districtName)}&start_date=${formatDate(startDate)}&end_date=${formatDate(endDate)}`;
         
@@ -581,6 +607,32 @@
           // Активируем выбранные
           btn.classList.add('active');
           document.getElementById(`${tabId}-tab`).classList.add('active');
+          
+          // УПРАВЛЯЕМ графиком при переключении вкладок
+          if (tabId === 'overview') {
+            console.log('🔄 Switching to overview tab, showing existing chart...');
+            
+            // Просто показываем существующий график, не перестраивая
+            const chartContainer = document.getElementById('chart-container');
+            if (chartContainer && window.statisticsChart) {
+              chartContainer.style.display = 'block';
+              console.log('✅ Chart shown (not rebuilt)');
+            } else if (window.currentStatisticsPeriod && !window.statisticsChart) {
+              // Графика нет, но данные есть - строим впервые
+              console.log('📊 Building chart for the first time...');
+              setTimeout(() => {
+                if (window.updateChartForCurrentPeriod) {
+                  window.updateChartForCurrentPeriod();
+                }
+              }, 50);
+            }
+          } else {
+            // Скрываем график на других вкладках
+            const chartContainer = document.getElementById('chart-container');
+            if (chartContainer) {
+              chartContainer.style.display = 'none';
+            }
+          }
         });
       });
     }
@@ -601,6 +653,10 @@
 
     function loadStatistics() {
       console.log('🔄 Загрузка статистики для периода:', currentPeriod);
+      
+      // Сохраняем период для графика
+      window.currentStatisticsPeriod = currentPeriod;
+      
       fetchStatistics(currentPeriod);
     }
 
@@ -618,7 +674,15 @@
         return;
       }
 
-      currentPeriod = { start_date: startDate, end_date: endDate };
+      currentPeriod = { 
+        start_date: startDate, 
+        end_date: endDate 
+      };
+      
+      // Сохраняем период для графика
+      window.currentStatisticsPeriod = currentPeriod;
+      
+      console.log('📅 Custom period set:', currentPeriod);
       fetchStatistics(currentPeriod);
     }
 
@@ -691,18 +755,27 @@
         ? `${data.period.start_date} - ${data.period.end_date}`
         : `Последние ${data.period.days} дней`;
       
-        updateElement('period-info', `
-          <div class="period-info-enhanced">
-            <div class="period-main-text">${periodText}</div>
-            <div class="period-dates">${data.period.start_date} — ${data.period.end_date}</div>
-          </div>
-        `);
+      updateElement('period-info', `
+        <div class="period-info-enhanced">
+          <div class="period-main-text">${periodText}</div>
+          <div class="period-dates">${data.period.start_date} — ${data.period.end_date}</div>
+        </div>
+      `);
+
+      // ВАЖНОЕ ИСПРАВЛЕНИЕ: Сохраняем период ДЛЯ ГРАФИКА правильно
+      window.currentStatisticsPeriod = {
+        start_date: data.period.start_date,
+        end_date: data.period.end_date,
+        days: data.period.days || data.period.days
+      };
+
+      console.log('📅 Period saved for chart:', window.currentStatisticsPeriod);
 
       // Среднее по Дубаю
       if (data.dubai_average_change !== null && data.dubai_average_change !== undefined) {
         const change = data.dubai_average_change;
         const trendClass = change >= 0 ? 'trend-up' : 'trend-down';
-        const trendIcon = change >= 0 ? '▲' : '▼';
+        const trendIcon = change >= 0 ? '↑' : '↓';
         
         updateElement('dubai-average-change', `
           <div style="font-size: 2.5rem; font-weight: 800;">
@@ -774,8 +847,16 @@
         updateElement('decliningDistricts', '<div class="muted" style="text-align: center; padding: 20px;">Нет падающих районов с ≥10 изменениями</div>');
       }
 
+      console.log('🚀 Starting chart generation after statistics load');
+      setTimeout(() => {
+        if (window.updateChartForCurrentPeriod) {
+          window.updateChartForCurrentPeriod();
+        }
+      }, 100);
+          
       // Показываем уведомление об успешной загрузке
       showNotification('Статистика успешно загружена!', 3000);
+      
       // Make district cards clickable
       setTimeout(() => {
         makeDistrictCardsClickable();
