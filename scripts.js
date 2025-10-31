@@ -10,46 +10,92 @@
       'use strict';
     
       /* =========================
-          Theme: single init for both pages
-          ========================= */
-      (function themeInit(){
-        console.log('=== THEME INIT STARTED ===');
-        console.log('Theme buttons found:', document.querySelectorAll('.theme-toggle').length);
+      GLOBAL THEME MANAGEMENT
+      Applies to all pages and persists between pages
+      ========================= */
+      (function globalThemeManager() {
+        console.log('=== GLOBAL THEME MANAGER INITIALIZED ===');
         
         const root = document.documentElement;
-        let saved = null;
-        try { 
-          saved = localStorage.getItem('theme'); 
-          console.log('Saved theme:', saved);
-        } catch (e) { 
-          console.log('LocalStorage error:', e);
+        
+        // Function to apply theme
+        function applyTheme(theme) {
+          console.log('Applying theme:', theme);
+          root.setAttribute('data-theme', theme);
+          try {
+            localStorage.setItem('theme', theme);
+          } catch (e) {
+            console.warn('Failed to save theme to localStorage:', e);
+          }
         }
-        if (!saved) {
-          // if html has an explicit attribute, keep it; otherwise default to dark
-          saved = root.getAttribute('data-theme') || 'dark';
-          try { localStorage.setItem('theme', saved); } catch (e) {}
+        
+        // Initialize theme - DARK by default
+        function initTheme() {
+          let savedTheme = 'dark'; // Всегда темная по умолчанию
+          
+          try {
+            // Проверяем есть ли сохраненная тема
+            const stored = localStorage.getItem('theme');
+            if (stored === 'light' || stored === 'dark') {
+              savedTheme = stored;
+            }
+          } catch (e) {
+            console.warn('Failed to load theme from localStorage:', e);
+          }
+          
+          // Применяем тему немедленно
+          applyTheme(savedTheme);
+          console.log('Theme initialized:', savedTheme);
         }
-        root.setAttribute('data-theme', saved);
-    
-        // toggle button(s) may exist on one or both pages
-        document.querySelectorAll('.theme-toggle').forEach(tgl => {
-          console.log('Adding click handler to theme button');
-          tgl.addEventListener('click', () => {
-            console.log('Theme button clicked!');
-            const current = root.getAttribute('data-theme') || 'dark';
-            const next = current === 'light' ? 'dark' : 'light';
-            console.log('Switching theme from', current, 'to', next);
-            root.setAttribute('data-theme', next);
-            try { 
-              localStorage.setItem('theme', next); 
-              console.log('Theme saved to localStorage:', next);
-            } catch (e) {
-              console.log('Failed to save theme:', e);
+        
+        // Set up theme toggle button (only on main page)
+        function initThemeToggle() {
+          const themeToggle = document.getElementById('theme-toggle');
+          
+          if (themeToggle) {
+            console.log('Theme toggle button found on main page');
+            
+            themeToggle.addEventListener('click', function() {
+              const currentTheme = root.getAttribute('data-theme') || 'dark';
+              const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+              
+              console.log('Toggling theme from', currentTheme, 'to', newTheme);
+              applyTheme(newTheme);
+            });
+          }
+        }
+        
+        // Listen for theme changes in other tabs
+        function setupCrossTabSync() {
+          window.addEventListener('storage', function(e) {
+            if (e.key === 'theme') {
+              console.log('Theme changed in another tab:', e.newValue);
+              applyTheme(e.newValue);
             }
           });
-        });
+        }
         
-        console.log('=== THEME INIT COMPLETED ===');
+        // Initialize everything
+        function init() {
+          initTheme();
+          initThemeToggle();
+          setupCrossTabSync();
+        }
+        
+        // Start immediately
+        init();
+        // Force theme check on page load
+        window.addEventListener('load', function() {
+          setTimeout(() => {
+            const savedTheme = localStorage.getItem('theme') || 'dark';
+            const currentTheme = root.getAttribute('data-theme');
+            
+            if (currentTheme !== savedTheme) {
+              console.log('Correcting theme mismatch:', { current: currentTheme, saved: savedTheme });
+              applyTheme(savedTheme);
+            }
+          }, 100);
+        });
       })();
     
       /* =========================
@@ -620,6 +666,65 @@
           ========================= */
       if (document.getElementById('analyze-btn') || document.getElementById('generate-chart-btn')) {
         (function analystModule(){
+          function parseUrlParams() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const district = urlParams.get('district');
+            const startDate = urlParams.get('start_date');
+            const endDate = urlParams.get('end_date');
+            
+            return { district, startDate, endDate };
+          }
+          
+          // Функция для автоматической загрузки аналитики при наличии параметров
+          function autoLoadAnalyticsFromParams() {
+            const params = parseUrlParams();
+            
+            if (params.district) {
+              console.log('Auto-loading analytics for district:', params.district);
+              
+              // Заполняем поле района
+              const districtInput = document.getElementById('district-input');
+              if (districtInput) {
+                districtInput.value = params.district;
+                selectedDistrict = params.district;
+                console.log('District set to:', params.district);
+              }
+              
+              // Заполняем даты если они есть
+              if (params.startDate && params.endDate) {
+                const startDateInput = document.getElementById('start-date');
+                const endDateInput = document.getElementById('end-date');
+                
+                if (startDateInput && endDateInput) {
+                  startDateInput.value = params.startDate;
+                  endDateInput.value = params.endDate;
+                  
+                  // Обновляем Flatpickr если он инициализирован
+                  try {
+                    if (window.flatpickr) {
+                      const startPicker = startDateInput._flatpickr;
+                      const endPicker = endDateInput._flatpickr;
+                      if (startPicker) startPicker.setDate(params.startDate);
+                      if (endPicker) endPicker.setDate(params.endDate);
+                    }
+                  } catch (e) {
+                    console.warn('Flatpickr update error:', e);
+                  }
+                  
+                  console.log('Dates set to:', params.startDate, params.endDate);
+                  
+                  // Автоматически запускаем анализ с задержкой
+                  setTimeout(() => {
+                    console.log('Auto-triggering analysis...');
+                    if (typeof onAnalyze === 'function') {
+                      onAnalyze();
+                    }
+                  }, 1500);
+                }
+              }
+            }
+          }
+
           // Scroll to top control
           (function scrollTopInit(){
             const btn = document.getElementById('scrollTopBtn');
@@ -628,91 +733,9 @@
             window.addEventListener('scroll', onScroll, { passive: true });
             btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
           })();
-          // Функция для обновления цветов диаграммы при смене темы
-          function updateChartTheme() {
-            if (!propertyTypesChart) return;
-            
-            // Получаем актуальные цвета
-            function getCSSColor(variable) {
-              const style = getComputedStyle(document.documentElement);
-              return style.getPropertyValue(variable).trim();
-            }
-            
-            const surfaceColor = getCSSColor('--surface');
-            const primaryColor = getCSSColor('--primary');
-            const textColor = getCSSColor('--text');
-            const borderColor = getCSSColor('--border');
-            
-            // Обновляем цвета обводки
-            propertyTypesChart.data.datasets[0].borderColor = surfaceColor;
-            propertyTypesChart.data.datasets[0].hoverBorderColor = primaryColor;
-            
-            // Обновляем цвета тултипов
-            propertyTypesChart.options.plugins.tooltip.backgroundColor = surfaceColor;
-            propertyTypesChart.options.plugins.tooltip.titleColor = textColor;
-            propertyTypesChart.options.plugins.tooltip.bodyColor = textColor;
-            propertyTypesChart.options.plugins.tooltip.borderColor = borderColor;
-            
-            // Обновляем hover цвета
-            propertyTypesChart.options.elements.arc.hoverBorderColor = primaryColor;
-            
-            propertyTypesChart.update('none'); // Обновляем без анимации
-          }
+          
     
-          // Обработчик смены темы для диаграммы
-          document.addEventListener('DOMContentLoaded', function() {
-            const themeToggle = document.getElementById('theme-toggle');
-            
-            if (themeToggle) {
-                themeToggle.addEventListener('click', function() {
-                    const currentTheme = document.documentElement.getAttribute('data-theme');
-                    const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-                    
-                    // Применяем новую тему
-                    document.documentElement.setAttribute('data-theme', newTheme);
-                    
-                    // Сохраняем в localStorage
-                    try {
-                        localStorage.setItem('theme', newTheme);
-                    } catch (e) {
-                        console.warn('Не удалось сохранить тему в localStorage');
-                    }
-                    
-                    
-                    // Обновляем иконки если нужно
-                    updateThemeIcons(newTheme);
-                });
-            }
-            
-            // Функция для обновления иконок темы
-            function updateThemeIcons(theme) {
-                const themeIcons = document.querySelectorAll('.theme-toggle i');
-                themeIcons.forEach(icon => {
-                    if (theme === 'dark') {
-                        icon.className = 'fas fa-moon';
-                    } else {
-                        icon.className = 'fas fa-sun';
-                    }
-                });
-            }
-            
-            // Инициализация темы при загрузке
-            function initTheme() {
-                let savedTheme = 'dark'; // По умолчанию темная
-                
-                try {
-                    savedTheme = localStorage.getItem('theme') || 'dark';
-                } catch (e) {
-                    console.warn('Не удалось загрузить тему из localStorage');
-                }
-                
-                // Применяем сохраненную тему
-                document.documentElement.setAttribute('data-theme', savedTheme);
-                updateThemeIcons(savedTheme);
-            }
-            
-            initTheme();
-        });
+
           // Flatpickr (if available)
           try {
             if (window.flatpickr) {
@@ -1952,7 +1975,14 @@
               }
             }
           }
-    
+          // Автоматическая загрузка аналитики при загрузке страницы
+          document.addEventListener('DOMContentLoaded', function() {
+            // Ждем полной инициализации всех компонентов
+            setTimeout(() => {
+              console.log('Auto-loading analytics from URL params...');
+              autoLoadAnalyticsFromParams();
+            }, 1000);
+          });
         })(); // end analystModule
       } // end if analyst page exists
     

@@ -2551,3 +2551,27 @@
         transform: translateY(-2px);
         box-shadow: var(--shadow-md);
       }
+
+      /* В файле style.css добавляем стили для кнопки аналитики */
+    .district-modal-actions-simple {
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .full-analytics-btn {
+      width: 100%;
+      max-width: 300px;
+      justify-content: center;
+      gap: 8px;
+      font-weight: 600;
+      padding: 12px 20px;
+    }
+
+    .full-analytics-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(139, 92, 246, 0.3);
+    }
+
+    

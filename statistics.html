@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru" data-theme="dark">
+<html lang="ru" data-theme="dark"> 
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -23,15 +23,6 @@
       </a>
       
       <h1 class="brand-title">ESTATE LENS PRO</h1>
-      
-      <div class="actions_analitic">
-        <button class="icon-btn theme-toggle" id="theme-toggle" title="Переключить тему">
-          <i class="fas fa-palette"></i> Тема
-        </button>
-        <button class="icon-btn" id="scrollTopBtn" title="Наверх" style="display:none;">
-          <i class="fas fa-arrow-up"></i> Наверх
-        </button>
-      </div>
     </div>
 
     <div class="enhanced-card">
@@ -186,7 +177,7 @@
       <div class="progress-fill" id="notification-progress"></div>
     </div>
   </div>
-  <!-- Simple District Modal -->
+    <!-- Simple District Modal -->
   <div class="district-modal-simple" id="districtModalSimple">
     <div class="district-modal-content-simple">
       <div class="district-modal-header-simple">
@@ -209,6 +200,11 @@
             <i class="fas fa-calendar"></i>
             <span id="districtPeriodSimple">3 дня</span>
           </span>
+          
+          <button class="glow-button full-analytics-btn" id="fullAnalyticsBtn" 
+                  style="margin-left: 180px; margin-top: -40px;">
+            <i class="fas fa-chart-bar"></i> Полная аналитика
+          </button>
         </div>
       </div>
       
@@ -386,7 +382,6 @@
       }
     }
 
-    // Display properties in simple modal
     function displayPropertiesSimple(properties) {
       const container = document.getElementById('propertiesListSimple');
       
@@ -448,6 +443,36 @@
       `).join('');
       
       container.innerHTML = propertiesHTML;
+      
+
+    }
+
+    // Добавляем обработчик для кнопки аналитики
+    function initFullAnalyticsButton() {
+      const fullAnalyticsBtn = document.getElementById('fullAnalyticsBtn');
+      
+      fullAnalyticsBtn.addEventListener('click', function() {
+        const districtName = document.getElementById('districtNameSimple').textContent;
+        const periodDays = currentPeriod.days || 3;
+        
+        // Формируем URL для перехода на страницу аналитики
+        const endDate = new Date();
+        const startDate = new Date();
+        startDate.setDate(endDate.getDate() - (periodDays - 1));
+        
+        const formatDate = (date) => date.toISOString().split('T')[0];
+        
+        const url = `/analyst?district=${encodeURIComponent(districtName)}&start_date=${formatDate(startDate)}&end_date=${formatDate(endDate)}`;
+        
+        // Закрываем модальное окно и переходим на страницу аналитики
+        const modal = document.getElementById('districtModalSimple');
+        modal.classList.remove('active');
+        
+        // Небольшая задержка для плавного перехода
+        setTimeout(() => {
+          window.location.href = url;
+        }, 300);
+      });
     }
 
     // Make existing district cards clickable
@@ -494,6 +519,7 @@
       initTabs();
       initFloatingButton();
       initDistrictModalSimple(); // ← ДОБАВЬ ЭТУ СТРОКУ
+      initFullAnalyticsButton(); // ← ДОБАВЛЯЕМ ЭТУ СТРОКУ
       loadStatistics();
       
       // Показать приветственное уведомление
@@ -770,28 +796,7 @@
         element.innerHTML = html;
       }
     }
-
-    // Кнопка "Наверх"
-    window.addEventListener('scroll', function() {
-      const scrollTopBtn = document.getElementById('scrollTopBtn');
-      if (window.pageYOffset > 300) {
-        scrollTopBtn.style.display = 'block';
-      } else {
-        scrollTopBtn.style.display = 'none';
-      }
-    });
-
-    document.getElementById('scrollTopBtn').addEventListener('click', function() {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
-
-    // Переключение темы
-    document.getElementById('theme-toggle').addEventListener('click', function() {
-      const currentTheme = document.documentElement.getAttribute('data-theme');
-      const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-      document.documentElement.setAttribute('data-theme', newTheme);
-      showNotification(`Тема изменена на ${newTheme === 'dark' ? 'тёмную' : 'светлую'}`, 2000);
-    });
   </script>
+  <script src="/scripts.js"></script>
 </body>
 </html>

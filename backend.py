@@ -696,8 +696,16 @@ async def serve_main_page():
     return FileResponse("index.html")
 
 @app.get("/analyst")
-async def serve_analyst_page():
-    """Альтернативный путь к странице анализа"""
+async def serve_analyst_page(request: Request):
+    """Страница анализа с поддержкой параметров URL"""
+    # Логируем запрос с параметрами
+    client_info = get_client_info(request)
+    log_with_client_info(
+        logger.info,
+        f"Запрос страницы аналитики с параметрами: {dict(request.query_params)}",
+        request
+    )
+    
     return FileResponse("./analyst.html")
 
 # API маршруты
@@ -2150,6 +2158,34 @@ async def get_district_properties(request_data: DistrictPropertiesRequest, reque
         # Загружаем данные
         df = load_csv_data(changes_path, request)
         
+        # ФИЛЬТРАЦИЯ: используем более умный поиск районов
+        location_columns = ['location', 'Location', 'district', 'District', 'region', 'Region']
+        location_column = None
+        
+        for col in location_columns:
+            if col in df.columns:
+                location_column = col
+                break
+        
+        if location_column:
+            # Создаем паттерн для поиска района
+            # Ищем точное совпадение, но учитываем, что в данных может быть полное название с доп. информацией
+            district_patterns = [
+                # Точное совпадение (отдельное слово)
+                rf'\b{re.escape(normalized_district)}\b',
+                # Совпадение в начале строки
+                rf'^{re.escape(normalized_district)}',
+                # Совпадение как отдельное значение через запятую
+                rf'{re.escape(normalized_district)}(?=,|$)',
+            ]
+            
+            # Объединяем все паттерны
+            combined_pattern = '|'.join(district_patterns)
+            pattern = re.compile(combined_pattern, re.IGNORECASE)
+            
+            # Фильтруем данные
+            df = df[df[location_column].astype(str).str.contains(pattern, na=False)]
+        
         # Обрабатываем данные для получения объявлений с изменениями
         properties = process_district_properties(df, start_date, end_date, request)
         
@@ -2200,30 +2236,28 @@ def process_district_properties(df: pd.DataFrame, start_date: date, end_date: da
                     if not (start_date <= curr_date <= end_date):
                         continue
                     
-                    # Вычисляем процент изменения
-                    if prev_price is None or prev_price == 0 or curr_price is None:
-                        continue
-                    
-                    change_percent = ((curr_price - prev_price) / prev_price) * 100
-                    
-                    # Используем процент из колонки если доступен
-                    if i-1 < len(percentages) and percentages[i-1] is not None:
-                        # Проверяем, что проценты примерно совпадают
-                        calculated_percent = ((curr_price - prev_price) / prev_price) * 100
-                        if abs(percentages[i-1] - calculated_percent) < 5:
-                            change_percent = percentages[i-1]
-                    
-                    # Фильтрация аномальных изменений
-                    if abs(change_percent) > 150:
-                        continue
-                    
-                    price_changes.append({
-                        "date_from": prev_date.strftime('%Y-%m-%d'),
-                        "date_to": curr_date.strftime('%Y-%m-%d'),
-                        "price_from": prev_price,
-                        "price_to": curr_price,
-                        "change_percent": round(change_percent, 2)
-                    })
+                    # Вычисляем процент изменения (ИСПРАВЛЕННАЯ ЧАСТЬ)
+                    if prev_price is not None and prev_price > 0 and curr_price is not None:
+                        change_percent = ((curr_price - prev_price) / prev_price) * 100
+                        
+                        # Используем процент из колонки если доступен
+                        if i-1 < len(percentages) and percentages[i-1] is not None:
+                            # Проверяем, что проценты примерно совпадают
+                            calculated_percent = ((curr_price - prev_price) / prev_price) * 100
+                            if abs(percentages[i-1] - calculated_percent) < 5:
+                                change_percent = percentages[i-1]
+                        
+                        # Фильтрация аномальных изменений
+                        if abs(change_percent) > 150:
+                            continue
+                        
+                        price_changes.append({
+                            "date_from": prev_date.strftime('%Y-%m-%d'),
+                            "date_to": curr_date.strftime('%Y-%m-%d'),
+                            "price_from": prev_price,
+                            "price_to": curr_price,
+                            "change_percent": round(change_percent, 2)
+                        })
             
             # Если есть изменения в периоде - добавляем объявление
             if price_changes:
