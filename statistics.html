@@ -333,18 +333,18 @@
       const modal = document.getElementById('districtModalSimple');
       const {
         district,
+        full_district, // Получаем полное название
         avg_change,
         changes_count
       } = districtData;
       
-      // Update modal header
+      // Update modal header - показываем короткое название
       document.getElementById('districtNameSimple').textContent = district;
       document.getElementById('districtChangeValueSimple').textContent = 
         `${avg_change >= 0 ? '+' : ''}${avg_change}%`;
       
-      // Теперь показывает количество объявлений
       document.getElementById('districtChangesCountSimple').textContent = 
-        `${changes_count} объявлений`;
+        `${changes_count} изменений`;
       document.getElementById('districtPeriodSimple').textContent = 
         `${currentPeriod.days || '3'} дня`;
       
@@ -359,8 +359,8 @@
       // Open modal
       modal.classList.add('active');
       
-      // Load district properties
-      loadDistrictPropertiesSimple(district, changes_count);
+      // Load district properties используя ПОЛНОЕ название
+      loadDistrictPropertiesSimple(full_district || district, changes_count);
     }
 
     // Load district properties from API
@@ -377,7 +377,7 @@
             'Content-Type': 'application/json',
           },
           body: JSON.stringify({
-            district: districtName,
+            district: districtName, // Теперь передаем ПОЛНОЕ название
             ...periodData
           })
         });
@@ -390,7 +390,7 @@
         
         // ОБНОВЛЯЕМ счетчик на реальное количество объявлений
         document.getElementById('districtChangesCountSimple').textContent = 
-          `${properties.length} объявлений`;
+          `${properties.length} изменений`;
         
         displayPropertiesSimple(properties);
         
@@ -548,8 +548,14 @@
           const countText = this.querySelector('.district-count').textContent;
           const changesCount = parseInt(countText);
           
+          // ВАЖНО: Используем full_district для поиска объявлений
+          // Нужно как-то получить full_district для этого района
+          // Для этого сохраним full_district в data-атрибут карточки
+          const fullDistrict = this.getAttribute('data-full-district');
+          
           openDistrictModalSimple({
             district: district,
+            full_district: fullDistrict, // Передаем полное название
             avg_change: parseFloat(changeText.replace('+', '')),
             changes_count: changesCount
           });
@@ -564,8 +570,11 @@
           const countText = this.querySelector('.district-count').textContent;
           const changesCount = parseInt(countText);
           
+          const fullDistrict = this.getAttribute('data-full-district');
+          
           openDistrictModalSimple({
             district: district,
+            full_district: fullDistrict, // Передаем полное название
             avg_change: parseFloat(changeText),
             changes_count: changesCount
           });
@@ -939,15 +948,16 @@
         
         console.log(`📈 Топ растущие районы: ${topGrowingDistricts.length}`);
         
-        // Создаем промисы для загрузки количества объявлений для каждого района
-        const districtPromises = topGrowingDistricts.map(async (district, index) => {
-          const propertiesCount = await loadRealPropertiesCount(district.district);
-          
-          return `
-            <div class="district-card district-growing" style="border-left: 4px solid #10b981;">
+        // Создаем карточки районов
+        let districtsHTML = '';
+        topGrowingDistricts.forEach((district, index) => {
+          districtsHTML += `
+            <div class="district-card district-growing" 
+                style="border-left: 4px solid #10b981;"
+                data-full-district="${district.full_district || district.district}">
               <div>
                 <div class="district-name">${index + 1}. ${district.district}</div>
-                <div class="district-count">${propertiesCount || district.changes_count} объявлений</div>
+                <div class="district-count">${district.changes_count} объявлений</div>
               </div>
               <div class="district-change change-positive" style="color: #10b981; font-weight: 600;">
                 +${district.avg_change}%
@@ -956,9 +966,7 @@
           `;
         });
         
-        // Ждем загрузки всех данных и отображаем
-        const districtsHTML = await Promise.all(districtPromises);
-        updateElement('growingDistricts', districtsHTML.join(''));
+        updateElement('growingDistricts', districtsHTML);
       } else {
         updateElement('growingDistricts', '<div class="muted" style="text-align: center; padding: 20px;">Нет растущих районов с ≥10 изменениями</div>');
       }
@@ -970,15 +978,16 @@
         
         console.log(`📉 Топ падающие районы: ${topDecliningDistricts.length}`);
         
-        // Создаем промисы для загрузки количества объявлений для каждого района
-        const districtPromises = topDecliningDistricts.map(async (district, index) => {
-          const propertiesCount = await loadRealPropertiesCount(district.district);
-          
-          return `
-            <div class="district-card district-declining" style="border-left: 4px solid #ef4444;">
+        // Создаем карточки районов
+        let districtsHTML = '';
+        topDecliningDistricts.forEach((district, index) => {
+          districtsHTML += `
+            <div class="district-card district-declining" 
+                style="border-left: 4px solid #ef4444;"
+                data-full-district="${district.full_district || district.district}">
               <div>
                 <div class="district-name">${index + 1}. ${district.district}</div>
-                <div class="district-count">${propertiesCount || district.changes_count} объявлений</div>
+                <div class="district-count">${district.changes_count} объявлений</div>
               </div>
               <div class="district-change change-negative" style="color: #ef4444; font-weight: 600;">
                 ${district.avg_change}%
@@ -987,9 +996,7 @@
           `;
         });
         
-        // Ждем загрузки всех данных и отображаем
-        const districtsHTML = await Promise.all(districtPromises);
-        updateElement('decliningDistricts', districtsHTML.join(''));
+        updateElement('decliningDistricts', districtsHTML);
       } else {
         updateElement('decliningDistricts', '<div class="muted" style="text-align: center; padding: 20px;">Нет падающих районов с ≥10 изменениями</div>');
       }

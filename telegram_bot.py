@@ -1,11 +1,13 @@
 import logging
 import time
 import re
+import gc
+import psutil
+import os
+import asyncio
 from telegram import Bot
 from telegram.error import TelegramError
-import asyncio
-import os
-from collections import defaultdict
+from collections import OrderedDict
 from datetime import datetime, timedelta
 
 class LogMonitor:
@@ -17,7 +19,15 @@ class LogMonitor:
         self.bot = Bot(token=bot_token)
         self.last_position_parser = 0
         self.last_position_analysis = 0
-        self.warning_tracker = defaultdict(list)
+        
+        # Исправление: OrderedDict с ограничением вместо defaultdict
+        self.warning_tracker = OrderedDict()
+        self.max_warning_keys = 500  # лимит ключей
+        
+        # Мониторинг памяти
+        self.cycle_count = 0
+        self.memory_log_interval = 50
+        
         self.setup_logging()
         
     def setup_logging(self):
@@ -50,15 +60,44 @@ class LogMonitor:
         if not warning_key:
             self.logger.info(f"Пропускаем warning (нет ключа): {line}")
             return False
+        
         current_time = datetime.now()
-        self.warning_tracker[warning_key] = [
-            timestamp for timestamp in self.warning_tracker[warning_key] 
-            if current_time - timestamp < timedelta(minutes=1)
-        ]
+        
+        # Очищаем старые записи для этого ключа
+        if warning_key in self.warning_tracker:
+            self.warning_tracker[warning_key] = [
+                timestamp for timestamp in self.warning_tracker[warning_key] 
+                if current_time - timestamp < timedelta(minutes=1)
+            ]
+        
+        # Добавляем новую запись
+        if warning_key not in self.warning_tracker:
+            self.warning_tracker[warning_key] = []
         self.warning_tracker[warning_key].append(current_time)
+        
+        # Ограничиваем размер tracker'а
+        self._cleanup_warning_tracker()
+        
         should_send = len(self.warning_tracker[warning_key]) >= 2
         self.logger.info(f"Warning ключ: '{warning_key}' - повторений: {len(self.warning_tracker[warning_key])} - отправлять: {should_send}")
         return should_send
+    
+    def _cleanup_warning_tracker(self):
+        """Очистка warning tracker от старых и избыточных данных"""
+        current_time = datetime.now()
+        
+        # Удаляем старые записи (старше 5 минут)
+        for key in list(self.warning_tracker.keys()):
+            self.warning_tracker[key] = [
+                ts for ts in self.warning_tracker[key] 
+                if current_time - ts < timedelta(minutes=5)
+            ]
+            if not self.warning_tracker[key]:
+                del self.warning_tracker[key]
+        
+        # Ограничиваем общее количество ключей
+        while len(self.warning_tracker) > self.max_warning_keys:
+            self.warning_tracker.popitem(last=False)
     
     def parse_parser_log_line(self, line):
         """Парсинг строки лога парсера и определение типа события"""
@@ -100,7 +139,6 @@ class LogMonitor:
 
     def parse_analysis_log_line(self, line):
         """Парсинг строки лога аналитики пользователей"""
-        # Паттерн для логов аналитики
         analysis_pattern = r'(\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2},\d+) - __main__ - INFO - \[([^\]]+)\] - \[([^\]]+), ([^\]]+), провайдер: ([^\]]+)\] - Анализ данных: район=([^,]+), период=([^:]+): новых=(\d+), исчезнувших=(\d+), изменений_цен=(\d+), тип_клиента=(\w+)'
         
         match = re.search(analysis_pattern, line)
@@ -150,15 +188,12 @@ class LogMonitor:
         event_type, match_groups, full_line = self.parse_analysis_log_line(line)
         
         if event_type == 'user_analysis':
-            # Распаковываем группы из регулярного выражения
             (timestamp, ip, country, city, provider, 
              district, period, new_count, disappeared_count, 
              price_changes, client_type) = match_groups
             
-            # Форматируем timestamp (убираем миллисекунды)
             clean_timestamp = timestamp.split(',')[0]
             
-            # Создаем красивое сообщение
             message = (
                 f"📊 <b>АНАЛИТИКА ПОЛЬЗОВАТЕЛЯ</b>\n"
                 f"<b>Время:</b> {clean_timestamp}\n"
@@ -182,6 +217,22 @@ class LogMonitor:
         except OSError:
             return 0
 
+    def log_memory_usage(self):
+        """Логирование использования памяти"""
+        try:
+            process = psutil.Process(os.getpid())
+            memory_mb = process.memory_info().rss / 1024 / 1024
+            self.logger.info(f"Memory usage: {memory_mb:.2f} MB, "
+                           f"Warning keys: {len(self.warning_tracker)}, "
+                           f"Cycles: {self.cycle_count}")
+            
+            # Принудительный сбор мусора если память растет
+            if memory_mb > 500:  # если больше 500MB
+                gc.collect()
+                self.logger.info("Принудительный сбор мусора выполнен")
+        except Exception as e:
+            self.logger.error(f"Ошибка мониторинга памяти: {e}")
+
     async def monitor_parser_log(self):
         """Мониторинг лога парсера"""
         self.logger.info(f"Запуск мониторинга файла парсера: {self.parser_log_file}")
@@ -189,18 +240,32 @@ class LogMonitor:
         
         while True:
             try:
+                self.cycle_count += 1
+                
+                # Логируем использование памяти периодически
+                if self.cycle_count % self.memory_log_interval == 0:
+                    self.log_memory_usage()
+                    self._cleanup_warning_tracker()  # Дополнительная очистка
+                
                 current_size = self.get_file_size(self.parser_log_file)
                 if current_size < self.last_position_parser:
                     self.last_position_parser = 0
+                
                 if current_size > self.last_position_parser:
                     with open(self.parser_log_file, 'r', encoding='utf-8') as file:
                         file.seek(self.last_position_parser)
-                        new_lines = file.readlines()
+                        
+                        # Читаем по одной строке вместо readlines() для экономии памяти
+                        while True:
+                            line = file.readline()
+                            if not line:
+                                break
+                            line = line.strip()
+                            if line:
+                                await self.process_parser_log_line(line)
+                        
                         self.last_position_parser = file.tell()
-                    for line in new_lines:
-                        line = line.strip()
-                        if line:
-                            await self.process_parser_log_line(line)
+                
                 await asyncio.sleep(5)
             except FileNotFoundError:
                 self.logger.error(f"Файл логов парсера не найден: {self.parser_log_file}")
@@ -219,15 +284,22 @@ class LogMonitor:
                 current_size = self.get_file_size(self.analysis_log_file)
                 if current_size < self.last_position_analysis:
                     self.last_position_analysis = 0
+                
                 if current_size > self.last_position_analysis:
                     with open(self.analysis_log_file, 'r', encoding='utf-8') as file:
                         file.seek(self.last_position_analysis)
-                        new_lines = file.readlines()
+                        
+                        # Читаем по одной строке
+                        while True:
+                            line = file.readline()
+                            if not line:
+                                break
+                            line = line.strip()
+                            if line:
+                                await self.process_analysis_log_line(line)
+                        
                         self.last_position_analysis = file.tell()
-                    for line in new_lines:
-                        line = line.strip()
-                        if line:
-                            await self.process_analysis_log_line(line)
+                
                 await asyncio.sleep(5)
             except FileNotFoundError:
                 self.logger.error(f"Файл логов аналитики не найден: {self.analysis_log_file}")
