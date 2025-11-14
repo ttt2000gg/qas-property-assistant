@@ -1675,44 +1675,44 @@ async def get_property_types_distribution(request_data: PropertyTypesRequest, re
 
         # Сортируем по убыванию количества
         sorted_types = type_counts.sort_values(ascending=False)
-
-        # Берем топ-3 типа
         top_types = sorted_types.head(3)
 
         result_data = []
         other_count = 0
 
-        # Добавляем топ-3 типа
-        for prop_type, count in top_types.items():
-            percentage = (count / total_count) * 100
-            result_data.append({
-                "type": str(prop_type),
-                "count": int(count),
-                "percentage": round(percentage, 2)
-            })
-
-        # Все остальные типы объединяем в "Другие"
-        other_types = sorted_types.iloc[3:]  # Все после топ-3
-        other_count = other_types.sum() if not other_types.empty else 0
-
-        if other_count > 0:
-            other_percentage = (other_count / total_count) * 100
-            result_data.append({
-                "type": "Другие",
-                "count": int(other_count),
-                "percentage": round(other_percentage, 2)
-            })
+        # Если типов 3 или меньше - показываем все
+        if len(sorted_types) <= 3:
+            for prop_type, count in sorted_types.items():
+                percentage = (count / total_count) * 100
+                result_data.append({
+                    "type": str(prop_type),
+                    "count": int(count),
+                    "percentage": round(percentage, 2)
+                })
         else:
-            other_count += count
-            other_types.append(f"{prop_type}({count})")
-
-        if other_count > 0:
-            other_percentage = (other_count / total_count) * 100
-            result_data.append({
-                "type": "Другие",
-                "count": int(other_count),
-                "percentage": round(other_percentage, 2)
-            })
+            # Берем топ-3 типа
+            top_types = sorted_types.head(3)
+            
+            # Добавляем топ-3 типа
+            for prop_type, count in top_types.items():
+                percentage = (count / total_count) * 100
+                result_data.append({
+                    "type": str(prop_type),
+                    "count": int(count),
+                    "percentage": round(percentage, 2)
+                })
+            
+            # Все остальные типы объединяем в "Другие"
+            other_types = sorted_types.iloc[3:]  # Все после топ-3
+            other_count = other_types.sum() if not other_types.empty else 0
+            
+            if other_count > 0:
+                other_percentage = (other_count / total_count) * 100
+                result_data.append({
+                    "type": "Другие",
+                    "count": int(other_count),
+                    "percentage": round(other_percentage, 2)
+                })
         
         # Сортируем по убыванию количества
         result_data.sort(key=lambda x: x["count"], reverse=True)
@@ -2471,20 +2471,55 @@ async def get_district_properties(request_data: DistrictPropertiesRequest, reque
                 # Парсим изменения из строки в структурированный формат
                 changes_str = prop_copy.get('changes', '')
                 if changes_str and str(changes_str).lower() != 'nan':
-                    pairs = parse_date_price_pairs(changes_str)
                     
-                    # Создаем историю изменений
+                    # ИСПОЛЬЗУЕМ ТУ ЖЕ ЛОГИКУ ЧТО И В process_price_changes_data!
+                    periods = re.split(r';\s*', changes_str.strip()) if changes_str else []
+                    
+                    # Получаем проценты изменений если есть
+                    percentages = []
+                    if 'procentage' in prop_copy and prop_copy.get('procentage'):
+                        perc_str = str(prop_copy.get('procentage', ''))
+                        perc_parts = re.split(r',\s*', perc_str)
+                        for part in perc_parts:
+                            perc = parse_percentage_str(part.strip())
+                            if perc is not None:
+                                percentages.append(perc)
+                    
                     history = []
-                    if len(pairs) >= 2:
-                        for i in range(1, len(pairs)):
-                            prev_date, prev_price = pairs[i-1]
-                            curr_date, curr_price = pairs[i]
+                    percent_index = 0
+                    
+                    # Обрабатываем каждый период отдельно (КАК В process_price_changes_data)
+                    for period in periods:
+                        period = period.strip()
+                        if not period:
+                            continue
                             
-                            # Проверяем, попадает ли изменение в нужный период
-                            if start_date <= curr_date <= end_date:
-                                # Вычисляем процент изменения
-                                if prev_price is not None and prev_price > 0 and curr_price is not None:
+                        # Парсим пары в этом периоде
+                        pairs_in_period = parse_date_price_pairs(period)
+                        
+                        # Если есть как минимум одна пара old->new, пробегаем по ним
+                        if len(pairs_in_period) >= 2:
+                            for i in range(1, len(pairs_in_period)):
+                                prev_date, prev_price = pairs_in_period[i-1]
+                                curr_date, curr_price = pairs_in_period[i]
+                                
+                                # Проверяем, попадает ли изменение в нужный период
+                                if not (start_date <= curr_date <= end_date):
+                                    continue
+                                
+                                # Определяем процент изменения:
+                                change_percent = None
+                                if percent_index < len(percentages) and percentages[percent_index] is not None:
+                                    change_percent = percentages[percent_index]
+                                else:
+                                    # вычисляем по ценам, защищаемся от деления на 0
+                                    if prev_price is None or prev_price == 0 or curr_price is None:
+                                        continue
                                     change_percent = ((curr_price - prev_price) / prev_price) * 100
+                                
+                                percent_index += 1
+                                
+                                if change_percent is not None:
                                     direction = "↑" if change_percent >= 0 else "↓"
                                     
                                     history.append({

@@ -1148,21 +1148,19 @@
             // Сортируем по количеству (по убыванию)
             allTypes.sort((a, b) => b.count - a.count);
             
-            // Берем топ-3 типа
-            const topTypes = allTypes.slice(0, 3);
-            
-            // Все остальные объединяем в "Другие"
-            const otherTypes = allTypes.slice(3);
+            // Берем топ-3 типа, но не больше чем есть вообще
+            const topTypes = allTypes.slice(0, Math.min(3, allTypes.length));
+
+            // Все остальные объединяем в "Другие" только если они ЕСТЬ
+            const otherTypes = allTypes.slice(Math.min(3, allTypes.length));
             const otherTotalCount = otherTypes.reduce((sum, item) => sum + item.count, 0);
             const otherTotalPercentage = otherTypes.reduce((sum, item) => sum + item.percentage, 0);
-            
+
             // Создаем финальный массив данных
-            const finalDistribution = [
-              ...topTypes
-            ];
-            
-            // Добавляем "Другие" только если есть что добавлять
-            if (otherTotalCount > 0) {
+            const finalDistribution = [...topTypes];
+
+            // Добавляем "Другие" только если есть реально другие типы (не пустой массив)
+            if (otherTypes.length > 0 && otherTotalCount > 0) {
               finalDistribution.push({
                 type: "Другие",
                 count: otherTotalCount,
