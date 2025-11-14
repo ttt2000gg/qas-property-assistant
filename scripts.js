@@ -946,7 +946,9 @@
           async function fetchChartData(startDate, endDate, district = null) {
             try {
               const body = { start_date: startDate, end_date: endDate };
-              if (district) body.district = district;
+              if (district && district.trim() !== '') {
+                body.district = district;
+              }
               const response = await fetch('/api/price-dynamics', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
@@ -960,7 +962,7 @@
             } catch (error) { throw error; }
           }
     
-          function createChart(chartData, districtName) {
+          function createChart(chartData, district) {
             const canvas = document.getElementById('price-chart');
             if (!canvas || !window.Chart) return;
             const ctx = canvas.getContext('2d');
@@ -982,9 +984,12 @@
             });
             const data = safeChartData.map(item => item.avg_price_change);
           
-            const titleText = districtName
-              ? `Динамика среднего изменения цен на недвижимость в районе ${districtName}`
+            // ИСПРАВЛЕНИЕ: Правильно отображаем район в заголовке
+            const titleText = district && district.trim() !== '' 
+              ? `Динамика среднего изменения цен на недвижимость в районе ${district}`
               : 'Динамика среднего изменения цен на недвижимость в Дубае';
+          
+            console.log('📊 Строим график для района:', district, 'точек данных:', data.length);
           
             priceChart = new Chart(ctx, {
               type: 'line',
@@ -1026,7 +1031,7 @@
             const chartLoading = document.getElementById('chart-loading');
             const chartContainer = document.getElementById('chart-container');
             const chartError = document.getElementById('chart-error-message');
-    
+          
             if (!startDate || !endDate) {
               showChartError('Пожалуйста, выберите обе даты для графика');
               return;
@@ -1035,7 +1040,16 @@
               showChartError('Дата начала не может быть позже даты окончания');
               return;
             }
-    
+          
+            // ВАЖНОЕ ИСПРАВЛЕНИЕ: Получаем район из поля ввода если не передан явно
+            if (!district) {
+              const districtInput = document.getElementById('district-input');
+              if (districtInput && districtInput.value.trim()) {
+                district = districtInput.value.trim();
+                console.log('📊 Using district from input:', district);
+              }
+            }
+          
             if (fpChartStart && fpChartEnd) {
               try {
                 // set visible datepickers to chosen dates (keeps UI consistent)
@@ -1043,11 +1057,11 @@
                 fpChartEnd.setDate(endDate, true);
               } catch (e) { /* ignore */ }
             }
-    
+          
             if (chartLoading) chartLoading.style.display = 'block';
             if (chartError) chartError.style.display = 'none';
             if (chartContainer) chartContainer.style.display = 'none';
-    
+          
             try {
               const chartData = await fetchChartData(startDate, endDate, district);
               if (chartData && chartData.length > 0) {
@@ -1767,7 +1781,7 @@
                 const chartResponse = await fetch('/api/price-dynamics', {
                   method: 'POST',
                   headers: { 'Content-Type': 'application/json' },
-                  body: JSON.stringify({ start_date: startDate, end_date: endDate, district })
+                  body: JSON.stringify({ start_date: startDate, end_date: endDate, district }) // ← ВАЖНО: передаем district
                 });
                 if (chartResponse.ok) {
                   chartData = await chartResponse.json();
@@ -1786,8 +1800,13 @@
               const displayData = prepareDisplayData(payloadWithChart, data.period.start, data.period.end, data.district);
               displayResults(displayData);
               
-              // Автоматически строим график за тот же диапазон
-              generateChartWithDates(startDate, endDate, district);
+              // ВАЖНОЕ ИСПРАВЛЕНИЕ: Строим график с правильными данными
+              if (chartData && chartData.length > 0) {
+                createChart(chartData, district);
+                const chartContainer = document.getElementById('chart-container');
+                if (chartContainer) chartContainer.style.display = 'block';
+              }
+              
               // Строим круговую диаграмму типов недвижимости
               generatePropertyTypesChart(district, endDate);
             } catch (error) {
@@ -2231,6 +2250,54 @@
               }
               finally { 
                 if (loading) loading.style.display = 'none'; 
+              }
+            }
+          }
+          function autoLoadAnalyticsFromParams() {
+            const params = parseUrlParams();
+            
+            if (params.district) {
+              console.log('Auto-loading analytics for district:', params.district);
+              
+              // Заполняем поле района
+              const districtInput = document.getElementById('district-input');
+              if (districtInput) {
+                districtInput.value = params.district;
+                selectedDistrict = params.district;
+                console.log('District set to:', params.district);
+              }
+              
+              // Заполняем даты если они есть
+              if (params.startDate && params.endDate) {
+                const startDateInput = document.getElementById('start-date');
+                const endDateInput = document.getElementById('end-date');
+                
+                if (startDateInput && endDateInput) {
+                  startDateInput.value = params.startDate;
+                  endDateInput.value = params.endDate;
+                  
+                  // Обновляем Flatpickr если он инициализирован
+                  try {
+                    if (window.flatpickr) {
+                      const startPicker = startDateInput._flatpickr;
+                      const endPicker = endDateInput._flatpickr;
+                      if (startPicker) startPicker.setDate(params.startDate);
+                      if (endPicker) endPicker.setDate(params.endDate);
+                    }
+                  } catch (e) {
+                    console.warn('Flatpickr update error:', e);
+                  }
+                  
+                  console.log('Dates set to:', params.startDate, params.endDate);
+                  
+                  // Автоматически запускаем анализ с задержкой
+                  setTimeout(() => {
+                    console.log('Auto-triggering analysis...');
+                    if (typeof onAnalyze === 'function') {
+                      onAnalyze();
+                    }
+                  }, 1500);
+                }
               }
             }
           }

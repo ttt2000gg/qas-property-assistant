@@ -2599,3 +2599,71 @@
       display: block;
       overflow: visible !important;
     }
+
+    /* Стили для выбора порога */
+    .threshold-selector {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .threshold-btn {
+      padding: 10px 16px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: var(--transition-fast);
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .threshold-btn:hover {
+      background: var(--surface-secondary);
+      border-color: var(--primary);
+    }
+
+    .threshold-btn.active {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+
+    .price-change-chip {
+      display: inline-block !important;
+      white-space: nowrap !important;
+      max-width: fit-content !important;
+      width: auto !important;
+    }
+    
+    .property-detail-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 3px 0;
+    }
+    
+    .property-detail-label {
+      color: var(--muted);
+      font-size: 13px;
+    }
+    
+    .property-detail-value {
+      color: var(--text);
+      font-weight: 500;
+      font-size: 13px;
+    }
+    
+    .property-item-simple {
+      border: 1px solid var(--border);
+      padding: 16px;
+      border-radius: 10px;
+      margin-bottom: 16px;
+      background: var(--surface);
+    }
+
+    

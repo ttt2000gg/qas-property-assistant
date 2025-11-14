@@ -19,7 +19,7 @@ import backoff
 import glob
 from pathlib import Path
 
-PARSE_START_TIME = "11:00"
+PARSE_START_TIME = "19:07"
 
 logging.basicConfig(
     level=logging.INFO,

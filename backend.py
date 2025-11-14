@@ -522,17 +522,23 @@ def get_district_file_path(district: str, file_type: str) -> str:
     # Если нашли подходящее название, используем его файловое представление
     if matching_district and matching_district in DISPLAY_TO_FILE_MAPPING:
         file_district = DISPLAY_TO_FILE_MAPPING[matching_district]
+        logger.debug(f"🔍 Найден файловый район: '{file_district}' для отображаемого '{matching_district}'")
     else:
         # Если название не найдено, пытаемся преобразовать пробелы и специальные символы в подчеркивания
         file_district = re.sub(r'[^\w]', '_', district)
         file_district = re.sub(r'_+', '_', file_district)
         file_district = file_district.strip('_')
+        logger.warning(f"⚠️ Район '{district}' не найден в маппинге, используем преобразованное: '{file_district}'")
     
     file_map = {
         "changes": f"price_changes--{file_district}.csv",
         "chart": f"price_changes--{file_district}.csv"  # Для совместимости
     }
-    return os.path.join(BASE_ANALYTICS_PATH, file_map[file_type])
+    
+    full_path = os.path.join(BASE_ANALYTICS_PATH, file_map[file_type])
+    logger.debug(f"📁 Полный путь к файлу: {full_path}")
+    
+    return full_path
 
 def load_csv_data(path: str, request: Request = None) -> pd.DataFrame:
     try:
@@ -1120,7 +1126,7 @@ def fill_missing_dates(df: pd.DataFrame, start_date: date, end_date: date) -> pd
 
 @app.post("/api/price-dynamics")
 async def get_price_dynamics(date_range: ChartDateRange, request: Request):
-    """БЫСТРАЯ версия графика - использует кэш"""
+    """БЫСТРАЯ версия графика - использует кэш только для общего графика"""
     client_info = get_client_info(request)
     
     try:
@@ -1130,30 +1136,33 @@ async def get_price_dynamics(date_range: ChartDateRange, request: Request):
         if start_date < min_date:
             start_date = min_date
             logger.info(f"📅 Корректируем дату начала графика на {min_date}")
+
+        # ВАЖНОЕ ИСПРАВЛЕНИЕ: Используем кэш ТОЛЬКО если район НЕ указан (общий график)
+        # Для конкретного района всегда вычисляем в реальном времени
+        if not date_range.district or not date_range.district.strip():
+            # График для всего Дубая - используем кэш
+            cached_chart_data = analytics_generator.load_cached_chart_data(
+                start_date, 
+                date_range.end_date, 
+                None  # Без района
+            )
+            
+            if cached_chart_data:
+                log_with_client_info(
+                    logger.info,
+                    f"📈 График из кэша (все районы): {len(cached_chart_data)} точек, "
+                    f"период={start_date} - {date_range.end_date}",
+                    request
+                )
+                return JSONResponse(content=cached_chart_data)
         
-        # Пытаемся загрузить из кэша ВМЕСТО вычислений
-        cached_chart_data = analytics_generator.load_cached_chart_data(
-            start_date, 
-            date_range.end_date, 
-            date_range.district
+        # Для конкретного района или если кэша нет - вычисляем в реальном времени
+        log_with_client_info(
+            logger.info,
+            f"🔄 Вычисляем график в реальном времени для района: {date_range.district if date_range.district else 'все районы'}",
+            request
         )
-        
-        if cached_chart_data:
-            log_with_client_info(
-                logger.info,
-                f"📈 График из кэша: {len(cached_chart_data)} точек, "
-                f"период={start_date} - {date_range.end_date}",
-                request
-            )
-            return JSONResponse(content=cached_chart_data)
-        else:
-            # Fallback на вашу старую логику
-            log_with_client_info(
-                logger.info,
-                f"🔄 Вычисляем график в реальном времени",
-                request
-            )
-            return await calculate_chart_original(date_range, request)
+        return await calculate_chart_original(date_range, request)
         
     except Exception as e:
         log_with_client_info(
@@ -1207,34 +1216,86 @@ async def calculate_chart_original(date_range: ChartDateRange, request: Request)
             except Exception:
                 return None
 
-        # Собираем данные из всех доступных районов
+        # ВАЖНОЕ ИСПРАВЛЕНИЕ: Логируем что именно обрабатываем
+        log_with_client_info(
+            logger.info,
+            f"🔍 Начинаем обработку графика: район='{date_range.district}', "
+            f"период={date_range.start_date} - {date_range.end_date}",
+            request
+        )
+
+        # Собираем данные из ВСЕХ районов если район не указан
+        # Если район указан - обрабатываем ТОЛЬКО его
         all_changes = []
         processed_districts = 0
         
-        districts_to_process = PALM_KEYWORDS_DISPLAY
-        # Если указали конкретный район — пробуем работать только с ним
-        if date_range.district:
+        # ВАЖНОЕ ИСПРАВЛЕНИЕ: Если указан конкретный район - обрабатываем только его
+        if date_range.district and date_range.district.strip():
             # Нормализуем ввод пользователя и ищем совпадение
             normalized_input = normalize_district_name(date_range.district)
-            matching_districts = [d for d in PALM_KEYWORDS_DISPLAY if normalize_district_name(d) == normalized_input]
+            matching_districts = []
             
-            if matching_districts:
-                districts_to_process = [matching_districts[0]]
-            else:
-                # Если не нашли точного совпадения, ищем частичное
-                similar_districts = [d for d in PALM_KEYWORDS_DISPLAY if normalized_input in normalize_district_name(d)]
-                if similar_districts:
-                    districts_to_process = [similar_districts[0]]
-                else:
-                    districts_to_process = [date_range.district]
+            # Ищем точное совпадение
+            for display_name in PALM_KEYWORDS_DISPLAY:
+                if normalize_district_name(display_name) == normalized_input:
+                    matching_districts = [display_name]
+                    log_with_client_info(
+                        logger.info,
+                        f"✅ Найден точный match: '{display_name}' для запроса '{date_range.district}'",
+                        request
+                    )
+                    break
+            
+            # Если не нашли точного совпадения, ищем частичное
+            if not matching_districts:
+                for display_name in PALM_KEYWORDS_DISPLAY:
+                    if normalized_input in normalize_district_name(display_name):
+                        matching_districts = [display_name]
+                        log_with_client_info(
+                            logger.info,
+                            f"✅ Найден частичный match: '{display_name}' для запроса '{date_range.district}'",
+                            request
+                        )
+                        break
+            
+            # Если все еще не нашли, используем оригинальное название
+            if not matching_districts:
+                matching_districts = [date_range.district]
+                log_with_client_info(
+                    logger.warning,
+                    f"⚠️ Район '{date_range.district}' не найден в списке, используем как есть",
+                    request
+                )
+            
+            districts_to_process = matching_districts
+        else:
+            # Если район не указан - обрабатываем ВСЕ районы (старая логика)
+            districts_to_process = PALM_KEYWORDS_DISPLAY
 
-        # Остальной код функции остается без изменений...
+        log_with_client_info(
+            logger.info,
+            f"📊 Обрабатываем {len(districts_to_process)} районов: {districts_to_process}",
+            request
+        )
+
+        # Обрабатываем найденные районы
         for district in districts_to_process:
             try:
                 changes_path = get_district_file_path(district, "changes")
                 if not os.path.exists(changes_path):
-                    log_with_client_info(logger.debug, f"Файл не найден для района {district}: {changes_path}", request)
+                    log_with_client_info(
+                        logger.warning, 
+                        f"❌ Файл не найден для района {district}: {changes_path}", 
+                        request
+                    )
                     continue
+                    
+                log_with_client_info(
+                    logger.debug,
+                    f"📁 Загружаем данные из: {changes_path}",
+                    request
+                )
+                    
                 df = load_csv_data(changes_path, request)
                 district_changes = process_chart_data(df, date_range.start_date, date_range.end_date, request)
 
@@ -1262,23 +1323,47 @@ async def calculate_chart_original(date_range: ChartDateRange, request: Request)
                     if filtered:
                         all_changes.extend(filtered)
                         processed_districts += 1
-                        log_with_client_info(logger.debug, f"Обработан район {district}: {len(filtered)} изменений (из {before_cnt}, отброшено {dropped_cnt})", request)
+                        log_with_client_info(
+                            logger.debug, 
+                            f"✅ Обработан район {district}: {len(filtered)} изменений (из {before_cnt}, отброшено {dropped_cnt})", 
+                            request
+                        )
                     else:
-                        log_with_client_info(logger.debug, f"После фильтрации аномалий в районе {district} не осталось данных (отброшено {dropped_cnt})", request)
+                        log_with_client_info(
+                            logger.warning, 
+                            f"❌ После фильтрации в районе {district} не осталось данных (отброшено {dropped_cnt})", 
+                            request
+                        )
                 else:
-                    log_with_client_info(logger.debug, f"Нет данных изменений для района {district} в указанный период", request)
+                    log_with_client_info(
+                        logger.warning, 
+                        f"❌ Нет данных изменений для района {district} в указанный период", 
+                        request
+                    )
             except Exception as e:
-                log_with_client_info(logger.warning, f"Ошибка при обработке района {district}: {str(e)}", request)
+                log_with_client_info(
+                    logger.error, 
+                    f"💥 Ошибка при обработке района {district}: {str(e)}", 
+                    request
+                )
                 continue
             
         # Если нет данных, пытаемся найти данные за ближайший доступный период
         if not all_changes:
-            log_with_client_info(logger.warning, "Нет данных для указанного периода, пытаемся найти ближайшие доступные данные", request)
+            log_with_client_info(
+                logger.warning, 
+                "🔄 Нет данных для указанного периода, пытаемся найти ближайшие доступные данные", 
+                request
+            )
             all_changes = await find_available_chart_data(date_range.start_date, date_range.end_date, request)
         
         # Если все еще нет данных, возвращаем пустой список
         if not all_changes:
-            log_with_client_info(logger.warning, "Не удалось найти данные для построения графика", request)
+            log_with_client_info(
+                logger.error, 
+                "💥 Не удалось найти данные для построения графика", 
+                request
+            )
             return JSONResponse(content=[])
         
         # Группируем все изменения по дате
@@ -1286,10 +1371,10 @@ async def calculate_chart_original(date_range: ChartDateRange, request: Request)
 
         # Защита: убедимся, что колонка date и avg_price_change существуют и корректны
         if 'date' not in all_changes_df.columns:
-            log_with_client_info(logger.error, "В данных отсутствует колонка 'date'", request)
+            log_with_client_info(logger.error, "💥 В данных отсутствует колонка 'date'", request)
             return JSONResponse(content=[])
         if 'avg_price_change' not in all_changes_df.columns:
-            log_with_client_info(logger.error, "В данных отсутствует колонка 'avg_price_change'", request)
+            log_with_client_info(logger.error, "💥 В данных отсутствует колонка 'avg_price_change'", request)
             return JSONResponse(content=[])
 
         # Приводим к datetime и к числу, удаляем NaN
@@ -1315,17 +1400,26 @@ async def calculate_chart_original(date_range: ChartDateRange, request: Request)
                 "avg_price_change": round(row['avg_price_change'], 2)
             })
         
+        log_with_client_info(
+            logger.info,
+            f"🎉 График построен: {len(result)} точек, "
+            f"район={date_range.district if date_range.district else 'все районы'}, "
+            f"обработано {processed_districts} районов, "
+            f"всего изменений: {len(all_changes)}",
+            request
+        )
+        
         return JSONResponse(content=result)
         
     except Exception as e:
         log_with_client_info(
             logger.error,
-            f"Ошибка генерации графика: {str(e)}, "
+            f"💥 Ошибка генерации графика: {str(e)}, "
             f"тип_клиента={client_info['client_type']}",
             request
         )
         raise HTTPException(status_code=500, detail=f"Error generating chart data: {str(e)}")
-    pass
+    
 # Вспомогательные функции
 def extract_price_value(price_str: str) -> Optional[float]:
     if not price_str or "Ask for price" in price_str:
@@ -2057,9 +2151,10 @@ def extract_district_name_from_filename(filename):
         return None
 
 class StatisticsDateRange(BaseModel):
-    days: Optional[int] = 3  # 3, 7, 14 дней
+    days: Optional[int] = 3
     start_date: Optional[date] = None
     end_date: Optional[date] = None
+    min_changes_threshold: Optional[int] = 10 
 
 @app.post("/api/statistics/price-changes")
 async def get_price_changes_statistics(date_range: StatisticsDateRange, request: Request):
@@ -2113,7 +2208,7 @@ async def get_price_changes_statistics(date_range: StatisticsDateRange, request:
         )
         raise HTTPException(status_code=500, detail=str(e))
 
-async def calculate_statistics_original(date_range: StatisticsDateRange, request: Request):  # ИЗМЕНИТЬ параметры
+async def calculate_statistics_original(date_range: StatisticsDateRange, request: Request):
     try:
         # Определяем даты периода
         end_date = date.today()
@@ -2126,10 +2221,13 @@ async def calculate_statistics_original(date_range: StatisticsDateRange, request
         else:
             # Период по дням
             days = date_range.days if date_range.days in [3, 7, 14] else 3
-            start_date = end_date - timedelta(days=days-1)  # Включая начальную дату
+            start_date = end_date - timedelta(days=days-1)
             period_type = f"{days}_days"
         
-        # ОСТАЛЬНОЙ КОД БЕЗ ИЗМЕНЕНИЙ...
+        # Получаем порог из запроса (по умолчанию 10)
+        min_threshold = getattr(date_range, 'min_changes_threshold', 10)
+        print(f"🔧 [BACKEND] Получен порог: {min_threshold}")
+        print(f"🔧 [BACKEND] Данные запроса: {date_range.dict()}")
         analytics_path = "./csv_data/csv_analytics"
         
         # Проверяем существование пути
@@ -2151,7 +2249,7 @@ async def calculate_statistics_original(date_range: StatisticsDateRange, request
         
         price_changes_files = glob.glob(os.path.join(analytics_path, "price_changes--*.csv"))
         
-        district_changes = []
+        district_changes = []  # Районы для топов (с учетом порога)
         all_districts_data = []  # Все районы без фильтрации
         processed_files = 0
         skipped_files = 0
@@ -2173,13 +2271,19 @@ async def calculate_statistics_original(date_range: StatisticsDateRange, request
                 district_data = {
                     'district': district_name,
                     'avg_change': round(avg_change, 2),
-                    'changes_count': changes_count
+                    'changes_count': changes_count,
+                    'full_district': district_name
                 }
                 all_districts_data.append(district_data)
                 
-                # Для топов - только с ≥10 изменениями
-                if changes_count >= 10:
+                # ВАЖНО: Для топов - только с ВЫБРАННЫМ порогом изменений
+                if changes_count >= min_threshold:
                     district_changes.append(district_data)
+                    print(f"✅ [BACKEND] Район '{district_name}' добавлен (изменений: {changes_count}, порог: {min_threshold})")
+                else:
+                    print(f"❌ [BACKEND] Район '{district_name}' отфильтрован (изменений: {changes_count}, порог: {min_threshold})")
+        
+        print(f"📊 [BACKEND] Итог: {len(all_districts_data)} всех районов, {len(district_changes)} с порогом {min_threshold}")
         
         # ФИЛЬТРАЦИЯ: Убираем районы с аномальными средними значениями
         filtered_districts = [
@@ -2193,7 +2297,7 @@ async def calculate_statistics_original(date_range: StatisticsDateRange, request
             if -50 <= d['avg_change'] <= 50
         ]
         
-        # Сортируем районы по изменению цены
+        # Сортируем районы по изменению цены (ТОЛЬКО те, что прошли порог)
         growing_districts = sorted([d for d in filtered_districts if d['avg_change'] > 0], 
                                  key=lambda x: x['avg_change'], reverse=True)[:5]
         
@@ -2221,22 +2325,26 @@ async def calculate_statistics_original(date_range: StatisticsDateRange, request
                 'days': (end_date - start_date).days + 1
             },
             'dubai_average_change': round(dubai_avg_change, 2) if dubai_avg_change is not None else None,
-            'growing_districts': growing_districts,
-            'declining_districts': declining_districts,
+            'growing_districts': growing_districts,  # УЖЕ отфильтрованные по порогу
+            'declining_districts': declining_districts,  # УЖЕ отфильтрованные по порогу
             'total_districts_analyzed': len(filtered_districts),  # Только значимые районы
             'total_changes_count': total_changes_count,
             'all_districts_count': len(filtered_all_districts),   # Все районы
             'all_changes_count': total_count_all,                 # Все изменения
-            'min_changes_threshold': 10,
+            'min_changes_threshold': min_threshold,               # Использованный порог
+            'all_districts_sorted': filtered_all_districts,       # Все районы (для отладки)
             'debug_info': {
                 'total_files_found': len(price_changes_files),
                 'files_processed': processed_files,
                 'files_skipped': skipped_files,
                 'all_districts_before_filtering': len(all_districts_data),
                 'significant_districts_after_filtering': len(filtered_districts),
-                'all_districts_after_filtering': len(filtered_all_districts)
+                'all_districts_after_filtering': len(filtered_all_districts),
+                'used_threshold': min_threshold
             }
-        }      
+        }
+        
+        print(f"✅ Результат: {len(growing_districts)} растущих, {len(declining_districts)} падающих районов")
         return result
         
     except Exception as e:
@@ -2311,8 +2419,20 @@ class DistrictPropertiesRequest(BaseModel):
 
 @app.post("/api/statistics/district-properties")
 async def get_district_properties(request_data: DistrictPropertiesRequest, request: Request):
-    """Получить объявления для конкретного района"""
+    """Получить объявления для конкретного района с фильтрацией по периоду"""
     try:
+        # Определяем период фильтрации
+        end_date = date.today()
+        if request_data.start_date and request_data.end_date:
+            start_date = request_data.start_date
+            end_date = request_data.end_date
+        elif request_data.days:
+            start_date = end_date - timedelta(days=request_data.days-1)
+        else:
+            start_date = end_date - timedelta(days=2)  # по умолчанию 3 дня
+        
+        logger.info(f"🔍 Поиск района: '{request_data.district}' за период {start_date} - {end_date}")
+        
         # Загружаем кэш районов
         districts_cache = analytics_generator.load_analytics("districts_cache.json")
         
@@ -2321,43 +2441,81 @@ async def get_district_properties(request_data: DistrictPropertiesRequest, reque
             return JSONResponse(content=[])
         
         district_name = request_data.district.strip()
-        logger.info(f"🔍 Поиск района: '{district_name}'")
         
-        # 1. Прямой поиск
+        # Поиск района
+        properties = []
         if district_name in districts_cache:
             properties = districts_cache[district_name]
-            # ФИЛЬТРУЕМ: только объявления с названием и ценой
-            filtered_properties = [
-                p for p in properties 
-                if (p.get('title') and str(p.get('title')).strip() and 
-                    str(p.get('title')).lower() not in ['nan', 'none', ''] and
-                    p.get('price') and str(p.get('price')).strip() and
-                    str(p.get('price')).lower() not in ['nan', 'none', ''])
-            ]
-            logger.info(f"✅ Найдено {len(filtered_properties)} объявлений для '{district_name}' (из {len(properties)} всего)")
-            return JSONResponse(content=filtered_properties[:15])
+        else:
+            # Поиск по подстроке
+            matching_districts = []
+            for cached_district in districts_cache.keys():
+                if district_name.lower() in cached_district.lower():
+                    matching_districts.append(cached_district)
+            
+            if matching_districts:
+                best_match = max(matching_districts, key=lambda x: len(x))
+                properties = districts_cache[best_match]
         
-        # 2. Поиск по подстроке
-        matching_districts = []
-        for cached_district in districts_cache.keys():
-            if district_name.lower() in cached_district.lower():
-                matching_districts.append(cached_district)
+        if not properties:
+            logger.warning(f"❌ Район '{district_name}' не найден")
+            return JSONResponse(content=[])
         
-        if matching_districts:
-            best_match = max(matching_districts, key=lambda x: len(x))
-            properties = districts_cache[best_match]
-            filtered_properties = [
-                p for p in properties 
-                if (p.get('title') and str(p.get('title')).strip() and 
-                    str(p.get('title')).lower() not in ['nan', 'none', ''] and
-                    p.get('price') and str(p.get('price')).strip() and
-                    str(p.get('price')).lower() not in ['nan', 'none', ''])
-            ]
-            logger.info(f"✅ Найдено {len(filtered_properties)} объявлений для '{best_match}' (запрос: '{district_name}')")
-            return JSONResponse(content=filtered_properties[:15])
+        # ФИЛЬТРАЦИЯ: Оставляем только объявления с изменениями в указанный период
+        filtered_properties = []
+        for prop in properties:
+            try:
+                # Копируем свойство чтобы не менять оригинал
+                prop_copy = prop.copy()
+                
+                # Парсим изменения из строки в структурированный формат
+                changes_str = prop_copy.get('changes', '')
+                if changes_str and str(changes_str).lower() != 'nan':
+                    pairs = parse_date_price_pairs(changes_str)
+                    
+                    # Создаем историю изменений
+                    history = []
+                    if len(pairs) >= 2:
+                        for i in range(1, len(pairs)):
+                            prev_date, prev_price = pairs[i-1]
+                            curr_date, curr_price = pairs[i]
+                            
+                            # Проверяем, попадает ли изменение в нужный период
+                            if start_date <= curr_date <= end_date:
+                                # Вычисляем процент изменения
+                                if prev_price is not None and prev_price > 0 and curr_price is not None:
+                                    change_percent = ((curr_price - prev_price) / prev_price) * 100
+                                    direction = "↑" if change_percent >= 0 else "↓"
+                                    
+                                    history.append({
+                                        "from_date": prev_date.strftime('%Y-%m-%d'),
+                                        "to_date": curr_date.strftime('%Y-%m-%d'),
+                                        "old_price": prev_price,
+                                        "new_price": curr_price,
+                                        "change_percent": round(change_percent, 2),
+                                        "direction": direction
+                                    })
+                    
+                    # Если есть изменения в указанный период - добавляем объявление
+                    if history:
+                        prop_copy['history'] = history
+                        filtered_properties.append(prop_copy)
+                
+            except Exception as e:
+                logger.debug(f"Ошибка при обработке объявления: {e}")
+                continue
         
-        logger.warning(f"❌ Район '{district_name}' не найден")
-        return JSONResponse(content=[])
+        # Дополнительная фильтрация: только объявления с названием и ценой
+        final_properties = [
+            p for p in filtered_properties 
+            if (p.get('title') and str(p.get('title')).strip() and 
+                str(p.get('title')).lower() not in ['nan', 'none', ''] and
+                p.get('price') and str(p.get('price')).strip() and
+                str(p.get('price')).lower() not in ['nan', 'none', ''])
+        ]
+        
+        logger.info(f"✅ Найдено {len(final_properties)} объявлений для '{district_name}' с изменениями в периоде {start_date} - {end_date}")
+        return JSONResponse(content=final_properties[:15])
         
     except Exception as e:
         logger.error(f"❌ Ошибка загрузки объявлений: {e}")
