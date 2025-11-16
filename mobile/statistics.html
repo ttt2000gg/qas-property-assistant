@@ -1,0 +1,1356 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark"> 
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Общая статистика - ping</title>
+  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="cosmic-bg"></div>
+  <div class="floating-particles" id="particles-container"></div>
+  <div class="orb o1" aria-hidden="true"></div>
+  <div class="orb o2" aria-hidden="true"></div>
+  <div class="noise" aria-hidden="true"></div>
+
+  <div class="container">
+    <div class="enhanced-topbar">
+      <a href="/" class="glow-button">
+        <i class="fas fa-arrow-left"></i> Назад к карте
+      </a>
+      
+      <h1 class="brand-title" style="margin-left: -170px;">QAS Property Dubai</h1>
+    </div>
+
+    <div class="enhanced-card">
+      <h1>Аналитика рынка недвижимости Дубая</h1>
+      <p style="text-align: center; color: var(--muted); margin-top: -10px; margin-bottom: 20px;">
+        Расширенная статистика и динамика цен в реальном времени
+      </p>
+
+      <!-- Выбор периода -->
+      <div class="form-container">
+        <div class="form-row">
+          <div class="field">
+            <label class="label">Период анализа</label>
+            <div class="period-selector-enhanced">
+              <button class="period-btn-enhanced active" data-days="3">
+                <i class="fas fa-calendar-day"></i> 3 дня
+              </button>
+              <button class="period-btn-enhanced" data-days="7">
+                <i class="fas fa-calendar-week"></i> 7 дней
+              </button>
+              <button class="period-btn-enhanced" data-days="14">
+                <i class="fas fa-calendar-alt"></i> 14 дней
+              </button>
+              <button class="period-btn-enhanced" id="custom-period-btn">
+                <i class="fas fa-cogs"></i> Произвольный период
+              </button>
+            </div>
+        </div>
+
+        <div class="custom-period-enhanced" id="custom-period" style="display: none;">
+          <div class="field">
+            <label for="start-date" class="label">Дата начала</label>
+            <input type="text" id="start-date" class="date-input" placeholder="Выберите дату" />
+          </div>
+          <div class="field">
+            <label for="end-date" class="label">Дата окончания</label>
+            <input type="text" id="end-date" class="date-input" placeholder="Выберите дату" />
+          </div>
+          <div class="field">
+            <button class="glow-button" onclick="loadStatisticsWithCustomPeriod()">
+              <i class="fas fa-chart-line"></i> Применить период
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="field">
+          <label class="label">Минимальное количество изменений для показа</label>
+          <div class="period-selector-enhanced">
+            <button class="period-btn-enhanced active" data-threshold="10">
+              <i class="fas fa-chart-bar"></i> ≥10 изменений
+            </button>
+            <button class="period-btn-enhanced" data-threshold="5">
+              <i class="fas fa-chart-line"></i> ≥5 изменений
+            </button>
+            <button class="period-btn-enhanced" data-threshold="1">
+              <i class="fas fa-map-marked-alt"></i> Все районы
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="loading-enhanced" id="loading">
+        <div class="spinner-enhanced"></div>
+        <p class="muted">Загружаем статистику, пожалуйста подождите…</p>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+
+      <div class="grid" id="results" style="display:none;">
+        <div class="center" id="period-info" style="color:var(--muted); margin-bottom: 20px;"></div>
+
+        <!-- Вкладки -->
+        <div class="tab-enhanced">
+          <div class="tab-btn active" data-tab="overview">
+            <i class="fas fa-chart-pie"></i> Обзор
+          </div>
+          <div class="tab-btn" data-tab="districts">
+            <i class="fas fa-map-marked-alt"></i> Районы
+          </div>
+          <div class="tab-btn" data-tab="trends">
+            <i class="fas fa-trending-up"></i> Тренды
+          </div>
+        </div>
+
+        <!-- Контент вкладок -->
+        <div class="tab-content active" id="overview-tab">
+          <!-- Основная статистика -->
+          <div class="animated-stats" id="stats">
+            <div class="stat-item">
+              <div class="stat-label">Среднее изменение цен</div>
+              <div class="stat-number" id="dubai-average-change">0%</div>
+              <div id="dubai-trend"></div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-label" id="significant-districts-label">Районов с ≥10 изменениями</div>
+              <div class="stat-number" id="significant-districts-count">0</div>
+              <div id="significant-districts-description">соответствуют фильтру</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-label">Всего районов</div>
+              <div class="stat-number" id="all-districts-count">0</div>
+              <div>проанализировано</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-label">Всего изменений</div>
+              <div class="stat-number" id="total-changes-count">0</div>
+              <div>цен</div>
+            </div>
+          </div>
+
+          <!-- График динамики цен по всему Дубаю -->
+          <div class="chart-container-statistics">
+            <h3 style="text-align: center; margin-bottom: 20px; color: var(--text);">
+              <i class="fas fa-chart-line"></i> Динамика среднего изменения цен в Дубае
+            </h3>
+            
+            <div class="loading-enhanced" id="chart-loading" style="display:none;">
+              <div class="spinner-enhanced"></div>
+              <p class="muted">Строим график, пожалуйста подождите…</p>
+            </div>
+
+            <div id="chart-container" style="display: none;">
+              <div class="chart-wrapper">
+                <canvas id="price-chart"></canvas>
+              </div>
+            </div>
+
+            <div class="error" id="chart-error-message" style="display:none; margin-top:12px;"></div>
+          </div>
+        </div>
+        </div>
+
+        <div class="tab-content" id="districts-tab">
+          <!-- Топы районов -->
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+            <!-- Растущие районы -->
+            <div>
+              <div id="growingDistricts" class="districts-list">
+                <div class="muted">Загрузка...</div>
+              </div>
+            </div>
+            
+            <div>
+              <div id="decliningDistricts" class="districts-list">
+                <div class="muted">Загрузка...</div>
+              </div>
+            </div>
+
+        <div class="tab-content" id="trends-tab">
+          <div class="chart-container">
+            <div class="chart-placeholder">
+              <i class="fas fa-project-diagram" style="font-size: 2rem; margin-right: 10px;"></i>
+              График рыночных трендов и прогнозов
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Плавающая кнопка действий -->
+  <div class="floating-action-btn" id="action-btn">
+    <i class="fas fa-bolt"></i>
+  </div>
+  
+
+  <!-- Уведомление -->
+  <div class="notification" id="notification">
+    <div id="notification-message">Уведомление</div>
+    <div class="progress-bar">
+      <div class="progress-fill" id="notification-progress"></div>
+    </div>
+  </div>
+    <!-- Simple District Modal -->
+  <div class="district-modal-simple" id="districtModalSimple">
+    <div class="district-modal-content-simple">
+      <div class="district-modal-header-simple">
+        <button class="district-modal-close-simple" id="districtModalCloseSimple">
+          <i class="fas fa-times"></i>
+        </button>
+        <h2 class="district-modal-title-simple">
+          <span id="districtNameSimple">Downtown Dubai</span>
+          <span class="district-modal-badge-simple" id="districtChangeSimple">
+            <i class="fas fa-chart-line"></i>
+            <span id="districtChangeValueSimple">+5.2%</span>
+          </span>
+        </h2>
+        <div class="district-modal-subtitle-simple">
+          <span class="district-modal-badge-simple">
+            <i class="fas fa-sync-alt"></i>
+            <span id="districtChangesCountSimple">10 изменений</span>
+          </span>
+          <span class="district-modal-badge-simple">
+            <i class="fas fa-calendar"></i>
+            <span id="districtPeriodSimple">3 дня</span>
+          </span>
+          
+          <button class="glow-button full-analytics-btn" id="fullAnalyticsBtn" 
+                  style="margin-left: 180px; margin-top: -40px;">
+            <i class="fas fa-chart-bar"></i> Полная аналитика
+          </button>
+        </div>
+      </div>
+      
+      <div class="district-modal-body-simple">
+        <div class="properties-list-simple" id="propertiesListSimple">
+          <div class="modal-loading-simple">
+            <div class="modal-loading-spinner-simple"></div>
+            Загрузка объявлений...
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- External libs -->
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/ru.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+
+  <script>
+
+    // Проверка на мобильное устройство
+    if (/Android|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)) {
+        // Если мы на основном домене, а не на мобильном
+        if (window.location.hostname === 'qas-property.me') {
+            // Перенаправляем на мобильную версию
+            var mobileUrl = 'https://m.qas-property.me' + window.location.pathname;
+            window.location.href = mobileUrl;
+        }
+    }
+
+    // Создание частиц для фона
+    function createParticles() {
+      const container = document.getElementById('particles-container');
+      const particleCount = 30;
+      
+      for (let i = 0; i < particleCount; i++) {
+        const particle = document.createElement('div');
+        particle.classList.add('particle');
+        
+        // Случайные свойства
+        const size = Math.random() * 5 + 2;
+        const posX = Math.random() * 100;
+        const posY = Math.random() * 100;
+        const color = `rgba(${Math.floor(Math.random() * 100 + 155)}, ${Math.floor(Math.random() * 100 + 155)}, 255, 0.5)`;
+        const delay = Math.random() * 20;
+        const duration = Math.random() * 20 + 20;
+        
+        particle.style.width = `${size}px`;
+        particle.style.height = `${size}px`;
+        particle.style.left = `${posX}%`;
+        particle.style.top = `${posY}%`;
+        particle.style.background = color;
+        particle.style.animationDelay = `${delay}s`;
+        particle.style.animationDuration = `${duration}s`;
+        
+        container.appendChild(particle);
+      }
+    }
+
+    // Показать уведомление
+    function showNotification(message, duration = 5000) {
+      const notification = document.getElementById('notification');
+      const messageEl = document.getElementById('notification-message');
+      const progress = document.getElementById('notification-progress');
+      
+      messageEl.textContent = message;
+      notification.classList.add('show');
+      
+      // Анимация прогресса
+      progress.style.width = '100%';
+      progress.style.transition = `width ${duration}ms linear`;
+      
+      setTimeout(() => {
+        progress.style.width = '0%';
+        setTimeout(() => {
+          notification.classList.remove('show');
+        }, 300);
+      }, duration);
+    }
+
+    // Анимация чисел
+    function animateValue(element, start, end, duration) {
+      let startTimestamp = null;
+      const step = (timestamp) => {
+        if (!startTimestamp) startTimestamp = timestamp;
+        const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+        const value = Math.floor(progress * (end - start) + start);
+        element.textContent = value;
+        if (progress < 1) {
+          window.requestAnimationFrame(step);
+        }
+      };
+      window.requestAnimationFrame(step);
+    }
+
+    let currentPeriod = { days: 3 };
+    let flatpickrStart, flatpickrEnd;
+    // ======================== District Modal Functions ========================
+
+    // Simple District Modal functionality
+    function initDistrictModalSimple() {
+      const modal = document.getElementById('districtModalSimple');
+      const closeBtn = document.getElementById('districtModalCloseSimple');
+      
+      // Close modal
+      closeBtn.addEventListener('click', () => {
+        modal.classList.remove('active');
+      });
+      
+      // Close on backdrop click
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) {
+          modal.classList.remove('active');
+        }
+      });
+    }
+
+    // Open district modal with properties
+    function openDistrictModalSimple(districtData) {
+      const modal = document.getElementById('districtModalSimple');
+      const {
+        district,
+        full_district, // Получаем полное название
+        avg_change,
+        changes_count
+      } = districtData;
+      
+      // Update modal header - показываем короткое название
+      document.getElementById('districtNameSimple').textContent = district;
+      document.getElementById('districtChangeValueSimple').textContent = 
+        `${avg_change >= 0 ? '+' : ''}${avg_change}%`;
+      
+      document.getElementById('districtChangesCountSimple').textContent = 
+        `${changes_count} изменений`;
+      document.getElementById('districtPeriodSimple').textContent = 
+        `${currentPeriod.days || '3'} дня`;
+      
+      // Show loading state
+      document.getElementById('propertiesListSimple').innerHTML = `
+        <div class="modal-loading-simple">
+          <div class="modal-loading-spinner-simple"></div>
+          Загрузка объявлений...
+        </div>
+      `;
+      
+      // Open modal
+      modal.classList.add('active');
+      
+      // Load district properties используя ПОЛНОЕ название
+      loadDistrictPropertiesSimple(full_district || district, changes_count);
+    }
+
+    // Load district properties from API
+    async function loadDistrictPropertiesSimple(districtName, expectedChangesCount) {
+      try {
+        // Get the selected period
+        const periodData = currentPeriod.days ? 
+          { days: currentPeriod.days } : 
+          { start_date: currentPeriod.start_date, end_date: currentPeriod.end_date };
+        
+        const response = await fetch('/api/statistics/district-properties', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            district: districtName, // Теперь передаем ПОЛНОЕ название
+            ...periodData
+          })
+        });
+        
+        if (!response.ok) {
+          throw new Error(`Ошибка сервера: ${response.status}`);
+        }
+        
+        const properties = await response.json();
+        
+        // ОБНОВЛЯЕМ счетчик на реальное количество объявлений
+        document.getElementById('districtChangesCountSimple').textContent = 
+          `${properties.length} изменений`;
+        
+        displayPropertiesSimple(properties);
+        
+      } catch (error) {
+        console.error('Error loading properties:', error);
+        
+        // В случае ошибки показываем ожидаемое количество
+        document.getElementById('districtChangesCountSimple').textContent = 
+          `${expectedChangesCount || 'неизвестно'} объявлений`;
+        
+        document.getElementById('propertiesListSimple').innerHTML = `
+          <div class="empty-properties-simple">
+            <i class="fas fa-exclamation-triangle"></i>
+            <h3>Ошибка загрузки</h3>
+            <p>Не удалось загрузить объявления: ${error.message}</p>
+          </div>
+        `;
+      }
+    }
+
+    function displayPropertiesSimple(properties) {
+      const container = document.getElementById('propertiesListSimple');
+      
+      console.log('📋 Полученные свойства:', properties);
+      
+      if (!properties || properties.length === 0) {
+        container.innerHTML = `
+          <div class="empty-properties-simple">
+            <i class="fas fa-home"></i>
+            <h3>Нет объявлений</h3>
+            <p>В этом районе нет объявлений с полной информацией</p>
+          </div>
+        `;
+        return;
+      }
+      
+      const propertiesHTML = properties.map((property, index) => {
+        // Используем правильные поля из данных
+        const title = property.title || 'Название не указано';
+        const price = property.price ? `${property.price} ${property.currency || 'AED'}` : 'Цена не указана';
+        const propertyType = property.property_type || 'Не указан';
+        const location = property.location || 'Не указан';
+        const area = property.size ? `${property.size} sqft` : 'Не указана';
+        const bedrooms = property.bedrooms || 'Не указано';
+        const bathrooms = property.bathrooms || 'Не указано';
+        const url = property.url || '#';
+        
+        // Форматируем историю изменений как в аналитике
+        let changesHTML = '';
+        if (property.history && Array.isArray(property.history) && property.history.length > 0) {
+          changesHTML = `
+            <div style="margin-top: 10px;">
+              <div style="font-weight: 600; font-size: 12px; margin-bottom: 8px; color: var(--text);">
+                История изменений цены:
+              </div>
+              <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+          `;
+          
+          property.history.forEach(change => {
+            const up = change.direction === '↑' || change.change_percent > 0;
+            const changePercent = Math.abs(change.change_percent || 0);
+            
+            changesHTML += `
+              <div class="price-change-chip" style="${up ? 'color:#10b981;background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.3);' : 'color:#ef4444;background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.3);'} padding: 6px 10px; border-radius: 8px; font-size: 12px; display: inline-block; white-space: nowrap;">
+                <b>${change.from_date || ''} → ${change.to_date || ''}:</b> ${change.old_price || ''} → ${change.new_price || ''}
+                <span style="font-weight:800;margin-left:6px;">(${change.direction || (up ? '↑' : '↓')}${changePercent.toFixed(2)}%)</span>
+              </div>
+            `;
+          });
+          
+          changesHTML += `
+              </div>
+            </div>
+          `;
+        } else if (property.changes && property.changes !== 'nan') {
+          // Парсим старый формат "2025-10-05 - 599221, 2025-11-05 - 659143"
+          const changesArray = property.changes.split(', ');
+          let parsedChanges = [];
+          
+          for (let i = 0; i < changesArray.length - 1; i += 2) {
+            const currentChange = changesArray[i].split(' - ');
+            const nextChange = changesArray[i + 1] ? changesArray[i + 1].split(' - ') : null;
+            
+            if (currentChange.length === 2 && nextChange && nextChange.length === 2) {
+              const date1 = currentChange[0];
+              const price1 = currentChange[1];
+              const date2 = nextChange[0];
+              const price2 = nextChange[1];
+              
+              if (date1 && price1 && date2 && price2) {
+                const price1Num = parseFloat(price1);
+                const price2Num = parseFloat(price2);
+                const changePercent = ((price2Num - price1Num) / price1Num) * 100;
+                const up = changePercent > 0;
+                
+                parsedChanges.push({
+                  from_date: date1,
+                  to_date: date2,
+                  old_price: price1 + ' AED',
+                  new_price: price2 + ' AED',
+                  direction: up ? '↑' : '↓',
+                  change_percent: Math.abs(changePercent)
+                });
+              }
+            }
+          }
+          
+          if (parsedChanges.length > 0) {
+            changesHTML = `
+              <div style="margin-top: 10px;">
+                <div style="font-weight: 600; font-size: 12px; margin-bottom: 8px; color: var(--text);">
+                  История изменений цены:
+                </div>
+                <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+            `;
+            
+            parsedChanges.forEach(change => {
+              const up = change.direction === '↑';
+              
+              changesHTML += `
+                <div class="price-change-chip" style="${up ? 'color:#10b981;background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.3);' : 'color:#ef4444;background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.3);'} padding: 6px 10px; border-radius: 8px; font-size: 12px; display: inline-block; white-space: nowrap;">
+                  <b>${change.from_date} → ${change.to_date}:</b> ${change.old_price} → ${change.new_price}
+                  <span style="font-weight:800;margin-left:6px;">(${change.direction}${change.change_percent.toFixed(2)}%)</span>
+                </div>
+              `;
+            });
+            
+            changesHTML += `
+                </div>
+              </div>
+            `;
+          }
+        }
+        
+        return `
+          <div class="property-item-simple" style="border: 1px solid var(--border); padding: 15px; border-radius: 8px; margin-bottom: 15px;">
+            <h3 class="property-title-simple" style="margin: 0 0 12px 0; color: var(--text); font-size: 16px;">
+              ${index + 1}. ${title}
+            </h3>
+            
+            <div class="property-details-simple" style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 14px;">
+              <div class="property-detail-row">
+                <span class="property-detail-label" style="font-weight: 600;">Цена:</span>
+                <span class="property-detail-value">${price}</span>
+              </div>
+              
+              <div class="property-detail-row">
+                <span class="property-detail-label" style="font-weight: 600;">Тип:</span>
+                <span class="property-detail-value">${propertyType}</span>
+              </div>
+              
+              <div class="property-detail-row">
+                <span class="property-detail-label" style="font-weight: 600;">Район:</span>
+                <span class="property-detail-value">${location}</span>
+              </div>
+              
+              <div class="property-detail-row">
+                <span class="property-detail-label" style="font-weight: 600;">Площадь:</span>
+                <span class="property-detail-value">${area}</span>
+              </div>
+              
+              <div class="property-detail-row">
+                <span class="property-detail-label" style="font-weight: 600;">Спальни:</span>
+                <span class="property-detail-value">${bedrooms}</span>
+              </div>
+              
+              <div class="property-detail-row">
+                <span class="property-detail-label" style="font-weight: 600;">Ванные:</span>
+                <span class="property-detail-value">${bathrooms}</span>
+              </div>
+            </div>
+            
+            ${changesHTML}
+            
+            ${url && url !== '#' ? `
+              <div style="margin-top: 12px;">
+                <a href="${url}" target="_blank" class="property-link-simple" 
+                  style="color: var(--primary); text-decoration: none; font-size: 14px; font-weight: 500;">
+                  <i class="fas fa-external-link-alt"></i> Ссылка на объявление
+                </a>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+      
+      container.innerHTML = propertiesHTML;
+    }
+
+    // Добавляем обработчик для кнопки аналитики
+    function initFullAnalyticsButton() {
+      const fullAnalyticsBtn = document.getElementById('fullAnalyticsBtn');
+      
+      fullAnalyticsBtn.addEventListener('click', function() {
+        const districtName = document.getElementById('districtNameSimple').textContent;
+        
+        // ОПРЕДЕЛЯЕМ период правильно
+        let startDate, endDate;
+        
+        if (currentPeriod.start_date && currentPeriod.end_date) {
+          // Если выбран произвольный период - используем его
+          startDate = currentPeriod.start_date;
+          endDate = currentPeriod.end_date;
+        } else {
+          // Если выбран период по дням - вычисляем даты
+          const periodDays = currentPeriod.days || 3;
+          endDate = new Date();
+          startDate = new Date();
+          startDate.setDate(endDate.getDate() - (periodDays - 1));
+        }
+        
+        const formatDate = (date) => {
+          if (typeof date === 'string') return date; // Уже отформатирована
+          return date.toISOString().split('T')[0];
+        };
+        
+        const url = `/analyst?district=${encodeURIComponent(districtName)}&start_date=${formatDate(startDate)}&end_date=${formatDate(endDate)}`;
+        
+        // Закрываем модальное окно и переходим на страницу аналитики
+        const modal = document.getElementById('districtModalSimple');
+        modal.classList.remove('active');
+        
+        // Небольшая задержка для плавного перехода
+        setTimeout(() => {
+          window.location.href = url;
+        }, 300);
+      });
+    }
+
+    // Make existing district cards clickable
+    function makeDistrictCardsClickable() {
+      // Add click handlers to growing districts
+      document.querySelectorAll('#growingDistricts .district-card').forEach((card, index) => {
+        card.addEventListener('click', function() {
+          const district = this.querySelector('.district-name').textContent.replace(/^\d+\.\s*/, '');
+          const changeText = this.querySelector('.district-change').textContent;
+          const countText = this.querySelector('.district-count').textContent;
+          const changesCount = parseInt(countText);
+          
+          // ВАЖНО: Используем full_district для поиска объявлений
+          // Нужно как-то получить full_district для этого района
+          // Для этого сохраним full_district в data-атрибут карточки
+          const fullDistrict = this.getAttribute('data-full-district');
+          
+          openDistrictModalSimple({
+            district: district,
+            full_district: fullDistrict, // Передаем полное название
+            avg_change: parseFloat(changeText.replace('+', '')),
+            changes_count: changesCount
+          });
+        });
+      });
+      
+      // Add click handlers to declining districts
+      document.querySelectorAll('#decliningDistricts .district-card').forEach((card, index) => {
+        card.addEventListener('click', function() {
+          const district = this.querySelector('.district-name').textContent.replace(/^\d+\.\s*/, '');
+          const changeText = this.querySelector('.district-change').textContent;
+          const countText = this.querySelector('.district-count').textContent;
+          const changesCount = parseInt(countText);
+          
+          const fullDistrict = this.getAttribute('data-full-district');
+          
+          openDistrictModalSimple({
+            district: district,
+            full_district: fullDistrict, // Передаем полное название
+            avg_change: parseFloat(changeText),
+            changes_count: changesCount
+          });
+        });
+      });
+    }
+
+    // ======================== End District Modal Functions ========================
+
+    // Инициализация при загрузке
+    document.addEventListener('DOMContentLoaded', function() {
+      console.log('Страница статистики загружена');
+      createParticles();
+      initPeriodSelector();
+      initDatePickers();
+      initThresholdSelector();
+      initTabs();
+      initFloatingButton();
+      initDistrictModalSimple();
+      initFullAnalyticsButton();
+      loadStatistics();
+      
+      // Показать приветственное уведомление
+      setTimeout(() => {
+        showNotification('Добро пожаловать в расширенную аналитику QAS Property Dubai!', 4000);
+      }, 1000);
+    });
+
+    function initPeriodSelector() {
+      // Обработчики для кнопок периода
+      document.querySelectorAll('.period-btn-enhanced[data-days]').forEach(btn => {
+        btn.addEventListener('click', function() {
+          document.querySelectorAll('.period-btn-enhanced').forEach(b => b.classList.remove('active'));
+          this.classList.add('active');
+          currentPeriod = { days: parseInt(this.dataset.days) };
+          document.getElementById('custom-period').style.display = 'none';
+          loadStatistics();
+        });
+      });
+
+      // Обработчик для кастомного периода
+      document.getElementById('custom-period-btn').addEventListener('click', function() {
+        document.querySelectorAll('.period-btn-enhanced').forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+        document.getElementById('custom-period').style.display = 'flex';
+      });
+    }
+
+    function initDatePickers() {
+      const today = new Date();
+      const weekAgo = new Date(today.getTime() - 6 * 24 * 60 * 60 * 1000);
+
+      flatpickrStart = flatpickr('#start-date', {
+        dateFormat: 'Y-m-d',
+        locale: 'ru',
+        maxDate: today,
+        defaultDate: weekAgo
+      });
+
+      flatpickrEnd = flatpickr('#end-date', {
+        dateFormat: 'Y-m-d',
+        locale: 'ru',
+        maxDate: today,
+        defaultDate: today
+      });
+    }
+
+    function initTabs() {
+      const tabBtns = document.querySelectorAll('.tab-btn');
+      const tabContents = document.querySelectorAll('.tab-content');
+      
+      tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const tabId = btn.getAttribute('data-tab');
+          
+          // Деактивируем все кнопки и контент
+          tabBtns.forEach(b => b.classList.remove('active'));
+          tabContents.forEach(c => c.classList.remove('active'));
+          
+          // Активируем выбранные
+          btn.classList.add('active');
+          document.getElementById(`${tabId}-tab`).classList.add('active');
+          
+          // УПРАВЛЯЕМ графиком при переключении вкладок
+          if (tabId === 'overview') {
+            console.log('🔄 Switching to overview tab, showing existing chart...');
+            
+            // Просто показываем существующий график, не перестраивая
+            const chartContainer = document.getElementById('chart-container');
+            if (chartContainer && window.statisticsChart) {
+              chartContainer.style.display = 'block';
+              console.log('✅ Chart shown (not rebuilt)');
+            } else if (window.currentStatisticsPeriod && !window.statisticsChart) {
+              // Графика нет, но данные есть - строим впервые
+              console.log('📊 Building chart for the first time...');
+              setTimeout(() => {
+                if (window.updateChartForCurrentPeriod) {
+                  window.updateChartForCurrentPeriod();
+                }
+              }, 50);
+            }
+          } else {
+            // Скрываем график на других вкладках
+            const chartContainer = document.getElementById('chart-container');
+            if (chartContainer) {
+              chartContainer.style.display = 'none';
+            }
+          }
+        });
+      });
+    }
+
+    function initFloatingButton() {
+      const actionBtn = document.getElementById('action-btn');
+      
+      actionBtn.addEventListener('click', () => {
+        // Показать меню действий
+        showNotification('Экспорт данных в процессе...', 3000);
+        
+        // Имитация экспорта
+        setTimeout(() => {
+          showNotification('Данные успешно экспортированы!', 3000);
+        }, 3200);
+      });
+    }
+
+    function loadStatistics() {
+      console.log('🔄 Загрузка статистики для периода:', currentPeriod);
+      if (!currentPeriod.days && !currentPeriod.start_date) currentPeriod = { days: 3 };
+      console.log('🔄 Загрузка статистики для периода:', currentPeriod);
+      // Сохраняем период для графика
+      window.currentStatisticsPeriod = currentPeriod;
+      
+      fetchStatistics(currentPeriod);
+    }
+
+    function loadStatisticsWithCustomPeriod() {
+      const startDate = document.getElementById('start-date').value;
+      const endDate = document.getElementById('end-date').value;
+      
+      if (!startDate || !endDate) {
+        showNotification('Пожалуйста, выберите обе даты', 3000);
+        return;
+      }
+
+      if (new Date(startDate) > new Date(endDate)) {
+        showNotification('Дата начала не может быть позже даты окончания', 3000);
+        return;
+      }
+
+      currentPeriod = { 
+        start_date: startDate, 
+        end_date: endDate 
+      };
+      
+      // Сохраняем период для графика
+      window.currentStatisticsPeriod = currentPeriod;
+      
+      console.log('📅 Custom period set:', currentPeriod);
+      fetchStatistics(currentPeriod);
+    }
+
+    async function fetchStatistics(periodData) {
+      console.log('🔄 Начало загрузки статистики...');
+      const requestData = {
+        ...periodData,
+        min_changes_threshold: currentThreshold
+      };
+      // Показываем загрузку с анимацией прогресса
+      document.getElementById('loading').style.display = 'block';
+      document.getElementById('results').style.display = 'none';
+      
+      const progressFill = document.getElementById('progress-fill');
+      progressFill.style.width = '0%';
+      
+      // Имитация прогресса загрузки
+      let progress = 0;
+      const progressInterval = setInterval(() => {
+        progress += Math.random() * 10;
+        if (progress > 90) progress = 90;
+        progressFill.style.width = `${progress}%`;
+      }, 200);
+      
+      // Обновляем статус
+      updateElement('period-info', '<div class="muted">🔄 Загрузка данных...</div>');
+
+      try {
+        const response = await fetch('/api/statistics/price-changes', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify(requestData)
+        });
+        
+        console.log('📡 Ответ сервера:', response.status);
+        
+        if (!response.ok) {
+          throw new Error(`Ошибка сервера: ${response.status}`);
+        }
+        
+        const data = await response.json();
+        console.log('📊 Данные получены:', data);
+        
+        // Завершаем анимацию прогресса
+        clearInterval(progressInterval);
+        progressFill.style.width = '100%';
+        
+        setTimeout(() => {
+          displayPriceChangesStatistics(data);
+        }, 500);
+        
+      } catch (error) {
+        console.error('❌ Ошибка загрузки статистики:', error);
+        clearInterval(progressInterval);
+        showError('Не удалось загрузить статистику: ' + error.message);
+      } finally {
+        setTimeout(() => {
+          document.getElementById('loading').style.display = 'none';
+        }, 500);
+      }
+    }
+
+    // Функция для загрузки реального количества объявлений
+    async function loadRealPropertiesCount(districtName) {
+      try {
+        const periodData = currentPeriod.days ? 
+          { days: currentPeriod.days } : 
+          { start_date: currentPeriod.start_date, end_date: currentPeriod.end_date };
+        
+        const response = await fetch('/api/statistics/district-properties', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            district: districtName,
+            ...periodData
+          })
+        });
+        
+        if (response.ok) {
+          const properties = await response.json();
+          return properties.length;
+        }
+      } catch (error) {
+        console.error('Error loading properties count:', error);
+      }
+      return null;
+    }
+
+    function debugDistrictsData(data) {
+      console.log('🔍 ДЕТАЛЬНЫЙ ДЕБАГ РАЙОНОВ:');
+      
+      if (data.growing_districts && data.growing_districts.length > 0) {
+        const firstDistrict = data.growing_districts[0];
+        console.log('📈 ПЕРВЫЙ растущий район (все поля):', firstDistrict);
+        console.log('📈 Все поля первого района:', Object.keys(firstDistrict));
+        
+        // Проверим все возможные поля с количеством
+        const countFields = ['changes_count', 'total_price_changes', 'count', 'total_changes', 'price_changes_count'];
+        countFields.forEach(field => {
+          if (firstDistrict[field] !== undefined) {
+            console.log(`📈 Поле "${field}":`, firstDistrict[field]);
+          }
+        });
+      }
+      
+      if (data.all_districts_sorted && data.all_districts_sorted.length > 0) {
+        const firstAllDistrict = data.all_districts_sorted[0];
+        console.log('📊 ПЕРВЫЙ район из all_districts_sorted (все поля):', firstAllDistrict);
+        
+        // Посчитаем районы с разными порогами изменений
+        const thresholds = [1, 5, 10, 20, 50];
+        thresholds.forEach(threshold => {
+          const count = data.all_districts_sorted.filter(d => {
+            // Проверяем все возможные поля с количеством
+            const changes = d.changes_count || d.total_price_changes || d.count || d.total_changes || d.price_changes_count || 0;
+            return changes >= threshold;
+          }).length;
+          console.log(`📊 Районов с ≥${threshold} изменениями: ${count}`);
+        });
+      }
+    }
+    
+    let currentThreshold = 10;
+
+    // Функция инициализации выбора порога
+    function initThresholdSelector() {
+      // Обработчики для кнопок порога
+      document.querySelectorAll('.period-btn-enhanced[data-threshold]').forEach(btn => {
+        btn.addEventListener('click', function() {
+          // Убираем активный класс со всех кнопок порога
+          document.querySelectorAll('.period-btn-enhanced[data-threshold]').forEach(b => b.classList.remove('active'));
+          
+          // Добавляем активный класс к нажатой кнопке
+          this.classList.add('active');
+          
+          // Устанавливаем новый порог
+          currentThreshold = parseInt(this.dataset.threshold);
+          console.log('🎛️ Установлен порог:', currentThreshold);
+          
+          // Перезагружаем статистику с новым порогом
+          loadStatistics();
+        });
+      });
+    }
+
+    async function fetchStatistics(periodData) {
+      console.log('🔄 Загрузка статистики для периода:', periodData, 'с порогом:', currentThreshold);
+      
+      // Сохраняем период для графика
+      window.currentStatisticsPeriod = periodData;
+      
+      const requestData = {
+          ...periodData,
+          min_changes_threshold: currentThreshold
+      };
+      
+      console.log('📤 Отправка запроса с данными:', requestData);
+      
+      // Показываем загрузку с анимацией прогресса
+      document.getElementById('loading').style.display = 'block';
+      document.getElementById('results').style.display = 'none';
+      
+      const progressFill = document.getElementById('progress-fill');
+      progressFill.style.width = '0%';
+      
+      // Имитация прогресса загрузки
+      let progress = 0;
+      const progressInterval = setInterval(() => {
+          progress += Math.random() * 10;
+          if (progress > 90) progress = 90;
+          progressFill.style.width = `${progress}%`;
+      }, 200);
+      
+      // Обновляем статус
+      updateElement('period-info', `<div class="muted">🔄 Загрузка данных (порог: ≥${currentThreshold} изменений)...</div>`);
+
+      try {
+          const response = await fetch('/api/statistics/price-changes', {
+              method: 'POST',
+              headers: {
+                  'Content-Type': 'application/json',
+              },
+              body: JSON.stringify(requestData)
+          });
+          
+          console.log('📡 Ответ сервера:', response.status);
+          
+          if (!response.ok) {
+              throw new Error(`Ошибка сервера: ${response.status}`);
+          }
+          
+          const data = await response.json();
+          console.log('📊 Данные получены:', data);
+          
+          // Завершаем анимацию прогресса
+          clearInterval(progressInterval);
+          progressFill.style.width = '100%';
+          
+          setTimeout(() => {
+              displayPriceChangesStatistics(data);
+          }, 500);
+          
+      } catch (error) {
+          console.error('❌ Ошибка загрузки статистики:', error);
+          clearInterval(progressInterval);
+          showError('Не удалось загрузить статистику: ' + error.message);
+      } finally {
+          setTimeout(() => {
+              document.getElementById('loading').style.display = 'none';
+          }, 500);
+      }
+  }
+
+    async function debugThreshold() {
+      console.log('🔍 Отладочная информация:');
+      console.log('Текущий порог:', currentThreshold);
+      
+      const testData = {
+          days: 3,
+          min_changes_threshold: currentThreshold
+      };
+      
+      const response = await fetch('/api/statistics/price-changes', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify(testData)
+      });
+      
+      const data = await response.json();
+      console.log('Ответ бэкенда:', data);
+      
+      // Проверим какие районы возвращаются
+      if (data.growing_districts) {
+          console.log('Растущие районы с количеством изменений:');
+          data.growing_districts.forEach(district => {
+              console.log(`- ${district.district}: ${district.changes_count} изменений`);
+          });
+      }
+  }
+
+  function displayPriceChangesStatistics(data) {
+    console.log('🎨 Отображение статистики:', data);
+    console.log('📊 Текущий порог отображения:', currentThreshold);
+    
+    // ОБНОВЛЯЕМ ТЕКСТ В ЗАВИСИМОСТИ ОТ ПОРОГА
+    const thresholdText = currentThreshold === 1 ? '≥1 изменениями' : `≥${currentThreshold} изменениями`;
+    updateElement('significant-districts-label', `Районов с ${thresholdText}`);
+    updateElement('significant-districts-description', 'соответствуют фильтру');
+
+    // ОТЛАДКА: Какие данные у нас есть
+    console.log('🔍 Доступные данные:', {
+        growing: data.growing_districts?.length || 0,
+        declining: data.declining_districts?.length || 0,
+        all: data.all_districts_sorted?.length || 0
+    });
+
+    // ВАЖНО: Если growing_districts/declining_districts не содержат changes_count,
+    // используем all_districts_sorted для фильтрации
+    let filteredGrowingDistricts = [];
+    let filteredDecliningDistricts = [];
+    let allFilteredDistricts = []; // ДОБАВЛЯЕМ: все районы подходящие под порог
+    
+    if (data.all_districts_sorted && data.all_districts_sorted.length > 0) {
+        // Фильтруем ВСЕ районы по порогу
+        allFilteredDistricts = data.all_districts_sorted.filter(district => 
+            (district.changes_count || 1) >= currentThreshold
+        );
+        
+        console.log(`🔍 Всего районов после фильтрации порогом ${currentThreshold}:`, allFilteredDistricts.length);
+        
+        // Разделяем на растущие и падающие для топов
+        filteredGrowingDistricts = allFilteredDistricts
+            .filter(district => district.avg_change > 0)
+            .sort((a, b) => b.avg_change - a.avg_change)
+            .slice(0, 5);
+            
+        filteredDecliningDistricts = allFilteredDistricts
+            .filter(district => district.avg_change < 0)
+            .sort((a, b) => a.avg_change - b.avg_change)
+            .slice(0, 5);
+            
+        console.log(`📊 Из ${data.all_districts_sorted.length} всех районов:`);
+        console.log(`📈 ${filteredGrowingDistricts.length} растущих с порогом ${currentThreshold}`);
+        console.log(`📉 ${filteredDecliningDistricts.length} падающих с порогом ${currentThreshold}`);
+        console.log(`🏘️ ${allFilteredDistricts.length} всех районов с порогом ${currentThreshold}`);
+        
+    } else {
+        // Fallback на старую логику
+        console.log('⚠️ Используем fallback логику');
+        if (data.growing_districts && data.growing_districts.length > 0) {
+            filteredGrowingDistricts = data.growing_districts.filter(district => 
+                (district.changes_count || 1) >= currentThreshold
+            ).slice(0, 5);
+        }
+        
+        if (data.declining_districts && data.declining_districts.length > 0) {
+            filteredDecliningDistricts = data.declining_districts.filter(district => 
+                (district.changes_count || 1) >= currentThreshold
+            ).slice(0, 5);
+        }
+        
+        // Для fallback считаем все отфильтрованные районы
+        allFilteredDistricts = [...filteredGrowingDistricts, ...filteredDecliningDistricts];
+    }
+    
+    // ИСПРАВЛЕНИЕ: используем ВСЕ отфильтрованные районы, а не только топы
+    const significantDistrictsCount = allFilteredDistricts.length;
+    
+    console.log(`📊 Значимые районы (порог ${currentThreshold}): ${significantDistrictsCount}`);
+    console.log(`📈 Значимые растущие: ${filteredGrowingDistricts.length}`);
+    console.log(`📉 Значимые падающие: ${filteredDecliningDistricts.length}`);
+
+    // Показываем результаты
+    document.getElementById('results').style.display = 'block';
+    
+    // Период
+    const periodText = data.period.type === 'custom' 
+        ? `${data.period.start_date} - ${data.period.end_date}`
+        : `Последние ${data.period.days} дней`;
+    
+    updateElement('period-info', `
+        <div class="period-info-enhanced">
+            <div class="period-main-text">${periodText}</div>
+            <div class="period-dates">${data.period.start_date} — ${data.period.end_date}</div>
+            <div class="period-threshold" style="font-size: 12px; color: var(--muted); margin-top: 5px;">
+                Порог отображения: ${currentThreshold === 1 ? 'все районы' : `≥${currentThreshold} изменений`}
+            </div>
+        </div>
+    `);
+
+    // Сохраняем период для графика
+    window.currentStatisticsPeriod = {
+        start_date: data.period.start_date,
+        end_date: data.period.end_date,
+        days: data.period.days || data.period.days
+    };
+
+    // Среднее по Дубаю
+    if (data.dubai_average_change !== null && data.dubai_average_change !== undefined) {
+        const change = data.dubai_average_change;
+        const trendClass = change >= 0 ? 'trend-up' : 'trend-down';
+        const trendIcon = change >= 0 ? '↑' : '↓';
+        
+        updateElement('dubai-average-change', `
+            <div style="font-size: 2.5rem; font-weight: 800;">
+                ${change >= 0 ? '+' : ''}${change}%
+            </div>
+        `);
+        
+        updateElement('dubai-trend', `
+            <span class="trend-badge ${trendClass}">
+                <span>${trendIcon}</span>
+                <span>${change >= 0 ? 'Рост' : 'Снижение'}</span>
+            </span>
+        `);
+    } else {
+        updateElement('dubai-average-change', '<div class="muted">Нет данных</div>');
+    }
+
+    // ЗНАЧИМЫЕ РАЙОНЫ - ИСПРАВЛЕНИЕ: используем все отфильтрованные районы
+    const significantDistrictsEl = document.getElementById('significant-districts-count');
+    animateValue(significantDistrictsEl, 0, significantDistrictsCount, 1000);
+
+    // Все районы (без фильтра)
+    const allDistrictsEl = document.getElementById('all-districts-count');
+    const allDistrictsCount = data.all_districts_count || 0;
+    animateValue(allDistrictsEl, 0, allDistrictsCount, 1000);
+
+    // Всего изменений
+    const totalChangesEl = document.getElementById('total-changes-count');
+    animateValue(totalChangesEl, 0, data.all_changes_count || 0, 1000);
+
+    // Растущие районы - используем ОТФИЛЬТРОВАННЫЕ данные
+    if (filteredGrowingDistricts.length > 0) {
+        // Берем топ-5 растущих
+        const topGrowingDistricts = filteredGrowingDistricts.slice(0, 5);
+        
+        console.log(`📈 Топ растущие районы (порог ${currentThreshold}):`, topGrowingDistricts);
+        
+        // Создаем карточки районов
+        let districtsHTML = '';
+        topGrowingDistricts.forEach((district, index) => {
+            // ВАЖНО: Используем правильные поля данных
+            const districtName = district.district || district.name || 'Неизвестно';
+            const changesCount = district.changes_count || 1;
+            const avgChange = district.avg_change || 0;
+            const fullDistrict = district.full_district || districtName;
+            
+            districtsHTML += `
+                <div class="district-card district-growing" 
+                    style="border-left: 4px solid #10b981;"
+                    data-full-district="${fullDistrict}">
+                    <div>
+                        <div class="district-name">${index + 1}. ${districtName}</div>
+                        <div class="district-count">${changesCount} объявлений</div>
+                    </div>
+                    <div class="district-change change-positive" style="color: #10b981; font-weight: 600;">
+                        +${avgChange}%
+                    </div>
+                </div>
+            `;
+        });
+        
+        updateElement('growingDistricts', `
+            <h3 style="color: #10b981; margin-bottom: 15px;">
+                <i class="fas fa-arrow-up"></i> Топ-5 быстрорастущих районов
+            </h3>
+            <div style="font-size: 12px; color: var(--muted); margin-bottom: 10px;">
+                Показываются районы с ${currentThreshold === 1 ? '≥1 изменениями' : `≥${currentThreshold} изменениями`} цен
+            </div>
+            ${districtsHTML}
+        `);
+    } else {
+        updateElement('growingDistricts', `
+            <h3 style="color: #10b981; margin-bottom: 15px;">
+                <i class="fas fa-arrow-up"></i> Топ-5 быстрорастущих районов
+            </h3>
+            <div style="font-size: 12px; color: var(--muted); margin-bottom: 10px;">
+                Показываются районы с ${currentThreshold === 1 ? '≥1 изменениями' : `≥${currentThreshold} изменениями`} цен
+            </div>
+            <div class="muted" style="text-align: center; padding: 20px;">
+                Нет растущих районов с ${currentThreshold === 1 ? 'изменениями' : `≥${currentThreshold} изменениями`}
+            </div>
+        `);
+    }
+
+    // Падающие районы - используем ОТФИЛЬТРОВАННЫЕ данные
+    if (filteredDecliningDistricts.length > 0) {
+        // Берем топ-5 падающих
+        const topDecliningDistricts = filteredDecliningDistricts.slice(0, 5);
+        
+        console.log(`📉 Топ падающие районы (порог ${currentThreshold}):`, topDecliningDistricts);
+        
+        // Создаем карточки районов
+        let districtsHTML = '';
+        topDecliningDistricts.forEach((district, index) => {
+            // ВАЖНО: Используем правильные поля данных
+            const districtName = district.district || district.name || 'Неизвестно';
+            const changesCount = district.changes_count || 1;
+            const avgChange = district.avg_change || 0;
+            const fullDistrict = district.full_district || districtName;
+            
+            districtsHTML += `
+                <div class="district-card district-declining" 
+                    style="border-left: 4px solid #ef4444;"
+                    data-full-district="${fullDistrict}">
+                    <div>
+                        <div class="district-name">${index + 1}. ${districtName}</div>
+                        <div class="district-count">${changesCount} объявлений</div>
+                    </div>
+                    <div class="district-change change-negative" style="color: #ef4444; font-weight: 600;">
+                        ${avgChange}%
+                    </div>
+                </div>
+            `;
+        });
+        
+        updateElement('decliningDistricts', `
+            <h3 style="color: #ef4444; margin-bottom: 15px;">
+                <i class="fas fa-arrow-down"></i> Топ-5 быстропадающих районов
+            </h3>
+            <div style="font-size: 12px; color: var(--muted); margin-bottom: 10px;">
+                Показываются районы с ${currentThreshold === 1 ? '≥1 изменениями' : `≥${currentThreshold} изменениями`} цен
+            </div>
+            ${districtsHTML}
+        `);
+    } else {
+        updateElement('decliningDistricts', `
+            <h3 style="color: #ef4444; margin-bottom: 15px;">
+                <i class="fas fa-arrow-down"></i> Топ-5 быстропадающих районов
+            </h3>
+            <div style="font-size: 12px; color: var(--muted); margin-bottom: 10px;">
+                Показываются районы с ${currentThreshold === 1 ? '≥1 изменениями' : `≥${currentThreshold} изменениями`} цен
+            </div>
+            <div class="muted" style="text-align: center; padding: 20px;">
+                Нет падающих районов с ${currentThreshold === 1 ? 'изменениями' : `≥${currentThreshold} изменениями`}
+            </div>
+        `);
+    }
+
+    console.log('🚀 Starting chart generation after statistics load');
+    setTimeout(() => {
+        if (window.updateChartForCurrentPeriod) {
+            window.updateChartForCurrentPeriod();
+        }
+    }, 100);
+        
+    // Показываем уведомление об успешной загрузке
+    showNotification(`Статистика успешно загружена! Порог: ${currentThreshold === 1 ? 'все районы' : `≥${currentThreshold} изменений`}`, 3000);
+    
+    // Make district cards clickable
+    setTimeout(() => {
+        makeDistrictCardsClickable();
+    }, 100);
+  }
+
+    function showError(message) {
+      updateElement('period-info', `<div class="error">${message}</div>`);
+      document.getElementById('loading').style.display = 'none';
+      document.getElementById('results').style.display = 'block';
+      showNotification('Ошибка загрузки данных', 3000);
+    }
+
+    function updateElement(id, html) {
+      const element = document.getElementById(id);
+      if (element) {
+        element.innerHTML = html;
+      }
+    }
+    setTimeout(() => {
+      console.log('Auto-starting statistics load...');
+      loadStatistics();
+    }, 300);
+  </script>
+  <script src="/scripts.js"></script>
+</body>
+</html>

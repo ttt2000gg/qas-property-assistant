@@ -1172,6 +1172,8 @@ async def get_price_dynamics(date_range: ChartDateRange, request: Request):
         )
         raise HTTPException(status_code=500, detail=f"Error generating chart data: {str(e)}")
 
+
+
 # ДОБАВЬТЕ временный эндпоинт для отладки
 @app.get("/api/debug/districts")
 async def debug_districts():

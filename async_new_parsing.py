@@ -23,7 +23,7 @@ import re
 from typing import Dict, List, Any
 import json
 
-PARSE_START_TIME = "11:07"
+PARSE_START_TIME = "12:25"
 
 logging.basicConfig(
     level=logging.INFO,

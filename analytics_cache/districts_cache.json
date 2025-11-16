@@ -770,15 +770,15 @@
     },
     {
       "title": "Cash Deal | Miracle Garden View | High Floor",
-      "price": "969000",
+      "price": "949999",
       "currency": "AED",
       "bedrooms": "1",
       "bathrooms": "2",
       "size": "765",
       "property_type": "Apartment",
       "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-al-barsha-al-barsha-south-joya-dorado-residences-13915460.html",
-      "changes": "2025-10-05 - 989000, 2025-10-23 - 969000",
-      "procentage": "-2.02%",
+      "changes": "2025-10-05 - 989000, 2025-10-23 - 969000; 2025-10-23 - 969000, 2025-11-16 - 949999",
+      "procentage": "-2.02%, -1.96%",
       "location": "Joya Dorado Residences, Al Barsha South, Al Barsha, Dubai"
     },
     {
@@ -2153,6 +2153,19 @@
       "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-damac-hills-2-elo-15282121.html",
       "changes": "2025-10-05 - 749990, 2025-10-11 - 700000",
       "procentage": "-6.67%",
+      "location": "Elo, Damac Hills 2, Dubai"
+    },
+    {
+      "title": "Distress Deal | Luxurious 1BR with Classic Views",
+      "price": "699999",
+      "currency": "AED",
+      "bedrooms": "1",
+      "bathrooms": "1",
+      "size": "554",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-damac-hills-2-elo-14658833.html",
+      "changes": "2025-10-05 - 720000, 2025-11-16 - 699999",
+      "procentage": "-2.78%",
       "location": "Elo, Damac Hills 2, Dubai"
     },
     {
@@ -7184,6 +7197,19 @@
       "location": "Binghatti Elite, Dubai Production City (IMPZ), Dubai"
     },
     {
+      "title": "High Floor | High ROI | Best Investment",
+      "price": "770000",
+      "currency": "AED",
+      "bedrooms": "studio",
+      "bathrooms": "1",
+      "size": "365",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-production-city-impz-binghatti-elite-15548760.html",
+      "changes": "2025-11-06 - 790000, 2025-11-16 - 770000",
+      "procentage": "-2.53%",
+      "location": "Binghatti Elite, Dubai Production City (IMPZ), Dubai"
+    },
+    {
       "title": "High Floor | Premium Amenities | High ROI",
       "price": "680000",
       "currency": "AED",
@@ -11622,6 +11648,47 @@
       "location": "Nicholas Residence, Jumeirah Village Circle, Dubai"
     }
   ],
+  "Maimoon Gardens Tower A, Maimoon Gardens by Fakhruddin Properties, Jumeirah Village Circle, Dubai": [
+    {
+      "title": "Post Handover PP | High Floor | Arjan View",
+      "price": "850000",
+      "currency": "AED",
+      "bedrooms": "1",
+      "bathrooms": "2",
+      "size": "590",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-jumeirah-village-circle-maimoon-gardens-by-fakhruddin-properties-maimoon-gardens-tower-a-15015480.html",
+      "changes": "2025-10-05 - 880000, 2025-11-16 - 850000",
+      "procentage": "-3.41%",
+      "location": "Maimoon Gardens Tower A, Maimoon Gardens by Fakhruddin Properties, Jumeirah Village Circle, Dubai"
+    },
+    {
+      "title": "1 BR APARTMENT | EXCLUSIVE | PRIME LOCATION",
+      "price": "999000",
+      "currency": "AED",
+      "bedrooms": "1",
+      "bathrooms": "2",
+      "size": "602",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-jumeirah-village-circle-maimoon-gardens-by-fakhruddin-properties-maimoon-gardens-tower-a-15201864.html",
+      "changes": "2025-10-05 - 1050000, 2025-11-05 - 999000",
+      "procentage": "-4.86%",
+      "location": "Maimoon Gardens Tower A, Maimoon Gardens by Fakhruddin Properties, Jumeirah Village Circle, Dubai"
+    },
+    {
+      "title": "Elegant | Post Payment | Skyline View | Top Floor",
+      "price": "1975000",
+      "currency": "AED",
+      "bedrooms": "3",
+      "bathrooms": "3",
+      "size": "1334",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-jumeirah-village-circle-maimoon-gardens-by-fakhruddin-properties-maimoon-gardens-tower-a-15005016.html",
+      "changes": "2025-10-05 - 2050000, 2025-11-06 - 1975000",
+      "procentage": "-3.66%",
+      "location": "Maimoon Gardens Tower A, Maimoon Gardens by Fakhruddin Properties, Jumeirah Village Circle, Dubai"
+    }
+  ],
   "National Bonds Residence, Jumeirah Village Circle, Dubai": [
     {
       "title": "Prime Location | Ideal Investment | Premium Quality",
@@ -12077,6 +12144,19 @@
       "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-marina-marina-diamonds-marina-diamond-1-15290566.html",
       "changes": "2025-10-05 - 890000, 2025-10-11 - 800000",
       "procentage": "-10.11%",
+      "location": "Marina Diamond 1, Marina Diamonds, Dubai Marina, Dubai"
+    },
+    {
+      "title": "Cozy Studio | High ROI | Marina Views",
+      "price": "855000",
+      "currency": "AED",
+      "bedrooms": "studio",
+      "bathrooms": "1",
+      "size": "362",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-marina-marina-diamonds-marina-diamond-1-15283643.html",
+      "changes": "2025-10-05 - 899000, 2025-11-16 - 855000",
+      "procentage": "-4.89%",
       "location": "Marina Diamond 1, Marina Diamonds, Dubai Marina, Dubai"
     }
   ],
@@ -13617,6 +13697,32 @@
       "changes": "2025-10-05 - 660000, 2025-10-16 - 639000",
       "procentage": "-3.18%",
       "location": "Samana Waves 1, Samana Waves, Jumeirah Village Circle, Dubai"
+    },
+    {
+      "title": "Selling OP | Corner Unit | Private Pool",
+      "price": "950000",
+      "currency": "AED",
+      "bedrooms": "1",
+      "bathrooms": "2",
+      "size": "804",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-jumeirah-village-circle-samana-waves-samana-waves-1-15522729.html",
+      "changes": "2025-11-02 - 1050000, 2025-11-16 - 950000",
+      "procentage": "-9.52%",
+      "location": "Samana Waves 1, Samana Waves, Jumeirah Village Circle, Dubai"
+    },
+    {
+      "title": "Selling OP | Corner Unit | Private Pool",
+      "price": "950000",
+      "currency": "AED",
+      "bedrooms": "1",
+      "bathrooms": "2",
+      "size": "796",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-jumeirah-village-circle-samana-waves-samana-waves-1-15564428.html",
+      "changes": "2025-11-08 - 1049999, 2025-11-16 - 950000",
+      "procentage": "-9.52%",
+      "location": "Samana Waves 1, Samana Waves, Jumeirah Village Circle, Dubai"
     }
   ],
   "AZIZI Riviera 6, Meydan One, Meydan, Dubai": [
@@ -13769,6 +13875,19 @@
       "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-science-park-opalz-by-danube-tower-2-15215246.html",
       "changes": "2025-10-05 - 800000, 2025-10-11 - 750000",
       "procentage": "-6.25%",
+      "location": "Opalz By Danube Tower 2, Opalz by Danube, Dubai Science Park, Dubai"
+    },
+    {
+      "title": "Fully Furnished 1BR | Brand New Unit | Off Plan",
+      "price": "1200000",
+      "currency": "AED",
+      "bedrooms": "1",
+      "bathrooms": "2",
+      "size": "753",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-science-park-opalz-by-danube-tower-2-15227233.html",
+      "changes": "2025-10-05 - 1300000, 2025-11-16 - 1200000",
+      "procentage": "-7.69%",
       "location": "Opalz By Danube Tower 2, Opalz by Danube, Dubai Science Park, Dubai"
     },
     {
@@ -16720,6 +16839,19 @@
       "changes": "2025-10-12 - 850000, 2025-10-26 - 1000000",
       "procentage": "+17.65%",
       "location": "Rise Residences, Jumeirah Village Circle, Dubai"
+    },
+    {
+      "title": "Luxurious | Handover Soon | Prime Location",
+      "price": "914999",
+      "currency": "AED",
+      "bedrooms": "1",
+      "bathrooms": "1",
+      "size": "683",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-jumeirah-village-circle-rise-residences-15557115.html",
+      "changes": "2025-11-06 - 950000, 2025-11-16 - 914999",
+      "procentage": "-3.68%",
+      "location": "Rise Residences, Jumeirah Village Circle, Dubai"
     }
   ],
   "Elite Sports Residence 9, Elite Sports Residence, Dubai Sports City, Dubai": [
@@ -17392,15 +17524,15 @@
     },
     {
       "title": "Vacant | Panoramic View | Stylish Design",
-      "price": "1040000",
+      "price": "995000",
       "currency": "AED",
       "bedrooms": "1",
       "bathrooms": "1",
       "size": "524",
       "property_type": "Apartment",
       "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-jumeirah-village-circle-binghatti-house-15410307.html",
-      "changes": "2025-10-18 - 1100000, 2025-10-30 - 1040000",
-      "procentage": "-5.45%",
+      "changes": "2025-10-18 - 1100000, 2025-10-30 - 1040000; 2025-10-30 - 1040000, 2025-11-16 - 995000",
+      "procentage": "-5.45%, -4.33%",
       "location": "Binghatti House, Jumeirah Village Circle, Dubai"
     },
     {
@@ -19205,6 +19337,19 @@
       "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-jumeirah-village-circle-tuscan-residences-arezzo-1-15302665.html",
       "changes": "2025-10-05 - 950000, 2025-11-05 - 925000",
       "procentage": "-2.63%",
+      "location": "Arezzo 1, Tuscan Residences, Jumeirah Village Circle, Dubai"
+    },
+    {
+      "title": "Fully Furnished | Premium Quality | Prime Location",
+      "price": "549999",
+      "currency": "AED",
+      "bedrooms": "studio",
+      "bathrooms": "1",
+      "size": "505",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-jumeirah-village-circle-tuscan-residences-arezzo-1-15515565.html",
+      "changes": "2025-11-01 - 530000, 2025-11-16 - 549999",
+      "procentage": "+3.77%",
       "location": "Arezzo 1, Tuscan Residences, Jumeirah Village Circle, Dubai"
     }
   ],
@@ -22027,6 +22172,19 @@
       "changes": "2025-10-17 - 1900000, 2025-10-23 - 2100000",
       "procentage": "+10.53%",
       "location": "DEC Tower 2, DEC Towers, Dubai Marina, Dubai"
+    },
+    {
+      "title": "Fully Upgraded | 3 Bed | Fully Furnished",
+      "price": "2195000",
+      "currency": "AED",
+      "bedrooms": "2",
+      "bathrooms": "4",
+      "size": "1490",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-marina-dec-towers-dec-tower-2-15457868.html",
+      "changes": "2025-10-24 - 2250000, 2025-11-16 - 2195000",
+      "procentage": "-2.44%",
+      "location": "DEC Tower 2, DEC Towers, Dubai Marina, Dubai"
     }
   ],
   "AURA by Grovy, Jumeirah Village Circle, Dubai": [
@@ -23304,6 +23462,190 @@
       "location": "Al Thamam 45, Remraam, Dubai Land, Dubai"
     }
   ],
+  "Samana Barari Views, Majan, Dubai Land, Dubai": [
+    {
+      "title": "Spacious Studio | Prime Location | Best Price",
+      "price": "948000",
+      "currency": "AED",
+      "bedrooms": "studio",
+      "bathrooms": "1",
+      "size": "418",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-land-samana-barari-views-15275430.html",
+      "changes": "2025-10-05 - 980000, 2025-11-16 - 948000",
+      "procentage": "-3.27%",
+      "location": "Samana Barari Views, Majan, Dubai Land, Dubai"
+    },
+    {
+      "title": "Genuine Resale | Pool View | High Floor",
+      "price": "867000",
+      "currency": "AED",
+      "bedrooms": "studio",
+      "bathrooms": "1",
+      "size": "400",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-land-samana-barari-views-15226141.html",
+      "changes": "2025-10-05 - 923155, 2025-10-13 - 899000; 2025-10-13 - 899000, 2025-11-11 - 867000",
+      "procentage": "-2.62%, -3.56%",
+      "location": "Samana Barari Views, Majan, Dubai Land, Dubai"
+    },
+    {
+      "title": "Low Floor | Huge Terrace | Private Pool",
+      "price": "1494000",
+      "currency": "AED",
+      "bedrooms": "2",
+      "bathrooms": "3",
+      "size": "1182",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-land-samana-barari-views-15226308.html",
+      "changes": "2025-10-05 - 1565190, 2025-11-11 - 1494000",
+      "procentage": "-4.55%",
+      "location": "Samana Barari Views, Majan, Dubai Land, Dubai"
+    },
+    {
+      "title": "Handover 2027 | Resale | Corner Unit",
+      "price": "1508500",
+      "currency": "AED",
+      "bedrooms": "2",
+      "bathrooms": "3",
+      "size": "1050",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-land-samana-barari-views-15228844.html",
+      "changes": "2025-10-05 - 1580340, 2025-11-11 - 1508500",
+      "procentage": "-4.55%",
+      "location": "Samana Barari Views, Majan, Dubai Land, Dubai"
+    },
+    {
+      "title": "Genuine Resale | Corner Unit | Mid Floor",
+      "price": "1508500",
+      "currency": "AED",
+      "bedrooms": "2",
+      "bathrooms": "3",
+      "size": "1060",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-land-samana-barari-views-15228800.html",
+      "changes": "2025-10-05 - 1580340, 2025-11-11 - 1508500",
+      "procentage": "-4.55%",
+      "location": "Samana Barari Views, Majan, Dubai Land, Dubai"
+    },
+    {
+      "title": "Corner Unit | Private Pool | Handover 2027",
+      "price": "1503000",
+      "currency": "AED",
+      "bedrooms": "2",
+      "bathrooms": "3",
+      "size": "1050",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-land-samana-barari-views-15228650.html",
+      "changes": "2025-10-05 - 1575300, 2025-11-11 - 1503000",
+      "procentage": "-4.59%",
+      "location": "Samana Barari Views, Majan, Dubai Land, Dubai"
+    },
+    {
+      "title": "Genuine Resale | Low Floor | Post Handover Plan",
+      "price": "1499000",
+      "currency": "AED",
+      "bedrooms": "2",
+      "bathrooms": "3",
+      "size": "1050",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-land-samana-barari-views-15228272.html",
+      "changes": "2025-10-05 - 1570240, 2025-11-11 - 1499000",
+      "procentage": "-4.54%",
+      "location": "Samana Barari Views, Majan, Dubai Land, Dubai"
+    },
+    {
+      "title": "High Floor | Private Pool | Genuine Resale",
+      "price": "1537400",
+      "currency": "AED",
+      "bedrooms": "2",
+      "bathrooms": "3",
+      "size": "1050",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-land-samana-barari-views-15229623.html",
+      "changes": "2025-10-05 - 1610630, 2025-11-11 - 1537400",
+      "procentage": "-4.55%",
+      "location": "Samana Barari Views, Majan, Dubai Land, Dubai"
+    },
+    {
+      "title": "Invest Today | Handover 2027 | High Floor",
+      "price": "1532600",
+      "currency": "AED",
+      "bedrooms": "2",
+      "bathrooms": "3",
+      "size": "1060",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-land-samana-barari-views-15229187.html",
+      "changes": "2025-10-13 - 1605580, 2025-11-11 - 1532600",
+      "procentage": "-4.55%",
+      "location": "Samana Barari Views, Majan, Dubai Land, Dubai"
+    },
+    {
+      "title": "High Floor | Genuine Resale | Large Unit",
+      "price": "1532600",
+      "currency": "AED",
+      "bedrooms": "2",
+      "bathrooms": "3",
+      "size": "1081",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-land-samana-barari-views-15228895.html",
+      "changes": "2025-10-05 - 1605580, 2025-11-11 - 1532600",
+      "procentage": "-4.55%",
+      "location": "Samana Barari Views, Majan, Dubai Land, Dubai"
+    },
+    {
+      "title": "Resale | Pool View | High Floor",
+      "price": "852000",
+      "currency": "AED",
+      "bedrooms": "studio",
+      "bathrooms": "1",
+      "size": "415",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-land-samana-barari-views-15229915.html",
+      "changes": "2025-10-07 - 907690, 2025-10-13 - 815685; 2025-10-13 - 815685, 2025-11-11 - 852000",
+      "procentage": "-10.14%, +4.45%",
+      "location": "Samana Barari Views, Majan, Dubai Land, Dubai"
+    },
+    {
+      "title": "Prime Location I Private Pool I Great Investment",
+      "price": "710000",
+      "currency": "AED",
+      "bedrooms": "studio",
+      "bathrooms": "1",
+      "size": "421",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-land-samana-barari-views-15441094.html",
+      "changes": "2025-10-22 - 750000, 2025-11-13 - 710000",
+      "procentage": "-5.33%",
+      "location": "Samana Barari Views, Majan, Dubai Land, Dubai"
+    },
+    {
+      "title": "Modern Elegance Meets Nature – Samana Barari Views",
+      "price": "699999",
+      "currency": "AED",
+      "bedrooms": "studio",
+      "bathrooms": "1",
+      "size": "411",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-land-samana-barari-views-15461883.html",
+      "changes": "2025-10-25 - 799999, 2025-11-16 - 699999",
+      "procentage": "-12.50%",
+      "location": "Samana Barari Views, Majan, Dubai Land, Dubai"
+    },
+    {
+      "title": "Barari Views | Modern Design | Large Layout",
+      "price": "1007000",
+      "currency": "AED",
+      "bedrooms": "1",
+      "bathrooms": "2",
+      "size": "743",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-land-samana-barari-views-15574580.html",
+      "changes": "2025-11-09 - 1200000, 2025-11-12 - 1007000",
+      "procentage": "-16.08%",
+      "location": "Samana Barari Views, Majan, Dubai Land, Dubai"
+    }
+  ],
   "Stonehenge Residences II, Jumeirah Village Circle, Dubai": [
     {
       "title": "BEST PRICE| PRIME LOCATION| STYLISH 1BEDROOM",
@@ -23409,6 +23751,19 @@
       "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-jumeirah-village-circle-levanto-by-oro24-15455892.html",
       "changes": "2025-10-24 - 880000, 2025-11-14 - 820000",
       "procentage": "-6.82%",
+      "location": "Levanto By Oro24, Jumeirah Village Circle, Dubai"
+    },
+    {
+      "title": "World Class Amenities I Spacious I Pool View",
+      "price": "800000",
+      "currency": "AED",
+      "bedrooms": "1",
+      "bathrooms": "1",
+      "size": "656",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-jumeirah-village-circle-levanto-by-oro24-15514480.html",
+      "changes": "2025-11-01 - 850000, 2025-11-16 - 800000",
+      "procentage": "-5.88%",
       "location": "Levanto By Oro24, Jumeirah Village Circle, Dubai"
     }
   ],
@@ -24670,34 +25025,6 @@
       "changes": "2025-11-06 - 1800000, 2025-11-08 - 2150000",
       "procentage": "+19.44%",
       "location": "Equiti Home, Al Furjan, Dubai"
-    }
-  ],
-  "Maimoon Gardens Tower A, Maimoon Gardens by Fakhruddin Properties, Jumeirah Village Circle, Dubai": [
-    {
-      "title": "1 BR APARTMENT | EXCLUSIVE | PRIME LOCATION",
-      "price": "999000",
-      "currency": "AED",
-      "bedrooms": "1",
-      "bathrooms": "2",
-      "size": "602",
-      "property_type": "Apartment",
-      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-jumeirah-village-circle-maimoon-gardens-by-fakhruddin-properties-maimoon-gardens-tower-a-15201864.html",
-      "changes": "2025-10-05 - 1050000, 2025-11-05 - 999000",
-      "procentage": "-4.86%",
-      "location": "Maimoon Gardens Tower A, Maimoon Gardens by Fakhruddin Properties, Jumeirah Village Circle, Dubai"
-    },
-    {
-      "title": "Elegant | Post Payment | Skyline View | Top Floor",
-      "price": "1975000",
-      "currency": "AED",
-      "bedrooms": "3",
-      "bathrooms": "3",
-      "size": "1334",
-      "property_type": "Apartment",
-      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-jumeirah-village-circle-maimoon-gardens-by-fakhruddin-properties-maimoon-gardens-tower-a-15005016.html",
-      "changes": "2025-10-05 - 2050000, 2025-11-06 - 1975000",
-      "procentage": "-3.66%",
-      "location": "Maimoon Gardens Tower A, Maimoon Gardens by Fakhruddin Properties, Jumeirah Village Circle, Dubai"
     }
   ],
   "Samana Ivy Gardens, Dubai Land Residence Complex, Dubai": [
@@ -26387,6 +26714,19 @@
       "location": "Mama Shelter Residences, Business Bay, Dubai"
     },
     {
+      "title": "Stylish 1BR | Furnished | Burj Khalifa View",
+      "price": "1480000",
+      "currency": "AED",
+      "bedrooms": "1",
+      "bathrooms": "1",
+      "size": "615",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-business-bay-mama-shelter-residences-15280466.html",
+      "changes": "2025-10-06 - 1500000, 2025-11-16 - 1480000",
+      "procentage": "-1.33%",
+      "location": "Mama Shelter Residences, Business Bay, Dubai"
+    },
+    {
       "title": "1BHK+LAUNDRY | FULLY FURNISHED | PAYMENT PLAN",
       "price": "1750000",
       "currency": "AED",
@@ -27818,164 +28158,6 @@
       "location": "Hartland Greens, Sobha Hartland, Mohammed Bin Rashid City, Dubai"
     }
   ],
-  "Samana Barari Views, Majan, Dubai Land, Dubai": [
-    {
-      "title": "Genuine Resale | Pool View | High Floor",
-      "price": "867000",
-      "currency": "AED",
-      "bedrooms": "studio",
-      "bathrooms": "1",
-      "size": "400",
-      "property_type": "Apartment",
-      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-land-samana-barari-views-15226141.html",
-      "changes": "2025-10-05 - 923155, 2025-10-13 - 899000; 2025-10-13 - 899000, 2025-11-11 - 867000",
-      "procentage": "-2.62%, -3.56%",
-      "location": "Samana Barari Views, Majan, Dubai Land, Dubai"
-    },
-    {
-      "title": "Low Floor | Huge Terrace | Private Pool",
-      "price": "1494000",
-      "currency": "AED",
-      "bedrooms": "2",
-      "bathrooms": "3",
-      "size": "1182",
-      "property_type": "Apartment",
-      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-land-samana-barari-views-15226308.html",
-      "changes": "2025-10-05 - 1565190, 2025-11-11 - 1494000",
-      "procentage": "-4.55%",
-      "location": "Samana Barari Views, Majan, Dubai Land, Dubai"
-    },
-    {
-      "title": "Handover 2027 | Resale | Corner Unit",
-      "price": "1508500",
-      "currency": "AED",
-      "bedrooms": "2",
-      "bathrooms": "3",
-      "size": "1050",
-      "property_type": "Apartment",
-      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-land-samana-barari-views-15228844.html",
-      "changes": "2025-10-05 - 1580340, 2025-11-11 - 1508500",
-      "procentage": "-4.55%",
-      "location": "Samana Barari Views, Majan, Dubai Land, Dubai"
-    },
-    {
-      "title": "Genuine Resale | Corner Unit | Mid Floor",
-      "price": "1508500",
-      "currency": "AED",
-      "bedrooms": "2",
-      "bathrooms": "3",
-      "size": "1060",
-      "property_type": "Apartment",
-      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-land-samana-barari-views-15228800.html",
-      "changes": "2025-10-05 - 1580340, 2025-11-11 - 1508500",
-      "procentage": "-4.55%",
-      "location": "Samana Barari Views, Majan, Dubai Land, Dubai"
-    },
-    {
-      "title": "Corner Unit | Private Pool | Handover 2027",
-      "price": "1503000",
-      "currency": "AED",
-      "bedrooms": "2",
-      "bathrooms": "3",
-      "size": "1050",
-      "property_type": "Apartment",
-      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-land-samana-barari-views-15228650.html",
-      "changes": "2025-10-05 - 1575300, 2025-11-11 - 1503000",
-      "procentage": "-4.59%",
-      "location": "Samana Barari Views, Majan, Dubai Land, Dubai"
-    },
-    {
-      "title": "Genuine Resale | Low Floor | Post Handover Plan",
-      "price": "1499000",
-      "currency": "AED",
-      "bedrooms": "2",
-      "bathrooms": "3",
-      "size": "1050",
-      "property_type": "Apartment",
-      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-land-samana-barari-views-15228272.html",
-      "changes": "2025-10-05 - 1570240, 2025-11-11 - 1499000",
-      "procentage": "-4.54%",
-      "location": "Samana Barari Views, Majan, Dubai Land, Dubai"
-    },
-    {
-      "title": "High Floor | Private Pool | Genuine Resale",
-      "price": "1537400",
-      "currency": "AED",
-      "bedrooms": "2",
-      "bathrooms": "3",
-      "size": "1050",
-      "property_type": "Apartment",
-      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-land-samana-barari-views-15229623.html",
-      "changes": "2025-10-05 - 1610630, 2025-11-11 - 1537400",
-      "procentage": "-4.55%",
-      "location": "Samana Barari Views, Majan, Dubai Land, Dubai"
-    },
-    {
-      "title": "Invest Today | Handover 2027 | High Floor",
-      "price": "1532600",
-      "currency": "AED",
-      "bedrooms": "2",
-      "bathrooms": "3",
-      "size": "1060",
-      "property_type": "Apartment",
-      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-land-samana-barari-views-15229187.html",
-      "changes": "2025-10-13 - 1605580, 2025-11-11 - 1532600",
-      "procentage": "-4.55%",
-      "location": "Samana Barari Views, Majan, Dubai Land, Dubai"
-    },
-    {
-      "title": "High Floor | Genuine Resale | Large Unit",
-      "price": "1532600",
-      "currency": "AED",
-      "bedrooms": "2",
-      "bathrooms": "3",
-      "size": "1081",
-      "property_type": "Apartment",
-      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-land-samana-barari-views-15228895.html",
-      "changes": "2025-10-05 - 1605580, 2025-11-11 - 1532600",
-      "procentage": "-4.55%",
-      "location": "Samana Barari Views, Majan, Dubai Land, Dubai"
-    },
-    {
-      "title": "Resale | Pool View | High Floor",
-      "price": "852000",
-      "currency": "AED",
-      "bedrooms": "studio",
-      "bathrooms": "1",
-      "size": "415",
-      "property_type": "Apartment",
-      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-land-samana-barari-views-15229915.html",
-      "changes": "2025-10-07 - 907690, 2025-10-13 - 815685; 2025-10-13 - 815685, 2025-11-11 - 852000",
-      "procentage": "-10.14%, +4.45%",
-      "location": "Samana Barari Views, Majan, Dubai Land, Dubai"
-    },
-    {
-      "title": "Prime Location I Private Pool I Great Investment",
-      "price": "710000",
-      "currency": "AED",
-      "bedrooms": "studio",
-      "bathrooms": "1",
-      "size": "421",
-      "property_type": "Apartment",
-      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-land-samana-barari-views-15441094.html",
-      "changes": "2025-10-22 - 750000, 2025-11-13 - 710000",
-      "procentage": "-5.33%",
-      "location": "Samana Barari Views, Majan, Dubai Land, Dubai"
-    },
-    {
-      "title": "Barari Views | Modern Design | Large Layout",
-      "price": "1007000",
-      "currency": "AED",
-      "bedrooms": "1",
-      "bathrooms": "2",
-      "size": "743",
-      "property_type": "Apartment",
-      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-land-samana-barari-views-15574580.html",
-      "changes": "2025-11-09 - 1200000, 2025-11-12 - 1007000",
-      "procentage": "-16.08%",
-      "location": "Samana Barari Views, Majan, Dubai Land, Dubai"
-    }
-  ],
   "Stamn Yuni, Al Satwa, Dubai": [
     {
       "title": "Near Active 2 Metros | RESALE | Negotiable",
@@ -28906,6 +29088,73 @@
       "changes": "2025-10-25 - 2000000, 2025-11-12 - 1950000",
       "procentage": "-2.50%",
       "location": "Golf Promenade 2B, Golf Promenade, DAMAC Hills, Dubai"
+    },
+    {
+      "title": "Largest Duplex | Full Golf Course View | Vacant",
+      "price": "3100000",
+      "currency": "AED",
+      "bedrooms": "2",
+      "bathrooms": "4",
+      "size": "2589",
+      "property_type": "Townhouse",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/townhouse-for-sale-dubai-damac-hills-golf-promenade-golf-promenade-2b-15618476.html",
+      "changes": "2025-11-14 - 3200000, 2025-11-16 - 3100000",
+      "procentage": "-3.12%",
+      "location": "Golf Promenade 2B, Golf Promenade, DAMAC Hills, Dubai"
+    }
+  ],
+  "Hillside Residences 2, Wasl Gate, Dubai": [
+    {
+      "title": "Sophisticated 1-Bedroom Apartment | Offplan",
+      "price": "1250000",
+      "currency": "AED",
+      "bedrooms": "1",
+      "bathrooms": "2",
+      "size": "774",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-wasl-gate-hillside-residences-2-14581077.html",
+      "changes": "2025-10-05 - 1126000, 2025-11-16 - 1250000",
+      "procentage": "+11.01%",
+      "location": "Hillside Residences 2, Wasl Gate, Dubai"
+    },
+    {
+      "title": "Genuine Resale | Prime Location | Spacious Layout",
+      "price": "1499999",
+      "currency": "AED",
+      "bedrooms": "1",
+      "bathrooms": "1",
+      "size": "812",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-wasl-gate-hillside-residences-2-14474030.html",
+      "changes": "2025-10-05 - 1300000, 2025-10-18 - 1499999",
+      "procentage": "+15.38%",
+      "location": "Hillside Residences 2, Wasl Gate, Dubai"
+    },
+    {
+      "title": "Off-plan Resale | Prime Location | Spacious Unit",
+      "price": "1999999",
+      "currency": "AED",
+      "bedrooms": "2",
+      "bathrooms": "3",
+      "size": "1308",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-wasl-gate-hillside-residences-2-14466708.html",
+      "changes": "2025-10-05 - 1900000, 2025-10-18 - 1999999",
+      "procentage": "+5.26%",
+      "location": "Hillside Residences 2, Wasl Gate, Dubai"
+    },
+    {
+      "title": "PRIME LOCATION | 3BR AND MAID | SPACIOUS LAYOUT",
+      "price": "2200000",
+      "currency": "AED",
+      "bedrooms": "3",
+      "bathrooms": "4",
+      "size": "1691",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-wasl-gate-hillside-residences-2-15355600.html",
+      "changes": "2025-10-11 - 2500000, 2025-10-21 - 2350000; 2025-10-21 - 2350000, 2025-10-29 - 2200000",
+      "procentage": "-6.00%, -6.38%",
+      "location": "Hillside Residences 2, Wasl Gate, Dubai"
     }
   ],
   "Botanica, Jumeirah Village Circle, Dubai": [
@@ -29272,6 +29521,19 @@
       "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-jumeirah-lake-towers-jlt-cluster-l-me-do-re-tower-15434067.html",
       "changes": "2025-10-22 - 3700000, 2025-11-04 - 230000",
       "procentage": "-93.78%",
+      "location": "Me Do Re Tower, JLT Cluster L, Jumeirah Lake Towers, Dubai"
+    },
+    {
+      "title": "High Floor | Furnished Studio | Vacant",
+      "price": "1325000",
+      "currency": "AED",
+      "bedrooms": "studio",
+      "bathrooms": "1",
+      "size": "486",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-jumeirah-lake-towers-jlt-cluster-l-me-do-re-tower-15462218.html",
+      "changes": "2025-10-25 - 1350000, 2025-11-16 - 1325000",
+      "procentage": "-1.85%",
       "location": "Me Do Re Tower, JLT Cluster L, Jumeirah Lake Towers, Dubai"
     }
   ],
@@ -29818,6 +30080,32 @@
       "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-the-world-islands-the-heart-of-europe-cote-d-azur-hotel-15180219.html",
       "changes": "2025-10-05 - 2300000, 2025-10-08 - 1700000",
       "procentage": "-26.09%",
+      "location": "Cote D' Azur Hotel, The Heart of Europe, The World Islands, Dubai"
+    },
+    {
+      "title": "Luxurious Studio | Beach Access | High ROI",
+      "price": "2250000",
+      "currency": "AED",
+      "bedrooms": "studio",
+      "bathrooms": "1",
+      "size": "405",
+      "property_type": "Hotel & Hotel Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/hotel-hotel-apartment-for-sale-dubai-the-world-islands-the-heart-of-europe-cote-d-azur-hotel-15356020.html",
+      "changes": "2025-10-12 - 2350000, 2025-11-16 - 2250000",
+      "procentage": "-4.26%",
+      "location": "Cote D' Azur Hotel, The Heart of Europe, The World Islands, Dubai"
+    },
+    {
+      "title": "Waterfront Living | Handover Soon! 2 Months to Go | Invest in Paradise",
+      "price": "2100000",
+      "currency": "AED",
+      "bedrooms": "studio",
+      "bathrooms": "1",
+      "size": "365",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-the-world-islands-the-heart-of-europe-cote-d-azur-hotel-15452186.html",
+      "changes": "2025-10-24 - 2300000, 2025-11-16 - 2100000",
+      "procentage": "-8.70%",
       "location": "Cote D' Azur Hotel, The Heart of Europe, The World Islands, Dubai"
     },
     {
@@ -31521,6 +31809,19 @@
       "changes": "2025-11-08 - 1400000, 2025-11-11 - 1299999",
       "procentage": "-7.14%",
       "location": "The Crest, Sobha Hartland, Mohammed Bin Rashid City, Dubai"
+    },
+    {
+      "title": "Stylish 1BR | Sobha The Crest | Pool View",
+      "price": "1499000",
+      "currency": "AED",
+      "bedrooms": "1",
+      "bathrooms": "1",
+      "size": "595",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-mohammed-bin-rashid-city-sobha-hartland-the-crest-15594294.html",
+      "changes": "2025-11-12 - 1549000, 2025-11-16 - 1499000",
+      "procentage": "-3.23%",
+      "location": "The Crest, Sobha Hartland, Mohammed Bin Rashid City, Dubai"
     }
   ],
   "Sobha Hartland Waves, Sobha Hartland, Mohammed Bin Rashid City, Dubai": [
@@ -33066,6 +33367,19 @@
       "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-al-furjan-avenue-residence-avenue-residence-5-15471558.html",
       "changes": "2025-10-27 - 1700000, 2025-10-30 - 2150000",
       "procentage": "+26.47%",
+      "location": "Avenue Residence 5, Avenue Residence, Al Furjan, Dubai"
+    },
+    {
+      "title": "2 PLUS MAID ROOM | NEXT TO METRO| PREMIUM STYLE",
+      "price": "2200000",
+      "currency": "AED",
+      "bedrooms": "2",
+      "bathrooms": "2",
+      "size": "1354",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-al-furjan-avenue-residence-avenue-residence-5-15618274.html",
+      "changes": "2025-11-14 - 2260000, 2025-11-16 - 2200000",
+      "procentage": "-2.65%",
       "location": "Avenue Residence 5, Avenue Residence, Al Furjan, Dubai"
     }
   ],
@@ -37316,6 +37630,19 @@
       "location": "Binghatti Phantom, Jumeirah Village Circle, Dubai"
     },
     {
+      "title": "Lowest Price |Largest Layout | Mid Floor",
+      "price": "1150000",
+      "currency": "AED",
+      "bedrooms": "1",
+      "bathrooms": "2",
+      "size": "913",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-jumeirah-village-circle-binghatti-phantom-14904540.html",
+      "changes": "2025-10-05 - 1350000, 2025-11-16 - 1150000",
+      "procentage": "-14.81%",
+      "location": "Binghatti Phantom, Jumeirah Village Circle, Dubai"
+    },
+    {
       "title": "Spacious | High-End Interiors | Peaceful Setting",
       "price": "1600000",
       "currency": "AED",
@@ -37958,6 +38285,21 @@
       "location": "Courtyard Apartments, Uptown Mirdif, Mirdif, Dubai"
     }
   ],
+  "Hayat Boulevard-2B, Hayat Boulevard, Town Square, Dubai": [
+    {
+      "title": "Investor Deal-Rented 2BR w/ Balcony Pool-Park View",
+      "price": "1200000",
+      "currency": "AED",
+      "bedrooms": "2",
+      "bathrooms": "3",
+      "size": "938",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-town-square-hayat-boulevard-hayat-boulevard-2b-15256547.html",
+      "changes": "2025-10-05 - 1250000, 2025-11-16 - 1200000",
+      "procentage": "-4.00%",
+      "location": "Hayat Boulevard-2B, Hayat Boulevard, Town Square, Dubai"
+    }
+  ],
   "Capital Bay Tower A, Capital Bay, Business Bay, Dubai": [
     {
       "title": "Fully Furnished | Mid-Floor | Prime Location",
@@ -38274,6 +38616,138 @@
       "changes": "2025-10-28 - 1200000, 2025-11-04 - 1120000",
       "procentage": "-6.67%",
       "location": "Eaton Place, Jumeirah Village Circle, Dubai"
+    }
+  ],
+  "Dorra Bay, Dubai Marina, Dubai": [
+    {
+      "title": "Exclusive | Vacant Soon | Spacious 1BR",
+      "price": "1450000",
+      "currency": "AED",
+      "bedrooms": "1",
+      "bathrooms": "1",
+      "size": "979",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-marina-dorra-bay-15191590.html",
+      "changes": "2025-10-05 - 1380000, 2025-11-16 - 1450000",
+      "procentage": "+5.07%",
+      "location": "Dorra Bay, Dubai Marina, Dubai"
+    },
+    {
+      "title": "Exclusive | Rented | 2 parking | Partial Sea",
+      "price": "2050000",
+      "currency": "AED",
+      "bedrooms": "2",
+      "bathrooms": "3",
+      "size": "1236",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-marina-dorra-bay-14889476.html",
+      "changes": "2025-10-05 - 2100000, 2025-10-11 - 2050000",
+      "procentage": "-2.38%",
+      "location": "Dorra Bay, Dubai Marina, Dubai"
+    },
+    {
+      "title": "Full Marina Views | Turn Key | Fully Upgraded",
+      "price": "2750000",
+      "currency": "AED",
+      "bedrooms": "2",
+      "bathrooms": "3",
+      "size": "1467",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-marina-dorra-bay-15137243.html",
+      "changes": "2025-10-05 - 2825000, 2025-11-13 - 2750000",
+      "procentage": "-2.65%",
+      "location": "Dorra Bay, Dubai Marina, Dubai"
+    },
+    {
+      "title": "Luxury upgraded | Marina view | Vacant",
+      "price": "2425000",
+      "currency": "AED",
+      "bedrooms": "2",
+      "bathrooms": "3",
+      "size": "1467",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-marina-dorra-bay-15119681.html",
+      "changes": "2025-10-05 - 2500000, 2025-10-30 - 2425000",
+      "procentage": "-3.00%",
+      "location": "Dorra Bay, Dubai Marina, Dubai"
+    },
+    {
+      "title": "3Bedrooms | Sea&amp;Marina View | Well Maintained",
+      "price": "2900000",
+      "currency": "AED",
+      "bedrooms": "3",
+      "bathrooms": "3",
+      "size": "2018",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-marina-dorra-bay-13315475.html",
+      "changes": "2025-10-05 - 3000000, 2025-11-04 - 2900000",
+      "procentage": "-3.33%",
+      "location": "Dorra Bay, Dubai Marina, Dubai"
+    },
+    {
+      "title": "Marina View | Great location | Best Deal",
+      "price": "2700000",
+      "currency": "AED",
+      "bedrooms": "3",
+      "bathrooms": "4",
+      "size": "2018",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-marina-dorra-bay-10622651.html",
+      "changes": "2025-10-05 - 2850000, 2025-10-24 - 2700000",
+      "procentage": "-5.26%",
+      "location": "Dorra Bay, Dubai Marina, Dubai"
+    },
+    {
+      "title": "Fully Upgraded | Vacant on transfer",
+      "price": "2995000",
+      "currency": "AED",
+      "bedrooms": "3",
+      "bathrooms": "4",
+      "size": "2018",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-marina-dorra-bay-15183943.html",
+      "changes": "2025-10-05 - 3195000, 2025-10-07 - 2995000",
+      "procentage": "-6.26%",
+      "location": "Dorra Bay, Dubai Marina, Dubai"
+    },
+    {
+      "title": "Huge | 3br hall | Upgraded | Sea View",
+      "price": "3000000",
+      "currency": "AED",
+      "bedrooms": "3",
+      "bathrooms": "3",
+      "size": "2018",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-marina-dorra-bay-15011603.html",
+      "changes": "2025-10-05 - 3200000, 2025-10-11 - 3000000",
+      "procentage": "-6.25%",
+      "location": "Dorra Bay, Dubai Marina, Dubai"
+    },
+    {
+      "title": "Vacant | Fully Upgraded | Marina View",
+      "price": "2425000",
+      "currency": "AED",
+      "bedrooms": "2",
+      "bathrooms": "3",
+      "size": "1467",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-marina-dorra-bay-15264281.html",
+      "changes": "2025-10-06 - 2600000, 2025-10-25 - 2425000",
+      "procentage": "-6.73%",
+      "location": "Dorra Bay, Dubai Marina, Dubai"
+    },
+    {
+      "title": "Full Marina View | Vacant unit | Turn Key",
+      "price": "2750000",
+      "currency": "AED",
+      "bedrooms": "2",
+      "bathrooms": "2",
+      "size": "1467",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-marina-dorra-bay-15233871.html",
+      "changes": "2025-10-06 - 2825000, 2025-11-13 - 2750000",
+      "procentage": "-2.65%",
+      "location": "Dorra Bay, Dubai Marina, Dubai"
     }
   ],
   "Binghatti Royale, Jumeirah Village Circle, Dubai": [
@@ -40053,6 +40527,21 @@
       "location": "Tower D, DAMAC Towers by Paramount, Business Bay, Dubai"
     }
   ],
+  "Lagoon Views 9, Lagoon Views, Damac Lagoons, Dubai": [
+    {
+      "title": "Damac Lagoons | Water view | High ROI | Ready 2027",
+      "price": "1490000",
+      "currency": "AED",
+      "bedrooms": "1",
+      "bathrooms": "2",
+      "size": "797",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-damac-lagoons-lagoon-views-lagoon-views-9-15255091.html",
+      "changes": "2025-10-05 - 1520000, 2025-11-16 - 1490000",
+      "procentage": "-1.97%",
+      "location": "Lagoon Views 9, Lagoon Views, Damac Lagoons, Dubai"
+    }
+  ],
   "Building 108 to Building 137, Contemporary Cluster, Discovery Gardens, Dubai": [
     {
       "title": "Spacious 2BR | Well Maintained | Huge Layout",
@@ -41038,6 +41527,19 @@
       "location": "DAMAC Maison Canal Views, Business Bay, Dubai"
     },
     {
+      "title": "Full Canal View | Vacant | Fully Furnished",
+      "price": "2300000",
+      "currency": "AED",
+      "bedrooms": "2",
+      "bathrooms": "3",
+      "size": "1270",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-business-bay-damac-maison-canal-views-15307120.html",
+      "changes": "2025-10-05 - 2099000, 2025-11-16 - 2300000",
+      "procentage": "+9.58%",
+      "location": "DAMAC Maison Canal Views, Business Bay, Dubai"
+    },
+    {
       "title": "Exclusive | Huge Layout | Furnished | Vacant",
       "price": "2600000",
       "currency": "AED",
@@ -41861,47 +42363,6 @@
       "changes": "2025-10-24 - 1700000, 2025-10-25 - 1300000",
       "procentage": "-23.53%",
       "location": "Reportage Village 1, Dubai Land, Dubai"
-    }
-  ],
-  "Hillside Residences 2, Wasl Gate, Dubai": [
-    {
-      "title": "Genuine Resale | Prime Location | Spacious Layout",
-      "price": "1499999",
-      "currency": "AED",
-      "bedrooms": "1",
-      "bathrooms": "1",
-      "size": "812",
-      "property_type": "Apartment",
-      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-wasl-gate-hillside-residences-2-14474030.html",
-      "changes": "2025-10-05 - 1300000, 2025-10-18 - 1499999",
-      "procentage": "+15.38%",
-      "location": "Hillside Residences 2, Wasl Gate, Dubai"
-    },
-    {
-      "title": "Off-plan Resale | Prime Location | Spacious Unit",
-      "price": "1999999",
-      "currency": "AED",
-      "bedrooms": "2",
-      "bathrooms": "3",
-      "size": "1308",
-      "property_type": "Apartment",
-      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-wasl-gate-hillside-residences-2-14466708.html",
-      "changes": "2025-10-05 - 1900000, 2025-10-18 - 1999999",
-      "procentage": "+5.26%",
-      "location": "Hillside Residences 2, Wasl Gate, Dubai"
-    },
-    {
-      "title": "PRIME LOCATION | 3BR AND MAID | SPACIOUS LAYOUT",
-      "price": "2200000",
-      "currency": "AED",
-      "bedrooms": "3",
-      "bathrooms": "4",
-      "size": "1691",
-      "property_type": "Apartment",
-      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-wasl-gate-hillside-residences-2-15355600.html",
-      "changes": "2025-10-11 - 2500000, 2025-10-21 - 2350000; 2025-10-21 - 2350000, 2025-10-29 - 2200000",
-      "procentage": "-6.00%, -6.38%",
-      "location": "Hillside Residences 2, Wasl Gate, Dubai"
     }
   ],
   "Tower A, DAMAC Towers by Paramount, Business Bay, Dubai": [
@@ -43285,6 +43746,19 @@
       "location": "Millennium Binghatti Residences, Business Bay, Dubai"
     },
     {
+      "title": "VOT Full Burj and Canal View | Fully Furnished",
+      "price": "2450000",
+      "currency": "AED",
+      "bedrooms": "2",
+      "bathrooms": "2",
+      "size": "1328",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-business-bay-millennium-binghatti-residences-15234688.html",
+      "changes": "2025-10-05 - 2500000, 2025-11-16 - 2450000",
+      "procentage": "-2.00%",
+      "location": "Millennium Binghatti Residences, Business Bay, Dubai"
+    },
+    {
       "title": "1 BR | Canal View | Unfurnished | Vacant",
       "price": "1300000",
       "currency": "AED",
@@ -44541,6 +45015,19 @@
       "location": "Nobles Tower, Business Bay, Dubai"
     },
     {
+      "title": "Burj Khalifa Views | Luxury 1 Bed Apartment",
+      "price": "1800000",
+      "currency": "AED",
+      "bedrooms": "1",
+      "bathrooms": "2",
+      "size": "768",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-business-bay-nobles-tower-14663601.html",
+      "changes": "2025-10-05 - 2100000, 2025-11-16 - 1800000",
+      "procentage": "-14.29%",
+      "location": "Nobles Tower, Business Bay, Dubai"
+    },
+    {
       "title": "Close to OP | Burj View | Corner unit | Furnished",
       "price": "2270000",
       "currency": "AED",
@@ -44594,15 +45081,15 @@
     },
     {
       "title": "2 Bedroom | Burj Khalifa View | VOT",
-      "price": "2650000",
+      "price": "2570000",
       "currency": "AED",
       "bedrooms": "2",
       "bathrooms": "3",
       "size": "1355",
       "property_type": "Apartment",
       "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-business-bay-nobles-tower-15216339.html",
-      "changes": "2025-10-05 - 2990000, 2025-10-24 - 2650000",
-      "procentage": "-11.37%",
+      "changes": "2025-10-05 - 2990000, 2025-10-24 - 2650000; 2025-10-24 - 2650000, 2025-11-16 - 2570000",
+      "procentage": "-11.37%, -3.02%",
       "location": "Nobles Tower, Business Bay, Dubai"
     },
     {
@@ -44988,6 +45475,19 @@
       "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-jumeirah-village-circle-catch-residences-by-igo-15072411.html",
       "changes": "2025-10-05 - 1250000, 2025-11-06 - 1200000",
       "procentage": "-4.00%",
+      "location": "Catch Residences By IGO, Jumeirah Village Circle, Dubai"
+    },
+    {
+      "title": "Tenanted | Investor Deal | Unfurnished",
+      "price": "1330000",
+      "currency": "AED",
+      "bedrooms": "1",
+      "bathrooms": "2",
+      "size": "901",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-jumeirah-village-circle-catch-residences-by-igo-14983064.html",
+      "changes": "2025-10-05 - 1350000, 2025-11-16 - 1330000",
+      "procentage": "-1.48%",
       "location": "Catch Residences By IGO, Jumeirah Village Circle, Dubai"
     },
     {
@@ -48102,6 +48602,32 @@
       "location": "Belle Vie By Zimaya, Dubai Silicon Oasis, Dubai"
     },
     {
+      "title": "Flexible 5-year payment plan | Smart investment |",
+      "price": "1399500",
+      "currency": "AED",
+      "bedrooms": "2",
+      "bathrooms": "3",
+      "size": "1086",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-silicon-oasis-belle-vie-by-zimaya-15495325.html",
+      "changes": "2025-10-29 - 1490000, 2025-11-16 - 1399500",
+      "procentage": "-6.07%",
+      "location": "Belle Vie By Zimaya, Dubai Silicon Oasis, Dubai"
+    },
+    {
+      "title": "40/60 Payment Plan | Closed Kitchen | Near Future",
+      "price": "1399500",
+      "currency": "AED",
+      "bedrooms": "2",
+      "bathrooms": "3",
+      "size": "1290",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-silicon-oasis-belle-vie-by-zimaya-15495175.html",
+      "changes": "2025-10-29 - 1680000, 2025-11-16 - 1399500",
+      "procentage": "-16.70%",
+      "location": "Belle Vie By Zimaya, Dubai Silicon Oasis, Dubai"
+    },
+    {
       "title": "Prime Location DSO | Near Future Metro | Freehold",
       "price": "1345499",
       "currency": "AED",
@@ -48218,6 +48744,19 @@
       "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-hills-estate-executive-residences-executive-residences-2-15345076.html",
       "changes": "2025-10-11 - 2750000, 2025-10-13 - 2575000",
       "procentage": "-6.36%",
+      "location": "Executive Residences 2, Executive Residences, Dubai Hills Estate, Dubai"
+    },
+    {
+      "title": "Park View| 2BR |Close to park /Rented High ROI",
+      "price": "2950000",
+      "currency": "AED",
+      "bedrooms": "2",
+      "bathrooms": "2",
+      "size": "989",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-hills-estate-executive-residences-executive-residences-2-15330678.html",
+      "changes": "2025-10-11 - 3100000, 2025-11-16 - 2950000",
+      "procentage": "-4.84%",
       "location": "Executive Residences 2, Executive Residences, Dubai Hills Estate, Dubai"
     },
     {
@@ -49681,6 +50220,19 @@
       "location": "Waves Grande, Sobha Hartland, Mohammed Bin Rashid City, Dubai"
     },
     {
+      "title": "2BR+Maid | High Floor | Good Investment!",
+      "price": "2790000",
+      "currency": "AED",
+      "bedrooms": "2",
+      "bathrooms": "3",
+      "size": "1248",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-mohammed-bin-rashid-city-sobha-hartland-waves-grande-15251353.html",
+      "changes": "2025-10-05 - 2840000, 2025-11-16 - 2790000",
+      "procentage": "-1.76%",
+      "location": "Waves Grande, Sobha Hartland, Mohammed Bin Rashid City, Dubai"
+    },
+    {
       "title": "Luxury 1BR Apartment | Prime Location | Waterfront",
       "price": "1690000",
       "currency": "AED",
@@ -50252,6 +50804,19 @@
       "changes": "2025-10-06 - 2050000, 2025-10-21 - 2000000",
       "procentage": "-2.44%",
       "location": "Burj Lake Hotel - The Address DownTown, Downtown Dubai, Dubai"
+    },
+    {
+      "title": "Corner 2 Bedroom | Burj /Fountain View",
+      "price": "8300000",
+      "currency": "AED",
+      "bedrooms": "2",
+      "bathrooms": "2",
+      "size": "1732",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-downtown-dubai-burj-lake-hotel-the-address-downtown-15496181.html",
+      "changes": "2025-10-29 - 8500000, 2025-11-16 - 8300000",
+      "procentage": "-2.35%",
+      "location": "Burj Lake Hotel - The Address DownTown, Downtown Dubai, Dubai"
     }
   ],
   "Orchid, Azizi Residence, Al Furjan, Dubai": [
@@ -50479,15 +51044,15 @@
     },
     {
       "title": "Mid Floor | Unfurnished | Marina Views",
-      "price": "1850000",
+      "price": "1825000",
       "currency": "AED",
       "bedrooms": "1",
       "bathrooms": "2",
       "size": "908",
       "property_type": "Apartment",
       "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-marina-park-island-bonaire-tower-15068459.html",
-      "changes": "2025-10-05 - 1900000, 2025-11-12 - 1850000",
-      "procentage": "-2.63%",
+      "changes": "2025-10-05 - 1900000, 2025-11-12 - 1850000; 2025-11-12 - 1850000, 2025-11-16 - 1825000",
+      "procentage": "-2.63%, -1.35%",
       "location": "Bonaire Tower, Park Island, Dubai Marina, Dubai"
     },
     {
@@ -52859,6 +53424,19 @@
       "location": "Sky Gardens, DIFC, Dubai"
     },
     {
+      "title": "Large 2 Bed | Burj Daman View | With Balcony",
+      "price": "2608603",
+      "currency": "AED",
+      "bedrooms": "2",
+      "bathrooms": "3",
+      "size": "1661",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-difc-sky-gardens-14093164.html",
+      "changes": "2025-10-05 - 2908000, 2025-11-16 - 2608603",
+      "procentage": "-10.30%",
+      "location": "Sky Gardens, DIFC, Dubai"
+    },
+    {
       "title": "Biggest Layout | Full Zabeel View | Closed Kitchen",
       "price": "2200000",
       "currency": "AED",
@@ -52882,6 +53460,32 @@
       "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-difc-sky-gardens-15173304.html",
       "changes": "2025-10-05 - 3600000, 2025-11-13 - 3499999",
       "procentage": "-2.78%",
+      "location": "Sky Gardens, DIFC, Dubai"
+    },
+    {
+      "title": "Luxury 1BR Duplex | Zabeel View | DIFC Living",
+      "price": "2610298",
+      "currency": "AED",
+      "bedrooms": "1",
+      "bathrooms": "2",
+      "size": "1662",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-difc-sky-gardens-14086349.html",
+      "changes": "2025-10-05 - 3140000, 2025-11-16 - 2610298",
+      "procentage": "-16.87%",
+      "location": "Sky Gardens, DIFC, Dubai"
+    },
+    {
+      "title": "MULTIPLE UNITS | INVESTOR DEALS | 1-2BEDS",
+      "price": "2594582",
+      "currency": "AED",
+      "bedrooms": "1",
+      "bathrooms": "2",
+      "size": "1887",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-difc-sky-gardens-14088672.html",
+      "changes": "2025-10-05 - 3120000, 2025-11-16 - 2594582",
+      "procentage": "-16.84%",
       "location": "Sky Gardens, DIFC, Dubai"
     },
     {
@@ -52921,6 +53525,19 @@
       "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-difc-sky-gardens-15249247.html",
       "changes": "2025-10-06 - 2600000, 2025-10-27 - 2950000",
       "procentage": "+13.46%",
+      "location": "Sky Gardens, DIFC, Dubai"
+    },
+    {
+      "title": "Large 2 Bed with Zabeel View | On Low Floor",
+      "price": "2593232",
+      "currency": "AED",
+      "bedrooms": "2",
+      "bathrooms": "3",
+      "size": "1529",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-difc-sky-gardens-14914799.html",
+      "changes": "2025-10-06 - 2677000, 2025-11-16 - 2593232",
+      "procentage": "-3.13%",
       "location": "Sky Gardens, DIFC, Dubai"
     },
     {
@@ -53428,125 +54045,6 @@
       "changes": "2025-10-05 - 2699999, 2025-10-29 - 2649999",
       "procentage": "-1.85%",
       "location": "Elle Residences, Dubai Islands, Dubai"
-    }
-  ],
-  "Dorra Bay, Dubai Marina, Dubai": [
-    {
-      "title": "Exclusive | Rented | 2 parking | Partial Sea",
-      "price": "2050000",
-      "currency": "AED",
-      "bedrooms": "2",
-      "bathrooms": "3",
-      "size": "1236",
-      "property_type": "Apartment",
-      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-marina-dorra-bay-14889476.html",
-      "changes": "2025-10-05 - 2100000, 2025-10-11 - 2050000",
-      "procentage": "-2.38%",
-      "location": "Dorra Bay, Dubai Marina, Dubai"
-    },
-    {
-      "title": "Full Marina Views | Turn Key | Fully Upgraded",
-      "price": "2750000",
-      "currency": "AED",
-      "bedrooms": "2",
-      "bathrooms": "3",
-      "size": "1467",
-      "property_type": "Apartment",
-      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-marina-dorra-bay-15137243.html",
-      "changes": "2025-10-05 - 2825000, 2025-11-13 - 2750000",
-      "procentage": "-2.65%",
-      "location": "Dorra Bay, Dubai Marina, Dubai"
-    },
-    {
-      "title": "Luxury upgraded | Marina view | Vacant",
-      "price": "2425000",
-      "currency": "AED",
-      "bedrooms": "2",
-      "bathrooms": "3",
-      "size": "1467",
-      "property_type": "Apartment",
-      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-marina-dorra-bay-15119681.html",
-      "changes": "2025-10-05 - 2500000, 2025-10-30 - 2425000",
-      "procentage": "-3.00%",
-      "location": "Dorra Bay, Dubai Marina, Dubai"
-    },
-    {
-      "title": "3Bedrooms | Sea&amp;Marina View | Well Maintained",
-      "price": "2900000",
-      "currency": "AED",
-      "bedrooms": "3",
-      "bathrooms": "3",
-      "size": "2018",
-      "property_type": "Apartment",
-      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-marina-dorra-bay-13315475.html",
-      "changes": "2025-10-05 - 3000000, 2025-11-04 - 2900000",
-      "procentage": "-3.33%",
-      "location": "Dorra Bay, Dubai Marina, Dubai"
-    },
-    {
-      "title": "Marina View | Great location | Best Deal",
-      "price": "2700000",
-      "currency": "AED",
-      "bedrooms": "3",
-      "bathrooms": "4",
-      "size": "2018",
-      "property_type": "Apartment",
-      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-marina-dorra-bay-10622651.html",
-      "changes": "2025-10-05 - 2850000, 2025-10-24 - 2700000",
-      "procentage": "-5.26%",
-      "location": "Dorra Bay, Dubai Marina, Dubai"
-    },
-    {
-      "title": "Fully Upgraded | Vacant on transfer",
-      "price": "2995000",
-      "currency": "AED",
-      "bedrooms": "3",
-      "bathrooms": "4",
-      "size": "2018",
-      "property_type": "Apartment",
-      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-marina-dorra-bay-15183943.html",
-      "changes": "2025-10-05 - 3195000, 2025-10-07 - 2995000",
-      "procentage": "-6.26%",
-      "location": "Dorra Bay, Dubai Marina, Dubai"
-    },
-    {
-      "title": "Huge | 3br hall | Upgraded | Sea View",
-      "price": "3000000",
-      "currency": "AED",
-      "bedrooms": "3",
-      "bathrooms": "3",
-      "size": "2018",
-      "property_type": "Apartment",
-      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-marina-dorra-bay-15011603.html",
-      "changes": "2025-10-05 - 3200000, 2025-10-11 - 3000000",
-      "procentage": "-6.25%",
-      "location": "Dorra Bay, Dubai Marina, Dubai"
-    },
-    {
-      "title": "Vacant | Fully Upgraded | Marina View",
-      "price": "2425000",
-      "currency": "AED",
-      "bedrooms": "2",
-      "bathrooms": "3",
-      "size": "1467",
-      "property_type": "Apartment",
-      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-marina-dorra-bay-15264281.html",
-      "changes": "2025-10-06 - 2600000, 2025-10-25 - 2425000",
-      "procentage": "-6.73%",
-      "location": "Dorra Bay, Dubai Marina, Dubai"
-    },
-    {
-      "title": "Full Marina View | Vacant unit | Turn Key",
-      "price": "2750000",
-      "currency": "AED",
-      "bedrooms": "2",
-      "bathrooms": "2",
-      "size": "1467",
-      "property_type": "Apartment",
-      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-marina-dorra-bay-15233871.html",
-      "changes": "2025-10-06 - 2825000, 2025-11-13 - 2750000",
-      "procentage": "-2.65%",
-      "location": "Dorra Bay, Dubai Marina, Dubai"
     }
   ],
   "Al Waleed Garden 1, Al Waleed Garden, Al Jaddaf, Dubai": [
@@ -54402,6 +54900,19 @@
       "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-marina-the-torch-15489190.html",
       "changes": "2025-10-29 - 14900000, 2025-11-01 - 11999000",
       "procentage": "-19.47%",
+      "location": "The Torch, Dubai Marina, Dubai"
+    },
+    {
+      "title": "Upgraded | Vacant | High Floor | Huge Layout",
+      "price": "1875000",
+      "currency": "AED",
+      "bedrooms": "2",
+      "bathrooms": "2",
+      "size": "1258",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-marina-the-torch-15507225.html",
+      "changes": "2025-10-31 - 1999999, 2025-11-16 - 1875000",
+      "procentage": "-6.25%",
       "location": "The Torch, Dubai Marina, Dubai"
     },
     {
@@ -56370,6 +56881,19 @@
       "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-marina-marina-shores-15511739.html",
       "changes": "2025-11-01 - 3100000, 2025-11-11 - 3200000",
       "procentage": "+3.23%",
+      "location": "Marina Shores, Dubai Marina, Dubai"
+    },
+    {
+      "title": "The Best 1 Bedroom in Marina Shores | Amazing View",
+      "price": "1900000",
+      "currency": "AED",
+      "bedrooms": "1",
+      "bathrooms": "1",
+      "size": "753",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-marina-marina-shores-15550376.html",
+      "changes": "2025-11-06 - 2000000, 2025-11-16 - 1900000",
+      "procentage": "-5.00%",
       "location": "Marina Shores, Dubai Marina, Dubai"
     }
   ],
@@ -59932,6 +60456,19 @@
       "changes": "2025-10-05 - 1981924, 2025-10-11 - 3709198",
       "procentage": "+87.15%",
       "location": "Tiger Sky Tower, Business Bay, Dubai"
+    },
+    {
+      "title": "Exclusive |Luxury | High Floor | Payment Plan",
+      "price": "3900000",
+      "currency": "AED",
+      "bedrooms": "2",
+      "bathrooms": "3",
+      "size": "1399",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-business-bay-tiger-sky-tower-15240116.html",
+      "changes": "2025-10-05 - 3842003, 2025-11-16 - 3900000",
+      "procentage": "+1.51%",
+      "location": "Tiger Sky Tower, Business Bay, Dubai"
     }
   ],
   "Just Cavalli Villas, Aquilegia, Damac Hills 2, Dubai": [
@@ -61187,6 +61724,19 @@
       "changes": "2025-10-05 - 3734999, 2025-10-11 - 3264999",
       "procentage": "-12.58%",
       "location": "Binghatti Skyblade, Downtown Dubai, Dubai"
+    },
+    {
+      "title": "High Floor | Burj Khalifa View | Prime Location",
+      "price": "4198990",
+      "currency": "AED",
+      "bedrooms": "1",
+      "bathrooms": "2",
+      "size": "765",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-downtown-dubai-binghatti-skyblade-15455877.html",
+      "changes": "2025-10-29 - 3049095, 2025-11-16 - 4198990",
+      "procentage": "+37.71%",
+      "location": "Binghatti Skyblade, Downtown Dubai, Dubai"
     }
   ],
   "Botanica Tower, Dubai Marina, Dubai": [
@@ -61389,6 +61939,19 @@
       "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-business-bay-urban-oasis-14913000.html",
       "changes": "2025-10-05 - 2450000, 2025-10-15 - 2200000",
       "procentage": "-10.20%",
+      "location": "Urban Oasis, Business Bay, Dubai"
+    },
+    {
+      "title": "BRAND NEW I VACANT I CANAL VIEW I 3 YEARS PP",
+      "price": "2700000",
+      "currency": "AED",
+      "bedrooms": "2",
+      "bathrooms": "2",
+      "size": "1119",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-business-bay-urban-oasis-15140619.html",
+      "changes": "2025-10-05 - 2516000, 2025-11-16 - 2700000",
+      "procentage": "+7.31%",
       "location": "Urban Oasis, Business Bay, Dubai"
     },
     {
@@ -67871,6 +68434,19 @@
       "location": "Nara, The Valley, Dubai"
     },
     {
+      "title": "Close to Pool | Vacant | Exclusive",
+      "price": "2950000",
+      "currency": "AED",
+      "bedrooms": "3",
+      "bathrooms": "4",
+      "size": "1873",
+      "property_type": "Townhouse",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/townhouse-for-sale-dubai-the-valley-nara-15422922.html",
+      "changes": "2025-10-20 - 2850000, 2025-11-16 - 2950000",
+      "procentage": "+3.51%",
+      "location": "Nara, The Valley, Dubai"
+    },
+    {
       "title": "Stylish Renovated and Extended | Exclusive",
       "price": "3250000",
       "currency": "AED",
@@ -68357,6 +68933,19 @@
       "location": "Aeternitas Tower, Dubai Marina, Dubai"
     },
     {
+      "title": "OPEN GOLF VIEW | HIGHEST FLOOR | BEST UNIT",
+      "price": "2499000",
+      "currency": "AED",
+      "bedrooms": "1",
+      "bathrooms": "2",
+      "size": "895",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-marina-aeternitas-tower-15260296.html",
+      "changes": "2025-10-05 - 2600000, 2025-11-16 - 2499000",
+      "procentage": "-3.88%",
+      "location": "Aeternitas Tower, Dubai Marina, Dubai"
+    },
+    {
       "title": "Full palm view | high floor | payment plan",
       "price": "2720000",
       "currency": "AED",
@@ -68472,6 +69061,19 @@
       "changes": "2025-10-24 - 3897000, 2025-11-14 - 3650000",
       "procentage": "-6.34%",
       "location": "Aeternitas Tower, Dubai Marina, Dubai"
+    },
+    {
+      "title": "Branded | Overlooking Golf Course | High Floor",
+      "price": "2750000",
+      "currency": "AED",
+      "bedrooms": "2",
+      "bathrooms": "2",
+      "size": "1071",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-marina-aeternitas-tower-14042408.html",
+      "changes": "2025-11-12 - 2800000, 2025-11-16 - 2750000",
+      "procentage": "-1.79%",
+      "location": "Aeternitas Tower, Dubai Marina, Dubai"
     }
   ],
   "Forte 1, Forte, Downtown Dubai, Dubai": [
@@ -68542,15 +69144,15 @@
     },
     {
       "title": "High Floor | Fully Furnished | Ready to Move-In",
-      "price": "3500000",
+      "price": "3600000",
       "currency": "AED",
       "bedrooms": "2",
       "bathrooms": "2",
       "size": "1096",
       "property_type": "Apartment",
       "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-downtown-dubai-forte-forte-1-14159495.html",
-      "changes": "2025-10-05 - 3200000, 2025-10-23 - 3300000; 2025-10-23 - 3300000, 2025-10-28 - 3500000",
-      "procentage": "+3.12%, +6.06%",
+      "changes": "2025-10-05 - 3200000, 2025-10-23 - 3300000; 2025-10-23 - 3300000, 2025-10-28 - 3500000; 2025-10-28 - 3500000, 2025-11-16 - 3600000",
+      "procentage": "+3.12%, +6.06%, +2.86%",
       "location": "Forte 1, Forte, Downtown Dubai, Dubai"
     },
     {
@@ -68621,6 +69223,19 @@
       "location": "MAG 218, Dubai Marina, Dubai"
     },
     {
+      "title": "Exclusive | VOT | Golf View | Upgraded",
+      "price": "2650000",
+      "currency": "AED",
+      "bedrooms": "2",
+      "bathrooms": "3",
+      "size": "1723",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-marina-mag-218-15245035.html",
+      "changes": "2025-10-05 - 2725000, 2025-11-16 - 2650000",
+      "procentage": "-2.75%",
+      "location": "MAG 218, Dubai Marina, Dubai"
+    },
+    {
       "title": "High ROI 1 bed deal for investors furnished",
       "price": "1230000",
       "currency": "AED",
@@ -68670,6 +69285,19 @@
       "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-marina-mag-218-15350449.html",
       "changes": "2025-10-11 - 2850000, 2025-10-29 - 2800000",
       "procentage": "-1.75%",
+      "location": "MAG 218, Dubai Marina, Dubai"
+    },
+    {
+      "title": "Prime Location | Big Layout | Tenanted",
+      "price": "2200000",
+      "currency": "AED",
+      "bedrooms": "2",
+      "bathrooms": "3",
+      "size": "1723",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-marina-mag-218-15599297.html",
+      "changes": "2025-11-12 - 2000000, 2025-11-16 - 2200000",
+      "procentage": "+10.00%",
       "location": "MAG 218, Dubai Marina, Dubai"
     }
   ],
@@ -69004,6 +69632,333 @@
       "location": "Al Andalus Tower G, Al Andalus, Jumeirah Golf Estates, Dubai"
     }
   ],
+  "Grand Bleu Tower 1, EMAAR Beachfront, Dubai Harbour, Dubai": [
+    {
+      "title": "Sea Views | Palm Views | 2 years PHPP",
+      "price": "2725000",
+      "currency": "AED",
+      "bedrooms": "1",
+      "bathrooms": "1",
+      "size": "779",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-harbour-emaar-beachfront-grand-bleu-tower-1-15259572.html",
+      "changes": "2025-10-05 - 2850000, 2025-11-16 - 2725000",
+      "procentage": "-4.39%",
+      "location": "Grand Bleu Tower 1, EMAAR Beachfront, Dubai Harbour, Dubai"
+    },
+    {
+      "title": "Fully Furnished 1 BR with Private Beach | Vacant",
+      "price": "2650000",
+      "currency": "AED",
+      "bedrooms": "1",
+      "bathrooms": "2",
+      "size": "773",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-harbour-emaar-beachfront-grand-bleu-tower-1-15160279.html",
+      "changes": "2025-10-05 - 2800000, 2025-10-07 - 2650000",
+      "procentage": "-5.36%",
+      "location": "Grand Bleu Tower 1, EMAAR Beachfront, Dubai Harbour, Dubai"
+    },
+    {
+      "title": "Partial sea view | Furnished | | Branded",
+      "price": "2650000",
+      "currency": "AED",
+      "bedrooms": "1",
+      "bathrooms": "1",
+      "size": "773",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-harbour-emaar-beachfront-grand-bleu-tower-1-15179600.html",
+      "changes": "2025-10-05 - 2800000, 2025-10-11 - 2650000",
+      "procentage": "-5.36%",
+      "location": "Grand Bleu Tower 1, EMAAR Beachfront, Dubai Harbour, Dubai"
+    },
+    {
+      "title": "High ROI I Vacant I Fully Furnished",
+      "price": "2750000",
+      "currency": "AED",
+      "bedrooms": "1",
+      "bathrooms": "1",
+      "size": "774",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-harbour-emaar-beachfront-grand-bleu-tower-1-15239857.html",
+      "changes": "2025-10-05 - 2790000, 2025-10-21 - 2750000",
+      "procentage": "-1.43%",
+      "location": "Grand Bleu Tower 1, EMAAR Beachfront, Dubai Harbour, Dubai"
+    },
+    {
+      "title": "Private Beach | Marina Skyline View | Best Offer!!",
+      "price": "4800000",
+      "currency": "AED",
+      "bedrooms": "2",
+      "bathrooms": "2",
+      "size": "1318",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-harbour-emaar-beachfront-grand-bleu-tower-1-14839948.html",
+      "changes": "2025-10-05 - 5000000, 2025-10-21 - 4800000",
+      "procentage": "-4.00%",
+      "location": "Grand Bleu Tower 1, EMAAR Beachfront, Dubai Harbour, Dubai"
+    },
+    {
+      "title": "Branded residence | Palm View | Vacant",
+      "price": "3500000",
+      "currency": "AED",
+      "bedrooms": "1",
+      "bathrooms": "2",
+      "size": "801",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-harbour-emaar-beachfront-grand-bleu-tower-1-15081801.html",
+      "changes": "2025-10-05 - 3600000, 2025-11-04 - 3500000",
+      "procentage": "-2.78%",
+      "location": "Grand Bleu Tower 1, EMAAR Beachfront, Dubai Harbour, Dubai"
+    },
+    {
+      "title": "Waterfront | Branded | Luxury Living",
+      "price": "3850000",
+      "currency": "AED",
+      "bedrooms": "1",
+      "bathrooms": "1",
+      "size": "864",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-harbour-emaar-beachfront-grand-bleu-tower-1-15250402.html",
+      "changes": "2025-10-05 - 4000000, 2025-10-30 - 3850000",
+      "procentage": "-3.75%",
+      "location": "Grand Bleu Tower 1, EMAAR Beachfront, Dubai Harbour, Dubai"
+    },
+    {
+      "title": "Sea-Facing Apartment with Elie Saab Design",
+      "price": "7500000",
+      "currency": "AED",
+      "bedrooms": "2",
+      "bathrooms": "3",
+      "size": "1382",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-harbour-emaar-beachfront-grand-bleu-tower-1-13482462.html",
+      "changes": "2025-10-05 - 7800000, 2025-10-18 - 7500000",
+      "procentage": "-3.85%",
+      "location": "Grand Bleu Tower 1, EMAAR Beachfront, Dubai Harbour, Dubai"
+    },
+    {
+      "title": "Beach View | Prime Location | Vacant Unit",
+      "price": "6730000",
+      "currency": "AED",
+      "bedrooms": "2",
+      "bathrooms": "3",
+      "size": "1574",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-harbour-emaar-beachfront-grand-bleu-tower-1-15292386.html",
+      "changes": "2025-10-05 - 6990000, 2025-10-27 - 6730000",
+      "procentage": "-3.72%",
+      "location": "Grand Bleu Tower 1, EMAAR Beachfront, Dubai Harbour, Dubai"
+    },
+    {
+      "title": "Exclusive Unit | High Floor | Full Marina View",
+      "price": "5200000",
+      "currency": "AED",
+      "bedrooms": "2",
+      "bathrooms": "2",
+      "size": "1324",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-harbour-emaar-beachfront-grand-bleu-tower-1-15275860.html",
+      "changes": "2025-10-05 - 6000000, 2025-11-12 - 5200000",
+      "procentage": "-13.33%",
+      "location": "Grand Bleu Tower 1, EMAAR Beachfront, Dubai Harbour, Dubai"
+    },
+    {
+      "title": "Corner | Palm View | Largest Layout | Beach Access",
+      "price": "7500000",
+      "currency": "AED",
+      "bedrooms": "2",
+      "bathrooms": "3",
+      "size": "1576",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-harbour-emaar-beachfront-grand-bleu-tower-1-15169770.html",
+      "changes": "2025-10-05 - 7500000, 2025-11-01 - 340000",
+      "procentage": "-95.47%",
+      "location": "Grand Bleu Tower 1, EMAAR Beachfront, Dubai Harbour, Dubai"
+    },
+    {
+      "title": "Beachfront Unit | Vacant | High Floor",
+      "price": "8800000",
+      "currency": "AED",
+      "bedrooms": "3",
+      "bathrooms": "4",
+      "size": "1939",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-harbour-emaar-beachfront-grand-bleu-tower-1-14645123.html",
+      "changes": "2025-10-05 - 9500000, 2025-11-11 - 8800000",
+      "procentage": "-7.37%",
+      "location": "Grand Bleu Tower 1, EMAAR Beachfront, Dubai Harbour, Dubai"
+    },
+    {
+      "title": "Full View | Large Layout | | High Floor",
+      "price": "6300000",
+      "currency": "AED",
+      "bedrooms": "2",
+      "bathrooms": "3",
+      "size": "1768",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-harbour-emaar-beachfront-grand-bleu-tower-1-15030193.html",
+      "changes": "2025-10-05 - 6900000, 2025-10-24 - 6300000",
+      "procentage": "-8.70%",
+      "location": "Grand Bleu Tower 1, EMAAR Beachfront, Dubai Harbour, Dubai"
+    },
+    {
+      "title": "Palm and Marina view |Fully Furnished by Elie Saab",
+      "price": "2650000",
+      "currency": "AED",
+      "bedrooms": "1",
+      "bathrooms": "1",
+      "size": "773",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-harbour-emaar-beachfront-grand-bleu-tower-1-15323617.html",
+      "changes": "2025-10-08 - 2700000, 2025-10-11 - 2650000",
+      "procentage": "-1.85%",
+      "location": "Grand Bleu Tower 1, EMAAR Beachfront, Dubai Harbour, Dubai"
+    },
+    {
+      "title": "Luxury Living | Vacant | Prime Location",
+      "price": "3650000",
+      "currency": "AED",
+      "bedrooms": "1",
+      "bathrooms": "1",
+      "size": "850",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-harbour-emaar-beachfront-grand-bleu-tower-1-14820686.html",
+      "changes": "2025-10-11 - 3700000, 2025-10-13 - 3650000",
+      "procentage": "-1.35%",
+      "location": "Grand Bleu Tower 1, EMAAR Beachfront, Dubai Harbour, Dubai"
+    },
+    {
+      "title": "Ocean view |Super luxury amenities",
+      "price": "7400000",
+      "currency": "AED",
+      "bedrooms": "2",
+      "bathrooms": "3",
+      "size": "1576",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-harbour-emaar-beachfront-grand-bleu-tower-1-15332760.html",
+      "changes": "2025-10-11 - 7590000, 2025-10-23 - 7400000",
+      "procentage": "-2.50%",
+      "location": "Grand Bleu Tower 1, EMAAR Beachfront, Dubai Harbour, Dubai"
+    },
+    {
+      "title": "3 Bedroom + Maids | Palm Views | High Floor",
+      "price": "12500000",
+      "currency": "AED",
+      "bedrooms": "3",
+      "bathrooms": "3",
+      "size": "2251",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-harbour-emaar-beachfront-grand-bleu-tower-1-14396728.html",
+      "changes": "2025-10-11 - 12000000, 2025-10-21 - 12500000",
+      "procentage": "+4.17%",
+      "location": "Grand Bleu Tower 1, EMAAR Beachfront, Dubai Harbour, Dubai"
+    },
+    {
+      "title": "Palm and Marina Views | The Best 2 Bedroom Corner",
+      "price": "6400000",
+      "currency": "AED",
+      "bedrooms": "2",
+      "bathrooms": "3",
+      "size": "1436",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-harbour-emaar-beachfront-grand-bleu-tower-1-15058036.html",
+      "changes": "2025-10-11 - 6500000, 2025-11-05 - 6400000",
+      "procentage": "-1.54%",
+      "location": "Grand Bleu Tower 1, EMAAR Beachfront, Dubai Harbour, Dubai"
+    },
+    {
+      "title": "Sea View | Fully Upgraded | Beach Access",
+      "price": "6750000",
+      "currency": "AED",
+      "bedrooms": "2",
+      "bathrooms": "2",
+      "size": "1318",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-harbour-emaar-beachfront-grand-bleu-tower-1-15315682.html",
+      "changes": "2025-10-11 - 6850000, 2025-11-08 - 6750000",
+      "procentage": "-1.46%",
+      "location": "Grand Bleu Tower 1, EMAAR Beachfront, Dubai Harbour, Dubai"
+    },
+    {
+      "title": "Full Palm View | Corner Unit | Mid Floor",
+      "price": "7400000",
+      "currency": "AED",
+      "bedrooms": "2",
+      "bathrooms": "3",
+      "size": "1576",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-harbour-emaar-beachfront-grand-bleu-tower-1-15293955.html",
+      "changes": "2025-10-12 - 7590000, 2025-10-23 - 7400000",
+      "procentage": "-2.50%",
+      "location": "Grand Bleu Tower 1, EMAAR Beachfront, Dubai Harbour, Dubai"
+    },
+    {
+      "title": "Vacant | High Floor | Ready To Move In",
+      "price": "3200000",
+      "currency": "AED",
+      "bedrooms": "1",
+      "bathrooms": "1",
+      "size": "803",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-harbour-emaar-beachfront-grand-bleu-tower-1-15390212.html",
+      "changes": "2025-10-15 - 3200000, 2025-10-28 - 3000000; 2025-10-28 - 3000000, 2025-11-08 - 3200000",
+      "procentage": "-6.25%, +6.67%",
+      "location": "Grand Bleu Tower 1, EMAAR Beachfront, Dubai Harbour, Dubai"
+    },
+    {
+      "title": "Full Sea View | Prime Location | Best Deal",
+      "price": "7000000",
+      "currency": "AED",
+      "bedrooms": "2",
+      "bathrooms": "3",
+      "size": "1382",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-harbour-emaar-beachfront-grand-bleu-tower-1-15384886.html",
+      "changes": "2025-10-15 - 7100000, 2025-11-05 - 7000000",
+      "procentage": "-1.41%",
+      "location": "Grand Bleu Tower 1, EMAAR Beachfront, Dubai Harbour, Dubai"
+    },
+    {
+      "title": "Palm View | Mid Floor | Ready to Move In",
+      "price": "7290000",
+      "currency": "AED",
+      "bedrooms": "2",
+      "bathrooms": "2",
+      "size": "1576",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-harbour-emaar-beachfront-grand-bleu-tower-1-15396860.html",
+      "changes": "2025-10-17 - 7590000, 2025-10-27 - 7400000; 2025-10-27 - 7400000, 2025-11-08 - 7290000",
+      "procentage": "-2.50%, -1.49%",
+      "location": "Grand Bleu Tower 1, EMAAR Beachfront, Dubai Harbour, Dubai"
+    },
+    {
+      "title": "Elie Saab Branded | Fully Furnished | Brand New",
+      "price": "2640000",
+      "currency": "AED",
+      "bedrooms": "1",
+      "bathrooms": "1",
+      "size": "774",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-harbour-emaar-beachfront-grand-bleu-tower-1-15408471.html",
+      "changes": "2025-10-18 - 2750000, 2025-10-29 - 2640000",
+      "procentage": "-4.00%",
+      "location": "Grand Bleu Tower 1, EMAAR Beachfront, Dubai Harbour, Dubai"
+    },
+    {
+      "title": "One of a Kind | Largest Penthouse | Panoramic Views",
+      "price": "18999999",
+      "currency": "AED",
+      "bedrooms": "5",
+      "bathrooms": "6",
+      "size": "4600",
+      "property_type": "Penthouse",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/penthouse-for-sale-dubai-dubai-harbour-emaar-beachfront-grand-bleu-tower-1-15507289.html",
+      "changes": "2025-10-31 - 21999999, 2025-11-12 - 18999999",
+      "procentage": "-13.64%",
+      "location": "Grand Bleu Tower 1, EMAAR Beachfront, Dubai Harbour, Dubai"
+    }
+  ],
   "Le Pont, La Mer, Jumeirah, Dubai": [
     {
       "title": "Negotiable | Corner Unit | Sea View",
@@ -69048,15 +70003,15 @@
     },
     {
       "title": "Open Plan | Modern Finishes | Notice Served",
-      "price": "3150000",
+      "price": "2900000",
       "currency": "AED",
       "bedrooms": "3",
       "bathrooms": "4",
       "size": "1872",
       "property_type": "Townhouse",
       "url": "https://www.propertyfinder.ae/en/plp/buy/townhouse-for-sale-dubai-town-square-shams-townhouses-15393959.html",
-      "changes": "2025-10-15 - 3200000, 2025-10-23 - 3150000",
-      "procentage": "-1.56%",
+      "changes": "2025-10-15 - 3200000, 2025-10-23 - 3150000; 2025-10-23 - 3150000, 2025-11-16 - 2900000",
+      "procentage": "-1.56%, -7.94%",
       "location": "Shams Townhouses, Town Square, Dubai"
     },
     {
@@ -69245,15 +70200,15 @@
     },
     {
       "title": "Single Row | Near Golden Beach | Best for Families",
-      "price": "2850000",
+      "price": "2800000",
       "currency": "AED",
       "bedrooms": "3",
       "bathrooms": "4",
       "size": "1873",
       "property_type": "Townhouse",
       "url": "https://www.propertyfinder.ae/en/plp/buy/townhouse-for-sale-dubai-the-valley-talia-15401666.html",
-      "changes": "2025-10-17 - 2800000, 2025-10-29 - 2850000",
-      "procentage": "+1.79%",
+      "changes": "2025-10-17 - 2800000, 2025-10-29 - 2850000; 2025-10-29 - 2850000, 2025-11-16 - 2800000",
+      "procentage": "+1.79%, -1.75%",
       "location": "Talia, The Valley, Dubai"
     },
     {
@@ -69306,6 +70261,19 @@
       "url": "https://www.propertyfinder.ae/en/plp/buy/townhouse-for-sale-dubai-the-valley-talia-15479136.html",
       "changes": "2025-10-28 - 3799999, 2025-11-13 - 3649999",
       "procentage": "-3.95%",
+      "location": "Talia, The Valley, Dubai"
+    },
+    {
+      "title": "Mortgage Ready|Close to Golden Beach|Best Location",
+      "price": "2950000",
+      "currency": "AED",
+      "bedrooms": "3",
+      "bathrooms": "4",
+      "size": "1899",
+      "property_type": "Townhouse",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/townhouse-for-sale-dubai-the-valley-talia-15487877.html",
+      "changes": "2025-10-29 - 2850000, 2025-11-16 - 2950000",
+      "procentage": "+3.51%",
       "location": "Talia, The Valley, Dubai"
     },
     {
@@ -71503,6 +72471,32 @@
       "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-umm-suqeim-madinat-jumeirah-living-al-jazi-15161919.html",
       "changes": "2025-10-18 - 3100000, 2025-10-23 - 3450000",
       "procentage": "+11.29%",
+      "location": "Al Jazi, Madinat Jumeirah Living, Umm Suqeim, Dubai"
+    },
+    {
+      "title": "High floor | Investor deal | 50 50 Payment Plan",
+      "price": "3475000",
+      "currency": "AED",
+      "bedrooms": "2",
+      "bathrooms": "2",
+      "size": "1088",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-umm-suqeim-madinat-jumeirah-living-al-jazi-15435782.html",
+      "changes": "2025-10-22 - 3400000, 2025-11-16 - 3475000",
+      "procentage": "+2.21%",
+      "location": "Al Jazi, Madinat Jumeirah Living, Umm Suqeim, Dubai"
+    },
+    {
+      "title": "Burj Al Arab view | 3 + M | Payment plan | Resale",
+      "price": "7000000",
+      "currency": "AED",
+      "bedrooms": "3",
+      "bathrooms": "4",
+      "size": "1912",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-umm-suqeim-madinat-jumeirah-living-al-jazi-15508174.html",
+      "changes": "2025-10-31 - 6200000, 2025-11-16 - 7000000",
+      "procentage": "+12.90%",
       "location": "Al Jazi, Madinat Jumeirah Living, Umm Suqeim, Dubai"
     },
     {
@@ -75714,320 +76708,6 @@
       "location": "Society House, Downtown Dubai, Dubai"
     }
   ],
-  "Grand Bleu Tower 1, EMAAR Beachfront, Dubai Harbour, Dubai": [
-    {
-      "title": "Fully Furnished 1 BR with Private Beach | Vacant",
-      "price": "2650000",
-      "currency": "AED",
-      "bedrooms": "1",
-      "bathrooms": "2",
-      "size": "773",
-      "property_type": "Apartment",
-      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-harbour-emaar-beachfront-grand-bleu-tower-1-15160279.html",
-      "changes": "2025-10-05 - 2800000, 2025-10-07 - 2650000",
-      "procentage": "-5.36%",
-      "location": "Grand Bleu Tower 1, EMAAR Beachfront, Dubai Harbour, Dubai"
-    },
-    {
-      "title": "Partial sea view | Furnished | | Branded",
-      "price": "2650000",
-      "currency": "AED",
-      "bedrooms": "1",
-      "bathrooms": "1",
-      "size": "773",
-      "property_type": "Apartment",
-      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-harbour-emaar-beachfront-grand-bleu-tower-1-15179600.html",
-      "changes": "2025-10-05 - 2800000, 2025-10-11 - 2650000",
-      "procentage": "-5.36%",
-      "location": "Grand Bleu Tower 1, EMAAR Beachfront, Dubai Harbour, Dubai"
-    },
-    {
-      "title": "High ROI I Vacant I Fully Furnished",
-      "price": "2750000",
-      "currency": "AED",
-      "bedrooms": "1",
-      "bathrooms": "1",
-      "size": "774",
-      "property_type": "Apartment",
-      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-harbour-emaar-beachfront-grand-bleu-tower-1-15239857.html",
-      "changes": "2025-10-05 - 2790000, 2025-10-21 - 2750000",
-      "procentage": "-1.43%",
-      "location": "Grand Bleu Tower 1, EMAAR Beachfront, Dubai Harbour, Dubai"
-    },
-    {
-      "title": "Private Beach | Marina Skyline View | Best Offer!!",
-      "price": "4800000",
-      "currency": "AED",
-      "bedrooms": "2",
-      "bathrooms": "2",
-      "size": "1318",
-      "property_type": "Apartment",
-      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-harbour-emaar-beachfront-grand-bleu-tower-1-14839948.html",
-      "changes": "2025-10-05 - 5000000, 2025-10-21 - 4800000",
-      "procentage": "-4.00%",
-      "location": "Grand Bleu Tower 1, EMAAR Beachfront, Dubai Harbour, Dubai"
-    },
-    {
-      "title": "Branded residence | Palm View | Vacant",
-      "price": "3500000",
-      "currency": "AED",
-      "bedrooms": "1",
-      "bathrooms": "2",
-      "size": "801",
-      "property_type": "Apartment",
-      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-harbour-emaar-beachfront-grand-bleu-tower-1-15081801.html",
-      "changes": "2025-10-05 - 3600000, 2025-11-04 - 3500000",
-      "procentage": "-2.78%",
-      "location": "Grand Bleu Tower 1, EMAAR Beachfront, Dubai Harbour, Dubai"
-    },
-    {
-      "title": "Waterfront | Branded | Luxury Living",
-      "price": "3850000",
-      "currency": "AED",
-      "bedrooms": "1",
-      "bathrooms": "1",
-      "size": "864",
-      "property_type": "Apartment",
-      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-harbour-emaar-beachfront-grand-bleu-tower-1-15250402.html",
-      "changes": "2025-10-05 - 4000000, 2025-10-30 - 3850000",
-      "procentage": "-3.75%",
-      "location": "Grand Bleu Tower 1, EMAAR Beachfront, Dubai Harbour, Dubai"
-    },
-    {
-      "title": "Sea-Facing Apartment with Elie Saab Design",
-      "price": "7500000",
-      "currency": "AED",
-      "bedrooms": "2",
-      "bathrooms": "3",
-      "size": "1382",
-      "property_type": "Apartment",
-      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-harbour-emaar-beachfront-grand-bleu-tower-1-13482462.html",
-      "changes": "2025-10-05 - 7800000, 2025-10-18 - 7500000",
-      "procentage": "-3.85%",
-      "location": "Grand Bleu Tower 1, EMAAR Beachfront, Dubai Harbour, Dubai"
-    },
-    {
-      "title": "Beach View | Prime Location | Vacant Unit",
-      "price": "6730000",
-      "currency": "AED",
-      "bedrooms": "2",
-      "bathrooms": "3",
-      "size": "1574",
-      "property_type": "Apartment",
-      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-harbour-emaar-beachfront-grand-bleu-tower-1-15292386.html",
-      "changes": "2025-10-05 - 6990000, 2025-10-27 - 6730000",
-      "procentage": "-3.72%",
-      "location": "Grand Bleu Tower 1, EMAAR Beachfront, Dubai Harbour, Dubai"
-    },
-    {
-      "title": "Exclusive Unit | High Floor | Full Marina View",
-      "price": "5200000",
-      "currency": "AED",
-      "bedrooms": "2",
-      "bathrooms": "2",
-      "size": "1324",
-      "property_type": "Apartment",
-      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-harbour-emaar-beachfront-grand-bleu-tower-1-15275860.html",
-      "changes": "2025-10-05 - 6000000, 2025-11-12 - 5200000",
-      "procentage": "-13.33%",
-      "location": "Grand Bleu Tower 1, EMAAR Beachfront, Dubai Harbour, Dubai"
-    },
-    {
-      "title": "Corner | Palm View | Largest Layout | Beach Access",
-      "price": "7500000",
-      "currency": "AED",
-      "bedrooms": "2",
-      "bathrooms": "3",
-      "size": "1576",
-      "property_type": "Apartment",
-      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-harbour-emaar-beachfront-grand-bleu-tower-1-15169770.html",
-      "changes": "2025-10-05 - 7500000, 2025-11-01 - 340000",
-      "procentage": "-95.47%",
-      "location": "Grand Bleu Tower 1, EMAAR Beachfront, Dubai Harbour, Dubai"
-    },
-    {
-      "title": "Beachfront Unit | Vacant | High Floor",
-      "price": "8800000",
-      "currency": "AED",
-      "bedrooms": "3",
-      "bathrooms": "4",
-      "size": "1939",
-      "property_type": "Apartment",
-      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-harbour-emaar-beachfront-grand-bleu-tower-1-14645123.html",
-      "changes": "2025-10-05 - 9500000, 2025-11-11 - 8800000",
-      "procentage": "-7.37%",
-      "location": "Grand Bleu Tower 1, EMAAR Beachfront, Dubai Harbour, Dubai"
-    },
-    {
-      "title": "Full View | Large Layout | | High Floor",
-      "price": "6300000",
-      "currency": "AED",
-      "bedrooms": "2",
-      "bathrooms": "3",
-      "size": "1768",
-      "property_type": "Apartment",
-      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-harbour-emaar-beachfront-grand-bleu-tower-1-15030193.html",
-      "changes": "2025-10-05 - 6900000, 2025-10-24 - 6300000",
-      "procentage": "-8.70%",
-      "location": "Grand Bleu Tower 1, EMAAR Beachfront, Dubai Harbour, Dubai"
-    },
-    {
-      "title": "Palm and Marina view |Fully Furnished by Elie Saab",
-      "price": "2650000",
-      "currency": "AED",
-      "bedrooms": "1",
-      "bathrooms": "1",
-      "size": "773",
-      "property_type": "Apartment",
-      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-harbour-emaar-beachfront-grand-bleu-tower-1-15323617.html",
-      "changes": "2025-10-08 - 2700000, 2025-10-11 - 2650000",
-      "procentage": "-1.85%",
-      "location": "Grand Bleu Tower 1, EMAAR Beachfront, Dubai Harbour, Dubai"
-    },
-    {
-      "title": "Luxury Living | Vacant | Prime Location",
-      "price": "3650000",
-      "currency": "AED",
-      "bedrooms": "1",
-      "bathrooms": "1",
-      "size": "850",
-      "property_type": "Apartment",
-      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-harbour-emaar-beachfront-grand-bleu-tower-1-14820686.html",
-      "changes": "2025-10-11 - 3700000, 2025-10-13 - 3650000",
-      "procentage": "-1.35%",
-      "location": "Grand Bleu Tower 1, EMAAR Beachfront, Dubai Harbour, Dubai"
-    },
-    {
-      "title": "Ocean view |Super luxury amenities",
-      "price": "7400000",
-      "currency": "AED",
-      "bedrooms": "2",
-      "bathrooms": "3",
-      "size": "1576",
-      "property_type": "Apartment",
-      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-harbour-emaar-beachfront-grand-bleu-tower-1-15332760.html",
-      "changes": "2025-10-11 - 7590000, 2025-10-23 - 7400000",
-      "procentage": "-2.50%",
-      "location": "Grand Bleu Tower 1, EMAAR Beachfront, Dubai Harbour, Dubai"
-    },
-    {
-      "title": "3 Bedroom + Maids | Palm Views | High Floor",
-      "price": "12500000",
-      "currency": "AED",
-      "bedrooms": "3",
-      "bathrooms": "3",
-      "size": "2251",
-      "property_type": "Apartment",
-      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-harbour-emaar-beachfront-grand-bleu-tower-1-14396728.html",
-      "changes": "2025-10-11 - 12000000, 2025-10-21 - 12500000",
-      "procentage": "+4.17%",
-      "location": "Grand Bleu Tower 1, EMAAR Beachfront, Dubai Harbour, Dubai"
-    },
-    {
-      "title": "Palm and Marina Views | The Best 2 Bedroom Corner",
-      "price": "6400000",
-      "currency": "AED",
-      "bedrooms": "2",
-      "bathrooms": "3",
-      "size": "1436",
-      "property_type": "Apartment",
-      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-harbour-emaar-beachfront-grand-bleu-tower-1-15058036.html",
-      "changes": "2025-10-11 - 6500000, 2025-11-05 - 6400000",
-      "procentage": "-1.54%",
-      "location": "Grand Bleu Tower 1, EMAAR Beachfront, Dubai Harbour, Dubai"
-    },
-    {
-      "title": "Sea View | Fully Upgraded | Beach Access",
-      "price": "6750000",
-      "currency": "AED",
-      "bedrooms": "2",
-      "bathrooms": "2",
-      "size": "1318",
-      "property_type": "Apartment",
-      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-harbour-emaar-beachfront-grand-bleu-tower-1-15315682.html",
-      "changes": "2025-10-11 - 6850000, 2025-11-08 - 6750000",
-      "procentage": "-1.46%",
-      "location": "Grand Bleu Tower 1, EMAAR Beachfront, Dubai Harbour, Dubai"
-    },
-    {
-      "title": "Full Palm View | Corner Unit | Mid Floor",
-      "price": "7400000",
-      "currency": "AED",
-      "bedrooms": "2",
-      "bathrooms": "3",
-      "size": "1576",
-      "property_type": "Apartment",
-      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-harbour-emaar-beachfront-grand-bleu-tower-1-15293955.html",
-      "changes": "2025-10-12 - 7590000, 2025-10-23 - 7400000",
-      "procentage": "-2.50%",
-      "location": "Grand Bleu Tower 1, EMAAR Beachfront, Dubai Harbour, Dubai"
-    },
-    {
-      "title": "Vacant | High Floor | Ready To Move In",
-      "price": "3200000",
-      "currency": "AED",
-      "bedrooms": "1",
-      "bathrooms": "1",
-      "size": "803",
-      "property_type": "Apartment",
-      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-harbour-emaar-beachfront-grand-bleu-tower-1-15390212.html",
-      "changes": "2025-10-15 - 3200000, 2025-10-28 - 3000000; 2025-10-28 - 3000000, 2025-11-08 - 3200000",
-      "procentage": "-6.25%, +6.67%",
-      "location": "Grand Bleu Tower 1, EMAAR Beachfront, Dubai Harbour, Dubai"
-    },
-    {
-      "title": "Full Sea View | Prime Location | Best Deal",
-      "price": "7000000",
-      "currency": "AED",
-      "bedrooms": "2",
-      "bathrooms": "3",
-      "size": "1382",
-      "property_type": "Apartment",
-      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-harbour-emaar-beachfront-grand-bleu-tower-1-15384886.html",
-      "changes": "2025-10-15 - 7100000, 2025-11-05 - 7000000",
-      "procentage": "-1.41%",
-      "location": "Grand Bleu Tower 1, EMAAR Beachfront, Dubai Harbour, Dubai"
-    },
-    {
-      "title": "Palm View | Mid Floor | Ready to Move In",
-      "price": "7290000",
-      "currency": "AED",
-      "bedrooms": "2",
-      "bathrooms": "2",
-      "size": "1576",
-      "property_type": "Apartment",
-      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-harbour-emaar-beachfront-grand-bleu-tower-1-15396860.html",
-      "changes": "2025-10-17 - 7590000, 2025-10-27 - 7400000; 2025-10-27 - 7400000, 2025-11-08 - 7290000",
-      "procentage": "-2.50%, -1.49%",
-      "location": "Grand Bleu Tower 1, EMAAR Beachfront, Dubai Harbour, Dubai"
-    },
-    {
-      "title": "Elie Saab Branded | Fully Furnished | Brand New",
-      "price": "2640000",
-      "currency": "AED",
-      "bedrooms": "1",
-      "bathrooms": "1",
-      "size": "774",
-      "property_type": "Apartment",
-      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-harbour-emaar-beachfront-grand-bleu-tower-1-15408471.html",
-      "changes": "2025-10-18 - 2750000, 2025-10-29 - 2640000",
-      "procentage": "-4.00%",
-      "location": "Grand Bleu Tower 1, EMAAR Beachfront, Dubai Harbour, Dubai"
-    },
-    {
-      "title": "One of a Kind | Largest Penthouse | Panoramic Views",
-      "price": "18999999",
-      "currency": "AED",
-      "bedrooms": "5",
-      "bathrooms": "6",
-      "size": "4600",
-      "property_type": "Penthouse",
-      "url": "https://www.propertyfinder.ae/en/plp/buy/penthouse-for-sale-dubai-dubai-harbour-emaar-beachfront-grand-bleu-tower-1-15507289.html",
-      "changes": "2025-10-31 - 21999999, 2025-11-12 - 18999999",
-      "procentage": "-13.64%",
-      "location": "Grand Bleu Tower 1, EMAAR Beachfront, Dubai Harbour, Dubai"
-    }
-  ],
   "Dunya Tower, Burj Khalifa Area, Downtown Dubai, Dubai": [
     {
       "title": "Fully Furnished | Prime Location | Good ROI",
@@ -76133,6 +76813,19 @@
       "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-creek-harbour-the-lagoons-creek-beach-orchid-at-creek-beach-building-2-15378370.html",
       "changes": "2025-10-14 - 2600000, 2025-10-16 - 2500000",
       "procentage": "-3.85%",
+      "location": "Orchid at Creek Beach Building 2, Creek Beach, Dubai Creek Harbour (The Lagoons), Dubai"
+    },
+    {
+      "title": "Huge Terrace | Keys in Hands | Brand New",
+      "price": "1900000",
+      "currency": "AED",
+      "bedrooms": "1",
+      "bathrooms": "1",
+      "size": "1128",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-creek-harbour-the-lagoons-creek-beach-orchid-at-creek-beach-building-2-15601671.html",
+      "changes": "2025-11-12 - 1840000, 2025-11-16 - 1900000",
+      "procentage": "+3.26%",
       "location": "Orchid at Creek Beach Building 2, Creek Beach, Dubai Creek Harbour (The Lagoons), Dubai"
     }
   ],
@@ -81646,6 +82339,19 @@
       "changes": "2025-10-05 - 2600000, 2025-10-24 - 2499999",
       "procentage": "-3.85%",
       "location": "Sunrise Boulevard, Liwan, Dubai Land, Dubai"
+    },
+    {
+      "title": "Contemporary | High End Finishes | Turnkey Living",
+      "price": "2399999",
+      "currency": "AED",
+      "bedrooms": "5",
+      "bathrooms": "4",
+      "size": "2221",
+      "property_type": "Townhouse",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/townhouse-for-sale-dubai-dubai-land-liwan-sunrise-boulevard-15538235.html",
+      "changes": "2025-11-05 - 2499999, 2025-11-16 - 2399999",
+      "procentage": "-4.00%",
+      "location": "Sunrise Boulevard, Liwan, Dubai Land, Dubai"
     }
   ],
   "Les Maisonettes, Jumeirah Village Circle, Dubai": [
@@ -82775,6 +83481,19 @@
       "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-downtown-dubai-burj-vista-burj-vista-1-14307227.html",
       "changes": "2025-10-05 - 6000000, 2025-10-11 - 5850000",
       "procentage": "-2.50%",
+      "location": "Burj Vista 1, Burj Vista, Downtown Dubai, Dubai"
+    },
+    {
+      "title": "Stunning 2BR I Burj khalifa Views I Luxury Living",
+      "price": "3650000",
+      "currency": "AED",
+      "bedrooms": "2",
+      "bathrooms": "2",
+      "size": "1416",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-downtown-dubai-burj-vista-burj-vista-1-15428805.html",
+      "changes": "2025-10-21 - 4200000, 2025-11-16 - 3650000",
+      "procentage": "-13.10%",
       "location": "Burj Vista 1, Burj Vista, Downtown Dubai, Dubai"
     },
     {
@@ -84373,6 +85092,19 @@
       "url": "https://www.propertyfinder.ae/en/plp/buy/villa-for-sale-dubai-mudon-mudon-al-ranim-2-15532919.html",
       "changes": "2025-11-04 - 3350000, 2025-11-14 - 3400000",
       "procentage": "+1.49%",
+      "location": "Mudon Al Ranim 2, Mudon, Dubai"
+    },
+    {
+      "title": "Park Facing | Single Row | Brandnew",
+      "price": "4050000",
+      "currency": "AED",
+      "bedrooms": "3",
+      "bathrooms": "3",
+      "size": "2717",
+      "property_type": "Townhouse",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/townhouse-for-sale-dubai-mudon-mudon-al-ranim-2-15556914.html",
+      "changes": "2025-11-06 - 3900000, 2025-11-16 - 4050000",
+      "procentage": "+3.85%",
       "location": "Mudon Al Ranim 2, Mudon, Dubai"
     }
   ],
@@ -87337,6 +88069,19 @@
       "changes": "2025-10-24 - 2500000, 2025-10-27 - 2400000",
       "procentage": "-4.00%",
       "location": "ANWA, Maritime City, Dubai"
+    },
+    {
+      "title": "HIGHER FLOOR | FULL SEA VIEW | VACANT | VASTU",
+      "price": "2100000",
+      "currency": "AED",
+      "bedrooms": "1",
+      "bathrooms": "2",
+      "size": "934",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-maritime-city-anwa-15570179.html",
+      "changes": "2025-11-08 - 2150000, 2025-11-16 - 2100000",
+      "procentage": "-2.33%",
+      "location": "ANWA, Maritime City, Dubai"
     }
   ],
   "Belair Damac Hills - By Trump Estates, DAMAC Hills, Dubai": [
@@ -88113,6 +88858,19 @@
       "location": "Al Furjan West, Al Furjan, Dubai"
     },
     {
+      "title": "Rare Gem Villa | Private Pool and Solar Panels",
+      "price": "10500000",
+      "currency": "AED",
+      "bedrooms": "5",
+      "bathrooms": "7",
+      "size": "6504",
+      "property_type": "Villa",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/villa-for-sale-dubai-al-furjan-al-furjan-west-15294222.html",
+      "changes": "2025-10-11 - 12000000, 2025-11-16 - 10500000",
+      "procentage": "-12.50%",
+      "location": "Al Furjan West, Al Furjan, Dubai"
+    },
+    {
       "title": "Impeccable finish | 2 kitchens | Offers welcome!",
       "price": "10950000",
       "currency": "AED",
@@ -88844,6 +89602,19 @@
       "location": "Springs 8, The Springs, Dubai"
     },
     {
+      "title": "Simply Stunning | Lake View | Exclusive",
+      "price": "6995000",
+      "currency": "AED",
+      "bedrooms": "3",
+      "bathrooms": "2",
+      "size": "3989",
+      "property_type": "Villa",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/villa-for-sale-dubai-the-springs-springs-8-15377727.html",
+      "changes": "2025-10-14 - 7100000, 2025-11-16 - 6995000",
+      "procentage": "-1.48%",
+      "location": "Springs 8, The Springs, Dubai"
+    },
+    {
       "title": "FULLY UPGRADED | TYPE 4M | VOT",
       "price": "3440000",
       "currency": "AED",
@@ -89161,6 +89932,19 @@
       "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-jumeirah-beach-residence-sadaf-sadaf-4-15141861.html",
       "changes": "2025-10-11 - 3850000, 2025-10-23 - 3750000",
       "procentage": "-2.60%",
+      "location": "Sadaf 4, Sadaf, Jumeirah Beach Residence, Dubai"
+    },
+    {
+      "title": "Luxury upgraded | High Floor | Ready to move in",
+      "price": "9000000",
+      "currency": "AED",
+      "bedrooms": "3",
+      "bathrooms": "2",
+      "size": "2186",
+      "property_type": "Duplex",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/duplex-for-sale-dubai-jumeirah-beach-residence-sadaf-sadaf-4-15247229.html",
+      "changes": "2025-10-11 - 6000000, 2025-11-16 - 9000000",
+      "procentage": "+50.00%",
       "location": "Sadaf 4, Sadaf, Jumeirah Beach Residence, Dubai"
     },
     {
@@ -90614,6 +91398,19 @@
       "location": "Nad Al Sheba Villas, Nad Al Sheba 3, Nad Al Sheba, Dubai"
     },
     {
+      "title": "Private with Garden | GCC Owner | Currently Rented",
+      "price": "4805000",
+      "currency": "AED",
+      "bedrooms": "4",
+      "bathrooms": "6",
+      "size": "4682",
+      "property_type": "Villa",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/villa-for-sale-dubai-nad-al-sheba-nad-al-sheba-3-nad-al-sheba-villas-15118945.html",
+      "changes": "2025-10-05 - 4980000, 2025-11-16 - 4805000",
+      "procentage": "-3.51%",
+      "location": "Nad Al Sheba Villas, Nad Al Sheba 3, Nad Al Sheba, Dubai"
+    },
+    {
       "title": "For GCC only | Near the Mall | privacy is secured",
       "price": "5799000",
       "currency": "AED",
@@ -90940,6 +91737,19 @@
       "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-harbour-emaar-beachfront-beach-vista-15436945.html",
       "changes": "2025-10-22 - 4250000, 2025-11-04 - 4100000",
       "procentage": "-3.53%",
+      "location": "Beach Vista, EMAAR Beachfront, Dubai Harbour, Dubai"
+    },
+    {
+      "title": "Fully Furnished | Vacant on Transfer | Sea View",
+      "price": "2850000",
+      "currency": "AED",
+      "bedrooms": "1",
+      "bathrooms": "1",
+      "size": "743",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-harbour-emaar-beachfront-beach-vista-15507000.html",
+      "changes": "2025-10-31 - 2780000, 2025-11-16 - 2850000",
+      "procentage": "+2.52%",
       "location": "Beach Vista, EMAAR Beachfront, Dubai Harbour, Dubai"
     },
     {
@@ -91438,6 +92248,19 @@
       "location": "Kempinski BLVD, Downtown Dubai, Dubai"
     },
     {
+      "title": "Exceptional | Burj Khalifa View | Priced to Sell",
+      "price": "3600000",
+      "currency": "AED",
+      "bedrooms": "1",
+      "bathrooms": "2",
+      "size": "847",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-downtown-dubai-kempinski-blvd-15390097.html",
+      "changes": "2025-10-15 - 3450000, 2025-11-16 - 3600000",
+      "procentage": "+4.35%",
+      "location": "Kempinski BLVD, Downtown Dubai, Dubai"
+    },
+    {
       "title": "Rented 200K | High Floor | High ROI | 1 BR",
       "price": "2900000",
       "currency": "AED",
@@ -91610,6 +92433,19 @@
       "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-creek-harbour-the-lagoons-valo-15268321.html",
       "changes": "2025-10-05 - 4500000, 2025-10-12 - 4370000",
       "procentage": "-2.89%",
+      "location": "Valo, Dubai Creek Harbour (The Lagoons), Dubai"
+    },
+    {
+      "title": "Op Deal | High Floor | Luxury Living",
+      "price": "4000000",
+      "currency": "AED",
+      "bedrooms": "3",
+      "bathrooms": "4",
+      "size": "1875",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-creek-harbour-the-lagoons-valo-15486135.html",
+      "changes": "2025-10-28 - 4500000, 2025-11-16 - 4000000",
+      "procentage": "-11.11%",
       "location": "Valo, Dubai Creek Harbour (The Lagoons), Dubai"
     },
     {
@@ -92419,6 +93255,19 @@
       "changes": "2025-10-27 - 1699000, 2025-11-12 - 1650000",
       "procentage": "-2.88%",
       "location": "Blakely Tower, Park Island, Dubai Marina, Dubai"
+    },
+    {
+      "title": "Triplex Villa | Renovation Opportunity | Vacant",
+      "price": "5800000",
+      "currency": "AED",
+      "bedrooms": "3",
+      "bathrooms": "4",
+      "size": "3915",
+      "property_type": "Villa",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/villa-for-sale-dubai-dubai-marina-park-island-blakely-tower-15495533.html",
+      "changes": "2025-10-29 - 5900000, 2025-11-16 - 5800000",
+      "procentage": "-1.69%",
+      "location": "Blakely Tower, Park Island, Dubai Marina, Dubai"
     }
   ],
   "Mira 5, Mira, Reem, Dubai": [
@@ -92678,6 +93527,19 @@
       "location": "Beachgate by Address, EMAAR Beachfront, Dubai Harbour, Dubai"
     },
     {
+      "title": "Spacious Layout | Beach Access | Sea View",
+      "price": "3070000",
+      "currency": "AED",
+      "bedrooms": "1",
+      "bathrooms": "2",
+      "size": "787",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-harbour-emaar-beachfront-beachgate-by-address-15452388.html",
+      "changes": "2025-10-24 - 3120000, 2025-11-16 - 3070000",
+      "procentage": "-1.60%",
+      "location": "Beachgate by Address, EMAAR Beachfront, Dubai Harbour, Dubai"
+    },
+    {
       "title": "Corner Unit | High Floor | Prime Location",
       "price": "13200000",
       "currency": "AED",
@@ -92884,6 +93746,19 @@
       "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-city-walk-citywalk-residential-building-4b-15184267.html",
       "changes": "2025-10-05 - 6750000, 2025-11-13 - 6800000",
       "procentage": "+0.74%",
+      "location": "Building 4B, CityWalk Residential, City Walk, Dubai"
+    },
+    {
+      "title": "Vacant | Vibrant Community | Modern Layout",
+      "price": "4450000",
+      "currency": "AED",
+      "bedrooms": "2",
+      "bathrooms": "2",
+      "size": "1738",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-city-walk-citywalk-residential-building-4b-15615120.html",
+      "changes": "2025-11-14 - 4550000, 2025-11-16 - 4450000",
+      "procentage": "-2.20%",
       "location": "Building 4B, CityWalk Residential, City Walk, Dubai"
     }
   ],
@@ -93315,6 +94190,73 @@
       "location": "Sobha Seahaven Tower A, Sobha Seahaven, Dubai Harbour, Dubai"
     }
   ],
+  "Club Drive Tower A, Club Drive, Dubai Hills Estate, Dubai": [
+    {
+      "title": "High ROI 2BR | Dubai Hills Estate | Sunset Views",
+      "price": "2750000",
+      "currency": "AED",
+      "bedrooms": "2",
+      "bathrooms": "2",
+      "size": "1084",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-club-drive-dubai-hills-estate-club-drive-tower-a-15209257.html",
+      "changes": "2025-10-05 - 3000000, 2025-11-16 - 2750000",
+      "procentage": "-8.33%",
+      "location": "Club Drive Tower A, Club Drive, Dubai Hills Estate, Dubai"
+    },
+    {
+      "title": "Brand New | Golf View | Handover Q1 2028",
+      "price": "2700000",
+      "currency": "AED",
+      "bedrooms": "2",
+      "bathrooms": "3",
+      "size": "1204",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-club-drive-dubai-hills-estate-club-drive-tower-a-15177559.html",
+      "changes": "2025-10-05 - 3100000, 2025-10-15 - 2700000",
+      "procentage": "-12.90%",
+      "location": "Club Drive Tower A, Club Drive, Dubai Hills Estate, Dubai"
+    },
+    {
+      "title": "Prime Location | Payment Plan | Spacious Layout",
+      "price": "2310000",
+      "currency": "AED",
+      "bedrooms": "2",
+      "bathrooms": "2",
+      "size": "1161",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-club-drive-dubai-hills-estate-club-drive-tower-a-15390825.html",
+      "changes": "2025-10-15 - 2399999, 2025-10-22 - 2310000",
+      "procentage": "-3.75%",
+      "location": "Club Drive Tower A, Club Drive, Dubai Hills Estate, Dubai"
+    },
+    {
+      "title": "80k Below OP I Corner Unit I Motivated Seller",
+      "price": "2630000",
+      "currency": "AED",
+      "bedrooms": "2",
+      "bathrooms": "2",
+      "size": "1183",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-club-drive-dubai-hills-estate-club-drive-tower-a-15510886.html",
+      "changes": "2025-10-31 - 2700000, 2025-11-15 - 2630000",
+      "procentage": "-2.59%",
+      "location": "Club Drive Tower A, Club Drive, Dubai Hills Estate, Dubai"
+    },
+    {
+      "title": "Motivated Seller | High-Floor Unit | Prime Location",
+      "price": "1673000",
+      "currency": "AED",
+      "bedrooms": "1",
+      "bathrooms": "1",
+      "size": "750",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-club-drive-dubai-hills-estate-club-drive-tower-a-15568330.html",
+      "changes": "2025-11-08 - 1790000, 2025-11-14 - 1673000",
+      "procentage": "-6.54%",
+      "location": "Club Drive Tower A, Club Drive, Dubai Hills Estate, Dubai"
+    }
+  ],
   "Residences 11, District One, Mohammed Bin Rashid City, Dubai": [
     {
       "title": "Lagoon View | Roof Top Pool-Gym | Prime Community",
@@ -93395,60 +94337,6 @@
       "changes": "2025-10-05 - 3630000, 2025-11-06 - 3560000",
       "procentage": "-1.93%",
       "location": "Parkway by Prestige One, Meydan, Dubai"
-    }
-  ],
-  "Club Drive Tower A, Club Drive, Dubai Hills Estate, Dubai": [
-    {
-      "title": "Brand New | Golf View | Handover Q1 2028",
-      "price": "2700000",
-      "currency": "AED",
-      "bedrooms": "2",
-      "bathrooms": "3",
-      "size": "1204",
-      "property_type": "Apartment",
-      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-club-drive-dubai-hills-estate-club-drive-tower-a-15177559.html",
-      "changes": "2025-10-05 - 3100000, 2025-10-15 - 2700000",
-      "procentage": "-12.90%",
-      "location": "Club Drive Tower A, Club Drive, Dubai Hills Estate, Dubai"
-    },
-    {
-      "title": "Prime Location | Payment Plan | Spacious Layout",
-      "price": "2310000",
-      "currency": "AED",
-      "bedrooms": "2",
-      "bathrooms": "2",
-      "size": "1161",
-      "property_type": "Apartment",
-      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-club-drive-dubai-hills-estate-club-drive-tower-a-15390825.html",
-      "changes": "2025-10-15 - 2399999, 2025-10-22 - 2310000",
-      "procentage": "-3.75%",
-      "location": "Club Drive Tower A, Club Drive, Dubai Hills Estate, Dubai"
-    },
-    {
-      "title": "80k Below OP I Corner Unit I Motivated Seller",
-      "price": "2630000",
-      "currency": "AED",
-      "bedrooms": "2",
-      "bathrooms": "2",
-      "size": "1183",
-      "property_type": "Apartment",
-      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-club-drive-dubai-hills-estate-club-drive-tower-a-15510886.html",
-      "changes": "2025-10-31 - 2700000, 2025-11-15 - 2630000",
-      "procentage": "-2.59%",
-      "location": "Club Drive Tower A, Club Drive, Dubai Hills Estate, Dubai"
-    },
-    {
-      "title": "Motivated Seller | High-Floor Unit | Prime Location",
-      "price": "1673000",
-      "currency": "AED",
-      "bedrooms": "1",
-      "bathrooms": "1",
-      "size": "750",
-      "property_type": "Apartment",
-      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-club-drive-dubai-hills-estate-club-drive-tower-a-15568330.html",
-      "changes": "2025-11-08 - 1790000, 2025-11-14 - 1673000",
-      "procentage": "-6.54%",
-      "location": "Club Drive Tower A, Club Drive, Dubai Hills Estate, Dubai"
     }
   ],
   "Miska 3, Miska, Old Town, Dubai": [
@@ -94249,15 +95137,15 @@
     },
     {
       "title": "Modern Family Living | Semi Detached Villa",
-      "price": "4850000",
+      "price": "4950000",
       "currency": "AED",
       "bedrooms": "4",
       "bathrooms": "4",
       "size": "3503",
       "property_type": "Villa",
       "url": "https://www.propertyfinder.ae/en/plp/buy/villa-for-sale-dubai-the-valley-avena-2-15138098.html",
-      "changes": "2025-10-11 - 4950000, 2025-11-12 - 4850000",
-      "procentage": "-2.02%",
+      "changes": "2025-10-11 - 4950000, 2025-11-12 - 4850000; 2025-11-12 - 4850000, 2025-11-16 - 4950000",
+      "procentage": "-2.02%, +2.06%",
       "location": "Avena 2, The Valley, Dubai"
     },
     {
@@ -95234,6 +96122,19 @@
       "changes": "2025-10-11 - 4700000, 2025-10-17 - 5000000",
       "procentage": "+6.38%",
       "location": "Haven By Aldar 2, Dubai Land, Dubai"
+    },
+    {
+      "title": "Vaastu Unit | Big Plot Size Villa",
+      "price": "4700000",
+      "currency": "AED",
+      "bedrooms": "3",
+      "bathrooms": "4",
+      "size": "3609",
+      "property_type": "Villa",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/villa-for-sale-dubai-dubai-land-haven-by-aldar-2-15112796.html",
+      "changes": "2025-10-13 - 4400000, 2025-11-16 - 4700000",
+      "procentage": "+6.82%",
+      "location": "Haven By Aldar 2, Dubai Land, Dubai"
     }
   ],
   "Bluewaters Bay Building 1, Bluewaters Bay, Bluewaters, Dubai": [
@@ -95352,6 +96253,19 @@
       "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-bluewaters-bluewaters-bay-bluewaters-bay-building-1-15424141.html",
       "changes": "2025-10-21 - 8400000, 2025-10-23 - 8050000",
       "procentage": "-4.17%",
+      "location": "Bluewaters Bay Building 1, Bluewaters Bay, Bluewaters, Dubai"
+    },
+    {
+      "title": "Sea Dubai Skyline View I Genuine Resale",
+      "price": "5900000",
+      "currency": "AED",
+      "bedrooms": "2",
+      "bathrooms": "2",
+      "size": "1256",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-bluewaters-bluewaters-bay-bluewaters-bay-building-1-15487165.html",
+      "changes": "2025-10-28 - 5629890, 2025-11-16 - 5900000",
+      "procentage": "+4.80%",
       "location": "Bluewaters Bay Building 1, Bluewaters Bay, Bluewaters, Dubai"
     }
   ],
@@ -96104,6 +97018,19 @@
       "changes": "2025-10-16 - 2800000, 2025-10-20 - 2750000; 2025-10-20 - 2750000, 2025-11-04 - 2700000",
       "procentage": "-1.79%, -1.82%",
       "location": "Al Habtoor Tower, Al Habtoor City, Business Bay, Dubai"
+    },
+    {
+      "title": "Burj Khalifa view |High floor| Luxurious Living",
+      "price": "4499990",
+      "currency": "AED",
+      "bedrooms": "2",
+      "bathrooms": "3",
+      "size": "1468",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-business-bay-al-habtoor-city-al-habtoor-tower-15413139.html",
+      "changes": "2025-10-18 - 4600000, 2025-11-16 - 4499990",
+      "procentage": "-2.17%",
+      "location": "Al Habtoor Tower, Al Habtoor City, Business Bay, Dubai"
     }
   ],
   "Lotus at Creek Beach, Creek Beach, Dubai Creek Harbour (The Lagoons), Dubai": [
@@ -96675,6 +97602,19 @@
       "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-zabeel-avenue-park-towers-15391943.html",
       "changes": "2025-10-15 - 2001000, 2025-11-14 - 1890000",
       "procentage": "-5.55%",
+      "location": "Avenue Park Towers, Al Kifaf, Zabeel, Dubai"
+    },
+    {
+      "title": "Genuine Resale | Spacious | Motivated Seller",
+      "price": "1975000",
+      "currency": "AED",
+      "bedrooms": "1",
+      "bathrooms": "2",
+      "size": "717",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-zabeel-avenue-park-towers-15611199.html",
+      "changes": "2025-11-14 - 2005000, 2025-11-16 - 1975000",
+      "procentage": "-1.50%",
       "location": "Avenue Park Towers, Al Kifaf, Zabeel, Dubai"
     }
   ],
@@ -97859,6 +98799,19 @@
       "changes": "2025-10-24 - 6500000, 2025-11-12 - 6400000",
       "procentage": "-1.54%",
       "location": "Hacienda, The Villa, Dubai"
+    },
+    {
+      "title": "Contemporary Layout | 5 Ensuite Beds | Pool | VOT",
+      "price": "8450000",
+      "currency": "AED",
+      "bedrooms": "5",
+      "bathrooms": "6",
+      "size": "5840",
+      "property_type": "Villa",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/villa-for-sale-dubai-dubai-hacienda-15520204.html",
+      "changes": "2025-11-02 - 8950000, 2025-11-16 - 8450000",
+      "procentage": "-5.59%",
+      "location": "Hacienda, The Villa, Dubai"
     }
   ],
   "Saheel, Arabian Ranches, Dubai": [
@@ -98045,6 +98998,19 @@
       "changes": "2025-10-11 - 13500000, 2025-11-04 - 12750000",
       "procentage": "-5.56%",
       "location": "Al Mahra, Arabian Ranches, Dubai"
+    },
+    {
+      "title": "Turn-key perfection in every detail | Must view",
+      "price": "16200000",
+      "currency": "AED",
+      "bedrooms": "5",
+      "bathrooms": "6",
+      "size": "5223",
+      "property_type": "Villa",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/villa-for-sale-dubai-arabian-ranches-al-mahra-15384282.html",
+      "changes": "2025-10-15 - 16800000, 2025-11-16 - 16200000",
+      "procentage": "-3.57%",
+      "location": "Al Mahra, Arabian Ranches, Dubai"
     }
   ],
   "Seventh Heaven, Al Barari, Dubai": [
@@ -98221,15 +99187,15 @@
     },
     {
       "title": "CORNER UNIT I CLOSE TO ENTRANCE I READY UNIT",
-      "price": "6749999",
+      "price": "6599999",
       "currency": "AED",
       "bedrooms": "3",
       "bathrooms": "4",
       "size": "4228",
       "property_type": "Villa",
       "url": "https://www.propertyfinder.ae/en/plp/buy/villa-for-sale-dubai-arabian-ranches-3-caya-15053555.html",
-      "changes": "2025-10-11 - 6799999, 2025-10-24 - 6749999",
-      "procentage": "-0.74%",
+      "changes": "2025-10-11 - 6799999, 2025-10-24 - 6749999; 2025-10-24 - 6749999, 2025-11-16 - 6599999",
+      "procentage": "-0.74%, -2.22%",
       "location": "Caya, Arabian Ranches 3, Dubai"
     },
     {
@@ -100279,6 +101245,19 @@
       "location": "Sidra Villas III, Sidra Villas, Dubai Hills Estate, Dubai"
     },
     {
+      "title": "Extended and Furnished Villa with Private Pool",
+      "price": "10500000",
+      "currency": "AED",
+      "bedrooms": "3",
+      "bathrooms": "3",
+      "size": "4625",
+      "property_type": "Villa",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/villa-for-sale-dubai-dubai-hills-estate-sidra-villas-sidra-villas-iii-15380763.html",
+      "changes": "2025-10-14 - 11500000, 2025-11-16 - 10500000",
+      "procentage": "-8.70%",
+      "location": "Sidra Villas III, Sidra Villas, Dubai Hills Estate, Dubai"
+    },
+    {
       "title": "Rented | spacious | Investor Deal",
       "price": "9200000",
       "currency": "AED",
@@ -102214,6 +103193,19 @@
       "location": "Six Senses Residences, Palm Jumeirah, Dubai"
     },
     {
+      "title": "sky villa 4 BR Waterfront Apartment at Six Senses",
+      "price": "20000000",
+      "currency": "AED",
+      "bedrooms": "4",
+      "bathrooms": "5",
+      "size": "6474",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-palm-jumeirah-six-senses-residences-15106334.html",
+      "changes": "2025-10-05 - 52500000, 2025-11-16 - 20000000",
+      "procentage": "-61.90%",
+      "location": "Six Senses Residences, Palm Jumeirah, Dubai"
+    },
+    {
       "title": "Corner Unit | Beach Access | JBR Skyline View",
       "price": "30500000",
       "currency": "AED",
@@ -102320,6 +103312,19 @@
       "changes": "2025-10-05 - 6541000, 2025-10-14 - 6671820",
       "procentage": "+2.00%",
       "location": "Fairmont Residences Solara Tower, Downtown Dubai, Dubai"
+    },
+    {
+      "title": "Luxury Apartment~2 BR + Maids Room~Branded Living",
+      "price": "7690000",
+      "currency": "AED",
+      "bedrooms": "2",
+      "bathrooms": "4",
+      "size": "2287",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-downtown-dubai-fairmont-residences-solara-tower-15065147.html",
+      "changes": "2025-10-11 - 7900000, 2025-11-16 - 7690000",
+      "procentage": "-2.66%",
+      "location": "Fairmont Residences Solara Tower, Downtown Dubai, Dubai"
     }
   ],
   "Lamaa, Madinat Jumeirah Living, Umm Suqeim, Dubai": [
@@ -102360,6 +103365,32 @@
       "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-umm-suqeim-madinat-jumeirah-living-lamaa-15424599.html",
       "changes": "2025-10-21 - 2050000, 2025-11-01 - 1950000",
       "procentage": "-4.88%",
+      "location": "Lamaa, Madinat Jumeirah Living, Umm Suqeim, Dubai"
+    },
+    {
+      "title": "Park View | Corner Unit | Genuine Resale",
+      "price": "2500000",
+      "currency": "AED",
+      "bedrooms": "1",
+      "bathrooms": "1",
+      "size": "735",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-umm-suqeim-madinat-jumeirah-living-lamaa-15508809.html",
+      "changes": "2025-10-31 - 2300000, 2025-11-16 - 2500000",
+      "procentage": "+8.70%",
+      "location": "Lamaa, Madinat Jumeirah Living, Umm Suqeim, Dubai"
+    },
+    {
+      "title": "Genuine Deal | Modern | Top Design | 2025 Handover",
+      "price": "6500000",
+      "currency": "AED",
+      "bedrooms": "3",
+      "bathrooms": "4",
+      "size": "1819",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-umm-suqeim-madinat-jumeirah-living-lamaa-15586340.html",
+      "changes": "2025-11-11 - 5900000, 2025-11-16 - 6500000",
+      "procentage": "+10.17%",
       "location": "Lamaa, Madinat Jumeirah Living, Umm Suqeim, Dubai"
     }
   ],
@@ -102510,6 +103541,21 @@
       "location": "Harmony 3, Harmony, Tilal Al Ghaf, Dubai"
     }
   ],
+  "Building 6B, CityWalk Residential, City Walk, Dubai": [
+    {
+      "title": "Stunning Nordic inspired design duplex",
+      "price": "21000000",
+      "currency": "AED",
+      "bedrooms": "4",
+      "bathrooms": "5",
+      "size": "3483",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-city-walk-citywalk-residential-building-6b-15225887.html",
+      "changes": "2025-10-05 - 23000000, 2025-11-16 - 21000000",
+      "procentage": "-8.70%",
+      "location": "Building 6B, CityWalk Residential, City Walk, Dubai"
+    }
+  ],
   "Al Dabas, Shoreline Apartments, Palm Jumeirah, Dubai": [
     {
       "title": "Breathtaking Sea View|Fully Furnished|Beach Access",
@@ -102576,6 +103622,19 @@
       "url": "https://www.propertyfinder.ae/en/plp/buy/villa-for-sale-dubai-damac-hills-akoya-park-pelham-15150794.html",
       "changes": "2025-10-05 - 5400000, 2025-10-11 - 5200000",
       "procentage": "-3.70%",
+      "location": "Pelham, Akoya Park, DAMAC Hills, Dubai"
+    },
+    {
+      "title": "Rare Layout | Highly Sought After | Single Row",
+      "price": "5000000",
+      "currency": "AED",
+      "bedrooms": "3",
+      "bathrooms": "4",
+      "size": "2705",
+      "property_type": "Villa",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/villa-for-sale-dubai-damac-hills-akoya-park-pelham-15406270.html",
+      "changes": "2025-10-18 - 5200000, 2025-11-16 - 5000000",
+      "procentage": "-3.85%",
       "location": "Pelham, Akoya Park, DAMAC Hills, Dubai"
     }
   ],
@@ -102943,15 +104002,15 @@
   "Al Basri, Shoreline Apartments, Palm Jumeirah, Dubai": [
     {
       "title": "2BR + Maids Vacant with Sea View and Beach Access",
-      "price": "5500000",
+      "price": "5400000",
       "currency": "AED",
       "bedrooms": "2",
       "bathrooms": "3",
       "size": "1550",
       "property_type": "Apartment",
       "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-palm-jumeirah-shoreline-apartments-al-basri-15187757.html",
-      "changes": "2025-10-05 - 5700000, 2025-10-11 - 5600000; 2025-10-11 - 5600000, 2025-10-29 - 5500000",
-      "procentage": "-1.75%, -1.79%",
+      "changes": "2025-10-05 - 5700000, 2025-10-11 - 5600000; 2025-10-11 - 5600000, 2025-10-29 - 5500000; 2025-10-29 - 5500000, 2025-11-16 - 5400000",
+      "procentage": "-1.75%, -1.79%, -1.82%",
       "location": "Al Basri, Shoreline Apartments, Palm Jumeirah, Dubai"
     },
     {
@@ -104235,15 +105294,15 @@
     },
     {
       "title": "Best layout | Type B | Single Row | Skyline View",
-      "price": "13700000",
+      "price": "13500000",
       "currency": "AED",
       "bedrooms": "4",
       "bathrooms": "5",
       "size": "6781",
       "property_type": "Villa",
       "url": "https://www.propertyfinder.ae/en/plp/buy/villa-for-sale-dubai-mohammed-bin-rashid-city-district-one-district-one-west-phase-i-15182656.html",
-      "changes": "2025-10-05 - 13900000, 2025-11-11 - 13700000",
-      "procentage": "-1.44%",
+      "changes": "2025-10-05 - 13900000, 2025-11-11 - 13700000; 2025-11-11 - 13700000, 2025-11-16 - 13500000",
+      "procentage": "-1.44%, -1.46%",
       "location": "District One West Phase I, District One, Mohammed Bin Rashid City, Dubai"
     },
     {
@@ -105273,6 +106332,21 @@
       "location": "Marina Quays East, Marina Quays, Dubai Marina, Dubai"
     }
   ],
+  "Selvara, Grand Polo Club and Resort, Dubai Investment Park (DIP), Dubai": [
+    {
+      "title": "Grand Polo Cummunity | World-Class Amenities",
+      "price": "5893888",
+      "currency": "AED",
+      "bedrooms": "4",
+      "bathrooms": "5",
+      "size": "3750",
+      "property_type": "Villa",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/villa-for-sale-dubai-dubai-investment-park-dip-grand-polo-club-and-resort-selvara-15300435.html",
+      "changes": "2025-10-05 - 6127888, 2025-11-16 - 5893888",
+      "procentage": "-3.82%",
+      "location": "Selvara, Grand Polo Club and Resort, Dubai Investment Park (DIP), Dubai"
+    }
+  ],
   "Serenia Living Tower 1, Serenia Living, Palm Jumeirah, Dubai": [
     {
       "title": "Genuine Resale | Luxury Living | Handover soon",
@@ -105626,6 +106700,19 @@
       "url": "https://www.propertyfinder.ae/en/plp/buy/penthouse-for-sale-dubai-downtown-dubai-the-address-residences-dubai-opera-the-address-residences-dubai-opera-tower-2-15342066.html",
       "changes": "2025-10-11 - 33500000, 2025-10-31 - 33000000",
       "procentage": "-1.49%",
+      "location": "The Address Residences Dubai Opera Tower 2, The Address Residences Dubai Opera, Downtown Dubai, Dubai"
+    },
+    {
+      "title": "Furnished I High Floor I Luxury I Prime Location",
+      "price": "5000000",
+      "currency": "AED",
+      "bedrooms": "2",
+      "bathrooms": "2",
+      "size": "1190",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-downtown-dubai-the-address-residences-dubai-opera-the-address-residences-dubai-opera-tower-2-15508709.html",
+      "changes": "2025-10-31 - 4800000, 2025-11-16 - 5000000",
+      "procentage": "+4.17%",
       "location": "The Address Residences Dubai Opera Tower 2, The Address Residences Dubai Opera, Downtown Dubai, Dubai"
     },
     {
@@ -106524,6 +107611,19 @@
       "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-palm-jumeirah-ellington-ocean-house-15493749.html",
       "changes": "2025-10-29 - 8400000, 2025-11-06 - 8100000",
       "procentage": "-3.57%",
+      "location": "Ellington Ocean House, Palm Jumeirah, Dubai"
+    },
+    {
+      "title": "Beachfront | Stunning Pool View | Best Deal",
+      "price": "8050000",
+      "currency": "AED",
+      "bedrooms": "2",
+      "bathrooms": "3",
+      "size": "1636",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-palm-jumeirah-ellington-ocean-house-15517019.html",
+      "changes": "2025-11-01 - 8400000, 2025-11-16 - 8050000",
+      "procentage": "-4.17%",
       "location": "Ellington Ocean House, Palm Jumeirah, Dubai"
     }
   ],
@@ -110405,6 +111505,21 @@
       "location": "Diamond, Tiara Residences, Palm Jumeirah, Dubai"
     }
   ],
+  "Selvara 4, Grand Polo Club and Resort, Dubai Investment Park (DIP), Dubai": [
+    {
+      "title": "NEW LAUNCH by Emaar | Private Pool Villa",
+      "price": "6218888",
+      "currency": "AED",
+      "bedrooms": "4",
+      "bathrooms": "5",
+      "size": "3229",
+      "property_type": "Villa",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/villa-for-sale-dubai-dubai-investment-park-dip-grand-polo-club-and-resort-selvara-4-15307662.html",
+      "changes": "2025-10-05 - 6127888, 2025-11-16 - 6218888",
+      "procentage": "+1.49%",
+      "location": "Selvara 4, Grand Polo Club and Resort, Dubai Investment Park (DIP), Dubai"
+    }
+  ],
   "Beach Walk Residences 3, Beach Walk Residences, Dubai Islands, Dubai": [
     {
       "title": "3-Bedroom Penthouse | Top Floor | Sea View",
@@ -110436,6 +111551,19 @@
     }
   ],
   "Burj Binghatti Jacob & Co, Business Bay, Dubai": [
+    {
+      "title": "2 BR Apartment for Sale in Burj Binghatti",
+      "price": "8100000",
+      "currency": "AED",
+      "bedrooms": "2",
+      "bathrooms": "2",
+      "size": "3302",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-business-bay-burj-binghatti-jacob-co-14749882.html",
+      "changes": "2025-10-05 - 8888000, 2025-11-16 - 8100000",
+      "procentage": "-8.87%",
+      "location": "Burj Binghatti Jacob & Co, Business Bay, Dubai"
+    },
     {
       "title": "Branded Luxury | Great Deal | With Payment Plan",
       "price": "8490000",
@@ -110704,6 +111832,19 @@
       "url": "https://www.propertyfinder.ae/en/plp/buy/villa-for-sale-dubai-the-oasis-by-emaar-palace-villas-ostra-15210655.html",
       "changes": "2025-10-05 - 15260000, 2025-10-22 - 16090000",
       "procentage": "+5.44%",
+      "location": "Palace Villas - Ostra, The Oasis by Emaar, Dubai"
+    },
+    {
+      "title": "Mansion | Big Plot | On the Water",
+      "price": "26000000",
+      "currency": "AED",
+      "bedrooms": "6",
+      "bathrooms": "7",
+      "size": "14353",
+      "property_type": "Villa",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/villa-for-sale-dubai-the-oasis-by-emaar-palace-villas-ostra-15625431.html",
+      "changes": "2025-11-15 - 30000000, 2025-11-16 - 26000000",
+      "procentage": "-13.33%",
       "location": "Palace Villas - Ostra, The Oasis by Emaar, Dubai"
     }
   ],
@@ -111569,6 +112710,21 @@
       "changes": "2025-10-18 - 110000000, 2025-11-12 - 120000000",
       "procentage": "+9.09%",
       "location": "The Palm Crown, Palm Jumeirah, Dubai"
+    }
+  ],
+  "Signature Villas Frond I, Signature Villas, Palm Jumeirah, Dubai": [
+    {
+      "title": "Pointe Frond TIP VILLA | Billionaire Neighbourhood",
+      "price": "139000000",
+      "currency": "AED",
+      "bedrooms": "6",
+      "bathrooms": "7",
+      "size": "14131",
+      "property_type": "Villa",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/villa-for-sale-dubai-palm-jumeirah-signature-villas-signature-villas-frond-i-15183149.html",
+      "changes": "2025-10-05 - 159000000, 2025-11-16 - 139000000",
+      "procentage": "-12.58%",
+      "location": "Signature Villas Frond I, Signature Villas, Palm Jumeirah, Dubai"
     }
   ],
   "IL Primo, Opera District, Downtown Dubai, Dubai": [
@@ -112885,6 +114041,34 @@
       "changes": "2025-10-06 - 849999, 2025-10-21 - 824999",
       "procentage": "-2.94%",
       "location": "Med 39, Mediterranean Cluster, Discovery Gardens, Dubai"
+    }
+  ],
+  "MAG 520, MAG 5, Dubai South (Dubai World Central), Dubai": [
+    {
+      "title": "1BR | MAG 520 | High ROI | Dubai South",
+      "price": "595000",
+      "currency": "AED",
+      "bedrooms": "1",
+      "bathrooms": "1",
+      "size": "480",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-south-dubai-world-central-mag-5-mag-520-15316627.html",
+      "changes": "2025-10-06 - 690000, 2025-11-16 - 595000",
+      "procentage": "-13.77%",
+      "location": "MAG 520, MAG 5, Dubai South (Dubai World Central), Dubai"
+    },
+    {
+      "title": "Spacious MAG 520 Apartment with Modern Amenities",
+      "price": "620000",
+      "currency": "AED",
+      "bedrooms": "1",
+      "bathrooms": "1",
+      "size": "478",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-south-dubai-world-central-mag-5-mag-520-15508808.html",
+      "changes": "2025-10-31 - 650000, 2025-11-16 - 620000",
+      "procentage": "-4.62%",
+      "location": "MAG 520, MAG 5, Dubai South (Dubai World Central), Dubai"
     }
   ],
   "England Cluster, International City, Dubai": [
@@ -118707,6 +119891,34 @@
       "location": "Lake Shore Tower, JLT Cluster Y, Jumeirah Lake Towers, Dubai"
     }
   ],
+  "The Residences 1, The Residences, Downtown Dubai, Dubai": [
+    {
+      "title": "Vacant On transfer | Large Layout | Exclusive",
+      "price": "2400000",
+      "currency": "AED",
+      "bedrooms": "1",
+      "bathrooms": "2",
+      "size": "1046",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-downtown-dubai-the-residences-the-residences-1-14599117.html",
+      "changes": "2025-10-11 - 2450000, 2025-11-16 - 2400000",
+      "procentage": "-2.04%",
+      "location": "The Residences 1, The Residences, Downtown Dubai, Dubai"
+    },
+    {
+      "title": "Upgraded | Burj &amp; Fountain View | Vacant Soon",
+      "price": "3800000",
+      "currency": "AED",
+      "bedrooms": "2",
+      "bathrooms": "2",
+      "size": "1452",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-downtown-dubai-the-residences-the-residences-1-15223927.html",
+      "changes": "2025-10-11 - 3950000, 2025-11-04 - 3800000",
+      "procentage": "-3.80%",
+      "location": "The Residences 1, The Residences, Downtown Dubai, Dubai"
+    }
+  ],
   "Golf Suites, Dubai Hills, Dubai Hills Estate, Dubai": [
     {
       "title": "2-Bedroom Stunning Golf Views Spacious layout",
@@ -119473,21 +120685,6 @@
       "changes": "2025-11-06 - 4675000, 2025-11-12 - 4550000",
       "procentage": "-2.67%",
       "location": "Marina Residences 5, Marina Residences, Palm Jumeirah, Dubai"
-    }
-  ],
-  "The Residences 1, The Residences, Downtown Dubai, Dubai": [
-    {
-      "title": "Upgraded | Burj &amp; Fountain View | Vacant Soon",
-      "price": "3800000",
-      "currency": "AED",
-      "bedrooms": "2",
-      "bathrooms": "2",
-      "size": "1452",
-      "property_type": "Apartment",
-      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-downtown-dubai-the-residences-the-residences-1-15223927.html",
-      "changes": "2025-10-11 - 3950000, 2025-11-04 - 3800000",
-      "procentage": "-3.80%",
-      "location": "The Residences 1, The Residences, Downtown Dubai, Dubai"
     }
   ],
   "Paradise Hills, Golf City, Dubai": [
@@ -120426,6 +121623,34 @@
       "changes": "2025-10-11 - 16950000, 2025-11-04 - 15999999",
       "procentage": "-5.60%",
       "location": "Aseel, Arabian Ranches, Dubai"
+    }
+  ],
+  "Keturah Resort, Al Jaddaf, Dubai": [
+    {
+      "title": "Exclusive | Below Market | Massive Layout | Luxury",
+      "price": "13000000",
+      "currency": "AED",
+      "bedrooms": "2",
+      "bathrooms": "3",
+      "size": "3920",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-al-jaddaf-keturah-resort-15317603.html",
+      "changes": "2025-10-11 - 14000000, 2025-11-16 - 13000000",
+      "procentage": "-7.14%",
+      "location": "Keturah Resort, Al Jaddaf, Dubai"
+    },
+    {
+      "title": "Ritz Carlton | Furnished | Stunning View | Keturah",
+      "price": "13500000",
+      "currency": "AED",
+      "bedrooms": "2",
+      "bathrooms": "3",
+      "size": "2660",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-al-jaddaf-keturah-resort-15494104.html",
+      "changes": "2025-10-29 - 14000000, 2025-11-14 - 13500000",
+      "procentage": "-3.57%",
+      "location": "Keturah Resort, Al Jaddaf, Dubai"
     }
   ],
   "Burj Khalifa Zone 4, Burj Khalifa Area, Downtown Dubai, Dubai": [
@@ -121449,15 +122674,15 @@
     },
     {
       "title": "1BR | High ROI | Smart Investment | Hand Over Soon",
-      "price": "1100000",
+      "price": "1050000",
       "currency": "AED",
       "bedrooms": "1",
       "bathrooms": "1",
       "size": "786",
       "property_type": "Apartment",
       "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-silicon-oasis-aura-elegance-15507747.html",
-      "changes": "2025-10-31 - 1050000, 2025-11-12 - 1100000",
-      "procentage": "+4.76%",
+      "changes": "2025-10-31 - 1050000, 2025-11-12 - 1100000; 2025-11-12 - 1100000, 2025-11-16 - 1050000",
+      "procentage": "+4.76%, -4.55%",
       "location": "Aura Elegance, Dubai Silicon Oasis, Dubai"
     }
   ],
@@ -121598,6 +122823,19 @@
       "url": "https://www.propertyfinder.ae/en/plp/buy/villa-for-sale-dubai-falcon-city-of-wonders-western-residence-north-15202180.html",
       "changes": "2025-10-12 - 4500000, 2025-11-05 - 220000",
       "procentage": "-95.11%",
+      "location": "Western Residence North, Falcon City of Wonders, Dubai"
+    },
+    {
+      "title": "Spacious 3 bhk Villa | Corner Unit | Single Row",
+      "price": "4300000",
+      "currency": "AED",
+      "bedrooms": "3",
+      "bathrooms": "3",
+      "size": "3778",
+      "property_type": "Villa",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/villa-for-sale-dubai-falcon-city-of-wonders-western-residence-north-15550124.html",
+      "changes": "2025-11-06 - 4000000, 2025-11-16 - 4300000",
+      "procentage": "+7.50%",
       "location": "Western Residence North, Falcon City of Wonders, Dubai"
     }
   ],
@@ -122723,6 +123961,21 @@
       "changes": "2025-10-14 - 6000000, 2025-10-26 - 5500000",
       "procentage": "-8.33%",
       "location": "Al Seef Tower, Dubai Marina, Dubai"
+    }
+  ],
+  "Nad Al Sheba 4, Nad Al Sheba, Dubai": [
+    {
+      "title": "Single-Storey Villa | Land Value Deal | Only GCC",
+      "price": "10500000",
+      "currency": "AED",
+      "bedrooms": "3",
+      "bathrooms": "3",
+      "size": "15185",
+      "property_type": "Villa",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/villa-for-sale-dubai-nad-al-sheba-nad-al-sheba-4-15375809.html",
+      "changes": "2025-10-14 - 9500000, 2025-11-16 - 10500000",
+      "procentage": "+10.53%",
+      "location": "Nad Al Sheba 4, Nad Al Sheba, Dubai"
     }
   ],
   "Sheikh Zayed Road, Dubai": [
@@ -124404,6 +125657,19 @@
       "changes": "2025-10-17 - 2750000, 2025-11-14 - 2640000",
       "procentage": "-4.00%",
       "location": "Clearpoint, Mina Rashid, Dubai"
+    },
+    {
+      "title": "Waterfront | Great Investment | Prime Location",
+      "price": "1700000",
+      "currency": "AED",
+      "bedrooms": "1",
+      "bathrooms": "1",
+      "size": "806",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-mina-rashid-clearpoint-15606668.html",
+      "changes": "2025-11-13 - 1749999, 2025-11-16 - 1700000",
+      "procentage": "-2.86%",
+      "location": "Clearpoint, Mina Rashid, Dubai"
     }
   ],
   "La Rive - Building 4, La Mer, Jumeirah, Dubai": [
@@ -125334,6 +126600,21 @@
       "location": "Marina Residences 4, Marina Residences, Palm Jumeirah, Dubai"
     }
   ],
+  "Executive Tower G, Executive Towers, Business Bay, Dubai": [
+    {
+      "title": "Opus View | Vastu Compliant | Maids Room",
+      "price": "2999999",
+      "currency": "AED",
+      "bedrooms": "3",
+      "bathrooms": "4",
+      "size": "1942",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-business-bay-executive-towers-executive-tower-g-15423008.html",
+      "changes": "2025-10-20 - 3099999, 2025-11-16 - 2999999",
+      "procentage": "-3.23%",
+      "location": "Executive Tower G, Executive Towers, Business Bay, Dubai"
+    }
+  ],
   "Signature Villas Frond N, Signature Villas, Palm Jumeirah, Dubai": [
     {
       "title": "Epitome Of Luxury Living | Panoramic Skyline View",
@@ -126103,6 +127384,21 @@
       "location": "Coral Reef, Maritime City, Dubai"
     }
   ],
+  "O10, Al Jaddaf, Dubai": [
+    {
+      "title": "Spacious - Fully Furnished I Dubai Skyline",
+      "price": "1600000",
+      "currency": "AED",
+      "bedrooms": "1",
+      "bathrooms": "2",
+      "size": "815",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-al-jaddaf-o10-15435020.html",
+      "changes": "2025-10-22 - 1700000, 2025-11-16 - 1600000",
+      "procentage": "-5.88%",
+      "location": "O10, Al Jaddaf, Dubai"
+    }
+  ],
   "Sunset Bay By Imtiaz, Dubai Islands, Dubai": [
     {
       "title": "DISTRESSED DEAL | Motivated seller| Lowest price | Huge space",
@@ -126570,6 +127866,19 @@
       "location": "Azizi Venice 8, Azizi Venice, Dubai South (Dubai World Central), Dubai"
     },
     {
+      "title": "1 Bedroom | Waterfront Living | Prime Location",
+      "price": "1050000",
+      "currency": "AED",
+      "bedrooms": "1",
+      "bathrooms": "2",
+      "size": "597",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-south-dubai-world-central-azizi-venice-azizi-venice-8-15462431.html",
+      "changes": "2025-10-25 - 1125000, 2025-11-16 - 1050000",
+      "procentage": "-6.67%",
+      "location": "Azizi Venice 8, Azizi Venice, Dubai South (Dubai World Central), Dubai"
+    },
+    {
       "title": "High Floor| Beautiful Lagoon View| Handover Soon",
       "price": "555000",
       "currency": "AED",
@@ -126657,15 +127966,15 @@
   "Sky Vista, Jumeirah Village Circle, Dubai": [
     {
       "title": "Luxury Living Re-imagined | Fully furnished |",
-      "price": "5369857",
+      "price": "4977006",
       "currency": "AED",
       "bedrooms": "3",
       "bathrooms": "4",
       "size": "2170",
       "property_type": "Apartment",
       "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-jumeirah-village-circle-sky-vista-15441853.html",
-      "changes": "2025-10-23 - 4977006, 2025-11-14 - 5369857",
-      "procentage": "+7.89%",
+      "changes": "2025-10-23 - 4977006, 2025-11-14 - 5369857; 2025-11-14 - 5369857, 2025-11-16 - 4977006",
+      "procentage": "+7.89%, -7.32%",
       "location": "Sky Vista, Jumeirah Village Circle, Dubai"
     }
   ],
@@ -127178,6 +128487,19 @@
       "changes": "2025-10-26 - 2079888, 2025-11-14 - 2088888",
       "procentage": "+0.43%",
       "location": "Baystar by Vida, Mina Rashid, Dubai"
+    },
+    {
+      "title": "10% Down Payment | Waterfront View | High ROI",
+      "price": "5458888",
+      "currency": "AED",
+      "bedrooms": "3",
+      "bathrooms": "4",
+      "size": "1700",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-mina-rashid-baystar-by-vida-15467001.html",
+      "changes": "2025-10-29 - 4890888, 2025-11-16 - 5458888",
+      "procentage": "+11.61%",
+      "location": "Baystar by Vida, Mina Rashid, Dubai"
     }
   ],
   "Aeon Tower 2, Aeon, Dubai Creek Harbour (The Lagoons), Dubai": [
@@ -127298,6 +128620,21 @@
       "changes": "2025-10-27 - 33400000, 2025-10-28 - 47200000",
       "procentage": "+41.32%",
       "location": "Bugatti Residences, Business Bay, Dubai"
+    }
+  ],
+  "Olivz Residence, International City, Dubai": [
+    {
+      "title": "RENTED | FULLY FURNISHED | INSIDE VIEW | MID FLOOR",
+      "price": "520000",
+      "currency": "AED",
+      "bedrooms": "studio",
+      "bathrooms": "1",
+      "size": "400",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-international-city-olivz-residence-15482530.html",
+      "changes": "2025-10-28 - 550000, 2025-11-16 - 520000",
+      "procentage": "-5.45%",
+      "location": "Olivz Residence, International City, Dubai"
     }
   ],
   "Samha Residence 2, Jumeirah Village Circle, Dubai": [
@@ -127592,6 +128929,21 @@
       "location": "Elite Sports Residence 5, Elite Sports Residence, Dubai Sports City, Dubai"
     }
   ],
+  "Maison Elysee 3, Jumeirah Village Circle, Dubai": [
+    {
+      "title": "1 BR Plus Maid Maison Elysee 3 High ROI",
+      "price": "1099900",
+      "currency": "AED",
+      "bedrooms": "1",
+      "bathrooms": "1",
+      "size": "630",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-jumeirah-village-circle-maison-elysee-3-15491625.html",
+      "changes": "2025-10-29 - 1149000, 2025-11-16 - 1099900",
+      "procentage": "-4.27%",
+      "location": "Maison Elysee 3, Jumeirah Village Circle, Dubai"
+    }
+  ],
   "Glitz 3, Glitz, Dubai Studio City, Dubai": [
     {
       "title": "Park View | High ROI | Corner Unit",
@@ -127725,21 +129077,6 @@
       "changes": "2025-10-29 - 5650000, 2025-11-06 - 5500000",
       "procentage": "-2.65%",
       "location": "District 7F, Jumeirah Village Triangle, Dubai"
-    }
-  ],
-  "Keturah Resort, Al Jaddaf, Dubai": [
-    {
-      "title": "Ritz Carlton | Furnished | Stunning View | Keturah",
-      "price": "13500000",
-      "currency": "AED",
-      "bedrooms": "2",
-      "bathrooms": "3",
-      "size": "2660",
-      "property_type": "Apartment",
-      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-al-jaddaf-keturah-resort-15494104.html",
-      "changes": "2025-10-29 - 14000000, 2025-11-14 - 13500000",
-      "procentage": "-3.57%",
-      "location": "Keturah Resort, Al Jaddaf, Dubai"
     }
   ],
   "The Sundials, Earth, Jumeirah Golf Estates, Dubai": [
@@ -127974,6 +129311,36 @@
       "location": "Bellagio by Sunrise, Wasl Gate, Dubai"
     }
   ],
+  "Urbana Stacked House Block 28, EMAAR South, Dubai South (Dubai World Central), Dubai": [
+    {
+      "title": "Great Deal | Huge and Unique Apt | Tenanted",
+      "price": "1690000",
+      "currency": "AED",
+      "bedrooms": "2",
+      "bathrooms": "2",
+      "size": "1302",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-south-dubai-world-central-emaar-south-urbana-stacked-house-block-28-15509577.html",
+      "changes": "2025-10-31 - 1750000, 2025-11-16 - 1690000",
+      "procentage": "-3.43%",
+      "location": "Urbana Stacked House Block 28, EMAAR South, Dubai South (Dubai World Central), Dubai"
+    }
+  ],
+  "Al Jazi 4, Madinat Jumeirah Living, Umm Suqeim, Dubai": [
+    {
+      "title": "Pool View | Balcony |Resale |Handover Soon",
+      "price": "2600000",
+      "currency": "AED",
+      "bedrooms": "1",
+      "bathrooms": "1",
+      "size": "737",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-umm-suqeim-madinat-jumeirah-living-al-jazi-4-15507169.html",
+      "changes": "2025-10-31 - 2500000, 2025-11-16 - 2600000",
+      "procentage": "+4.00%",
+      "location": "Al Jazi 4, Madinat Jumeirah Living, Umm Suqeim, Dubai"
+    }
+  ],
   "Chevalia Estate, Grand Polo Club and Resort, Dubai Investment Park (DIP), Dubai": [
     {
       "title": "Secure your Booking | Most Awaited | 4B/R Townhome",
@@ -128015,6 +129382,21 @@
       "location": "Chevalia Estate, Grand Polo Club and Resort, Dubai Investment Park (DIP), Dubai"
     }
   ],
+  "Shorooq, Mirdif, Dubai": [
+    {
+      "title": "Prime Residential Plot for Sale in Mirdif Dubai",
+      "price": "5000000",
+      "currency": "AED",
+      "bedrooms": "",
+      "bathrooms": "",
+      "size": "14000",
+      "property_type": "Land",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/land-for-sale-dubai-mirdif-shorooq-15401621.html",
+      "changes": "2025-10-31 - 6000000, 2025-11-16 - 5000000",
+      "procentage": "-16.67%",
+      "location": "Shorooq, Mirdif, Dubai"
+    }
+  ],
   "Maeen 3, Maeen, The Lakes, Dubai": [
     {
       "title": "Exclusive | Type C End | Vacant On Transfer",
@@ -128028,6 +129410,21 @@
       "changes": "2025-10-31 - 7300000, 2025-11-04 - 7100000",
       "procentage": "-2.74%",
       "location": "Maeen 3, Maeen, The Lakes, Dubai"
+    }
+  ],
+  "ELANO by ORO24, Arjan, Dubai": [
+    {
+      "title": "Modern Apartment I Prime Location I Investors Deal",
+      "price": "780000",
+      "currency": "AED",
+      "bedrooms": "1",
+      "bathrooms": "1",
+      "size": "517",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-arjan-elano-by-oro24-15516564.html",
+      "changes": "2025-11-01 - 800000, 2025-11-16 - 780000",
+      "procentage": "-2.50%",
+      "location": "ELANO by ORO24, Arjan, Dubai"
     }
   ],
   "Azizi Riviera 67, Meydan One, Meydan, Dubai": [
@@ -128148,6 +129545,34 @@
       "changes": "2025-11-02 - 575000, 2025-11-14 - 990000",
       "procentage": "+72.17%",
       "location": "Azizi Milan 51, City of Arabia, Dubai"
+    }
+  ],
+  "The Eighty Three by OKSA, Dubai South (Dubai World Central), Dubai": [
+    {
+      "title": "HOT DEAL | HANDOVER 2026| NEAR TO AIRPORT",
+      "price": "1300000",
+      "currency": "AED",
+      "bedrooms": "2",
+      "bathrooms": "3",
+      "size": "975",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-south-dubai-world-central-the-eighty-three-by-oksa-15521738.html",
+      "changes": "2025-11-02 - 1150000, 2025-11-16 - 1300000",
+      "procentage": "+13.04%",
+      "location": "The Eighty Three by OKSA, Dubai South (Dubai World Central), Dubai"
+    },
+    {
+      "title": "HOT DEAL | HANDOVER 2026| NEAR TO AIRPORT",
+      "price": "1300000",
+      "currency": "AED",
+      "bedrooms": "2",
+      "bathrooms": "3",
+      "size": "1296",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-south-dubai-world-central-the-eighty-three-by-oksa-15582944.html",
+      "changes": "2025-11-11 - 900000, 2025-11-16 - 1300000",
+      "procentage": "+44.44%",
+      "location": "The Eighty Three by OKSA, Dubai South (Dubai World Central), Dubai"
     }
   ],
   "The Links West Tower, The Links, The Views, Dubai": [
@@ -128637,6 +130062,21 @@
       "location": "MAG 560, MAG 5, Dubai South (Dubai World Central), Dubai"
     }
   ],
+  "Noor 5, Midtown Noor, Dubai Production City (IMPZ), Dubai": [
+    {
+      "title": "JGE View | Open Kitchen Plan | Spacious Layout",
+      "price": "1090000",
+      "currency": "AED",
+      "bedrooms": "1",
+      "bathrooms": "2",
+      "size": "787",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-production-city-impz-midtown-noor-noor-5-15550778.html",
+      "changes": "2025-11-06 - 1100000, 2025-11-16 - 1090000",
+      "procentage": "-0.91%",
+      "location": "Noor 5, Midtown Noor, Dubai Production City (IMPZ), Dubai"
+    }
+  ],
   "Derby Heights, District 11, Mohammed Bin Rashid City, Dubai": [
     {
       "title": "BEST PRICE IN MARKET | EASY PAYMENT PLAN |HIGH ROI",
@@ -128770,6 +130210,21 @@
       "changes": "2025-11-08 - 774999, 2025-11-12 - 749999",
       "procentage": "-3.23%",
       "location": "Concept 7 Residences, Jumeirah Village Circle, Dubai"
+    }
+  ],
+  "Park Vista, Jumeirah Village Circle, Dubai": [
+    {
+      "title": "Premium Quality | Best Offer | Furnished",
+      "price": "1070000",
+      "currency": "AED",
+      "bedrooms": "1",
+      "bathrooms": "1",
+      "size": "719",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-jumeirah-village-circle-park-vista-15558161.html",
+      "changes": "2025-11-08 - 1100000, 2025-11-16 - 1070000",
+      "procentage": "-2.73%",
+      "location": "Park Vista, Jumeirah Village Circle, Dubai"
     }
   ],
   "Qamar 11, Madinat Badr, Al Muhaisnah, Dubai": [
@@ -128993,6 +130448,21 @@
       "changes": "2025-11-11 - 2300000, 2025-11-14 - 2100000",
       "procentage": "-8.70%",
       "location": "Al Fahad Tower 2, Al Fahad Towers, Barsha Heights (Tecom), Dubai"
+    }
+  ],
+  "National Bonds Jewels, Liwan, Dubai Land, Dubai": [
+    {
+      "title": "Vacant | Luxury Spec | High Floor",
+      "price": "1895000",
+      "currency": "AED",
+      "bedrooms": "2",
+      "bathrooms": "3",
+      "size": "1410",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-land-liwan-national-bonds-jewels-15590653.html",
+      "changes": "2025-11-11 - 1995000, 2025-11-16 - 1895000",
+      "procentage": "-5.01%",
+      "location": "National Bonds Jewels, Liwan, Dubai Land, Dubai"
     }
   ],
   "Arno B, Arno, The Views, Dubai": [
@@ -129270,6 +130740,21 @@
       "location": "La Rosa 1, La Rosa, Villanova, Dubai Land, Dubai"
     }
   ],
+  "Kamoon 1, Kamoon, Old Town, Downtown Dubai, Dubai": [
+    {
+      "title": "Community View | Rare Layout | Vacant on Transfer",
+      "price": "3950000",
+      "currency": "AED",
+      "bedrooms": "2",
+      "bathrooms": "3",
+      "size": "1413",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-downtown-dubai-old-town-kamoon-kamoon-1-15334906.html",
+      "changes": "2025-11-12 - 4100000, 2025-11-16 - 3950000",
+      "procentage": "-3.66%",
+      "location": "Kamoon 1, Kamoon, Old Town, Downtown Dubai, Dubai"
+    }
+  ],
   "La Violeta 2, La Violeta, Villanova, Dubai Land, Dubai": [
     {
       "title": "Single Row | Exclusive | Vacant",
@@ -129282,6 +130767,19 @@
       "url": "https://www.propertyfinder.ae/en/plp/buy/townhouse-for-sale-dubai-dubai-land-villanova-la-violeta-la-violeta-2-15379024.html",
       "changes": "2025-11-12 - 4400000, 2025-11-14 - 4300000",
       "procentage": "-2.27%",
+      "location": "La Violeta 2, La Violeta, Villanova, Dubai Land, Dubai"
+    },
+    {
+      "title": "4-Bedroom + Maid’s | Family Living | Handover 2025",
+      "price": "3800000",
+      "currency": "AED",
+      "bedrooms": "4",
+      "bathrooms": "5",
+      "size": "2327",
+      "property_type": "Townhouse",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/townhouse-for-sale-dubai-dubai-land-villanova-la-violeta-la-violeta-2-15547194.html",
+      "changes": "2025-11-12 - 3750000, 2025-11-16 - 3800000",
+      "procentage": "+1.33%",
       "location": "La Violeta 2, La Violeta, Villanova, Dubai Land, Dubai"
     },
     {
@@ -129386,6 +130884,66 @@
       "changes": "2025-11-13 - 479999, 2025-11-14 - 499999",
       "procentage": "+4.17%",
       "location": "MAG 515, MAG 5, Dubai South (Dubai World Central), Dubai"
+    }
+  ],
+  "Cassia at the Wilds, The Wilds by Aldar, Dubai Land, Dubai": [
+    {
+      "title": "4-Bedrooms Villa | Near Amenities | The Wilds",
+      "price": "6900000",
+      "currency": "AED",
+      "bedrooms": "4",
+      "bathrooms": "5",
+      "size": "4014",
+      "property_type": "Villa",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/villa-for-sale-dubai-dubai-land-the-wilds-by-aldar-cassia-at-the-wilds-15451146.html",
+      "changes": "2025-11-13 - 7200000, 2025-11-16 - 6900000",
+      "procentage": "-4.17%",
+      "location": "Cassia at the Wilds, The Wilds by Aldar, Dubai Land, Dubai"
+    }
+  ],
+  "Sparkle Tower 2, Sparkle Towers, Dubai Marina, Dubai": [
+    {
+      "title": "Marina View | Fully Furnished | Ready to move in",
+      "price": "1350000",
+      "currency": "AED",
+      "bedrooms": "studio",
+      "bathrooms": "1",
+      "size": "412",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-dubai-marina-sparkle-towers-sparkle-tower-2-15616876.html",
+      "changes": "2025-11-14 - 1300000, 2025-11-16 - 1350000",
+      "procentage": "+3.85%",
+      "location": "Sparkle Tower 2, Sparkle Towers, Dubai Marina, Dubai"
+    }
+  ],
+  "Val by Kasco, Al Jaddaf, Dubai": [
+    {
+      "title": "Creek View | Spacious | Handover Q4 2026",
+      "price": "1620000",
+      "currency": "AED",
+      "bedrooms": "1",
+      "bathrooms": "2",
+      "size": "804",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-al-jaddaf-val-by-kasco-15624804.html",
+      "changes": "2025-11-14 - 1670000, 2025-11-16 - 1620000",
+      "procentage": "-2.99%",
+      "location": "Val by Kasco, Al Jaddaf, Dubai"
+    }
+  ],
+  "1 Residences - 1, 1 Residences, Al Kifaf, Zabeel, Dubai": [
+    {
+      "title": "Vacant | Large Layout | Zabeel Park View",
+      "price": "2900000",
+      "currency": "AED",
+      "bedrooms": "2",
+      "bathrooms": "3",
+      "size": "1330",
+      "property_type": "Apartment",
+      "url": "https://www.propertyfinder.ae/en/plp/buy/apartment-for-sale-dubai-zabeel-1-residences-1-residences---1-15543420.html",
+      "changes": "2025-11-14 - 2950000, 2025-11-16 - 2900000",
+      "procentage": "-1.69%",
+      "location": "1 Residences - 1, 1 Residences, Al Kifaf, Zabeel, Dubai"
     }
   ]
 }

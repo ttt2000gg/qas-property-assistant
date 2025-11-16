@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+  <title>QAS Property Dubai</title>
+  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="https://unpkg.com/@tarekraafat/autocomplete.js@10.2.7/dist/css/autoComplete.min.css">
+  <style>
+    /* ========================
+       МОБИЛЬНЫЕ СТИЛИ
+       ======================== */
+    
+    :root {
+      --primary: #5b7cfa;
+      --primary-600: #4a67e8;
+      --primary-700: #3e56c9;
+      --secondary: #8a5cf6;
+      --accent: #22c1c3;
+      --bg: #0f1222;
+      --surface: #ffffff;
+      --surface-2: #f7f8fc;
+      --surface-3: #eef1f8;
+      --text: #1b1e2b;
+      --muted: #5f6783;
+      --border: #e7e9f3;
+      --success: #1db954;
+      --danger: #ef4444;
+      --radius: 14px;
+      --radius-sm: 10px;
+      --radius-lg: 20px;
+      --shadow-sm: 0 4px 12px rgba(17, 24, 39, .06);
+      --shadow-md: 0 8px 24px rgba(17, 24, 39, .10);
+      --shadow-lg: 0 16px 40px rgba(17, 24, 39, .15);
+      --glass: rgba(255,255,255,.8);
+      --glass-border: rgba(255,255,255,.4);
+      --transition-fast: 160ms cubic-bezier(.2,.7,.3,1);
+    }
+
+    [data-theme="dark"] {
+      --surface: #121427;
+      --surface-2: #0b0d1c;
+      --surface-3: #171a32;
+      --text: #e8eaf6;
+      --muted: #a4abcf;
+      --border: #24284b;
+      --glass: rgba(16,19,40,.7);
+      --glass-border: rgba(255,255,255,.1);
+    }
+
+    * { 
+      box-sizing: border-box; 
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body { 
+      height: 100%; 
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background: radial-gradient(1200px 800px at 10% -10%, #1b1e36 0%, #0e1022 45%, #070816 100%);
+    }
+
+    .container {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    /* Шапка */
+    .header {
+      background: var(--glass);
+      backdrop-filter: saturate(1.4) blur(20px);
+      -webkit-backdrop-filter: saturate(1.4) blur(20px);
+      border-bottom: 1px solid var(--glass-border);
+      padding: 12px 16px;
+      position: relative;
+      z-index: 100;
+    }
+
+    .header h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+      text-align: center;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .header p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+      text-align: center;
+    }
+
+    /* Основное содержимое */
+    .main-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Поиск */
+    .search-section {
+      padding: 12px 16px;
+      background: var(--glass);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--glass-border);
+    }
+
+    .search-container {
+      position: relative;
+      display: flex;
+      background: var(--surface);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    #autocomplete {
+      flex: 1;
+      padding: 14px 16px;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      font-size: 16px;
+    }
+
+    #autocomplete:focus {
+      outline: none;
+    }
+
+    #search-button {
+      padding: 0 16px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      border: none;
+      color: white;
+      cursor: pointer;
+    }
+
+    /* Карта */
+    .map-container {
+      flex: 1;
+      position: relative;
+    }
+
+    #map {
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Кнопки управления */
+    .controls {
+      position: absolute;
+      bottom: 20px;
+      right: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      z-index: 1000;
+    }
+
+    .control-btn {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text);
+      font-size: 18px;
+      box-shadow: var(--shadow-md);
+      transition: var(--transition-fast);
+    }
+
+    .control-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* Нижняя панель */
+    .bottom-panel {
+      background: var(--glass);
+      backdrop-filter: blur(20px);
+      border-top: 1px solid var(--glass-border);
+      padding: 16px;
+      max-height: 40vh;
+      overflow-y: auto;
+    }
+
+    .panel-tabs {
+      display: flex;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+
+    .tab {
+      padding: 8px 16px;
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-weight: 500;
+      position: relative;
+    }
+
+    .tab.active {
+      color: var(--primary);
+    }
+
+    .tab.active::after {
+      content: '';
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--primary);
+    }
+
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    /* Список выбранных районов */
+    .selected-districts-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .selected-district-item {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .selected-district-item:last-child {
+      border-bottom: none;
+    }
+
+    .remove-district-btn {
+      background: none;
+      border: none;
+      color: var(--danger);
+      font-size: 16px;
+      padding: 4px 8px;
+    }
+
+    /* Кнопки действий */
+    .action-buttons {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .action-btn {
+      flex: 1;
+      padding: 12px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      border: none;
+      border-radius: var(--radius);
+      color: white;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .action-btn:active {
+      transform: translateY(1px);
+    }
+
+    /* Анимации */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .fade-in {
+      animation: fadeIn 0.3s ease-out;
+    }
+
+    /* Спиннер */
+    .spinner {
+      display: none;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 1001;
+    }
+
+    .spinner::after {
+      content: "";
+      display: block;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 4px solid var(--primary);
+      border-color: var(--primary) transparent var(--primary) transparent;
+      animation: spinner 1.2s linear infinite;
+    }
+
+    @keyframes spinner {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Шапка -->
+    <div class="header">
+      <div style="display: flex; align-items: center; justify-content: space-between;">
+        <button class="control-btn theme-toggle" id="theme-toggle">
+          <i class="fas fa-moon"></i>
+        </button>
+        <div style="flex: 1; text-align: center;">
+          <h1>QAS Property Dubai</h1>
+          <p>Анализ недвижимости Дубая</p>
+        </div>
+        <div style="width: 50px;"></div>
+      </div>
+    </div>
+
+    <!-- Основное содержимое -->
+    <div class="main-content">
+      <!-- Поиск -->
+      <div class="search-section">
+        <div class="search-container">
+          <input type="text" id="autocomplete" placeholder="Поиск района..." autocomplete="off">
+          <button id="search-button">
+            <i class="fas fa-search"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Карта -->
+      <div class="map-container">
+        <div id="map"></div>
+        <div class="spinner" id="spinner"></div>
+        
+        <!-- Кнопки управления -->
+        <div class="controls">
+          <button class="control-btn" id="locate-btn">
+            <i class="fas fa-location-arrow"></i>
+          </button>
+          <button class="control-btn" id="draw-rect-btn">
+            <i class="fas fa-vector-square"></i>
+          </button>
+          <button class="control-btn" id="clear-btn">
+            <i class="fas fa-eraser"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Нижняя панель -->
+    <div class="bottom-panel">
+      <div class="panel-tabs">
+        <button class="tab active" data-tab="tools">Инструменты</button>
+        <button class="tab" data-tab="info">О проекте</button>
+      </div>
+
+      <!-- Вкладка инструментов -->
+      <div class="tab-content active" id="tools-tab">
+        <h3 style="margin: 0 0 12px 0; font-size: 16px;">Найденные районы</h3>
+        <ul id="selectedDistrictsList" class="selected-districts-list">
+          <li style="text-align: center; color: var(--muted); padding: 20px 0;">
+            Пока ничего не выделено
+          </li>
+        </ul>
+        <div class="action-buttons">
+          <button class="action-btn" onclick="window.location.href='/analyst'">
+            <i class="fas fa-chart-line"></i> Аналитика
+          </button>
+          <button class="action-btn" onclick="window.location.href='/statistics'">
+            <i class="fas fa-chart-bar"></i> Статистика
+          </button>
+        </div>
+      </div>
+
+      <!-- Вкладка информации -->
+      <div class="tab-content" id="info-tab">
+        <h3 style="margin: 0 0 12px 0; font-size: 16px;">О проекте</h3>
+        <p style="font-size: 14px; line-height: 1.4; color: var(--muted); margin: 0 0 12px 0;">
+          QAS Property Dubai — инновационная платформа для анализа рынка недвижимости Дубая с ежедневным обновлением данных.
+        </p>
+        <div class="action-buttons">
+          <button class="action-btn" onclick="window.location.href='/info'">
+            <i class="fas fa-info-circle"></i> Подробнее
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Страница района -->
+  <div class="district-page" id="districtPage" style="display:none;">
+    <button class="back-button" onclick="window.location.href = '/'">
+      <i class="fas fa-arrow-left"></i> Назад к карте
+    </button>
+    <div id="districtContent"></div>
+    <div id="districtNotFound" style="display:none;">
+      <h1>Район не найден</h1>
+      <p>К сожалению, информация о данном районе отсутствует.</p>
+    </div>
+  </div>
+
+   <!-- Модальное окно -->
+  <div id="imageModal" class="modal">
+    <span class="close" onclick="closeModal()">&times;</span>
+    <img class="modal-content" id="modalImage">
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/@tarekraafat/autocomplete.js@10.2.7/dist/autoComplete.min.js"></script>
+  <script src="https://unpkg.com/leaflet-draw@1.0.4/dist/leaflet.draw.js"></script>
+  <script src="/scripts.js"></script>
+    
+  <script>
+    
+    // Базовый скрипт для мобильной версии - используем твой функционал
+    document.addEventListener('DOMContentLoaded', function() {
+      // Переключение темы
+      document.getElementById('theme-toggle').addEventListener('click', function() {
+        const currentTheme = document.documentElement.getAttribute('data-theme');
+        const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', newTheme);
+        
+        const icon = this.querySelector('i');
+        icon.className = newTheme === 'dark' ? 'fas fa-moon' : 'fas fa-sun';
+        
+        // Сохраняем в localStorage
+        localStorage.setItem('theme', newTheme);
+      });
+
+      // Переключение вкладок
+      document.querySelectorAll('.tab').forEach(tab => {
+        tab.addEventListener('click', function() {
+          document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+          document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+          
+          this.classList.add('active');
+          const tabId = this.getAttribute('data-tab') + '-tab';
+          document.getElementById(tabId).classList.add('active');
+        });
+      });
+
+      // Инициализация темы
+      const savedTheme = localStorage.getItem('theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', savedTheme);
+      const themeIcon = document.querySelector('#theme-toggle i');
+      if (themeIcon) {
+        themeIcon.className = savedTheme === 'dark' ? 'fas fa-moon' : 'fas fa-sun';
+      }
+    });
+
+    // Обработка ориентации устройства
+    window.addEventListener('orientationchange', function() {
+      setTimeout(() => {
+        const map = document.getElementById('map');
+        if (map && map._leaflet_id) {
+          map._leaflet_map.invalidateSize();
+        }
+      }, 300);
+    });
+    
+  </script>
+</body>
+</html>
