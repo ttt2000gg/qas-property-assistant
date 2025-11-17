@@ -2,37 +2,960 @@
 <html lang="ru" data-theme="dark"> 
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
   <title>Общая статистика - ping</title>
   <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-  <link rel="stylesheet" href="/style.css">
-</head>
-<body>
-  <div class="cosmic-bg"></div>
-  <div class="floating-particles" id="particles-container"></div>
-  <div class="orb o1" aria-hidden="true"></div>
-  <div class="orb o2" aria-hidden="true"></div>
-  <div class="noise" aria-hidden="true"></div>
+  <style>
+  /* ========================
+    MOBILE-FIRST DESIGN SYSTEM
+    ======================== */
+  :root {
+    --primary: #5b7cfa;
+    --primary-600: #4a67e8;
+    --primary-700: #3e56c9;
+    --secondary: #8a5cf6;
+    --accent: #22c1c3;
+    --bg: #0f1222;
+    --surface: #ffffff;
+    --surface-2: #f7f8fc;
+    --surface-3: #eef1f8;
+    --text: #1b1e2b;
+    --muted: #5f6783;
+    --border: #e7e9f3;
+    --success: #1db954;
+    --danger: #ef4444;
+    --radius: 14px;
+    --radius-sm: 10px;
+    --radius-lg: 20px;
+    --shadow-sm: 0 6px 16px rgba(17, 24, 39, .06);
+    --shadow-md: 0 12px 30px rgba(17, 24, 39, .10);
+    --shadow-lg: 0 20px 50px rgba(17, 24, 39, .15);
+    --ring: 0 0 0 8px rgb(91 124 250 / 15%);
+    --glass: rgba(255,255,255,.6);
+    --glass-border: rgba(255,255,255,.35);
+    --transition-fast: 160ms cubic-bezier(.2,.7,.3,1);
+    --transition: 280ms cubic-bezier(.2,.7,.3,1);
+  }
 
-  <div class="container">
-    <div class="enhanced-topbar">
-      <a href="/" class="glow-button">
-        <i class="fas fa-arrow-left"></i> Назад к карте
+  /* Dark theme */
+  [data-theme="dark"] {
+    --surface: #121427;
+    --surface-2: #0b0d1c;
+    --surface-3: #171a32;
+    --text: #e8eaf6;
+    --muted: #a4abcf;
+    --border: #24284b;
+    --glass: rgba(16,19,40,.55);
+    --glass-border: rgba(255,255,255,.08);
+    --shadow-sm: 0 6px 18px rgba(0,0,0,.35);
+    --shadow-md: 0 14px 36px rgba(0,0,0,.45);
+    --shadow-lg: 0 24px 60px rgba(0,0,0,.55);
+  }
+
+  /* ========= MOBILE RESET & BASE ========= */
+  * { 
+    box-sizing: border-box; 
+    -webkit-tap-highlight-color: transparent;
+  }
+  
+  html, body { 
+    height: 100%; 
+    margin: 0;
+    padding: 0;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    color: var(--text);
+    background: transparent;
+    overflow-x: hidden;
+  }
+
+  /* Mobile gradient backgrounds */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    background: radial-gradient(600px 400px at 10% -10%, #f9f7ff 0%, #eef2ff 40%, #e6fcff 70%, #fdfcff 100%);
+  }
+
+  [data-theme="light"] body::before {
+    background: linear-gradient(120deg, #f7f8ff 0%, #eef2ff 100%);
+  }
+
+  [data-theme="dark"] body::before {
+    background: radial-gradient(600px 400px at 10% -10%, #1b1e36 0%, #0e1022 45%, #070816 100%);
+  }
+
+  /* Light gradient accents for mobile */
+  .gradient-accents::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background: 
+      radial-gradient(circle at 10% 20%, rgba(91, 124, 250, 0.08) 0%, transparent 20%),
+      radial-gradient(circle at 90% 80%, rgba(138, 92, 246, 0.08) 0%, transparent 20%);
+    pointer-events: none;
+  }
+
+  /* Mobile orbs */
+  .orbs {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  .orb { 
+    position: absolute; 
+    filter: blur(40px); 
+    opacity: .25; 
+    border-radius: 50%;
+    animation: float-orb 25s ease-in-out infinite; 
+  }
+
+  .orb-1 { 
+    width: 200px; 
+    height: 200px; 
+    left: -60px; 
+    top: -40px; 
+    background: radial-gradient(circle at 40% 40%, var(--primary), transparent 60%); 
+    animation-delay: 0s;
+  }
+
+  .orb-2 { 
+    width: 180px; 
+    height: 180px; 
+    right: -60px; 
+    bottom: -40px; 
+    background: radial-gradient(circle at 60% 60%, var(--secondary), transparent 60%); 
+    animation-delay: 5s;
+  }
+
+  @keyframes float-orb { 
+    0%, 100% { transform: translateY(0) translateX(0) scale(1); } 
+    25% { transform: translateY(-15px) translateX(10px) scale(1.05); } 
+    50% { transform: translateY(-25px) translateX(-5px) scale(1.02); } 
+    75% { transform: translateY(-10px) translateX(15px) scale(1.08); } 
+  }
+
+  /* Mobile Header */
+  .header {
+    background: var(--glass);
+    backdrop-filter: saturate(1.8) blur(25px);
+    -webkit-backdrop-filter: saturate(1.8) blur(25px);
+    border-bottom: 1px solid var(--glass-border);
+    padding: 14px 16px;
+    position: relative;
+    z-index: 100;
+  }
+
+  .header-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .back-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    border: none;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+    transition: var(--transition-fast);
+    text-decoration: none;
+  }
+
+  .back-btn:active {
+    transform: scale(0.95);
+  }
+
+  .header-title {
+    flex: 1;
+    text-align: center;
+  }
+
+  .header-title h1 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 800;
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    letter-spacing: -0.02em;
+  }
+
+  .header-title p {
+    margin: 2px 0 0;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 500;
+  }
+
+  .theme-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text);
+    font-size: 16px;
+    flex-shrink: 0;
+    transition: var(--transition-fast);
+  }
+
+  .theme-btn:active {
+    transform: scale(0.95);
+  }
+
+  /* Mobile Main Content */
+  .container {
+    padding: 16px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    max-width: 100%;
+  }
+
+  /* Mobile Card */
+  .enhanced-card {
+    background: var(--glass);
+    backdrop-filter: saturate(1.8) blur(20px);
+    -webkit-backdrop-filter: saturate(1.8) blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    padding: 20px;
+    margin-bottom: 16px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Mobile Section Headers */
+  .mobile-section-header {
+    font-size: 20px;
+    font-weight: 800;
+    text-align: center;
+    margin: 0 0 16px 0;
+    background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    line-height: 1.2;
+  }
+
+  .mobile-section-subtitle {
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+    margin: -8px 0 16px 0;
+    line-height: 1.3;
+  }
+
+  /* Mobile Period Selector */
+  .period-selector-enhanced {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .period-btn-enhanced {
+    padding: 12px 8px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: var(--transition-fast);
+    font-weight: 500;
+    font-size: 13px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .period-btn-enhanced.active {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: white;
+    border-color: transparent;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .period-btn-enhanced i {
+    font-size: 14px;
+  }
+
+  /* Mobile Custom Period */
+  .custom-period-enhanced {
+    background: var(--surface-2);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    padding: 16px;
+    margin-top: 12px;
+    display: none;
+  }
+
+  .mobile-date-inputs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .mobile-date-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .mobile-date-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .mobile-date-input {
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 14px;
+    width: 100%;
+    cursor: pointer;
+    transition: var(--transition-fast);
+  }
+
+  .mobile-date-input:focus {
+    border-color: var(--primary);
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(91, 124, 250, 0.2);
+  }
+
+  .mobile-date-input::placeholder {
+    color: var(--muted);
+  }
+
+  .glow-button {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: white;
+    border: none;
+    border-radius: var(--radius);
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: var(--transition-fast);
+  }
+
+  .glow-button:active {
+    transform: translateY(1px);
+  }
+
+  /* Mobile Loading */
+  .loading-enhanced {
+    text-align: center;
+    padding: 40px 20px;
+  }
+
+  .spinner-enhanced {
+    width: 40px;
+    height: 40px;
+    border: 3px solid rgba(91, 124, 250, 0.3);
+    border-radius: 50%;
+    border-top-color: var(--primary);
+    animation: spin 1s ease-in-out infinite;
+    margin: 0 auto 16px;
+  }
+
+  @keyframes spin {
+    to { transform: rotate(360deg) }
+  }
+
+  .progress-bar {
+    height: 4px;
+    background: var(--surface-3);
+    border-radius: 2px;
+    overflow: hidden;
+    margin-top: 12px;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    width: 0%;
+    transition: width 0.3s ease;
+  }
+
+  /* Mobile Stats Grid */
+  .animated-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 20px 0;
+  }
+
+  .stat-item {
+    text-align: center;
+    padding: 16px 12px;
+    border-radius: var(--radius);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    transition: var(--transition-fast);
+  }
+
+  .stat-number {
+    font-size: 1.5rem;
+    font-weight: 800;
+    margin: 8px 0;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .stat-label {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 500;
+    line-height: 1.3;
+  }
+
+  /* Mobile Tabs */
+  .tab-enhanced {
+    display: flex;
+    background: var(--surface-2);
+    border-radius: var(--radius);
+    padding: 4px;
+    margin: 20px 0;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    white-space: nowrap;
+  }
+
+  .tab-btn {
+    flex: 1;
+    padding: 10px 12px;
+    text-align: center;
+    cursor: pointer;
+    border-radius: var(--radius-sm);
+    transition: var(--transition-fast);
+    font-weight: 500;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-width: max-content;
+  }
+
+  .tab-btn.active {
+    background: var(--surface);
+    box-shadow: var(--shadow-sm);
+    color: var(--primary);
+  }
+
+  .tab-content {
+    display: none;
+  }
+
+  .tab-content.active {
+    display: block;
+  }
+
+  /* Mobile Chart */
+  .chart-container-statistics {
+    background: var(--surface);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin: 16px 0;
+    border: 1px solid var(--border);
+    height: 300px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .chart-wrapper {
+    position: relative;
+    height: 100%;
+    width: 100%;
+  }
+
+  /* Mobile Districts Lists */
+  .mobile-districts-section {
+    margin: 20px 0;
+  }
+
+  .mobile-districts-header {
+    font-size: 16px;
+    font-weight: 700;
+    margin: 0 0 12px 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .mobile-districts-grid {
+    display: grid;
+    gap: 12px;
+  }
+
+  .district-card {
+    background: var(--surface);
+    border-radius: var(--radius);
+    padding: 14px;
+    border: 1px solid var(--border);
+    transition: var(--transition-fast);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    position: relative;
+  }
+
+  .district-card.growing {
+    border-left: 4px solid #10b981;
+  }
+
+  .district-card.declining {
+    border-left: 4px solid #ef4444;
+  }
+
+  .district-name {
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 1.3;
+  }
+
+  .district-count {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  .district-change {
+    font-weight: 700;
+    font-size: 15px;
+  }
+
+  .change-positive {
+    color: #10b981;
+  }
+
+  .change-negative {
+    color: #ef4444;
+  }
+
+  /* Mobile Notification */
+  .notification {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-100px);
+    padding: 12px 16px;
+    background: var(--surface);
+    border-left: 4px solid var(--primary);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-lg);
+    z-index: 10000;
+    transition: transform 0.3s ease;
+    max-width: 90%;
+    width: max-content;
+  }
+
+  .notification.show {
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /* Mobile Footer */
+  .footer {
+    background: var(--surface-2);
+    border-top: 1px solid var(--border);
+    padding: 20px 16px;
+    margin-top: 20px;
+  }
+
+  .footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .footer-contacts {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .footer-contacts a {
+    color: var(--text);
+    text-decoration: none;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: var(--transition-fast);
+    padding: 4px 0;
+  }
+
+  .footer-bottom {
+    font-size: 11px;
+    color: var(--muted);
+    text-align: center;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+  }
+
+  /* ========= RESPONSIVE ADJUSTMENTS ========= */
+  @media (min-width: 768px) {
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    
+    .period-selector-enhanced {
+      grid-template-columns: repeat(4, 1fr);
+    }
+    
+    .animated-stats {
+      grid-template-columns: repeat(4, 1fr);
+    }
+    
+    .mobile-date-inputs {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (max-width: 360px) {
+    .period-selector-enhanced {
+      grid-template-columns: 1fr;
+    }
+    
+    .animated-stats {
+      grid-template-columns: 1fr;
+    }
+    
+    .mobile-date-inputs {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* Hide desktop elements */
+  .cosmic-bg,
+  .floating-particles,
+  .orb.o1,
+  .orb.o2,
+  .noise,
+  .enhanced-topbar {
+    display: none;
+  }
+
+  /* Ensure Chart.js is responsive */
+  canvas {
+    max-width: 100%;
+    height: auto !important;
+  }
+
+  /* Floating button for mobile */
+  .floating-action-btn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: var(--shadow-lg);
+    z-index: 1000;
+    transition: var(--transition-fast);
+  }
+
+  .floating-action-btn:active {
+    transform: scale(0.95);
+  }
+  /* District Modal Styles */
+  .district-modal-simple {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 10000;
+    overflow: auto;
+  }
+
+  .district-modal-simple.active {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: modalFadeIn 0.3s ease-out;
+  }
+
+  @keyframes modalFadeIn {
+    from {
+      opacity: 0;
+      transform: scale(0.9) translateY(-20px);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+  }
+
+  .district-modal-content-simple {
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    border: 1px solid var(--border);
+    width: 95%;
+    max-width: 800px;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+
+  .district-modal-header-simple {
+    padding: 20px 25px 15px;
+    background: var(--surface-2);
+    border-bottom: 1px solid var(--border);
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  }
+
+  .district-modal-title-simple {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--text);
+    margin: 0 0 8px 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .district-modal-subtitle-simple {
+    color: var(--muted);
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+  }
+
+  .district-modal-badge-simple {
+    background: var(--surface);
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    border: 1px solid var(--border);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .district-modal-close-simple {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    color: var(--text);
+    font-size: 16px;
+  }
+
+  .district-modal-close-simple:hover {
+    background: var(--danger);
+    color: white;
+    border-color: var(--danger);
+    transform: rotate(90deg);
+  }
+
+  .district-modal-body-simple {
+    padding: 0;
+    flex: 1;
+    overflow-y: auto;
+    max-height: 70vh;
+  }
+
+  .properties-list-simple {
+    padding: 20px 25px;
+  }
+
+  .modal-loading-simple {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    color: var(--muted);
+    gap: 12px;
+  }
+
+  .modal-loading-spinner-simple {
+    width: 24px;
+    height: 24px;
+    border: 2px solid rgba(91, 124, 250, 0.3);
+    border-radius: 50%;
+    border-top-color: var(--primary);
+    animation: spin 1s ease-in-out infinite;
+  }
+
+  .empty-properties-simple {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--muted);
+  }
+
+  .empty-properties-simple i {
+    font-size: 36px;
+    margin-bottom: 12px;
+    opacity: 0.5;
+  }
+
+  /* Fix for overflowing text in property cards */
+  .property-item-simple {
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+  }
+
+  .price-change-chip {
+      max-width: 100%;
+      word-break: break-word;
+      white-space: normal !important;
+      display: block !important;
+      margin-bottom: 8px;
+  }
+
+  /* Mobile responsive fixes for modal */
+  @media (max-width: 768px) {
+      .district-modal-content-simple {
+          margin: 10px;
+          width: calc(100% - 20px);
+      }
+      
+      .district-modal-title-simple {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 8px;
+      }
+      
+      .district-modal-subtitle-simple {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 8px;
+      }
+      
+      .properties-list-simple {
+          padding: 15px;
+      }
+      
+      .property-details-simple {
+          grid-template-columns: 1fr !important;
+      }
+  }
+
+  /* Fix for custom period container overflow */
+  .custom-period-enhanced {
+      background: var(--surface-2);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      padding: 16px;
+      margin-top: 12px;
+      display: none;
+      max-width: 100%;
+      overflow: hidden;
+  }
+
+  .mobile-date-inputs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 12px;
+      max-width: 100%;
+  }
+
+  @media (max-width: 480px) {
+      .mobile-date-inputs {
+          grid-template-columns: 1fr;
+      }
+      
+      .custom-period-enhanced {
+          margin-left: 0;
+          margin-right: 0;
+      }
+  }
+
+  </style>
+</head>
+<body class="gradient-accents">
+  <div class="orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+  </div>
+
+  <!-- Mobile Header -->
+  <div class="header">
+    <div class="header-content">
+      <a href="/" class="back-btn">
+        <i class="fas fa-arrow-left"></i>
       </a>
       
-      <h1 class="brand-title" style="margin-left: -170px;">QAS Property Dubai</h1>
+      <div class="header-title">
+        <h1>QAS Property Dubai</h1>
+        <p>Аналитика рынка недвижимости</p>
+      </div>
+      
+      <button class="theme-btn" id="theme-toggle">
+        <i class="fas fa-moon"></i>
+      </button>
     </div>
+  </div>
 
+  <!-- Mobile Main Content -->
+  <div class="container">
     <div class="enhanced-card">
-      <h1>Аналитика рынка недвижимости Дубая</h1>
-      <p style="text-align: center; color: var(--muted); margin-top: -10px; margin-bottom: 20px;">
-        Расширенная статистика и динамика цен в реальном времени
-      </p>
+      <h2 class="mobile-section-header">Аналитика рынка недвижимости Дубая</h2>
+      <p class="mobile-section-subtitle">Расширенная статистика и динамика цен в реальном времени</p>
 
-      <!-- Выбор периода -->
+      <!-- Period Selector -->
       <div class="form-container">
         <div class="form-row">
           <div class="field">
@@ -48,25 +971,25 @@
                 <i class="fas fa-calendar-alt"></i> 14 дней
               </button>
               <button class="period-btn-enhanced" id="custom-period-btn">
-                <i class="fas fa-cogs"></i> Произвольный период
+                <i class="fas fa-cogs"></i> Произвольный
               </button>
             </div>
         </div>
 
         <div class="custom-period-enhanced" id="custom-period" style="display: none;">
-          <div class="field">
-            <label for="start-date" class="label">Дата начала</label>
-            <input type="text" id="start-date" class="date-input" placeholder="Выберите дату" />
+          <div class="mobile-date-inputs">
+            <div class="mobile-date-field">
+              <label for="start-date" class="mobile-date-label">Дата начала</label>
+              <input type="text" id="start-date" class="mobile-date-input" placeholder="Выберите дату" />
+            </div>
+            <div class="mobile-date-field">
+              <label for="end-date" class="mobile-date-label">Дата окончания</label>
+              <input type="text" id="end-date" class="mobile-date-input" placeholder="Выберите дату" />
+            </div>
           </div>
-          <div class="field">
-            <label for="end-date" class="label">Дата окончания</label>
-            <input type="text" id="end-date" class="date-input" placeholder="Выберите дату" />
-          </div>
-          <div class="field">
-            <button class="glow-button" onclick="loadStatisticsWithCustomPeriod()">
-              <i class="fas fa-chart-line"></i> Применить период
-            </button>
-          </div>
+          <button class="glow-button" onclick="loadStatisticsWithCustomPeriod()">
+            <i class="fas fa-chart-line"></i> Применить период
+          </button>
         </div>
       </div>
 
@@ -75,13 +998,13 @@
           <label class="label">Минимальное количество изменений для показа</label>
           <div class="period-selector-enhanced">
             <button class="period-btn-enhanced active" data-threshold="10">
-              <i class="fas fa-chart-bar"></i> ≥10 изменений
+              <i class="fas fa-chart-bar"></i> ≥10
             </button>
             <button class="period-btn-enhanced" data-threshold="5">
-              <i class="fas fa-chart-line"></i> ≥5 изменений
+              <i class="fas fa-chart-line"></i> ≥5
             </button>
             <button class="period-btn-enhanced" data-threshold="1">
-              <i class="fas fa-map-marked-alt"></i> Все районы
+              <i class="fas fa-map-marked-alt"></i> Все
             </button>
           </div>
         </div>
@@ -89,16 +1012,16 @@
 
       <div class="loading-enhanced" id="loading">
         <div class="spinner-enhanced"></div>
-        <p class="muted">Загружаем статистику, пожалуйста подождите…</p>
+        <p style="color: var(--muted); font-size: 14px; margin: 0;">Загружаем статистику...</p>
         <div class="progress-bar">
           <div class="progress-fill" id="progress-fill"></div>
         </div>
       </div>
 
       <div class="grid" id="results" style="display:none;">
-        <div class="center" id="period-info" style="color:var(--muted); margin-bottom: 20px;"></div>
+        <div class="center" id="period-info" style="color:var(--muted); margin-bottom: 20px; font-size: 14px;"></div>
 
-        <!-- Вкладки -->
+        <!-- Tabs -->
         <div class="tab-enhanced">
           <div class="tab-btn active" data-tab="overview">
             <i class="fas fa-chart-pie"></i> Обзор
@@ -111,9 +1034,9 @@
           </div>
         </div>
 
-        <!-- Контент вкладок -->
+        <!-- Tab Contents -->
         <div class="tab-content active" id="overview-tab">
-          <!-- Основная статистика -->
+          <!-- Stats Grid -->
           <div class="animated-stats" id="stats">
             <div class="stat-item">
               <div class="stat-label">Среднее изменение цен</div>
@@ -123,29 +1046,26 @@
             <div class="stat-item">
               <div class="stat-label" id="significant-districts-label">Районов с ≥10 изменениями</div>
               <div class="stat-number" id="significant-districts-count">0</div>
-              <div id="significant-districts-description">соответствуют фильтру</div>
             </div>
             <div class="stat-item">
               <div class="stat-label">Всего районов</div>
               <div class="stat-number" id="all-districts-count">0</div>
-              <div>проанализировано</div>
             </div>
             <div class="stat-item">
               <div class="stat-label">Всего изменений</div>
               <div class="stat-number" id="total-changes-count">0</div>
-              <div>цен</div>
             </div>
           </div>
 
-          <!-- График динамики цен по всему Дубаю -->
+          <!-- Chart -->
           <div class="chart-container-statistics">
-            <h3 style="text-align: center; margin-bottom: 20px; color: var(--text);">
-              <i class="fas fa-chart-line"></i> Динамика среднего изменения цен в Дубае
+            <h3 style="text-align: center; margin-bottom: 12px; color: var(--text); font-size: 15px;">
+              <i class="fas fa-chart-line"></i> Динамика цен в Дубае
             </h3>
             
             <div class="loading-enhanced" id="chart-loading" style="display:none;">
               <div class="spinner-enhanced"></div>
-              <p class="muted">Строим график, пожалуйста подождите…</p>
+              <p style="color: var(--muted); font-size: 13px; margin: 0;">Строим график...</p>
             </div>
 
             <div id="chart-container" style="display: none;">
@@ -153,33 +1073,37 @@
                 <canvas id="price-chart"></canvas>
               </div>
             </div>
-
-            <div class="error" id="chart-error-message" style="display:none; margin-top:12px;"></div>
           </div>
-        </div>
         </div>
 
         <div class="tab-content" id="districts-tab">
-          <!-- Топы районов -->
-          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
-            <!-- Растущие районы -->
-            <div>
-              <div id="growingDistricts" class="districts-list">
-                <div class="muted">Загрузка...</div>
+          <!-- Growing Districts -->
+          <div class="mobile-districts-section">
+            <div class="mobile-districts-grid" id="growingDistricts">
+              <div style="text-align: center; color: var(--muted); padding: 20px;">
+                Загрузка...
               </div>
             </div>
-            
-            <div>
-              <div id="decliningDistricts" class="districts-list">
-                <div class="muted">Загрузка...</div>
+          </div>
+
+          <!-- Declining Districts -->
+          <div class="mobile-districts-section">
+            <div class="mobile-districts-grid" id="decliningDistricts">
+              <div style="text-align: center; color: var(--muted); padding: 20px;">
+                Загрузка...
               </div>
             </div>
+          </div>
+        </div>
 
         <div class="tab-content" id="trends-tab">
-          <div class="chart-container">
-            <div class="chart-placeholder">
-              <i class="fas fa-project-diagram" style="font-size: 2rem; margin-right: 10px;"></i>
-              График рыночных трендов и прогнозов
+          <div class="chart-container-statistics">
+            <div style="display: flex; align-items: center; justify-content: center; height: 100%; color: var(--muted); flex-direction: column; gap: 12px;">
+              <i class="fas fa-project-diagram" style="font-size: 2rem;"></i>
+              <div style="text-align: center;">
+                <div style="font-weight: 600; margin-bottom: 4px;">График рыночных трендов</div>
+                <div style="font-size: 13px;">и прогнозов</div>
+              </div>
             </div>
           </div>
         </div>
@@ -187,277 +1111,794 @@
     </div>
   </div>
 
-  <!-- Плавающая кнопка действий -->
+  <!-- Mobile Footer -->
+  <div class="footer">
+    <div class="footer-content">
+      <div class="footer-contacts">
+        <a href="tel:+971557665191"><i class="fas fa-phone"></i> +971 (55) 766-51-91</a>
+        <a href="mailto:estatelensdubai@gmail.com"><i class="fas fa-envelope"></i> estatelensdubai@gmail.com</a>
+        <a href="#"><i class="fas fa-map-marker-alt"></i> Dubai, Al Satwa, 32 77B St</a>
+      </div>
+      <div class="footer-bottom">
+        © 2025 QAS Property Dubai. Все права защищены.
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Action Button -->
   <div class="floating-action-btn" id="action-btn">
     <i class="fas fa-bolt"></i>
   </div>
-  
 
-  <!-- Уведомление -->
+  <!-- Notification -->
   <div class="notification" id="notification">
     <div id="notification-message">Уведомление</div>
-    <div class="progress-bar">
-      <div class="progress-fill" id="notification-progress"></div>
-    </div>
   </div>
-    <!-- Simple District Modal -->
+
+
+
+  <!-- District Modal -->
   <div class="district-modal-simple" id="districtModalSimple">
-    <div class="district-modal-content-simple">
-      <div class="district-modal-header-simple">
-        <button class="district-modal-close-simple" id="districtModalCloseSimple">
-          <i class="fas fa-times"></i>
-        </button>
-        <h2 class="district-modal-title-simple">
-          <span id="districtNameSimple">Downtown Dubai</span>
-          <span class="district-modal-badge-simple" id="districtChangeSimple">
-            <i class="fas fa-chart-line"></i>
-            <span id="districtChangeValueSimple">+5.2%</span>
-          </span>
-        </h2>
-        <div class="district-modal-subtitle-simple">
-          <span class="district-modal-badge-simple">
-            <i class="fas fa-sync-alt"></i>
-            <span id="districtChangesCountSimple">10 изменений</span>
-          </span>
-          <span class="district-modal-badge-simple">
-            <i class="fas fa-calendar"></i>
-            <span id="districtPeriodSimple">3 дня</span>
-          </span>
-          
-          <button class="glow-button full-analytics-btn" id="fullAnalyticsBtn" 
-                  style="margin-left: 180px; margin-top: -40px;">
-            <i class="fas fa-chart-bar"></i> Полная аналитика
-          </button>
-        </div>
-      </div>
-      
-      <div class="district-modal-body-simple">
-        <div class="properties-list-simple" id="propertiesListSimple">
-          <div class="modal-loading-simple">
-            <div class="modal-loading-spinner-simple"></div>
-            Загрузка объявлений...
+      <div class="district-modal-content-simple">
+          <div class="district-modal-header-simple">
+              <button class="district-modal-close-simple" id="districtModalCloseSimple">
+                  <i class="fas fa-times"></i>
+              </button>
+              <h2 class="district-modal-title-simple">
+                  <span id="districtNameSimple">Downtown Dubai</span>
+                  <span class="district-modal-badge-simple" id="districtChangeSimple">
+                      <i class="fas fa-chart-line"></i>
+                      <span id="districtChangeValueSimple">+5.2%</span>
+                  </span>
+              </h2>
+              <div class="district-modal-subtitle-simple">
+                  <span class="district-modal-badge-simple">
+                      <i class="fas fa-sync-alt"></i>
+                      <span id="districtChangesCountSimple">10 изменений</span>
+                  </span>
+                  <span class="district-modal-badge-simple">
+                      <i class="fas fa-calendar"></i>
+                      <span id="districtPeriodSimple">3 дня</span>
+                  </span>
+              </div>
           </div>
-        </div>
+          
+          <div class="district-modal-body-simple">
+              <div class="properties-list-simple" id="propertiesListSimple">
+                  <!-- Properties will be loaded here -->
+              </div>
+          </div>
       </div>
-    </div>
   </div>
+
   <!-- External libs -->
   <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
   <script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/ru.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
 
   <script>
+// Проверка что Flatpickr загружен
+if (typeof flatpickr === 'undefined') {
+    console.error('Flatpickr not loaded!');
+    // Можно показать fallback - обычные input type="date"
+    document.querySelectorAll('.mobile-date-input').forEach(input => {
+        input.type = 'date';
+    });
+}
 
-    // Проверка на мобильное устройство
-    if (/Android|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)) {
-        // Если мы на основном домене, а не на мобильном
-        if (window.location.hostname === 'qas-property.me') {
-            // Перенаправляем на мобильную версию
-            var mobileUrl = 'https://m.qas-property.me' + window.location.pathname;
-            window.location.href = mobileUrl;
-        }
-    }
+/* ===========================
+    Unified scripts for statistics.html
+    =========================== */
 
-    // Создание частиц для фона
-    function createParticles() {
-      const container = document.getElementById('particles-container');
-      const particleCount = 30;
+(function globalScope() {
+    'use strict';
+    
+    /* =========================
+    GLOBAL THEME MANAGEMENT
+    ========================= */
+    (function globalThemeManager() {
+      console.log('=== GLOBAL THEME MANAGER INITIALIZED ===');
+      const root = document.documentElement;
       
-      for (let i = 0; i < particleCount; i++) {
-        const particle = document.createElement('div');
-        particle.classList.add('particle');
-        
-        // Случайные свойства
-        const size = Math.random() * 5 + 2;
-        const posX = Math.random() * 100;
-        const posY = Math.random() * 100;
-        const color = `rgba(${Math.floor(Math.random() * 100 + 155)}, ${Math.floor(Math.random() * 100 + 155)}, 255, 0.5)`;
-        const delay = Math.random() * 20;
-        const duration = Math.random() * 20 + 20;
-        
-        particle.style.width = `${size}px`;
-        particle.style.height = `${size}px`;
-        particle.style.left = `${posX}%`;
-        particle.style.top = `${posY}%`;
-        particle.style.background = color;
-        particle.style.animationDelay = `${delay}s`;
-        particle.style.animationDuration = `${duration}s`;
-        
-        container.appendChild(particle);
+      function applyTheme(theme) {
+        console.log('Applying theme:', theme);
+        root.setAttribute('data-theme', theme);
+        try {
+          localStorage.setItem('theme', theme);
+        } catch (e) {
+          console.warn('Failed to save theme to localStorage:', e);
+        }
       }
-    }
-
-    // Показать уведомление
-    function showNotification(message, duration = 5000) {
-      const notification = document.getElementById('notification');
-      const messageEl = document.getElementById('notification-message');
-      const progress = document.getElementById('notification-progress');
       
-      messageEl.textContent = message;
-      notification.classList.add('show');
-      
-      // Анимация прогресса
-      progress.style.width = '100%';
-      progress.style.transition = `width ${duration}ms linear`;
-      
-      setTimeout(() => {
-        progress.style.width = '0%';
-        setTimeout(() => {
-          notification.classList.remove('show');
-        }, 300);
-      }, duration);
-    }
-
-    // Анимация чисел
-    function animateValue(element, start, end, duration) {
-      let startTimestamp = null;
-      const step = (timestamp) => {
-        if (!startTimestamp) startTimestamp = timestamp;
-        const progress = Math.min((timestamp - startTimestamp) / duration, 1);
-        const value = Math.floor(progress * (end - start) + start);
-        element.textContent = value;
-        if (progress < 1) {
-          window.requestAnimationFrame(step);
+      function initTheme() {
+        let savedTheme = 'dark';
+        
+        try {
+          const stored = localStorage.getItem('theme');
+          if (stored === 'light' || stored === 'dark') {
+            savedTheme = stored;
+          }
+        } catch (e) {
+          console.warn('Failed to load theme from localStorage:', e);
         }
-      };
-      window.requestAnimationFrame(step);
+        
+        applyTheme(savedTheme);
+        console.log('Theme initialized:', savedTheme);
+      }
+      
+      function setupCrossTabSync() {
+        window.addEventListener('storage', function(e) {
+          if (e.key === 'theme') {
+            console.log('Theme changed in another tab:', e.newValue);
+            applyTheme(e.newValue);
+          }
+        });
+      }
+      
+      function init() {
+        initTheme();
+        setupCrossTabSync();
+      }
+      
+      init();
+      
+      window.addEventListener('load', function() {
+        setTimeout(() => {
+          const savedTheme = localStorage.getItem('theme') || 'dark';
+          const currentTheme = root.getAttribute('data-theme');
+          
+          if (currentTheme !== savedTheme) {
+            console.log('Correcting theme mismatch:', { current: currentTheme, saved: savedTheme });
+            applyTheme(savedTheme);
+          }
+        }, 100);
+      });
+    })();
+    
+    /* =========================
+    FLOATING PARTICLES - for statistics page
+    ========================= */
+    (function initParticles() {
+      console.log('=== FLOATING PARTICLES INITIALIZED ===');
+      
+      const observer = new MutationObserver(function(mutations) {
+        mutations.forEach(function(mutation) {
+          if (mutation.attributeName === 'data-theme') {
+            console.log('Theme changed, updating particles...');
+            const container = document.getElementById('particles-container');
+            if (container) {
+              container.innerHTML = '';
+            }
+          }
+        });
+      });
+      
+      observer.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['data-theme']
+      });
+    })();
+
+    /* =========================
+    STATISTICS PAGE CHART FUNCTIONALITY
+    ========================= */
+    if (window.location.pathname.includes('/statistics')) {
+      (function statisticsChartModule() {
+        console.log('=== STATISTICS CHART MODULE INITIALIZED ===');
+        
+        let statisticsChart = null;
+        let chartDataCache = null;
+        let isChartBuilt = false;
+
+        async function generateStatisticsChart(startDate, endDate) {
+          console.log('🔄 Building statistics chart for period:', startDate, 'to', endDate);
+          
+          const chartLoading = document.getElementById('chart-loading');
+          const chartContainer = document.getElementById('chart-container');
+          const chartError = document.getElementById('chart-error-message');
+
+          if (!startDate || !endDate) {
+            showChartError('Пожалуйста, выберите обе даты для графика');
+            return;
+          }
+
+          if (new Date(startDate) > new Date(endDate)) {
+            showChartError('Дата начала не может быть позже даты окончания');
+            return;
+          }
+
+          if (chartLoading) chartLoading.style.display = 'block';
+          if (chartError) chartError.style.display = 'none';
+          if (chartContainer) chartContainer.style.display = 'none';
+
+          try {
+            const chartData = await fetchChartDataForStatistics(startDate, endDate);
+            console.log('📊 Chart data received:', chartData);
+            
+            if (chartData && chartData.length > 0) {
+              createStatisticsChart(chartData);
+              if (chartContainer) chartContainer.style.display = 'block';
+              console.log('✅ Chart created successfully');
+            } else {
+              showChartError('Нет данных для построения графика в выбранном периоде');
+              console.log('❌ No chart data available');
+            }
+          } catch (error) {
+            showChartError(error.message);
+            console.error('❌ Chart error:', error);
+          } finally {
+            if (chartLoading) chartLoading.style.display = 'none';
+          }
+        }
+
+        async function fetchChartDataForStatistics(startDate, endDate) {
+          try {
+            console.log('📡 Fetching chart data from API...');
+            
+            const response = await fetch('/api/price-dynamics', {
+              method: 'POST',
+              headers: { 
+                'Content-Type': 'application/json' 
+              },
+              body: JSON.stringify({
+                start_date: startDate,
+                end_date: endDate
+              })
+            });
+            
+            console.log('📡 API response status:', response.status);
+            
+            if (!response.ok) {
+              const errorData = await response.json().catch(() => ({}));
+              throw new Error(errorData.detail || `Ошибка сервера: ${response.status}`);
+            }
+            
+            const data = await response.json();
+            console.log('📊 Data received, points count:', data.length);
+            return data;
+            
+          } catch (error) {
+            console.error('❌ Fetch error:', error);
+            throw error;
+          }
+        }
+
+        function createStatisticsChart(chartData) {
+          const canvas = document.getElementById('price-chart');
+          if (!canvas) {
+            console.error('❌ Canvas element not found');
+            return;
+          }
+          
+          if (!window.Chart) {
+            console.error('❌ Chart.js library not loaded');
+            showChartError('Библиотека графиков не загружена');
+            return;
+          }
+          
+          const ctx = canvas.getContext('2d');
+          
+          if (statisticsChart) {
+            console.log('🗑️ Destroying previous chart');
+            statisticsChart.destroy();
+            statisticsChart = null;
+          }
+        
+          chartDataCache = chartData;
+        
+          const safeChartData = (chartData || []).filter(item => {
+            const num = (typeof item.avg_price_change === 'number') 
+              ? item.avg_price_change 
+              : parseFloat(String(item.avg_price_change).replace(',', '.'));
+            
+            if (isNaN(num)) return false;
+            return Math.abs(num) <= 150;
+          });
+        
+          console.log('📈 Filtered chart data:', safeChartData.length, 'points');
+        
+          const labels = safeChartData.map(item => {
+            try {
+              const date = new Date(item.date);
+              return date.toLocaleDateString('ru-RU');
+            } catch (e) {
+              return item.date;
+            }
+          });
+          
+          const data = safeChartData.map(item => item.avg_price_change);
+        
+          const chartContainer = document.getElementById('chart-container');
+          if (chartContainer) {
+            chartContainer.style.display = 'block';
+          }
+        
+          statisticsChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+              labels: labels,
+              datasets: [{
+                label: 'Среднее изменение цен (%)',
+                data: data,
+                borderColor: 'rgb(139, 92, 246)',
+                backgroundColor: 'rgba(139, 92, 246, 0.1)',
+                borderWidth: 3,
+                fill: true,
+                tension: 0.4,
+                pointBackgroundColor: 'rgb(139, 92, 246)',
+                pointBorderColor: 'white',
+                pointBorderWidth: 2,
+                pointRadius: 5,
+                pointHoverRadius: 7
+              }]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: true,
+              aspectRatio: 2,
+              layout: {
+                padding: {
+                  top: 10,
+                  right: 15,
+                  bottom: 50,
+                  left: 15
+                }
+              },
+              plugins: {
+                title: {
+                  display: true,
+                  text: `Динамика среднего изменения цен на недвижимость в Дубае`,
+                  font: { 
+                    size: 16, 
+                    weight: 'bold' 
+                  },
+                  padding: {
+                    top: 0,
+                    bottom: 20
+                  }
+                },
+                tooltip: {
+                  callbacks: {
+                    label: function(context) {
+                      const value = context.parsed.y;
+                      return `Изменение: ${value > 0 ? '+' : ''}${value.toFixed(2)}%`;
+                    }
+                  }
+                },
+                legend: {
+                  display: true,
+                  position: 'top',
+                  labels: {
+                    padding: 15,
+                    boxWidth: 12
+                  }
+                }
+              },
+              scales: {
+                y: {
+                  beginAtZero: false,
+                  title: { 
+                    display: true, 
+                    text: 'Изменение цен (%)',
+                    padding: { top: 0, bottom: 0 }
+                  },
+                  ticks: {
+                    callback: function(value) {
+                      return (value > 0 ? '+' : '') + value.toFixed(1) + '%';
+                    },
+                    padding: 8
+                  },
+                  grid: {
+                    color: 'rgba(255, 255, 255, 0.1)',
+                    drawBorder: true
+                  }
+                },
+                x: {
+                  title: { 
+                    display: true, 
+                    text: 'Дата',
+                    padding: { top: 10, bottom: 0 }
+                  },
+                  ticks: {
+                    maxRotation: 45,
+                    minRotation: 45,
+                    padding: 10,
+                    autoSkip: true,
+                    maxTicksLimit: 20
+                  },
+                  grid: {
+                    color: 'rgba(255, 255, 255, 0.1)',
+                    drawBorder: true
+                  }
+                }
+              },
+              interaction: {
+                intersect: false,
+                mode: 'index'
+              },
+              elements: {
+                point: {
+                  hoverRadius: 8
+                }
+              }
+            }
+          });
+        
+          isChartBuilt = true;
+          window.statisticsChart = statisticsChart;
+        
+          console.log('✅ Chart created with', data.length, 'data points');
+          
+          setTimeout(() => {
+            if (statisticsChart) {
+              statisticsChart.resize();
+            }
+          }, 100);
+        }
+        
+        function showChartError(message) {
+          const el = document.getElementById('chart-error-message');
+          if (el) {
+            el.textContent = message;
+            el.style.display = 'block';
+            console.error('❌ Chart error:', message);
+          }
+        }
+        
+        function restoreChart() {
+          console.log('🔧 Restoring chart...');
+          
+          const chartContainer = document.getElementById('chart-container');
+          const chartLoading = document.getElementById('chart-loading');
+          const chartError = document.getElementById('chart-error-message');
+          
+          if (chartContainer) {
+            chartContainer.style.display = 'block';
+          }
+          if (chartLoading) {
+            chartLoading.style.display = 'none';
+          }
+          if (chartError) {
+            chartError.style.display = 'none';
+          }
+          
+          setTimeout(() => {
+            if (statisticsChart) {
+              statisticsChart.resize();
+              console.log('✅ Chart restored and resized');
+            }
+          }, 200);
+        }
+
+        function updateChartForCurrentPeriod() {
+          console.log('🔄 Updating chart for current period...');
+          console.log('📊 Current period data:', window.currentStatisticsPeriod);
+          
+          if (!window.currentStatisticsPeriod) {
+            console.error('❌ No period data available');
+            return;
+          }
+          
+          let startDate, endDate;
+          
+          startDate = window.currentStatisticsPeriod.start_date;
+          endDate = window.currentStatisticsPeriod.end_date;
+          
+          console.log('📅 Using period from API:', startDate, 'to', endDate);
+          
+          const formatDate = (date) => {
+            if (typeof date === 'string') return date;
+            if (date instanceof Date) return date.toISOString().split('T')[0];
+            return date;
+          };
+          
+          restoreChart();
+          
+          generateStatisticsChart(formatDate(startDate), formatDate(endDate));
+        }
+
+        function rebuildChartForNewPeriod() {
+          console.log('🔄 Period changed, rebuilding chart...');
+          isChartBuilt = false;
+          chartDataCache = null;
+          
+          if (window.currentStatisticsPeriod && window.updateChartForCurrentPeriod) {
+            window.updateChartForCurrentPeriod();
+          }
+        }
+
+        const originalLoadStatisticsWithCustomPeriod = window.loadStatisticsWithCustomPeriod;
+        if (originalLoadStatisticsWithCustomPeriod) {
+          window.loadStatisticsWithCustomPeriod = function() {
+            console.log('📅 Custom period changed, will rebuild chart');
+            rebuildChartForNewPeriod();
+            return originalLoadStatisticsWithCustomPeriod.apply(this, arguments);
+          };
+        }
+
+        function setupTabVisibilityHandler() {
+          const overviewTab = document.getElementById('overview-tab');
+          
+          if (overviewTab) {
+            const observer = new MutationObserver(function(mutations) {
+              mutations.forEach(function(mutation) {
+                if (mutation.attributeName === 'class') {
+                  const isActive = overviewTab.classList.contains('active');
+                  if (isActive && window.currentStatisticsPeriod && !statisticsChart) {
+                    console.log('👀 Overview tab became active, restoring chart...');
+                    setTimeout(() => {
+                      updateChartForCurrentPeriod();
+                    }, 300);
+                  }
+                }
+              });
+            });
+            
+            observer.observe(overviewTab, {
+              attributes: true,
+              attributeFilter: ['class']
+            });
+          }
+        }
+
+        window.updateChartForCurrentPeriod = updateChartForCurrentPeriod;
+        window.currentStatisticsPeriod = null;
+
+        setTimeout(setupTabVisibilityHandler, 1000);
+        console.log('✅ Statistics chart module loaded');
+      })();
     }
+  })();
 
-    let currentPeriod = { days: 3 };
-    let flatpickrStart, flatpickrEnd;
-    // ======================== District Modal Functions ========================
+  // Показать уведомление
+  function showNotification(message, duration = 3000) {
+    const notification = document.getElementById('notification');
+    const messageEl = document.getElementById('notification-message');
+    
+    if (!notification || !messageEl) return;
+    
+    messageEl.textContent = message;
+    notification.classList.add('show');
+    
+    setTimeout(() => {
+        notification.classList.remove('show');
+    }, duration);
+  }
 
-    // Simple District Modal functionality
-    function initDistrictModalSimple() {
+  // Анимация чисел
+  function animateValue(element, start, end, duration) {
+    let startTimestamp = null;
+    const step = (timestamp) => {
+      if (!startTimestamp) startTimestamp = timestamp;
+      const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+      const value = Math.floor(progress * (end - start) + start);
+      element.textContent = value;
+      if (progress < 1) {
+        window.requestAnimationFrame(step);
+      }
+    };
+    window.requestAnimationFrame(step);
+  }
+
+  let currentPeriod = { days: 3 };
+  let currentThreshold = 10;
+  let flatpickrStart, flatpickrEnd;
+
+  // ======================== District Modal Functions ========================
+
+  // Simple District Modal functionality
+  function initDistrictModalSimple() {
       const modal = document.getElementById('districtModalSimple');
       const closeBtn = document.getElementById('districtModalCloseSimple');
       
+      if (!modal || !closeBtn) {
+          console.error('Modal elements not found');
+          return;
+      }
+      
       // Close modal
-      closeBtn.addEventListener('click', () => {
-        modal.classList.remove('active');
+      closeBtn.addEventListener('click', function(e) {
+          e.preventDefault();
+          e.stopPropagation();
+          modal.classList.remove('active');
       });
       
       // Close on backdrop click
-      modal.addEventListener('click', (e) => {
-        if (e.target === modal) {
-          modal.classList.remove('active');
-        }
+      modal.addEventListener('click', function(e) {
+          if (e.target === modal) {
+              modal.classList.remove('active');
+          }
       });
-    }
+      
+      // Close on Escape key
+      document.addEventListener('keydown', function(e) {
+          if (e.key === 'Escape' && modal.classList.contains('active')) {
+              modal.classList.remove('active');
+          }
+      });
+  }
 
-    // Open district modal with properties
-    function openDistrictModalSimple(districtData) {
+  // Open district modal with properties
+  function openDistrictModalSimple(districtData) {
       const modal = document.getElementById('districtModalSimple');
+      if (!modal) {
+          console.error('Modal not found');
+          return;
+      }
+      
       const {
-        district,
-        full_district, // Получаем полное название
-        avg_change,
-        changes_count
+          district,
+          full_district,
+          avg_change,
+          changes_count
       } = districtData;
       
-      // Update modal header - показываем короткое название
-      document.getElementById('districtNameSimple').textContent = district;
-      document.getElementById('districtChangeValueSimple').textContent = 
-        `${avg_change >= 0 ? '+' : ''}${avg_change}%`;
+      // Update modal header с проверками
+      const districtNameEl = document.getElementById('districtNameSimple');
+      const changeValueEl = document.getElementById('districtChangeValueSimple');
+      const changesCountEl = document.getElementById('districtChangesCountSimple');
+      const periodEl = document.getElementById('districtPeriodSimple');
+      const propertiesListEl = document.getElementById('propertiesListSimple');
       
-      document.getElementById('districtChangesCountSimple').textContent = 
-        `${changes_count} изменений`;
-      document.getElementById('districtPeriodSimple').textContent = 
-        `${currentPeriod.days || '3'} дня`;
+      if (districtNameEl) districtNameEl.textContent = district;
+      if (changeValueEl) changeValueEl.textContent = `${avg_change >= 0 ? '+' : ''}${avg_change}%`;
+      if (changesCountEl) changesCountEl.textContent = `${changes_count} изменений`;
+      if (periodEl) periodEl.textContent = `${currentPeriod.days || '3'} дня`;
       
       // Show loading state
-      document.getElementById('propertiesListSimple').innerHTML = `
-        <div class="modal-loading-simple">
-          <div class="modal-loading-spinner-simple"></div>
-          Загрузка объявлений...
-        </div>
-      `;
+      if (propertiesListEl) {
+          propertiesListEl.innerHTML = `
+              <div class="modal-loading-simple">
+                  <div class="modal-loading-spinner-simple"></div>
+                  Загрузка объявлений...
+              </div>
+          `;
+      }
       
       // Open modal
       modal.classList.add('active');
       
       // Load district properties используя ПОЛНОЕ название
       loadDistrictPropertiesSimple(full_district || district, changes_count);
-    }
+  }
 
-    // Load district properties from API
-    async function loadDistrictPropertiesSimple(districtName, expectedChangesCount) {
-      try {
-        // Get the selected period
-        const periodData = currentPeriod.days ? 
-          { days: currentPeriod.days } : 
-          { start_date: currentPeriod.start_date, end_date: currentPeriod.end_date };
+  // Load district properties from API
+  async function loadDistrictPropertiesSimple(districtName, expectedChangesCount) {
+    try {
+      // Get the selected period
+      const periodData = currentPeriod.days ? 
+        { days: currentPeriod.days } : 
+        { start_date: currentPeriod.start_date, end_date: currentPeriod.end_date };
+      
+      const response = await fetch('/api/statistics/district-properties', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          district: districtName, // Теперь передаем ПОЛНОЕ название
+          ...periodData
+        })
+      });
+      
+      if (!response.ok) {
+        throw new Error(`Ошибка сервера: ${response.status}`);
+      }
+      
+      const properties = await response.json();
+      
+      // ОБНОВЛЯЕМ счетчик на реальное количество объявлений
+      document.getElementById('districtChangesCountSimple').textContent = 
+        `${properties.length} изменений`;
+      
+      displayPropertiesSimple(properties);
+      
+    } catch (error) {
+      console.error('Error loading properties:', error);
+      
+      // В случае ошибки показываем ожидаемое количество
+      document.getElementById('districtChangesCountSimple').textContent = 
+        `${expectedChangesCount || 'неизвестно'} объявлений`;
+      
+      document.getElementById('propertiesListSimple').innerHTML = `
+        <div class="empty-properties-simple">
+          <i class="fas fa-exclamation-triangle"></i>
+          <h3>Ошибка загрузки</h3>
+          <p>Не удалось загрузить объявления: ${error.message}</p>
+        </div>
+      `;
+    }
+  }
+
+  function displayPropertiesSimple(properties) {
+    const container = document.getElementById('propertiesListSimple');
+    
+    console.log('📋 Полученные свойства:', properties);
+    
+    if (!properties || properties.length === 0) {
+      container.innerHTML = `
+        <div class="empty-properties-simple">
+          <i class="fas fa-home"></i>
+          <h3>Нет объявлений</h3>
+          <p>В этом районе нет объявлений с полной информацией</p>
+        </div>
+      `;
+      return;
+    }
+    
+    const propertiesHTML = properties.map((property, index) => {
+      // Используем правильные поля из данных
+      const title = property.title || 'Название не указано';
+      const price = property.price ? `${property.price} ${property.currency || 'AED'}` : 'Цена не указана';
+      const propertyType = property.property_type || 'Не указан';
+      const location = property.location || 'Не указан';
+      const area = property.size ? `${property.size} sqft` : 'Не указана';
+      const bedrooms = property.bedrooms || 'Не указано';
+      const bathrooms = property.bathrooms || 'Не указано';
+      const url = property.url || '#';
+      
+      // Форматируем историю изменений как в аналитике
+      let changesHTML = '';
+      if (property.history && Array.isArray(property.history) && property.history.length > 0) {
+          changesHTML = `
+              <div style="margin-top: 10px;">
+                  <div style="font-weight: 600; font-size: 12px; margin-bottom: 8px; color: var(--text);">
+                      История изменений цены:
+                  </div>
+                  <div style="display: flex; flex-direction: column; gap: 8px;">
+          `;
+          
+          property.history.forEach(change => {
+              const up = change.direction === '↑' || change.change_percent > 0;
+              const changePercent = Math.abs(change.change_percent || 0);
+              
+              changesHTML += `
+                  <div class="price-change-chip" style="${up ? 'color:#10b981;background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.3);' : 'color:#ef4444;background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.3);'} padding: 6px 10px; border-radius: 8px; font-size: 12px; display: block; word-break: break-word;">
+                      <b>${change.from_date || ''} → ${change.to_date || ''}:</b><br>
+                      ${change.old_price || ''} → ${change.new_price || ''}
+                      <span style="font-weight:800;margin-left:6px;">(${change.direction || (up ? '↑' : '↓')}${changePercent.toFixed(2)}%)</span>
+                  </div>
+              `;
+          });
+          
+          changesHTML += `
+                  </div>
+              </div>
+          `;
+      } else if (property.changes && property.changes !== 'nan') {
+        // Парсим старый формат "2025-10-05 - 599221, 2025-11-05 - 659143"
+        const changesArray = property.changes.split(', ');
+        let parsedChanges = [];
         
-        const response = await fetch('/api/statistics/district-properties', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({
-            district: districtName, // Теперь передаем ПОЛНОЕ название
-            ...periodData
-          })
-        });
-        
-        if (!response.ok) {
-          throw new Error(`Ошибка сервера: ${response.status}`);
+        for (let i = 0; i < changesArray.length - 1; i += 2) {
+          const currentChange = changesArray[i].split(' - ');
+          const nextChange = changesArray[i + 1] ? changesArray[i + 1].split(' - ') : null;
+          
+          if (currentChange.length === 2 && nextChange && nextChange.length === 2) {
+            const date1 = currentChange[0];
+            const price1 = currentChange[1];
+            const date2 = nextChange[0];
+            const price2 = nextChange[1];
+            
+            if (date1 && price1 && date2 && price2) {
+              const price1Num = parseFloat(price1);
+              const price2Num = parseFloat(price2);
+              const changePercent = ((price2Num - price1Num) / price1Num) * 100;
+              const up = changePercent > 0;
+              
+              parsedChanges.push({
+                from_date: date1,
+                to_date: date2,
+                old_price: price1 + ' AED',
+                new_price: price2 + ' AED',
+                direction: up ? '↑' : '↓',
+                change_percent: Math.abs(changePercent)
+              });
+            }
+          }
         }
         
-        const properties = await response.json();
-        
-        // ОБНОВЛЯЕМ счетчик на реальное количество объявлений
-        document.getElementById('districtChangesCountSimple').textContent = 
-          `${properties.length} изменений`;
-        
-        displayPropertiesSimple(properties);
-        
-      } catch (error) {
-        console.error('Error loading properties:', error);
-        
-        // В случае ошибки показываем ожидаемое количество
-        document.getElementById('districtChangesCountSimple').textContent = 
-          `${expectedChangesCount || 'неизвестно'} объявлений`;
-        
-        document.getElementById('propertiesListSimple').innerHTML = `
-          <div class="empty-properties-simple">
-            <i class="fas fa-exclamation-triangle"></i>
-            <h3>Ошибка загрузки</h3>
-            <p>Не удалось загрузить объявления: ${error.message}</p>
-          </div>
-        `;
-      }
-    }
-
-    function displayPropertiesSimple(properties) {
-      const container = document.getElementById('propertiesListSimple');
-      
-      console.log('📋 Полученные свойства:', properties);
-      
-      if (!properties || properties.length === 0) {
-        container.innerHTML = `
-          <div class="empty-properties-simple">
-            <i class="fas fa-home"></i>
-            <h3>Нет объявлений</h3>
-            <p>В этом районе нет объявлений с полной информацией</p>
-          </div>
-        `;
-        return;
-      }
-      
-      const propertiesHTML = properties.map((property, index) => {
-        // Используем правильные поля из данных
-        const title = property.title || 'Название не указано';
-        const price = property.price ? `${property.price} ${property.currency || 'AED'}` : 'Цена не указана';
-        const propertyType = property.property_type || 'Не указан';
-        const location = property.location || 'Не указан';
-        const area = property.size ? `${property.size} sqft` : 'Не указана';
-        const bedrooms = property.bedrooms || 'Не указано';
-        const bathrooms = property.bathrooms || 'Не указано';
-        const url = property.url || '#';
-        
-        // Форматируем историю изменений как в аналитике
-        let changesHTML = '';
-        if (property.history && Array.isArray(property.history) && property.history.length > 0) {
+        if (parsedChanges.length > 0) {
           changesHTML = `
             <div style="margin-top: 10px;">
               <div style="font-weight: 600; font-size: 12px; margin-bottom: 8px; color: var(--text);">
@@ -466,14 +1907,13 @@
               <div style="display: flex; flex-wrap: wrap; gap: 8px;">
           `;
           
-          property.history.forEach(change => {
-            const up = change.direction === '↑' || change.change_percent > 0;
-            const changePercent = Math.abs(change.change_percent || 0);
+          parsedChanges.forEach(change => {
+            const up = change.direction === '↑';
             
             changesHTML += `
               <div class="price-change-chip" style="${up ? 'color:#10b981;background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.3);' : 'color:#ef4444;background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.3);'} padding: 6px 10px; border-radius: 8px; font-size: 12px; display: inline-block; white-space: nowrap;">
-                <b>${change.from_date || ''} → ${change.to_date || ''}:</b> ${change.old_price || ''} → ${change.new_price || ''}
-                <span style="font-weight:800;margin-left:6px;">(${change.direction || (up ? '↑' : '↓')}${changePercent.toFixed(2)}%)</span>
+                <b>${change.from_date} → ${change.to_date}:</b> ${change.old_price} → ${change.new_price}
+                <span style="font-weight:800;margin-left:6px;">(${change.direction}${change.change_percent.toFixed(2)}%)</span>
               </div>
             `;
           });
@@ -482,397 +1922,406 @@
               </div>
             </div>
           `;
-        } else if (property.changes && property.changes !== 'nan') {
-          // Парсим старый формат "2025-10-05 - 599221, 2025-11-05 - 659143"
-          const changesArray = property.changes.split(', ');
-          let parsedChanges = [];
-          
-          for (let i = 0; i < changesArray.length - 1; i += 2) {
-            const currentChange = changesArray[i].split(' - ');
-            const nextChange = changesArray[i + 1] ? changesArray[i + 1].split(' - ') : null;
-            
-            if (currentChange.length === 2 && nextChange && nextChange.length === 2) {
-              const date1 = currentChange[0];
-              const price1 = currentChange[1];
-              const date2 = nextChange[0];
-              const price2 = nextChange[1];
-              
-              if (date1 && price1 && date2 && price2) {
-                const price1Num = parseFloat(price1);
-                const price2Num = parseFloat(price2);
-                const changePercent = ((price2Num - price1Num) / price1Num) * 100;
-                const up = changePercent > 0;
-                
-                parsedChanges.push({
-                  from_date: date1,
-                  to_date: date2,
-                  old_price: price1 + ' AED',
-                  new_price: price2 + ' AED',
-                  direction: up ? '↑' : '↓',
-                  change_percent: Math.abs(changePercent)
-                });
-              }
-            }
-          }
-          
-          if (parsedChanges.length > 0) {
-            changesHTML = `
-              <div style="margin-top: 10px;">
-                <div style="font-weight: 600; font-size: 12px; margin-bottom: 8px; color: var(--text);">
-                  История изменений цены:
-                </div>
-                <div style="display: flex; flex-wrap: wrap; gap: 8px;">
-            `;
-            
-            parsedChanges.forEach(change => {
-              const up = change.direction === '↑';
-              
-              changesHTML += `
-                <div class="price-change-chip" style="${up ? 'color:#10b981;background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.3);' : 'color:#ef4444;background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.3);'} padding: 6px 10px; border-radius: 8px; font-size: 12px; display: inline-block; white-space: nowrap;">
-                  <b>${change.from_date} → ${change.to_date}:</b> ${change.old_price} → ${change.new_price}
-                  <span style="font-weight:800;margin-left:6px;">(${change.direction}${change.change_percent.toFixed(2)}%)</span>
-                </div>
-              `;
-            });
-            
-            changesHTML += `
-                </div>
-              </div>
-            `;
-          }
         }
-        
-        return `
-          <div class="property-item-simple" style="border: 1px solid var(--border); padding: 15px; border-radius: 8px; margin-bottom: 15px;">
-            <h3 class="property-title-simple" style="margin: 0 0 12px 0; color: var(--text); font-size: 16px;">
-              ${index + 1}. ${title}
-            </h3>
-            
-            <div class="property-details-simple" style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 14px;">
-              <div class="property-detail-row">
-                <span class="property-detail-label" style="font-weight: 600;">Цена:</span>
-                <span class="property-detail-value">${price}</span>
-              </div>
-              
-              <div class="property-detail-row">
-                <span class="property-detail-label" style="font-weight: 600;">Тип:</span>
-                <span class="property-detail-value">${propertyType}</span>
-              </div>
-              
-              <div class="property-detail-row">
-                <span class="property-detail-label" style="font-weight: 600;">Район:</span>
-                <span class="property-detail-value">${location}</span>
-              </div>
-              
-              <div class="property-detail-row">
-                <span class="property-detail-label" style="font-weight: 600;">Площадь:</span>
-                <span class="property-detail-value">${area}</span>
-              </div>
-              
-              <div class="property-detail-row">
-                <span class="property-detail-label" style="font-weight: 600;">Спальни:</span>
-                <span class="property-detail-value">${bedrooms}</span>
-              </div>
-              
-              <div class="property-detail-row">
-                <span class="property-detail-label" style="font-weight: 600;">Ванные:</span>
-                <span class="property-detail-value">${bathrooms}</span>
-              </div>
+      }
+      
+      return `
+        <div class="property-item-simple" style="border: 1px solid var(--border); padding: 15px; border-radius: 8px; margin-bottom: 15px;">
+          <h3 class="property-title-simple" style="margin: 0 0 12px 0; color: var(--text); font-size: 16px;">
+            ${index + 1}. ${title}
+          </h3>
+          
+          <div class="property-details-simple" style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 14px;">
+            <div class="property-detail-row">
+              <span class="property-detail-label" style="font-weight: 600;">Цена:</span>
+              <span class="property-detail-value">${price}</span>
             </div>
             
-            ${changesHTML}
+            <div class="property-detail-row">
+              <span class="property-detail-label" style="font-weight: 600;">Тип:</span>
+              <span class="property-detail-value">${propertyType}</span>
+            </div>
             
-            ${url && url !== '#' ? `
-              <div style="margin-top: 12px;">
-                <a href="${url}" target="_blank" class="property-link-simple" 
-                  style="color: var(--primary); text-decoration: none; font-size: 14px; font-weight: 500;">
-                  <i class="fas fa-external-link-alt"></i> Ссылка на объявление
-                </a>
-              </div>
-            ` : ''}
+            <div class="property-detail-row">
+              <span class="property-detail-label" style="font-weight: 600;">Район:</span>
+              <span class="property-detail-value">${location}</span>
+            </div>
+            
+            <div class="property-detail-row">
+              <span class="property-detail-label" style="font-weight: 600;">Площадь:</span>
+              <span class="property-detail-value">${area}</span>
+            </div>
+            
+            <div class="property-detail-row">
+              <span class="property-detail-label" style="font-weight: 600;">Спальни:</span>
+              <span class="property-detail-value">${bedrooms}</span>
+            </div>
+            
+            <div class="property-detail-row">
+              <span class="property-detail-label" style="font-weight: 600;">Ванные:</span>
+              <span class="property-detail-value">${bathrooms}</span>
+            </div>
           </div>
-        `;
-      }).join('');
-      
-      container.innerHTML = propertiesHTML;
-    }
+          
+          ${changesHTML}
+          
+          ${url && url !== '#' ? `
+            <div style="margin-top: 12px;">
+              <a href="${url}" target="_blank" class="property-link-simple" 
+                style="color: var(--primary); text-decoration: none; font-size: 14px; font-weight: 500;">
+                <i class="fas fa-external-link-alt"></i> Ссылка на объявление
+              </a>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }).join('');
+    
+    container.innerHTML = propertiesHTML;
+  }
 
-    // Добавляем обработчик для кнопки аналитики
-    function initFullAnalyticsButton() {
-      const fullAnalyticsBtn = document.getElementById('fullAnalyticsBtn');
+  // Make existing district cards clickable
+  function makeDistrictCardsClickable() {
+      console.log('Making district cards clickable...');
       
-      fullAnalyticsBtn.addEventListener('click', function() {
-        const districtName = document.getElementById('districtNameSimple').textContent;
-        
-        // ОПРЕДЕЛЯЕМ период правильно
-        let startDate, endDate;
-        
-        if (currentPeriod.start_date && currentPeriod.end_date) {
-          // Если выбран произвольный период - используем его
-          startDate = currentPeriod.start_date;
-          endDate = currentPeriod.end_date;
-        } else {
-          // Если выбран период по дням - вычисляем даты
-          const periodDays = currentPeriod.days || 3;
-          endDate = new Date();
-          startDate = new Date();
-          startDate.setDate(endDate.getDate() - (periodDays - 1));
-        }
-        
-        const formatDate = (date) => {
-          if (typeof date === 'string') return date; // Уже отформатирована
-          return date.toISOString().split('T')[0];
-        };
-        
-        const url = `/analyst?district=${encodeURIComponent(districtName)}&start_date=${formatDate(startDate)}&end_date=${formatDate(endDate)}`;
-        
-        // Закрываем модальное окно и переходим на страницу аналитики
-        const modal = document.getElementById('districtModalSimple');
-        modal.classList.remove('active');
-        
-        // Небольшая задержка для плавного перехода
-        setTimeout(() => {
-          window.location.href = url;
-        }, 300);
-      });
-    }
-
-    // Make existing district cards clickable
-    function makeDistrictCardsClickable() {
       // Add click handlers to growing districts
-      document.querySelectorAll('#growingDistricts .district-card').forEach((card, index) => {
-        card.addEventListener('click', function() {
-          const district = this.querySelector('.district-name').textContent.replace(/^\d+\.\s*/, '');
-          const changeText = this.querySelector('.district-change').textContent;
-          const countText = this.querySelector('.district-count').textContent;
-          const changesCount = parseInt(countText);
-          
-          // ВАЖНО: Используем full_district для поиска объявлений
-          // Нужно как-то получить full_district для этого района
-          // Для этого сохраним full_district в data-атрибут карточки
-          const fullDistrict = this.getAttribute('data-full-district');
-          
-          openDistrictModalSimple({
-            district: district,
-            full_district: fullDistrict, // Передаем полное название
-            avg_change: parseFloat(changeText.replace('+', '')),
-            changes_count: changesCount
+      const growingCards = document.querySelectorAll('#growingDistricts .district-card');
+      console.log('Found growing cards:', growingCards.length);
+      
+      growingCards.forEach((card, index) => {
+          card.addEventListener('click', function() {
+              const districtNameEl = this.querySelector('.district-name');
+              const changeEl = this.querySelector('.district-change');
+              const countEl = this.querySelector('.district-count');
+              
+              if (!districtNameEl || !changeEl || !countEl) {
+                  console.error('District card elements not found');
+                  return;
+              }
+              
+              const district = districtNameEl.textContent.replace(/^\d+\.\s*/, '');
+              const changeText = changeEl.textContent;
+              const countText = countEl.textContent;
+              const changesCount = parseInt(countText) || 0;
+              const fullDistrict = this.getAttribute('data-full-district');
+              
+              openDistrictModalSimple({
+                  district: district,
+                  full_district: fullDistrict || district,
+                  avg_change: parseFloat(changeText.replace('+', '').replace('%', '')),
+                  changes_count: changesCount
+              });
           });
-        });
       });
       
       // Add click handlers to declining districts
-      document.querySelectorAll('#decliningDistricts .district-card').forEach((card, index) => {
-        card.addEventListener('click', function() {
-          const district = this.querySelector('.district-name').textContent.replace(/^\d+\.\s*/, '');
-          const changeText = this.querySelector('.district-change').textContent;
-          const countText = this.querySelector('.district-count').textContent;
-          const changesCount = parseInt(countText);
-          
-          const fullDistrict = this.getAttribute('data-full-district');
-          
-          openDistrictModalSimple({
-            district: district,
-            full_district: fullDistrict, // Передаем полное название
-            avg_change: parseFloat(changeText),
-            changes_count: changesCount
-          });
-        });
-      });
-    }
-
-    // ======================== End District Modal Functions ========================
-
-    // Инициализация при загрузке
-    document.addEventListener('DOMContentLoaded', function() {
-      console.log('Страница статистики загружена');
-      createParticles();
-      initPeriodSelector();
-      initDatePickers();
-      initThresholdSelector();
-      initTabs();
-      initFloatingButton();
-      initDistrictModalSimple();
-      initFullAnalyticsButton();
-      loadStatistics();
+      const decliningCards = document.querySelectorAll('#decliningDistricts .district-card');
+      console.log('Found declining cards:', decliningCards.length);
       
-      // Показать приветственное уведомление
-      setTimeout(() => {
-        showNotification('Добро пожаловать в расширенную аналитику QAS Property Dubai!', 4000);
-      }, 1000);
-    });
-
-    function initPeriodSelector() {
-      // Обработчики для кнопок периода
-      document.querySelectorAll('.period-btn-enhanced[data-days]').forEach(btn => {
-        btn.addEventListener('click', function() {
-          document.querySelectorAll('.period-btn-enhanced').forEach(b => b.classList.remove('active'));
-          this.classList.add('active');
-          currentPeriod = { days: parseInt(this.dataset.days) };
-          document.getElementById('custom-period').style.display = 'none';
-          loadStatistics();
-        });
+      decliningCards.forEach((card, index) => {
+          card.addEventListener('click', function() {
+              const districtNameEl = this.querySelector('.district-name');
+              const changeEl = this.querySelector('.district-change');
+              const countEl = this.querySelector('.district-count');
+              
+              if (!districtNameEl || !changeEl || !countEl) {
+                  console.error('District card elements not found');
+                  return;
+              }
+              
+              const district = districtNameEl.textContent.replace(/^\d+\.\s*/, '');
+              const changeText = changeEl.textContent;
+              const countText = countEl.textContent;
+              const changesCount = parseInt(countText) || 0;
+              const fullDistrict = this.getAttribute('data-full-district');
+              
+              openDistrictModalSimple({
+                  district: district,
+                  full_district: fullDistrict || district,
+                  avg_change: parseFloat(changeText.replace('%', '')),
+                  changes_count: changesCount
+              });
+          });
       });
+  }
 
-      // Обработчик для кастомного периода
-      document.getElementById('custom-period-btn').addEventListener('click', function() {
-        document.querySelectorAll('.period-btn-enhanced').forEach(b => b.classList.remove('active'));
-        this.classList.add('active');
-        document.getElementById('custom-period').style.display = 'flex';
-      });
-    }
+  // ======================== End District Modal Functions ========================
 
-    function initDatePickers() {
+  // Инициализация при загрузке
+  document.addEventListener('DOMContentLoaded', function() {
+    console.log('Страница статистики загружена');
+    
+    // Инициализация в правильном порядке
+    initThemeToggle();
+    initDatePickers(); // Инициализируем календарь ПЕРВЫМ
+    initPeriodButtons();
+    initThresholdButtons();
+    initTabs();
+    initFloatingButton();
+    initDistrictModalSimple();
+    
+    // Автозагрузка статистики
+    setTimeout(() => {
+        loadStatistics();
+    }, 500);
+  });
+
+  function initDatePickers() {
+      console.log('📅 Initializing date pickers...');
+      
       const today = new Date();
       const weekAgo = new Date(today.getTime() - 6 * 24 * 60 * 60 * 1000);
 
-      flatpickrStart = flatpickr('#start-date', {
-        dateFormat: 'Y-m-d',
-        locale: 'ru',
-        maxDate: today,
-        defaultDate: weekAgo
-      });
-
-      flatpickrEnd = flatpickr('#end-date', {
-        dateFormat: 'Y-m-d',
-        locale: 'ru',
-        maxDate: today,
-        defaultDate: today
-      });
-    }
-
-    function initTabs() {
-      const tabBtns = document.querySelectorAll('.tab-btn');
-      const tabContents = document.querySelectorAll('.tab-content');
+      const startDateEl = document.getElementById('start-date');
+      const endDateEl = document.getElementById('end-date');
       
-      tabBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-          const tabId = btn.getAttribute('data-tab');
+      if (!startDateEl || !endDateEl) {
+          console.error('Date input elements not found');
+          return;
+      }
+
+      if (typeof flatpickr === 'undefined') {
+          console.error('Flatpickr not available, using native date inputs');
+          startDateEl.type = 'date';
+          endDateEl.type = 'date';
+          return;
+      }
+
+      try {
+          // Простая инициализация без кастомных стилей
+          flatpickrStart = flatpickr(startDateEl, {
+              dateFormat: "Y-m-d",
+              locale: "ru",
+              defaultDate: weekAgo
+          });
+
+          flatpickrEnd = flatpickr(endDateEl, {
+              dateFormat: "Y-m-d", 
+              locale: "ru",
+              defaultDate: today
+          });
+
+          console.log('✅ Date pickers initialized successfully');
           
-          // Деактивируем все кнопки и контент
-          tabBtns.forEach(b => b.classList.remove('active'));
-          tabContents.forEach(c => c.classList.remove('active'));
-          
-          // Активируем выбранные
-          btn.classList.add('active');
-          document.getElementById(`${tabId}-tab`).classList.add('active');
-          
-          // УПРАВЛЯЕМ графиком при переключении вкладок
-          if (tabId === 'overview') {
-            console.log('🔄 Switching to overview tab, showing existing chart...');
+      } catch (error) {
+          console.error('❌ Error initializing date pickers:', error);
+          startDateEl.type = 'date';
+          endDateEl.type = 'date';
+      }
+  }
+  function initThresholdButtons() {
+    console.log('Initializing threshold buttons...');
+    
+    // Кнопки порога изменений
+    document.querySelectorAll('.period-btn-enhanced[data-threshold]').forEach(btn => {
+        btn.addEventListener('click', function() {
+            console.log('Threshold button clicked:', this.dataset.threshold);
             
-            // Просто показываем существующий график, не перестраивая
-            const chartContainer = document.getElementById('chart-container');
-            if (chartContainer && window.statisticsChart) {
-              chartContainer.style.display = 'block';
-              console.log('✅ Chart shown (not rebuilt)');
-            } else if (window.currentStatisticsPeriod && !window.statisticsChart) {
-              // Графика нет, но данные есть - строим впервые
-              console.log('📊 Building chart for the first time...');
-              setTimeout(() => {
-                if (window.updateChartForCurrentPeriod) {
-                  window.updateChartForCurrentPeriod();
-                }
-              }, 50);
-            }
-          } else {
-            // Скрываем график на других вкладках
-            const chartContainer = document.getElementById('chart-container');
-            if (chartContainer) {
-              chartContainer.style.display = 'none';
-            }
-          }
+            // Снимаем активный класс со всех кнопок порога
+            document.querySelectorAll('.period-btn-enhanced[data-threshold]').forEach(b => {
+                b.classList.remove('active');
+            });
+            
+            // Ставим активный класс на текущую
+            this.classList.add('active');
+            
+            // Устанавливаем новый порог
+            currentThreshold = parseInt(this.dataset.threshold);
+            console.log('🎛️ Установлен порог:', currentThreshold);
+            
+            // Перезагружаем статистику с новым порогом
+            loadStatistics();
         });
-      });
-    }
+    });
+  }
 
-    function initFloatingButton() {
+  // Простой обработчик темы
+  function initThemeToggle() {
+      const themeToggle = document.getElementById('theme-toggle');
+      if (themeToggle) {
+          themeToggle.addEventListener('click', function() {
+              const currentTheme = document.documentElement.getAttribute('data-theme');
+              const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+              document.documentElement.setAttribute('data-theme', newTheme);
+              localStorage.setItem('theme', newTheme);
+              
+              const icon = this.querySelector('i');
+              if (icon) {
+                  icon.className = newTheme === 'light' ? 'fas fa-moon' : 'fas fa-sun';
+              }
+          });
+      }
+  }
+
+  function initPeriodButtons() {
+    console.log('Initializing period buttons...');
+    
+    // Кнопки периода по дням
+    document.querySelectorAll('.period-btn-enhanced[data-days]').forEach(btn => {
+        btn.addEventListener('click', function() {
+            console.log('Period button clicked:', this.dataset.days);
+            
+            // Снимаем активный класс со всех
+            document.querySelectorAll('.period-btn-enhanced').forEach(b => {
+                b.classList.remove('active');
+            });
+            
+            // Ставим активный класс на текущую
+            this.classList.add('active');
+            
+            // Устанавливаем период
+            currentPeriod = { days: parseInt(this.dataset.days) };
+            
+            // Скрываем кастомный период если показывается
+            const customPeriod = document.getElementById('custom-period');
+            if (customPeriod) {
+                customPeriod.style.display = 'none';
+            }
+            
+            // Загружаем статистику
+            loadStatistics();
+        });
+    });
+    
+    // Кнопка кастомного периода
+    const customBtn = document.getElementById('custom-period-btn');
+    if (customBtn) {
+        customBtn.addEventListener('click', function() {
+            console.log('Custom period button clicked');
+            
+            // Снимаем активный класс со всех
+            document.querySelectorAll('.period-btn-enhanced').forEach(b => {
+                b.classList.remove('active');
+            });
+            
+            // Ставим активный класс на текущую
+            this.classList.add('active');
+            
+            // Показываем кастомный период
+            const customPeriod = document.getElementById('custom-period');
+            if (customPeriod) {
+                customPeriod.style.display = 'block';
+            }
+        });
+    }
+  }
+
+  function initTabs() {
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabContents = document.querySelectorAll('.tab-content');
+    
+    tabBtns.forEach(btn => {
+        btn.addEventListener('click', function() {
+            const tabId = this.getAttribute('data-tab');
+            console.log('Tab clicked:', tabId);
+            
+            // Деактивируем все
+            tabBtns.forEach(b => b.classList.remove('active'));
+            tabContents.forEach(c => c.classList.remove('active'));
+            
+            // Активируем выбранные
+            this.classList.add('active');
+              document.getElementById(`${tabId}-tab`).classList.add('active');
+              
+              // Если активирована вкладка с графиком, обновляем его
+              if (tabId === 'overview' && window.updateChartForCurrentPeriod) {
+                  setTimeout(() => {
+                      window.updateChartForCurrentPeriod();
+                  }, 100);
+              }
+          });
+      });
+  }
+
+  function initFloatingButton() {
       const actionBtn = document.getElementById('action-btn');
-      
-      actionBtn.addEventListener('click', () => {
-        // Показать меню действий
-        showNotification('Экспорт данных в процессе...', 3000);
-        
-        // Имитация экспорта
-        setTimeout(() => {
-          showNotification('Данные успешно экспортированы!', 3000);
-        }, 3200);
-      });
-    }
-
-    function loadStatistics() {
-      console.log('🔄 Загрузка статистики для периода:', currentPeriod);
-      if (!currentPeriod.days && !currentPeriod.start_date) currentPeriod = { days: 3 };
-      console.log('🔄 Загрузка статистики для периода:', currentPeriod);
-      // Сохраняем период для графика
-      window.currentStatisticsPeriod = currentPeriod;
-      
-      fetchStatistics(currentPeriod);
-    }
-
-    function loadStatisticsWithCustomPeriod() {
-      const startDate = document.getElementById('start-date').value;
-      const endDate = document.getElementById('end-date').value;
-      
-      if (!startDate || !endDate) {
-        showNotification('Пожалуйста, выберите обе даты', 3000);
-        return;
+      if (actionBtn) {
+          actionBtn.addEventListener('click', function() {
+              showNotification('Функция в разработке...', 2000);
+          });
       }
+  }
 
-      if (new Date(startDate) > new Date(endDate)) {
-        showNotification('Дата начала не может быть позже даты окончания', 3000);
-        return;
-      }
+  function loadStatistics() {
+    console.log('🔄 Загрузка статистики для периода:', currentPeriod);
+    if (!currentPeriod.days && !currentPeriod.start_date) currentPeriod = { days: 3 };
+    
+    // Сохраняем период для графика
+    window.currentStatisticsPeriod = currentPeriod;
+    
+    fetchStatistics(currentPeriod);
+  }
 
-      currentPeriod = { 
-        start_date: startDate, 
-        end_date: endDate 
-      };
-      
-      // Сохраняем период для графика
-      window.currentStatisticsPeriod = currentPeriod;
-      
-      console.log('📅 Custom period set:', currentPeriod);
-      fetchStatistics(currentPeriod);
+  function loadStatisticsWithCustomPeriod() {
+    const startDate = document.getElementById('start-date').value;
+    const endDate = document.getElementById('end-date').value;
+    
+    if (!startDate || !endDate) {
+      showNotification('Пожалуйста, выберите обе даты', 3000);
+      return;
     }
 
-    async function fetchStatistics(periodData) {
-      console.log('🔄 Начало загрузки статистики...');
-      const requestData = {
+    if (new Date(startDate) > new Date(endDate)) {
+      showNotification('Дата начала не может быть позже даты окончания', 3000);
+      return;
+    }
+
+    currentPeriod = { 
+      start_date: startDate, 
+      end_date: endDate 
+    };
+    
+    // Сохраняем период для графика
+    window.currentStatisticsPeriod = currentPeriod;
+    
+    console.log('📅 Custom period set:', currentPeriod);
+    fetchStatistics(currentPeriod);
+  }
+
+  async function fetchStatistics(periodData) {
+    console.log('🔄 Загрузка статистики для периода:', periodData, 'с порогом:', currentThreshold);
+    
+    // Сохраняем период для графика
+    window.currentStatisticsPeriod = periodData;
+    
+    const requestData = {
         ...periodData,
         min_changes_threshold: currentThreshold
-      };
-      // Показываем загрузку с анимацией прогресса
-      document.getElementById('loading').style.display = 'block';
-      document.getElementById('results').style.display = 'none';
-      
-      const progressFill = document.getElementById('progress-fill');
-      progressFill.style.width = '0%';
-      
-      // Имитация прогресса загрузки
-      let progress = 0;
-      const progressInterval = setInterval(() => {
+    };
+    
+    console.log('📤 Отправка запроса с данными:', requestData);
+    
+    // Показываем загрузку с анимацией прогресса
+    document.getElementById('loading').style.display = 'block';
+    document.getElementById('results').style.display = 'none';
+    
+    const progressFill = document.getElementById('progress-fill');
+    progressFill.style.width = '0%';
+    
+    // Имитация прогресса загрузки
+    let progress = 0;
+    const progressInterval = setInterval(() => {
         progress += Math.random() * 10;
         if (progress > 90) progress = 90;
         progressFill.style.width = `${progress}%`;
-      }, 200);
-      
-      // Обновляем статус
-      updateElement('period-info', '<div class="muted">🔄 Загрузка данных...</div>');
+    }, 200);
+    
+    // Обновляем статус
+    updateElement('period-info', `<div class="muted">🔄 Загрузка данных (порог: ≥${currentThreshold} изменений)...</div>`);
 
-      try {
+    try {
         const response = await fetch('/api/statistics/price-changes', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify(requestData)
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(requestData)
         });
         
         console.log('📡 Ответ сервера:', response.status);
         
         if (!response.ok) {
-          throw new Error(`Ошибка сервера: ${response.status}`);
+            throw new Error(`Ошибка сервера: ${response.status}`);
         }
         
         const data = await response.json();
@@ -883,198 +2332,18 @@
         progressFill.style.width = '100%';
         
         setTimeout(() => {
-          displayPriceChangesStatistics(data);
+            displayPriceChangesStatistics(data);
         }, 500);
         
-      } catch (error) {
+    } catch (error) {
         console.error('❌ Ошибка загрузки статистики:', error);
         clearInterval(progressInterval);
         showError('Не удалось загрузить статистику: ' + error.message);
-      } finally {
+    } finally {
         setTimeout(() => {
-          document.getElementById('loading').style.display = 'none';
+            document.getElementById('loading').style.display = 'none';
         }, 500);
-      }
     }
-
-    // Функция для загрузки реального количества объявлений
-    async function loadRealPropertiesCount(districtName) {
-      try {
-        const periodData = currentPeriod.days ? 
-          { days: currentPeriod.days } : 
-          { start_date: currentPeriod.start_date, end_date: currentPeriod.end_date };
-        
-        const response = await fetch('/api/statistics/district-properties', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({
-            district: districtName,
-            ...periodData
-          })
-        });
-        
-        if (response.ok) {
-          const properties = await response.json();
-          return properties.length;
-        }
-      } catch (error) {
-        console.error('Error loading properties count:', error);
-      }
-      return null;
-    }
-
-    function debugDistrictsData(data) {
-      console.log('🔍 ДЕТАЛЬНЫЙ ДЕБАГ РАЙОНОВ:');
-      
-      if (data.growing_districts && data.growing_districts.length > 0) {
-        const firstDistrict = data.growing_districts[0];
-        console.log('📈 ПЕРВЫЙ растущий район (все поля):', firstDistrict);
-        console.log('📈 Все поля первого района:', Object.keys(firstDistrict));
-        
-        // Проверим все возможные поля с количеством
-        const countFields = ['changes_count', 'total_price_changes', 'count', 'total_changes', 'price_changes_count'];
-        countFields.forEach(field => {
-          if (firstDistrict[field] !== undefined) {
-            console.log(`📈 Поле "${field}":`, firstDistrict[field]);
-          }
-        });
-      }
-      
-      if (data.all_districts_sorted && data.all_districts_sorted.length > 0) {
-        const firstAllDistrict = data.all_districts_sorted[0];
-        console.log('📊 ПЕРВЫЙ район из all_districts_sorted (все поля):', firstAllDistrict);
-        
-        // Посчитаем районы с разными порогами изменений
-        const thresholds = [1, 5, 10, 20, 50];
-        thresholds.forEach(threshold => {
-          const count = data.all_districts_sorted.filter(d => {
-            // Проверяем все возможные поля с количеством
-            const changes = d.changes_count || d.total_price_changes || d.count || d.total_changes || d.price_changes_count || 0;
-            return changes >= threshold;
-          }).length;
-          console.log(`📊 Районов с ≥${threshold} изменениями: ${count}`);
-        });
-      }
-    }
-    
-    let currentThreshold = 10;
-
-    // Функция инициализации выбора порога
-    function initThresholdSelector() {
-      // Обработчики для кнопок порога
-      document.querySelectorAll('.period-btn-enhanced[data-threshold]').forEach(btn => {
-        btn.addEventListener('click', function() {
-          // Убираем активный класс со всех кнопок порога
-          document.querySelectorAll('.period-btn-enhanced[data-threshold]').forEach(b => b.classList.remove('active'));
-          
-          // Добавляем активный класс к нажатой кнопке
-          this.classList.add('active');
-          
-          // Устанавливаем новый порог
-          currentThreshold = parseInt(this.dataset.threshold);
-          console.log('🎛️ Установлен порог:', currentThreshold);
-          
-          // Перезагружаем статистику с новым порогом
-          loadStatistics();
-        });
-      });
-    }
-
-    async function fetchStatistics(periodData) {
-      console.log('🔄 Загрузка статистики для периода:', periodData, 'с порогом:', currentThreshold);
-      
-      // Сохраняем период для графика
-      window.currentStatisticsPeriod = periodData;
-      
-      const requestData = {
-          ...periodData,
-          min_changes_threshold: currentThreshold
-      };
-      
-      console.log('📤 Отправка запроса с данными:', requestData);
-      
-      // Показываем загрузку с анимацией прогресса
-      document.getElementById('loading').style.display = 'block';
-      document.getElementById('results').style.display = 'none';
-      
-      const progressFill = document.getElementById('progress-fill');
-      progressFill.style.width = '0%';
-      
-      // Имитация прогресса загрузки
-      let progress = 0;
-      const progressInterval = setInterval(() => {
-          progress += Math.random() * 10;
-          if (progress > 90) progress = 90;
-          progressFill.style.width = `${progress}%`;
-      }, 200);
-      
-      // Обновляем статус
-      updateElement('period-info', `<div class="muted">🔄 Загрузка данных (порог: ≥${currentThreshold} изменений)...</div>`);
-
-      try {
-          const response = await fetch('/api/statistics/price-changes', {
-              method: 'POST',
-              headers: {
-                  'Content-Type': 'application/json',
-              },
-              body: JSON.stringify(requestData)
-          });
-          
-          console.log('📡 Ответ сервера:', response.status);
-          
-          if (!response.ok) {
-              throw new Error(`Ошибка сервера: ${response.status}`);
-          }
-          
-          const data = await response.json();
-          console.log('📊 Данные получены:', data);
-          
-          // Завершаем анимацию прогресса
-          clearInterval(progressInterval);
-          progressFill.style.width = '100%';
-          
-          setTimeout(() => {
-              displayPriceChangesStatistics(data);
-          }, 500);
-          
-      } catch (error) {
-          console.error('❌ Ошибка загрузки статистики:', error);
-          clearInterval(progressInterval);
-          showError('Не удалось загрузить статистику: ' + error.message);
-      } finally {
-          setTimeout(() => {
-              document.getElementById('loading').style.display = 'none';
-          }, 500);
-      }
-  }
-
-    async function debugThreshold() {
-      console.log('🔍 Отладочная информация:');
-      console.log('Текущий порог:', currentThreshold);
-      
-      const testData = {
-          days: 3,
-          min_changes_threshold: currentThreshold
-      };
-      
-      const response = await fetch('/api/statistics/price-changes', {
-          method: 'POST',
-          headers: {'Content-Type': 'application/json'},
-          body: JSON.stringify(testData)
-      });
-      
-      const data = await response.json();
-      console.log('Ответ бэкенда:', data);
-      
-      // Проверим какие районы возвращаются
-      if (data.growing_districts) {
-          console.log('Растущие районы с количеством изменений:');
-          data.growing_districts.forEach(district => {
-              console.log(`- ${district.district}: ${district.changes_count} изменений`);
-          });
-      }
   }
 
   function displayPriceChangesStatistics(data) {
@@ -1084,7 +2353,6 @@
     // ОБНОВЛЯЕМ ТЕКСТ В ЗАВИСИМОСТИ ОТ ПОРОГА
     const thresholdText = currentThreshold === 1 ? '≥1 изменениями' : `≥${currentThreshold} изменениями`;
     updateElement('significant-districts-label', `Районов с ${thresholdText}`);
-    updateElement('significant-districts-description', 'соответствуют фильтру');
 
     // ОТЛАДКА: Какие данные у нас есть
     console.log('🔍 Доступные данные:', {
@@ -1263,7 +2531,6 @@
         `);
     }
 
-    // Падающие районы - используем ОТФИЛЬТРОВАННЫЕ данные
     if (filteredDecliningDistricts.length > 0) {
         // Берем топ-5 падающих
         const topDecliningDistricts = filteredDecliningDistricts.slice(0, 5);
@@ -1323,7 +2590,7 @@
             window.updateChartForCurrentPeriod();
         }
     }, 100);
-        
+      
     // Показываем уведомление об успешной загрузке
     showNotification(`Статистика успешно загружена! Порог: ${currentThreshold === 1 ? 'все районы' : `≥${currentThreshold} изменений`}`, 3000);
     
@@ -1333,24 +2600,25 @@
     }, 100);
   }
 
-    function showError(message) {
-      updateElement('period-info', `<div class="error">${message}</div>`);
-      document.getElementById('loading').style.display = 'none';
-      document.getElementById('results').style.display = 'block';
-      showNotification('Ошибка загрузки данных', 3000);
-    }
+  function showError(message) {
+    updateElement('period-info', `<div class="error">${message}</div>`);
+    document.getElementById('loading').style.display = 'none';
+    document.getElementById('results').style.display = 'block';
+    showNotification('Ошибка загрузки данных', 3000);
+  }
 
-    function updateElement(id, html) {
-      const element = document.getElementById(id);
-      if (element) {
-        element.innerHTML = html;
-      }
+  function updateElement(id, html) {
+    const element = document.getElementById(id);
+    if (element) {
+      element.innerHTML = html;
     }
-    setTimeout(() => {
-      console.log('Auto-starting statistics load...');
-      loadStatistics();
-    }, 300);
+  }
+
+  // Автозагрузка статистики при загрузке страницы
+  setTimeout(() => {
+    console.log('Auto-starting statistics load...');
+    loadStatistics();
+  }, 300);
   </script>
-  <script src="/scripts.js"></script>
 </body>
 </html>

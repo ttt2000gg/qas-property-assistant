@@ -151,19 +151,7 @@
     .brand-badge { width: 140px; height: 40px; border-radius: 10px; background: linear-gradient(145deg, var(--primary), var(--secondary)); box-shadow: var(--shadow-sm); display: grid; place-items: center; color: white; font-weight: 800; letter-spacing: .5px; }
   
 
-    /* Header styles */
-    .header {
-      width: 100%;
-      background: var(--glass);
-      backdrop-filter: saturate(1.4) blur(14px);
-      -webkit-backdrop-filter: saturate(1.4) blur(14px);
-      border-bottom: 1px solid var(--glass-border);
-      padding: 15px 0;
-      position: relative;
-      text-align: center;
-      z-index: 100;
-      box-shadow: var(--shadow-sm);
-    }
+    
     
     .actions {
       position: absolute;
@@ -338,18 +326,7 @@
       ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 10px; }
       ::-webkit-scrollbar-track { background: transparent; }
 
-    .header h1 {
-      margin: 0;
-      font-size: 28px;
-      font-weight: 800;
-      letter-spacing: 1px;
-    }
-    
-    .header p {
-      margin: 5px 0 0;
-      color: var(--muted);
-      font-size: 14px;
-    }
+
     
     /* App container */
     #app {
@@ -1538,10 +1515,7 @@
         width: 40px;
         height: 40px;
       }
-      
-      .header h1 {
-        font-size: 22px;
-      }
+
       
       .project-info, .district-page {
         padding: 20px;
