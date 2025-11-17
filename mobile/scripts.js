@@ -539,57 +539,196 @@
       
       // Очищаем контейнер
       container.innerHTML = '';
-    
       
       // Заголовок района
       const title = document.createElement('h1');
       title.className = 'district-title';
       title.textContent = data.name;
       title.style.cssText = `
-        font-size: 2.5em;
-        margin-bottom: 30px;
+        font-size: 1.4em;
+        margin-bottom: 16px;
         background: linear-gradient(90deg, var(--primary), var(--secondary));
         -webkit-background-clip: text;
         background-clip: text;
         color: transparent;
+        line-height: 1.3;
       `;
       container.appendChild(title);
-      
+
+      // Статистика района (если есть в данных)
+      if (data.stats) {
+        const statsGrid = document.createElement('div');
+        statsGrid.style.cssText = `
+          display: grid;
+          grid-template-columns: repeat(2, 1fr);
+          gap: 10px;
+          margin-bottom: 20px;
+        `;
+        
+        const stats = [
+          { label: 'Средняя цена', value: data.stats.avgPrice || '-' },
+          { label: 'Объектов', value: data.stats.propertyCount || '-' },
+          { label: 'Тренд', value: data.stats.priceTrend || '-' },
+          { label: 'Продано', value: data.stats.soldCount || '-' }
+        ];
+        
+        stats.forEach(stat => {
+          const statCard = document.createElement('div');
+          statCard.style.cssText = `
+            background: var(--surface);
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            text-align: center;
+          `;
+          
+          const value = document.createElement('div');
+          value.style.cssText = `
+            font-size: 1.1em;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 4px;
+          `;
+          value.textContent = stat.value;
+          
+          const label = document.createElement('div');
+          label.style.cssText = `
+            font-size: 0.75em;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+          `;
+          label.textContent = stat.label;
+          
+          statCard.appendChild(value);
+          statCard.appendChild(label);
+          statsGrid.appendChild(statCard);
+        });
+        
+        container.appendChild(statsGrid);
+      }
+
       // Остальной контент
       (data.sections || []).forEach(section => {
-        let sectionHTML = `<div class="info-section" style="margin-bottom: 40px;">
-          <h2 style="font-size: 1.5em; color: var(--primary); margin-bottom: 20px; padding-bottom: 10px; border-bottom: 2px solid var(--border); display: flex; align-items: center; gap: 10px;">
-            <i class="${section.icon}"></i> ${section.title}
-          </h2>
-          ${section.description ? `<p style="font-size: 1.1em; line-height: 1.6; margin-bottom: 20px; color: var(--muted);">${section.description}</p>` : ''}`;
+        const sectionEl = document.createElement('div');
+        sectionEl.className = 'info-section';
+        sectionEl.style.cssText = 'margin-bottom: 20px;';
+        
+        const header = document.createElement('h2');
+        header.style.cssText = `
+          font-size: 1.1em;
+          color: var(--primary);
+          margin-bottom: 12px;
+          padding-bottom: 8px;
+          border-bottom: 1px solid var(--border);
+          display: flex;
+          align-items: center;
+          gap: 6px;
+        `;
+        header.innerHTML = `<i class="${section.icon}"></i> ${section.title}`;
+        sectionEl.appendChild(header);
+        
+        if (section.description) {
+          const desc = document.createElement('p');
+          desc.style.cssText = `
+            font-size: 0.9em;
+            line-height: 1.5;
+            margin-bottom: 12px;
+            color: var(--text);
+          `;
+          desc.textContent = section.description;
+          sectionEl.appendChild(desc);
+        }
         
         if (section.type === "list") {
-          sectionHTML += `<ul style="columns: 2; column-gap: 30px; padding-left: 20px;">${ section.items.map(item => `<li style="margin-bottom: 8px; line-height: 1.6;">${item}</li>`).join('') }</ul>`;
+          const list = document.createElement('ul');
+          list.style.cssText = `
+            padding-left: 16px;
+            margin: 10px 0;
+            font-size: 0.85em;
+          `;
+          
+          section.items.forEach(item => {
+            const li = document.createElement('li');
+            li.style.cssText = 'margin-bottom: 6px; line-height: 1.4;';
+            li.textContent = item;
+            list.appendChild(li);
+          });
+          sectionEl.appendChild(list);
+          
         } else if (section.type === "gallery") {
-          sectionHTML += `<div class="image-gallery" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; margin-top: 20px;">
-            ${ section.items.map(photo => `
-              <div class="gallery-item" onclick="openModal('/${photo}')" style="border-radius: 14px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.1); cursor: pointer; transition: transform 0.3s;">
-                <div class="gallery-item-img-container" style="position: relative;">
-                  <div class="gallery-item-blur-bg" style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background-image: url('/${photo}'); background-size: cover; filter: blur(10px); opacity: 0; transition: opacity 0.3s;"></div>
-                  <img src="/${photo}" alt="${data.name}" style="width: 100%; height: 200px; object-fit: cover; position: relative; z-index: 1;" onload="this.parentNode.querySelector('.gallery-item-blur-bg').style.opacity='1'">
-                </div>
-              </div>
-            `).join('') }
-          </div>`;
+          const gallery = document.createElement('div');
+          gallery.style.cssText = `
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 8px;
+            margin-top: 12px;
+          `;
+          
+          section.items.forEach(photo => {
+            const galleryItem = document.createElement('div');
+            galleryItem.className = 'gallery-item';
+            galleryItem.style.cssText = `
+              border-radius: 8px;
+              overflow: hidden;
+              box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+              transition: transform 0.2s;
+              cursor: pointer;
+            `;
+            
+            galleryItem.innerHTML = `
+              <img src="/${photo}" alt="${data.name}" style="width: 100%; height: 80px; object-fit: cover;" 
+                  onload="this.parentNode.querySelector('.gallery-item-blur-bg')?.style.opacity='1'">
+            `;
+            
+            galleryItem.onclick = () => openModal(`/${photo}`);
+            gallery.appendChild(galleryItem);
+          });
+          sectionEl.appendChild(gallery);
+          
         } else if (section.items && Array.isArray(section.items)) {
-          sectionHTML += `<div class="info-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-top: 20px;">
-            ${ section.items.map(item => `
-              <div class="info-card" style="background: var(--surface-2); padding: 25px; border-radius: 14px; border: 1px solid var(--border); transition: transform 0.3s, box-shadow 0.3s;">
-                <h4 style="font-size: 1.2em; margin-bottom: 10px; color: var(--primary); display: flex; align-items: center; gap: 8px;">
-                  ${item.icon ? `<i class="${item.icon}"></i>` : ''} ${item.label}
-                </h4>
-                <p style="font-size: 1.1em; line-height: 1.5; color: var(--text);">${item.value}</p>
-              </div>
-            `).join('') }
-          </div>`;
+          const grid = document.createElement('div');
+          grid.style.cssText = `
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+            margin-top: 12px;
+          `;
+          
+          section.items.forEach(item => {
+            const card = document.createElement('div');
+            card.style.cssText = `
+              background: var(--surface);
+              padding: 14px;
+              border-radius: 8px;
+              border: 1px solid var(--border);
+              transition: all 0.2s ease;
+            `;
+            
+            card.innerHTML = `
+              <h4 style="font-size: 0.9em; margin-bottom: 6px; color: var(--primary); display: flex; align-items: center; gap: 6px;">
+                ${item.icon ? `<i class="${item.icon}"></i>` : ''} ${item.label}
+              </h4>
+              <p style="font-size: 0.85em; line-height: 1.4; color: var(--text);">${item.value}</p>
+            `;
+            
+            // Добавляем интерактивность
+            card.addEventListener('touchstart', function() {
+              this.style.transform = 'translateY(-2px)';
+            });
+            
+            card.addEventListener('touchend', function() {
+              setTimeout(() => {
+                this.style.transform = '';
+              }, 150);
+            });
+            
+            grid.appendChild(card);
+          });
+          sectionEl.appendChild(grid);
         }
-        sectionHTML += `</div>`;
-        container.innerHTML += sectionHTML;
+        
+        container.appendChild(sectionEl);
       });
       
       const notFoundEl = document.getElementById('districtNotFound');

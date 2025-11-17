@@ -269,6 +269,13 @@
       border: none;
     }
 
+    /* Уменьшенная кнопка темы */
+    .control-btn.small {
+      width: 44px;
+      height: 44px;
+      font-size: 16px;
+    }
+
     /* Нижняя панель - премиум дизайн */
     .bottom-panel {
       background: var(--glass);
@@ -661,14 +668,14 @@
     <!-- Шапка -->
     <div class="header">
       <div style="display: flex; align-items: center; justify-content: space-between;">
-        <button class="control-btn theme-toggle" id="theme-toggle" onclick="toggleTheme()">
+        <button class="control-btn theme-toggle small" id="theme-toggle">
           <i class="fas fa-moon"></i>
         </button>
         <div style="flex: 1; text-align: center;">
           <h1>QAS Property Dubai</h1>
           <p>Анализ недвижимости Дубая</p>
         </div>
-        <div style="width: 50px;"></div>
+        <div style="width: 44px;"></div>
       </div>
     </div>
 
@@ -777,7 +784,7 @@
   <script src="/scripts.js"></script> 
     
   <script>
-     // Функция для переключения темы
+    // Исправленная функция для переключения темы
     function toggleTheme() {
       const root = document.documentElement;
       const currentTheme = root.getAttribute('data-theme');
@@ -810,7 +817,25 @@
         themeIcon.className = savedTheme === 'dark' ? 'fas fa-moon' : 'fas fa-sun';
       }
       
+      // Добавляем обработчик клика на кнопку темы
+      const themeToggleBtn = document.getElementById('theme-toggle');
+      if (themeToggleBtn) {
+        themeToggleBtn.addEventListener('click', toggleTheme);
+      }
+      
       console.log('Theme initialized:', savedTheme);
+      
+      // Переключение вкладок
+      document.querySelectorAll('.tab').forEach(tab => {
+        tab.addEventListener('click', function() {
+          document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+          document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+          
+          this.classList.add('active');
+          const tabId = this.getAttribute('data-tab') + '-tab';
+          document.getElementById(tabId).classList.add('active');
+        });
+      });
     });
 
     // Слушаем изменения темы из других вкладок
@@ -824,41 +849,6 @@
         if (themeIcon) {
           themeIcon.className = e.newValue === 'dark' ? 'fas fa-moon' : 'fas fa-sun';
         }
-      }
-    });
-    // Базовый скрипт для мобильной версии - используем твой функционал
-    document.addEventListener('DOMContentLoaded', function() {
-      // Переключение темы
-      document.getElementById('theme-toggle').addEventListener('click', function() {
-        const currentTheme = document.documentElement.getAttribute('data-theme');
-        const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-        document.documentElement.setAttribute('data-theme', newTheme);
-        
-        const icon = this.querySelector('i');
-        icon.className = newTheme === 'dark' ? 'fas fa-moon' : 'fas fa-sun';
-        
-        // Сохраняем в localStorage
-        localStorage.setItem('theme', newTheme);
-      });
-
-      // Переключение вкладок
-      document.querySelectorAll('.tab').forEach(tab => {
-        tab.addEventListener('click', function() {
-          document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-          document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
-          
-          this.classList.add('active');
-          const tabId = this.getAttribute('data-tab') + '-tab';
-          document.getElementById(tabId).classList.add('active');
-        });
-      });
-
-      // Инициализация темы
-      const savedTheme = localStorage.getItem('theme') || 'dark';
-      document.documentElement.setAttribute('data-theme', savedTheme);
-      const themeIcon = document.querySelector('#theme-toggle i');
-      if (themeIcon) {
-        themeIcon.className = savedTheme === 'dark' ? 'fas fa-moon' : 'fas fa-sun';
       }
     });
 

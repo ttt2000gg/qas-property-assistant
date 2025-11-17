@@ -17,7 +17,8 @@
       --text: #1b1e2b;
       --muted: #5f6783;
       --border: #e7e9f3;
-      --radius: 14px;
+      --radius: 12px;
+      --radius-sm: 8px;
     }
 
     [data-theme="dark"] {
@@ -28,378 +29,416 @@
       --border: #24284b;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * { 
+      box-sizing: border-box; 
+      margin: 0; 
+      padding: 0; 
+      -webkit-tap-highlight-color: transparent;
+    }
+    
     body { 
       font-family: 'Inter', sans-serif;
       background: var(--surface);
       color: var(--text);
-      line-height: 1.6;
-      padding: 20px;
+      line-height: 1.5;
+      padding: 12px;
       min-height: 100vh;
     }
 
     .container {
-      max-width: 1200px;
+      max-width: 100%;
       margin: 0 auto;
     }
 
     .back-button {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 12px 20px;
+      gap: 6px;
+      padding: 10px 16px;
       background: linear-gradient(135deg, var(--primary), var(--secondary));
       color: white;
       text-decoration: none;
-      border-radius: var(--radius);
-      margin-bottom: 30px;
-      font-weight: 600;
+      border-radius: var(--radius-sm);
+      margin-bottom: 20px;
+      font-weight: 500;
+      font-size: 14px;
       transition: transform 0.2s;
+      border: none;
+      cursor: pointer;
     }
 
-    .back-button:hover {
-      transform: translateY(-2px);
+    .back-button:active {
+      transform: scale(0.95);
     }
 
     .project-info {
       background: var(--surface-2);
       border-radius: var(--radius);
-      padding: 40px;
-      margin-bottom: 30px;
+      padding: 20px;
+      margin-bottom: 20px;
       border: 1px solid var(--border);
     }
 
     .project-info h1 {
-      font-size: 2.5em;
-      margin-bottom: 10px;
+      font-size: 1.5em;
+      margin-bottom: 8px;
       background: linear-gradient(90deg, var(--primary), var(--secondary));
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
+      line-height: 1.3;
     }
 
     .project-info > p {
-      font-size: 1.2em;
+      font-size: 0.9em;
       color: var(--muted);
-      margin-bottom: 30px;
+      margin-bottom: 20px;
     }
 
     .info-section {
-      margin-bottom: 40px;
+      margin-bottom: 25px;
     }
 
     .info-section h2 {
-      font-size: 1.5em;
+      font-size: 1.1em;
       color: var(--primary);
-      margin-bottom: 20px;
-      padding-bottom: 10px;
-      border-bottom: 2px solid var(--border);
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 6px;
+    }
+
+    .info-section h3 {
+      font-size: 1em;
+      color: var(--primary);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
 
     .info-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 20px;
-      margin-top: 20px;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-top: 12px;
     }
 
     .info-card {
       background: var(--surface);
-      padding: 25px;
-      border-radius: var(--radius);
+      padding: 16px;
+      border-radius: var(--radius-sm);
       border: 1px solid var(--border);
-      transition: transform 0.3s, box-shadow 0.3s;
+      transition: all 0.2s ease;
     }
 
-    .info-card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    .info-card:active {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
     }
 
     .info-card h4 {
-      font-size: 1.2em;
-      margin-bottom: 10px;
+      font-size: 0.95em;
+      margin-bottom: 8px;
       color: var(--primary);
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
+      line-height: 1.3;
+    }
+
+    .info-card p {
+      font-size: 0.85em;
+      line-height: 1.4;
+      color: var(--text);
     }
 
     .info-section ul {
-      padding-left: 20px;
-      margin: 15px 0;
+      padding-left: 16px;
+      margin: 10px 0;
     }
 
     .info-section li {
-      margin-bottom: 8px;
-      line-height: 1.6;
+      margin-bottom: 6px;
+      line-height: 1.4;
+      font-size: 0.85em;
+    }
+
+    .info-section strong {
+      color: var(--primary);
     }
 
     .image-gallery {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-      gap: 20px;
-      margin-top: 20px;
+      grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
     }
 
     .gallery-item {
-      border-radius: var(--radius);
+      border-radius: var(--radius-sm);
       overflow: hidden;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-      transition: transform 0.3s;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      transition: transform 0.2s;
       cursor: pointer;
     }
 
-    .gallery-item:hover {
-      transform: scale(1.05);
+    .gallery-item:active {
+      transform: scale(0.95);
     }
 
     .gallery-item img {
       width: 100%;
-      height: 200px;
+      height: 80px;
       object-fit: cover;
+      display: block;
     }
 
-    @media (max-width: 768px) {
+    /* Компактные списки для мобильных */
+    .compact-list {
+      font-size: 0.85em;
+    }
+
+    .compact-list li {
+      margin-bottom: 4px;
+      padding: 6px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .compact-list li:last-child {
+      border-bottom: none;
+    }
+
+    /* Улучшенная типографика для мобильных */
+    .text-small {
+      font-size: 0.8em;
+    }
+
+    .text-xs {
+      font-size: 0.75em;
+    }
+
+    /* Адаптивность для очень маленьких экранов */
+    @media (max-width: 360px) {
       body {
-        padding: 15px;
+        padding: 8px;
       }
       
       .project-info {
+        padding: 16px;
+      }
+      
+      .info-card {
+        padding: 12px;
+      }
+      
+      .image-gallery {
+        grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+        gap: 8px;
+      }
+    }
+
+    /* Для планшетов и больших экранов */
+    @media (min-width: 768px) {
+      body {
         padding: 20px;
       }
       
-      .project-info h1 {
-        font-size: 2em;
+      .container {
+        max-width: 800px;
       }
       
       .info-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
       }
       
       .image-gallery {
         grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 15px;
       }
+      
+      .gallery-item img {
+        height: 100px;
+      }
+    }
+
+    /* Плавная прокрутка */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* Улучшенная читаемость для длинного контента */
+    .info-section {
+      scroll-margin-top: 20px;
     }
   </style>
 </head>
 <body>
   <div class="container">
-    <a href="/" class="back-button">
-      <i class="fas fa-arrow-left"></i> Назад на главную
-    </a>
-      <div class="project-info"> 
-        <h2><i class="fas fa-info-circle"></i> О проекте QAS Property Dubai</h2>  
-        <div class="info-section">
-            <h3><i class="fas fa-bullseye"></i> Основной функционал</h3>
-            <div class="info-grid">
-                <div class="info-card">
-                    <h4><i class="fas fa-map-marked-alt"></i> Интерактивная карта Дубая</h4>
-                    <p>Визуализация всех районов города с возможностью выделения областей и поиска по названиям</p>
-                </div>
-                <div class="info-card">
-                    <h4><i class="fas fa-chart-line"></i> Анализ динамики цен</h4>
-                    <p>Отслеживание изменений цен на недвижимость в реальном времени с построением графиков</p>
-                </div>
-                <div class="info-card">
-                    <h4><i class="fas fa-search"></i> Детальная аналитика по районам</h4>
-                    <p>Получение данных о новых объявлениях, проданных объектах и изменениях цен за выбранный период</p>
-                </div>
-                <div class="info-card">
-                    <h4><i class="fas fa-database"></i> Ежедневное обновление данных</h4>
-                    <p>Автоматический сбор и обработка информации с ведущих площадок недвижимости Дубая</p>
-                </div>
-            </div>
+    <button class="back-button" onclick="window.history.back()">
+      <i class="fas fa-arrow-left"></i> Назад
+    </button>
+    
+    <div class="project-info"> 
+      <h1><i class="fas fa-info-circle"></i> О проекте QAS Property Dubai</h1>  
+      
+      <div class="info-section">
+        <h3><i class="fas fa-bullseye"></i> Основной функционал</h3>
+        <div class="info-grid">
+          <div class="info-card">
+            <h4><i class="fas fa-map-marked-alt"></i> Интерактивная карта</h4>
+            <p>Визуализация районов Дубая с поиском и выделением областей</p>
+          </div>
+          <div class="info-card">
+            <h4><i class="fas fa-chart-line"></i> Анализ цен</h4>
+            <p>Отслеживание изменений цен на недвижимость в реальном времени</p>
+          </div>
+          <div class="info-card">
+            <h4><i class="fas fa-search"></i> Детальная аналитика</h4>
+            <p>Данные о новых объявлениях и проданных объектах</p>
+          </div>
+          <div class="info-card">
+            <h4><i class="fas fa-database"></i> Ежедневное обновление</h4>
+            <p>Автоматический сбор информации с ведущих площадок</p>
+          </div>
         </div>
+      </div>
 
-        <!-- НОВЫЙ РАЗДЕЛ - БУДУЩИЙ ФУНКЦИОНАЛ -->
-        <div class="info-section">
-            <h3><i class="fas fa-rocket"></i> Будущий функционал (в разработке)</h3>
-            <div class="info-grid">
-                <div class="info-card">
-                    <h4><i class="fas fa-crystal-ball"></i> AI-прогнозы рынка</h4>
-                    <p>Прогнозирование ценовой динамики районов на основе машинного обучения и исторических данных</p>
-                </div>
-                <div class="info-card">
-                    <h4><i class="fas fa-file-pdf"></i> Генератор отчетов</h4>
-                    <p>Автоматическое создание детальных PDF и Excel отчетов по любому району и временному периоду</p>
-                </div>
-                <div class="info-card">
-                    <h4><i class="fas fa-vector-square"></i> Детализация до уровня домов</h4>
-                    <p>Отображение каждого объекта недвижимости на карте с полной историей цен и статусом продажи</p>
-                </div>
-                <div class="info-card">
-                    <h4><i class="fas fa-user-circle"></i> Персональные кабинеты</h4>
-                    <p>Система аккаунтов с возможностью отслеживания избранных районов и сохранения аналитики</p>
-                </div>
-            </div>
+      <div class="info-section">
+        <h3><i class="fas fa-rocket"></i> Будущий функционал</h3>
+        <div class="info-grid">
+          <div class="info-card">
+            <h4><i class="fas fa-crystal-ball"></i> AI-прогнозы</h4>
+            <p>Прогнозирование цен на основе машинного обучения</p>
+          </div>
+          <div class="info-card">
+            <h4><i class="fas fa-file-pdf"></i> Отчеты PDF/Excel</h4>
+            <p>Автоматическое создание детальных отчетов</p>
+          </div>
+          <div class="info-card">
+            <h4><i class="fas fa-vector-square"></i> Детализация домов</h4>
+            <p>Отображение каждого объекта с историей цен</p>
+          </div>
+          <div class="info-card">
+            <h4><i class="fas fa-user-circle"></i> Личные кабинеты</h4>
+            <p>Система аккаунтов для сохранения аналитики</p>
+          </div>
         </div>
+      </div>
 
-        <div class="info-section">
-            <h3><i class="fas fa-chart-network"></i> Расширенная аналитика</h3>
-            <div class="info-grid">
-                <div class="info-card">
-                    <h4><i class="fas fa-chart-bar"></i> Мультиформатные графики</h4>
-                    <p>Диаграммы изменения цен, средней стоимости, соотношения спроса/предложения по районам</p>
-                </div>
-                <div class="info-card">
-                    <h4><i class="fas fa-home"></i> История объектов</h4>
-                    <p>Полная хронология каждого объекта: даты появления, изменения цен, дата продажи</p>
-                </div>
-                <div class="info-card">
-                    <h4><i class="fas fa-bell"></i> Умные уведомления</h4>
-                    <p>Оповещения о значительных изменениях цен или появлении новых объектов в отслеживаемых районах</p>
-                </div>
-                <div class="info-card">
-                    <h4><i class="fas fa-project-diagram"></i> Сравнительный анализ</h4>
-                    <p>Сопоставление динамики цен между разными районами и типами недвижимости</p>
-                </div>
-            </div>
+      <div class="info-section">
+        <h3><i class="fas fa-crown"></i> Система подписок</h3>
+        <div class="info-grid">
+          <div class="info-card">
+            <h4><i class="fas fa-user"></i> Базовый</h4>
+            <p class="text-small">• Базовая карта районов<br>• Статистика 30 дней<br>• Бесплатно</p>
+          </div>
+          <div class="info-card">
+            <h4><i class="fas fa-star"></i> Профессиональный</h4>
+            <p class="text-small">• Расширенная аналитика<br>• Экспорт данных<br>• 5 районов</p>
+          </div>
+          <div class="info-card">
+            <h4><i class="fas fa-crown"></i> Премиум</h4>
+            <p class="text-small">• AI-прогнозы<br>• Неограниченно<br>• Приоритетная поддержка</p>
+          </div>
         </div>
+      </div>
 
-        <div class="info-section">
-            <h3><i class="fas fa-crown"></i> Система подписок</h3>
-            <div class="info-grid">
-                <div class="info-card">
-                    <h4><i class="fas fa-user"></i> Базовый (Бесплатный)</h4>
-                    <ul>
-                        <li>Доступ к базовой карте районов</li>
-                        <li>Ограниченная историческая аналитика</li>
-                        <li>Статистика за последние 30 дней</li>
-                    </ul>
-                </div>
-                <div class="info-card">
-                    <h4><i class="fas fa-star"></i> Профессиональный</h4>
-                    <ul>
-                        <li>Расширенная аналитика за любой период</li>
-                        <li>Детализация до уровня объектов</li>
-                        <li>Экспорт данных в PDF/Excel</li>
-                        <li>Отслеживание до 5 районов</li>
-                    </ul>
-                </div>
-                <div class="info-card">
-                    <h4><i class="fas fa-crown"></i> Премиум</h4>
-                    <ul>
-                        <li>AI-прогнозы и рекомендации</li>
-                        <li>Неограниченное отслеживание районов</li>
-                        <li>Приоритетная техподдержка</li>
-                        <li>Доступ к сырым данным</li>
-                        <li>Кастомные отчеты</li>
-                    </ul>
-                </div>
-                <div class="info-card">
-                    <h4><i class="fas fa-shield-alt"></i> Личный кабинет</h4>
-                    <ul>
-                        <li>Настройка отслеживаемых районов</li>
-                        <li>Сохраненные отчеты и аналитика</li>
-                        <li>Персональные дашборды</li>
-                        <li>История запросов</li>
-                    </ul>
-                </div>
-            </div>
+      <div class="info-section">
+        <h3><i class="fas fa-tachometer-alt"></i> Ключевые метрики</h3>
+        <div class="info-grid">
+          <div class="info-card">
+            <h4>Новые объявления</h4>
+            <p>Появление новых объектов в районах</p>
+          </div>
+          <div class="info-card">
+            <h4>Проданные объекты</h4>
+            <p>Анализ завершенных сделок</p>
+          </div>
+          <div class="info-card">
+            <h4>Изменения цен</h4>
+            <p>Мониторинг корректировок стоимости</p>
+          </div>
+          <div class="info-card">
+            <h4>Средняя динамика</h4>
+            <p>Расчет общего тренда рынка</p>
+          </div>
         </div>
+      </div>
 
-        <div class="info-section">
-            <h3><i class="fas fa-tachometer-alt"></i> Ключевые метрики</h3>
-            <div class="info-grid">
-                <div class="info-card">
-                    <h4>Новые объявления</h4>
-                    <p>Отслеживание появления новых объектов на рынке в выбранных районах</p>
-                </div>
-                <div class="info-card">
-                    <h4>Проданные объекты</h4>
-                    <p>Анализ исчезнувших объявлений как индикатор завершенных сделок</p>
-                </div>
-                <div class="info-card">
-                    <h4>Изменения цен</h4>
-                    <p>Мониторинг корректировок стоимости с отображением процента изменений</p>
-                </div>
-                <div class="info-card">
-                    <h4>Средняя динамика</h4>
-                    <p>Расчет общего тренда рынка на основе агрегированных данных</p>
-                </div>
-            </div>
+      <div class="info-section">
+        <h3><i class="fas fa-users"></i> Для кого предназначен</h3>
+        <div class="info-grid">
+          <div class="info-card">
+            <h4>Инвесторы</h4>
+            <p>Анализ трендов для инвестиционных решений</p>
+          </div>
+          <div class="info-card">
+            <h4>Риелторы</h4>
+            <p>Актуальная информация для клиентов</p>
+          </div>
+          <div class="info-card">
+            <h4>Аналитики</h4>
+            <p>Инструмент для исследования рынка</p>
+          </div>
+          <div class="info-card">
+            <h4>Девелоперы</h4>
+            <p>Оценка перспективности районов</p>
+          </div>
         </div>
+      </div>
 
-        <div class="info-section">
-            <h3><i class="fas fa-users"></i> Для кого предназначен сервис</h3>
-            <div class="info-grid">
-                <div class="info-card">
-                    <h4>Инвесторы</h4>
-                    <p>Анализ рыночных трендов для принятия взвешенных инвестиционных решений</p>
-                </div>
-                <div class="info-card">
-                    <h4>Риелторы</h4>
-                    <p>Получение актуальной информации для консультирования клиентов</p>
-                </div>
-                <div class="info-card">
-                    <h4>Аналитики</h4>
-                    <p>Профессиональный инструмент для исследования рынка недвижимости</p>
-                </div>
-                <div class="info-card">
-                    <h4>Девелоперы</h4>
-                    <p>Оценка перспективности районов для новых строительных проектов</p>
-                </div>
-            </div>
-        </div>
-
-        <div class="info-section">
-            <h3><i class="fas fa-award"></i> Преимущества платформы</h3>
-            <ul>
-                <li><strong>Точность данных</strong> - Фильтрация аномальных значений для реалистичной аналитики</li>
-                <li><strong>Удобство использования</strong> - Интуитивный интерфейс с автодополнением поиска</li>
-                <li><strong>Актуальность</strong> - Ежедневное обновление базы объявлений</li>
-                <li><strong>Глубина анализа</strong> - История изменений цен для каждого объекта</li>
-                <li><strong>Производительность</strong> - Быстрая обработка запросов даже для больших периодов</li>
-                <li><strong>Визуальная ясность</strong> - Понятные графики и таблицы с цветовой индикацией трендов</li>
-                <li><strong>Масштабируемость</strong> - Поддержка растущей базы объектов и пользователей</li>
-            </ul>
-        </div>
-        
-        <div class="info-section">
-        <h3><i class="fas fa-images"></i> Галерея проекта</h3>
+      <div class="info-section">
+        <h3><i class="fas fa-award"></i> Преимущества</h3>
+        <ul class="compact-list">
+          <li><strong>Точность данных</strong> - Фильтрация аномальных значений</li>
+          <li><strong>Удобство</strong> - Интуитивный интерфейс</li>
+          <li><strong>Актуальность</strong> - Ежедневное обновление</li>
+          <li><strong>Глубина анализа</strong> - История изменений цен</li>
+          <li><strong>Производительность</strong> - Быстрая обработка запросов</li>
+        </ul>
+      </div>
+      
+      <div class="info-section">
+        <h3><i class="fas fa-images"></i> Галерея</h3>
         <div class="image-gallery">
-            <div class="gallery-item" onclick="openModal('images/screenshot1.jpg')">
-            <div class="gallery-item-img-container">
-                <div class="gallery-item-blur-bg" style="background-image: url('images/screenshot1.jpg')"></div>
-                <img src="images/screenshot1.jpg" alt="QAS Property Screenshot 1" onload="this.parentNode.querySelector('.gallery-item-blur-bg').style.opacity = '1'">
-            </div>
-            </div>
-            <div class="gallery-item" onclick="openModal('images/screenshot2.jpg')">
-            <div class="gallery-item-img-container">
-                <div class="gallery-item-blur-bg" style="background-image: url('images/screenshot2.jpg')"></div>
-                <img src="images/screenshot2.jpg" alt="QAS Property Screenshot 2" onload="this.parentNode.querySelector('.gallery-item-blur-bg').style.opacity = '1'">
-            </div>
-            </div>
-            <div class="gallery-item" onclick="openModal('images/screenshot3.jpg')">
-            <div class="gallery-item-img-container">
-                <div class="gallery-item-blur-bg" style="background-image: url('images/screenshot3.jpg')"></div>
-                <img src="images/screenshot3.jpg" alt="QAS Property Screenshot 3" onload="this.parentNode.querySelector('.gallery-item-blur-bg').style.opacity = '1'">
-            </div>
-            </div>
-            <div class="gallery-item" onclick="openModal('images/screenshot4.jpg')">
-            <div class="gallery-item-img-container">
-                <div class="gallery-item-blur-bg" style="background-image: url('images/screenshot4.jpg')"></div>
-                <img src="images/screenshot4.jpg" alt="QAS Property Screenshot 4" onload="this.parentNode.querySelector('.gallery-item-blur-bg').style.opacity = '1'">
-            </div>
-            </div>
+          <div class="gallery-item">
+            <img src="images/screenshot1.jpg" alt="Скриншот 1">
+          </div>
+          <div class="gallery-item">
+            <img src="images/screenshot2.jpg" alt="Скриншот 2">
+          </div>
+          <div class="gallery-item">
+            <img src="images/screenshot3.jpg" alt="Скриншот 3">
+          </div>
+          <div class="gallery-item">
+            <img src="images/screenshot4.jpg" alt="Скриншот 4">
+          </div>
         </div>
-        </div>
+      </div>
     </div>
   </div>
 
-  <!-- УБИРАЕМ scripts.js и добавляем минимальный скрипт для темы -->
   <script>
-    // Минимальный скрипт только для управления темой на странице info
     document.addEventListener('DOMContentLoaded', function() {
-      // Инициализация темы
       const savedTheme = localStorage.getItem('theme') || 'dark';
       document.documentElement.setAttribute('data-theme', savedTheme);
       
-      console.log('Info page loaded with theme:', savedTheme);
+      // Добавляем плавную анимацию при нажатии на карточки
+      document.querySelectorAll('.info-card').forEach(card => {
+        card.addEventListener('touchstart', function() {
+          this.style.transform = 'translateY(-2px)';
+        });
+        
+        card.addEventListener('touchend', function() {
+          setTimeout(() => {
+            this.style.transform = '';
+          }, 150);
+        });
+      });
     });
   </script>
 </body>
