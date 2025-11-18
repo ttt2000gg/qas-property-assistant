@@ -2215,8 +2215,10 @@ async def get_price_changes_statistics(date_range: StatisticsDateRange, request:
 
 async def calculate_statistics_original(date_range: StatisticsDateRange, request: Request):
     try:
-        # Определяем даты периода
-        end_date = date.today()
+        if date_range.end_date:
+            end_date = date_range.end_date
+        else:
+            end_date = date.today() 
         
         if date_range.start_date and date_range.end_date:
             # Кастомный период
