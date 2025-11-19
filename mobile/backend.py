@@ -263,7 +263,7 @@ async def add_client_info_to_logs(request: Request, call_next):
 
 # Пути к файлам
 DISTRICTS_JSON_PATH = "./districts_data.json"
-BASE_ANALYTICS_PATH = "./csv_data/csv_analytics"
+BASE_ANALYTICS_PATH = "/home/t2g/Codes/work/qas_property/csv_data/csv_analytics"
 PHOTOS_DIR = "./photos"
 
 # Монтирование статических файлов
@@ -309,7 +309,7 @@ def get_districts():
     
     return districts_display, districts_file
 
-def get_latest_data_file(target_date: date, data_dir: str = "./csv_data") -> tuple[date, str]:
+def get_latest_data_file(target_date: date, data_dir: str = "/home/t2g/Codes/work/qas_property/csv_data") -> tuple[date, str]:
     """Находит ближайший доступный файл данных к указанной дате"""
     try:
         # Если файл за указанную дату существует, используем его
@@ -367,7 +367,7 @@ def get_current_ads_for_district(district: str, target_date: date, request: Requ
         
         # Находим подходящий файл данных
         actual_date, used_file = get_latest_data_file(target_date)
-        data_path = os.path.join("./csv_data", used_file)
+        data_path = os.path.join("/home/t2g/Codes/work/qas_property/csv_data", used_file)
         
         if not os.path.exists(data_path):
             if request:
@@ -1485,7 +1485,7 @@ async def get_property_types_distribution(request_data: PropertyTypesRequest, re
         search_district = matching_district or request_data.district
         
         # Путь к папке с данными (исправленный путь)
-        data_dir = "./csv_data"
+        data_dir = "/home/t2g/Codes/work/qas_property/csv_data"
         
         # Если файл за указанную дату не существует, ищем ближайший доступный файл
         target_file = f"{request_data.target_date}.csv"
@@ -1769,7 +1769,7 @@ async def get_properties_by_type(request_data: PropertiesByTypeRequest, request:
         )
         
         # Путь к папке с данными
-        data_dir = "./csv_data"
+        data_dir = "/home/t2g/Codes/work/qas_property/csv_data"
         
         # Ищем файл за указанную дату
         target_file = f"{request_data.target_date}.csv"
@@ -2054,7 +2054,7 @@ def calculate_average_price_change_for_district(district_file_path, start_date, 
 def calculate_dubai_average_price_change(start_date, end_date, request: Request = None):
     """Рассчитывает среднее изменение цены по всему Дубаю с правильной фильтрацией"""
     try:
-        analytics_path = "./csv_data/csv_analytics"
+        analytics_path = "/home/t2g/Codes/work/qas_property/csv_data/csv_analytics"
         price_changes_files = glob.glob(os.path.join(analytics_path, "price_changes--*.csv"))
         
         total_change_all = 0
@@ -2235,7 +2235,7 @@ async def calculate_statistics_original(date_range: StatisticsDateRange, request
         min_threshold = getattr(date_range, 'min_changes_threshold', 10)
         print(f"🔧 [BACKEND] Получен порог: {min_threshold}")
         print(f"🔧 [BACKEND] Данные запроса: {date_range.dict()}")
-        analytics_path = "./csv_data/csv_analytics"
+        analytics_path = "/home/t2g/Codes/work/qas_property/csv_data/csv_analytics"
         
         # Проверяем существование пути
         if not os.path.exists(analytics_path):
@@ -2380,7 +2380,7 @@ async def calculate_statistics_original(date_range: StatisticsDateRange, request
 async def debug_files_info(request: Request):
     """Отладочный эндпоинт для проверки файлов"""
     try:
-        analytics_path = "./csv_data/csv_analytics"
+        analytics_path = "/home/t2g/Codes/work/qas_property/csv_data/csv_analytics"
         
         if not os.path.exists(analytics_path):
             return {"error": f"Путь не существует: {analytics_path}"}

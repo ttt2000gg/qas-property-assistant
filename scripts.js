@@ -2707,5 +2707,6 @@
           setTimeout(setupTabVisibilityHandler, 1000);
         })();
       }
+      
     })(); // end globalScope
     

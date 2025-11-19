@@ -161,10 +161,12 @@
 
     /* Поиск - улучшенный дизайн */
     .search-section {
-      padding: 16px 0; /* Отступы только сверху/снизу */
+      padding: 16px;
       background: var(--glass);
       backdrop-filter: blur(15px);
       border-bottom: 1px solid var(--glass-border);
+      position: relative;
+      z-index: 10;
     }
 
     .search-container {
@@ -176,8 +178,12 @@
       box-shadow: var(--shadow-sm);
       border: 1px solid var(--border);
       transition: var(--transition-fast);
-      margin: 0 16px; /* Отступы по бокам */
-      width: calc(100% - 32px); /* Ширина минус отступы */
+      width: 100%;
+
+    }
+    
+    .autoComplete_wrapper {
+      width: 100%;
     }
 
     .search-container:focus-within {
@@ -683,11 +689,13 @@
     <!-- Основное содержимое -->
     <div class="main-content">
       <!-- Поиск -->
-      <div class="search-container">
-        <input type="text" id="autocomplete" placeholder="Поиск района..." autocomplete="off" list="districts-datalist">
-        <button id="search-button">
-          <i class="fas fa-search"></i>
-        </button>
+      <div class="search-section">
+          <div class="search-container">
+              <input type="text" id="autocomplete" placeholder="Поиск района..." autocomplete="off">
+              <button id="search-button">
+                  <i class="fas fa-search"></i>
+              </button>
+          </div>
       </div>
 
       <!-- Карта -->
@@ -782,7 +790,7 @@
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="https://unpkg.com/@tarekraafat/autocomplete.js@10.2.7/dist/autoComplete.min.js"></script>
   <script src="https://unpkg.com/leaflet-draw@1.0.4/dist/leaflet.draw.js"></script>
-  <script src="/scripts.js"></script> 
+
     
   <script>
     // Исправленная функция для переключения темы
@@ -863,6 +871,511 @@
       }, 300);
     });
     
+     // ========================
+  // ОСНОВНЫЕ ФУНКЦИИ ДЛЯ КАРТЫ
+  // ========================
+
+  // Исправленная функция для переключения темы
+  function toggleTheme() {
+    const root = document.documentElement;
+    const currentTheme = root.getAttribute('data-theme');
+    const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+    
+    root.setAttribute('data-theme', newTheme);
+    localStorage.setItem('theme', newTheme);
+    
+    const themeIcon = document.querySelector('#theme-toggle i');
+    if (themeIcon) {
+      themeIcon.className = newTheme === 'dark' ? 'fas fa-moon' : 'fas fa-sun';
+    }
+    
+    console.log('Theme changed to:', newTheme);
+  }
+
+  // Инициализация темы при загрузке
+  document.addEventListener('DOMContentLoaded', function() {
+    const savedTheme = localStorage.getItem('theme') || 'dark';
+    const root = document.documentElement;
+    const themeIcon = document.querySelector('#theme-toggle i');
+    
+    root.setAttribute('data-theme', savedTheme);
+    
+    if (themeIcon) {
+      themeIcon.className = savedTheme === 'dark' ? 'fas fa-moon' : 'fas fa-sun';
+    }
+    
+    const themeToggleBtn = document.getElementById('theme-toggle');
+    if (themeToggleBtn) {
+      themeToggleBtn.addEventListener('click', toggleTheme);
+    }
+    
+    console.log('Theme initialized:', savedTheme);
+    
+    // Переключение вкладок
+    document.querySelectorAll('.tab').forEach(tab => {
+      tab.addEventListener('click', function() {
+        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+        
+        this.classList.add('active');
+        const tabId = this.getAttribute('data-tab') + '-tab';
+        document.getElementById(tabId).classList.add('active');
+      });
+    });
+
+    // Инициализация карты если она есть на странице
+    if (document.getElementById('map')) {
+      initializeMap();
+    }
+  });
+
+  // Слушаем изменения темы из других вкладок
+  window.addEventListener('storage', function(e) {
+    if (e.key === 'theme') {
+      const root = document.documentElement;
+      const themeIcon = document.querySelector('#theme-toggle i');
+      
+      root.setAttribute('data-theme', e.newValue);
+      
+      if (themeIcon) {
+        themeIcon.className = e.newValue === 'dark' ? 'fas fa-moon' : 'fas fa-sun';
+      }
+    }
+  });
+
+  // Обработка ориентации устройства
+  window.addEventListener('orientationchange', function() {
+    setTimeout(() => {
+      const map = document.getElementById('map');
+      if (map && map._leaflet_id) {
+        map._leaflet_map.invalidateSize();
+      }
+    }, 300);
+  });
+
+  // ========================
+  // ФУНКЦИИ КАРТЫ
+  // ========================
+
+  let map, districts = [], districtLayers = [], highlightedDistricts = [], drawnRectangle = null, autoCompleteJS = null;
+
+  function initializeMap() {
+    console.log('Initializing map...');
+    
+    // Создаем карту
+    map = L.map('map', {
+      preferCanvas: true,
+      zoomControl: false,
+      attributionControl: false,
+      maxBounds: L.latLngBounds(
+        L.latLng(24.8, 55.0),
+        L.latLng(25.4, 55.6)
+      ),
+      maxBoundsViscosity: 1.0 
+    }).setView([25.2048, 55.2708], 11);
+
+    L.control.zoom({ position: 'topright' }).addTo(map);
+    map.setMinZoom(10);
+    map.setMaxZoom(19);
+    
+    map.on('drag', function() {
+      map.panInsideBounds(map.options.maxBounds, { animate: false });
+    });
+
+    // Добавляем слой карты
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
+      subdomains: 'abcd',
+      maxZoom: 19
+    }).addTo(map);
+
+    // Инициализация элементов управления
+    initializeMapControls();
+    
+    // Загрузка данных районов
+    loadDistrictsData();
+  }
+
+  function initializeMapControls() {
+    const drawRectBtn = document.getElementById('draw-rect-btn');
+    const clearBtn = document.getElementById('clear-btn');
+    const searchButton = document.getElementById('search-button');
+    const locateBtn = document.getElementById('locate-btn');
+
+    // Кнопка рисования прямоугольника
+    if (drawRectBtn) {
+      drawRectBtn.addEventListener('click', () => {
+        const drawControl = new L.Draw.Rectangle(map, {
+          shapeOptions: { color: '#5b7cfa', weight: 3, fillOpacity: 0.1, dashArray: '5, 5' },
+          guideLayersOptions: { color: '#5b7cfa', weight: 2, dashArray: '3, 3' }
+        });
+        drawControl.enable();
+        map.once(L.Draw.Event.CREATED, e => {
+          if (drawnRectangle) map.removeLayer(drawnRectangle);
+          drawnRectangle = e.layer;
+          drawnRectangle.addTo(map);
+          const bounds = drawnRectangle.getBounds();
+          highlightedDistricts = [];
+          districtLayers.forEach(dl => {
+            try {
+              if (bounds.intersects(dl.polygon.getBounds())) {
+                highlightDistrict(dl.polygon);
+                highlightedDistricts.push(dl.data);
+              }
+            } catch (err) { /* ignore */ }
+          });
+          updateSelectedAreasList(highlightedDistricts);
+          if (clearBtn) clearBtn.disabled = highlightedDistricts.length === 0;
+        });
+      });
+    }
+
+    // Кнопка очистки
+    if (clearBtn) {
+      clearBtn.addEventListener('click', clearHighlights);
+    }
+
+    // Кнопка поиска
+    if (searchButton) {
+      searchButton.addEventListener('click', searchDistrict);
+    }
+
+    // Поле ввода поиска
+    const acInputEl = document.getElementById('autocomplete');
+    if (acInputEl) {
+      acInputEl.addEventListener('keypress', (e) => { 
+        if (e.key === 'Enter') searchDistrict(); 
+      });
+    }
+
+    // Кнопка геолокации
+    const uaeBounds = L.latLngBounds(L.latLng(22.5, 51.5), L.latLng(26.5, 56.5));
+    if (locateBtn) {
+      locateBtn.addEventListener('click', () => {
+        const spinner = document.getElementById('spinner');
+        if (spinner) spinner.style.display = 'block';
+        locateBtn.classList.add('loading');
+
+        map.locate({ setView: false, maxZoom: 15, enableHighAccuracy: true, timeout: 10000 })
+          .on('locationfound', e => {
+            if (spinner) spinner.style.display = 'none';
+            locateBtn.classList.remove('loading');
+            const userLat = e.latlng.lat, userLng = e.latlng.lng;
+            if (uaeBounds.contains(e.latlng)) {
+              map.flyTo(e.latlng, 15, { animate: true, duration: 1 });
+              L.circle(e.latlng, {
+                radius: e.accuracy / 2,
+                color: '#5b7cfa',
+                fillColor: '#4a67e8',
+                fillOpacity: 0.2
+              }).addTo(map).bindPopup("Вы находитесь здесь (точность ±" + Math.round(e.accuracy) + " метров)").openPopup();
+            } else {
+              const center = map.getCenter();
+              const popup = L.popup({ className: 'uae-alert-popup', closeButton: true })
+                .setLatLng(center)
+                .setContent(`<div class="uae-location-alert"><h3>Вы находитесь за пределами ОАЭ</h3><p>Сервис доступен только на территории Объединённых Арабских Эмиратов</p><p>Ваши координаты: ${userLat.toFixed(4)}, ${userLng.toFixed(4)}</p></div>`)
+                .openOn(map);
+              popup.off('remove');
+            }
+          }).on('locationerror', e => {
+            if (spinner) spinner.style.display = 'none';
+            locateBtn.classList.remove('loading');
+            alert("Не удалось определить ваше местоположение: " + e.message);
+          });
+      });
+    }
+
+    // Удаление районов из списка
+    document.addEventListener('click', function(e) {
+      if (e.target.classList.contains('remove-district-btn')) {
+        const districtName = e.target.getAttribute('data-name');
+        const districtIndex = highlightedDistricts.findIndex(d => d.name === districtName);
+        if (districtIndex !== -1) {
+          const layer = districtLayers.find(dl => dl.data.name === districtName);
+          if (layer) layer.polygon.setStyle({ color: '#999', weight: 1, fillOpacity: 0 });
+          highlightedDistricts.splice(districtIndex, 1);
+          updateSelectedAreasList(highlightedDistricts);
+          if (highlightedDistricts.length === 0) {
+            if (clearBtn) clearBtn.disabled = true;
+            if (drawnRectangle) { map.removeLayer(drawnRectangle); drawnRectangle = null; }
+          }
+        }
+      }
+    });
+  }
+
+  function loadDistrictsData() {
+    const spinner = document.getElementById('spinner');
+    if (spinner) spinner.style.display = 'block';
+    
+    fetch('/districts.json')
+      .then(res => res.json())
+      .then(data => {
+        districts = data;
+        const mainDistricts = filterMainDistricts(data);
+        const names = mainDistricts.map(d => d.name);
+
+        // Инициализация автодополнения
+        initializeAutocomplete(names);
+
+        // Создание полигонов районов
+        createDistrictPolygons(mainDistricts);
+        
+        if (spinner) spinner.style.display = 'none';
+      })
+      .catch(error => {
+        console.error("Ошибка загрузки данных районов:", error);
+        const selectedDistrictsList = document.getElementById('selectedDistrictsList');
+        if (selectedDistrictsList) {
+          selectedDistrictsList.innerHTML = `<li class="empty-state" style="color: #ef4444;"><i class="fas fa-exclamation-circle"></i> Ошибка загрузки данных: ${error.message}</li>`;
+        }
+        if (spinner) spinner.style.display = 'none';
+      });
+  }
+
+  function initializeAutocomplete(names) {
+    try {
+      if (window.autoComplete) {
+        autoCompleteJS = new autoComplete({
+          selector: "#autocomplete",
+          placeHolder: "Поиск района...",
+          data: { src: names, cache: true, filter: (list) => list.sort() },
+          threshold: 1,
+          searchEngine: "strict",
+          resultsList: {
+            element: (list, data) => {
+              if (!data.results.length) {
+                const message = document.createElement("div");
+                message.setAttribute("class", "no_result");
+                message.innerHTML = `<span>Не найдено результатов для "${data.query}"</span>`;
+                list.appendChild(message);
+              }
+            },
+            noResults: true,
+            maxResults: 15,
+            tabSelect: true
+          },
+          resultItem: {
+            element: (item, data) => {
+              item.innerHTML = data.value.replace(new RegExp(data.query, "gi"), match => `<b>${match}</b>`);
+            },
+            highlight: { render: true }
+          },
+          events: {
+            input: {
+              focus: () => { if (autoCompleteJS.input.value.length) autoCompleteJS.start(); },
+              selection: event => {
+                const name = event.detail.selection.value;
+                document.querySelector("#autocomplete").value = name;
+                const match = districtLayers.find(dl => dl.data.name === name);
+                if (match) {
+                  clearHighlights();
+                  highlightDistrict(match.polygon);
+                  map.fitBounds(match.polygon.getBounds(), { padding: [50, 50] });
+                  highlightedDistricts = [match.data];
+                  updateSelectedAreasList(highlightedDistricts);
+                  const clearBtn = document.getElementById('clear-btn');
+                  if (clearBtn) clearBtn.disabled = false;
+                }
+              }
+            }
+          }
+        });
+
+        map.on('click', () => { try { autoCompleteJS.close(); } catch (e) {} });
+      }
+    } catch (err) {
+      console.warn('autoComplete init failed', err);
+    }
+  }
+
+  function createDistrictPolygons(mainDistricts) {
+    const validDistricts = mainDistricts.filter(d => d.boundary && (d.boundary.type === "Polygon" || d.boundary.type === "MultiPolygon"));
+    console.log(`Загружено ${districts.length} районов, отфильтровано до ${validDistricts.length} главных районов`);
+
+    validDistricts.forEach((d, index) => {
+      setTimeout(() => {
+        const polygon = createDistrictPolygon(d);
+        if (polygon) {
+          polygon.addTo(map);
+          const safeUrlName = String(d.name).toLowerCase().replace(/\s+/g, '-').replace(/[^\w-]/g, '');
+          polygon.bindPopup(`
+            <div style="font-weight: 600; margin-bottom: 5px;">${d.name}</div>
+            <div style="display: flex; gap: 5px; margin-top: 10px;">
+              <button style="
+                background: linear-gradient(135deg, var(--primary), var(--secondary));
+                color: white; 
+                border: none;
+                padding: 5px 10px;
+                border-radius: 12px;
+                cursor: pointer;
+                flex: 1;
+                transition: var(--transition-fast);
+              " onclick="window.location.href = '/district/${safeUrlName}'">
+                Подробнее
+              </button>
+            </div>
+          `);
+
+          polygon.on('click', () => {
+            clearHighlights();
+            highlightDistrict(polygon);
+            map.fitBounds(polygon.getBounds(), { padding: [50, 50] });
+            highlightedDistricts = [d];
+            updateSelectedAreasList(highlightedDistricts);
+            const clearBtn = document.getElementById('clear-btn');
+            if (clearBtn) clearBtn.disabled = false;
+            const acEl = document.querySelector("#autocomplete");
+            if (acEl) acEl.value = '';
+          });
+
+          districtLayers.push({ polygon, data: d });
+        }
+      }, index * 5);
+    });
+  }
+
+  // Вспомогательные функции
+  function createDistrictPolygon(district) {
+    if (!district.boundary || !district.boundary.coordinates) {
+      console.warn(`Пропускаем ${district.name} - нет координат`);
+      return null;
+    }
+    
+    const boundaryType = district.boundary.type;
+    const coordinates = district.boundary.coordinates;
+    
+    if (boundaryType === "Point" || boundaryType === "LineString") {
+      console.log(`Пропускаем ${district.name} - тип ${boundaryType}`);
+      return null;
+    }
+    
+    try {
+      let latLngCoords;
+      if (boundaryType === "Polygon") {
+        latLngCoords = convertGeoJSONCoords(coordinates);
+      } else if (boundaryType === "MultiPolygon") {
+        latLngCoords = coordinates.map(polygon => polygon.map(ring => ring.map(coord => [coord[1], coord[0]])));
+      } else {
+        console.warn(`Пропускаем ${district.name} - неизвестный тип: ${boundaryType}`);
+        return null;
+      }
+      
+      const polygon = L.polygon(latLngCoords, {
+        color: '#999',
+        weight: 1,
+        fillOpacity: 0,
+        interactive: true
+      });
+      return polygon;
+    } catch (error) {
+      console.error(`Ошибка при создании полигона для ${district.name}:`, error);
+      return null;
+    }
+  }
+
+  function convertGeoJSONCoords(geojsonCoords) {
+    if (!geojsonCoords) return [];
+    if (Array.isArray(geojsonCoords[0]) && Array.isArray(geojsonCoords[0][0])) {
+      return geojsonCoords.map(polygon => polygon.map(coord => [coord[1], coord[0]]));
+    }
+    return geojsonCoords.map(coord => [coord[1], coord[0]]);
+  }
+
+  function filterMainDistricts(allDistricts) {
+    // Упрощенная фильтрация - возвращаем все районы
+    // Можно добавить более сложную логику позже
+    return allDistricts.filter(d => d.boundary && (d.boundary.type === "Polygon" || d.boundary.type === "MultiPolygon"));
+  }
+
+  function highlightDistrict(layer, color = '#5b7cfa') {
+    layer.setStyle({ color, fillColor: color, fillOpacity: 0.3, weight: 3, dashArray: null });
+    layer.bringToFront();
+  }
+
+  function clearHighlights() {
+    districtLayers.forEach(dl => {
+      if (dl && dl.polygon) dl.polygon.setStyle({ color: '#999', weight: 1, fillOpacity: 0 });
+    });
+    highlightedDistricts = [];
+    updateSelectedAreasList(highlightedDistricts);
+    const clearBtn = document.getElementById('clear-btn');
+    if (clearBtn) clearBtn.disabled = true;
+    const acInput = document.getElementById('autocomplete');
+    if (acInput) acInput.value = '';
+    if (drawnRectangle) {
+      map.removeLayer(drawnRectangle);
+      drawnRectangle = null;
+    }
+  }
+
+  function searchDistrict() {
+    const input = document.getElementById('autocomplete');
+    if (!input) return;
+    const nameRaw = input.value.trim();
+    if (!nameRaw) return;
+    const normalizedQuery = nameRaw.toLowerCase().replace(/\s+/g, '-').replace(/[^\w-]/g, '');
+
+    let match = districtLayers.find(dl => {
+      if (!dl.data || !dl.data.name) return false;
+      const normalizedName = dl.data.name.toLowerCase().replace(/\s+/g, '-').replace(/[^\w-]/g, '');
+      return normalizedName === normalizedQuery || normalizedName.includes(normalizedQuery) || normalizedQuery.includes(normalizedName);
+    });
+
+    if (match) {
+      clearHighlights();
+      highlightDistrict(match.polygon);
+      map.fitBounds(match.polygon.getBounds(), { padding: [50, 50] });
+      highlightedDistricts = [match.data];
+      updateSelectedAreasList(highlightedDistricts);
+      const clearBtn = document.getElementById('clear-btn');
+      if (clearBtn) clearBtn.disabled = false;
+      return;
+    }
+
+    const event = new CustomEvent('autoComplete_noResult', { detail: { query: nameRaw, results: [] } });
+    document.dispatchEvent(event);
+  }
+
+  function updateSelectedAreasList(highlighted) {
+    const selectedDistrictsList = document.getElementById('selectedDistrictsList');
+    if (!selectedDistrictsList) return;
+    
+    requestAnimationFrame(() => {
+      selectedDistrictsList.innerHTML = '';
+      if (!highlighted || highlighted.length === 0) {
+        selectedDistrictsList.innerHTML = '<li class="empty-state">Пока ничего не выделено</li>';
+      } else {
+        highlighted.forEach(d => {
+          const li = document.createElement('li');
+          li.className = 'selected-district-item';
+          li.innerHTML = `
+            <span>${d.name}</span>
+            <button class="remove-district-btn" data-name="${d.name}">×</button>
+          `;
+          selectedDistrictsList.appendChild(li);
+        });
+      }
+    });
+  }
+
+  // Функции для модального окна изображений
+  window.openModal = function(src) {
+    const modal = document.getElementById('imageModal');
+    const modalImg = document.getElementById('modalImage');
+    if (!modal || !modalImg) return;
+    modal.style.display = 'block';
+    modalImg.src = src;
+  };
+
+  window.closeModal = function() {
+    const modal = document.getElementById('imageModal');
+    if (!modal) return;
+    modal.style.display = 'none';
+  };
+
+
+  
   </script>
 </body>
 </html>
