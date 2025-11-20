@@ -1041,7 +1041,7 @@
       </a>
       
       <div class="header-title">
-        <h1>QAS Property Dubai</h1>
+        <h1>SHAMUZZI Analytics</h1>
         <p>Анализ недвижимости</p>
       </div>
     </div>
@@ -1218,6 +1218,11 @@
   const districtsCache = new Map();
   let priceChart = null;
   let propertyTypesChart = null;
+  let currentPeriod = { days: 3 };
+  let currentThreshold = 10;
+  let flatpickrStart, flatpickrEnd;
+  let statisticsChart = null;
+  let chartDataCache = null;
 
   // ======================== INITIALIZATION ========================
   document.addEventListener('DOMContentLoaded', function() {

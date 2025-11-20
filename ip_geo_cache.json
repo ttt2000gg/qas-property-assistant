@@ -12,5 +12,12 @@
     "provider": "Telegram Messenger Inc",
     "region": "England",
     "timezone": "Europe/London"
+  },
+  "149.154.161.248": {
+    "country": "United Kingdom",
+    "city": "London",
+    "provider": "Telegram Messenger San Francisco Network",
+    "region": "England",
+    "timezone": "Europe/London"
   }
 }

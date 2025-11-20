@@ -19,13 +19,19 @@ import glob
 ip_geo_cache = {}
 GEO_CACHE_FILE = "ip_geo_cache.json"
 
-# ДОБАВИТЬ в начало backend.py после импортов
-import json
-import pandas as pd
-from datetime import date, timedelta, datetime
-import os
-from typing import Dict, List, Any
-import re
+
+def is_mobile_device(user_agent: str) -> bool:
+    """Определяет мобильное устройство по User-Agent"""
+    if not user_agent:
+        return False
+    
+    mobile_keywords = [
+        'mobile', 'android', 'iphone', 'ipad', 'ipod', 'blackberry',
+        'webos', 'iemobile', 'opera mini', 'windows phone', 'phone'
+    ]
+    
+    user_agent_lower = user_agent.lower()
+    return any(keyword in user_agent_lower for keyword in mobile_keywords)
 
 class AnalyticsGenerator:
     def __init__(self, output_dir: str = "./analytics_cache"):
@@ -775,22 +781,33 @@ def paginate_data(data: List[Any], page: int, per_page: int) -> Dict[str, Any]:
 
 # Маршруты для HTML страниц
 @app.get("/")
-async def serve_main_page():
-    """Главная страница"""
-    return FileResponse("index.html")
+async def serve_main_page(request: Request):
+    """Главная страница с авто-редиректом на мобильную версию"""
+    user_agent = request.headers.get("user-agent", "")
+    
+    if is_mobile_device(user_agent):
+        return FileResponse("M_index.html")
+    else:
+        return FileResponse("index.html")
 
 @app.get("/analyst")
 async def serve_analyst_page(request: Request):
-    """Страница анализа с поддержкой параметров URL"""
+    """Страница анализа с авто-редиректом на мобильную версию"""
+    user_agent = request.headers.get("user-agent", "")
+    
     # Логируем запрос с параметрами
     client_info = get_client_info(request)
     log_with_client_info(
         logger.info,
-        f"Запрос страницы аналитики с параметрами: {dict(request.query_params)}",
+        f"Запрос страницы аналитики с параметрами: {dict(request.query_params)}, "
+        f"мобильное устройство: {is_mobile_device(user_agent)}",
         request
     )
     
-    return FileResponse("./analyst.html")
+    if is_mobile_device(user_agent):
+        return FileResponse("./M_analyst.html")
+    else:
+        return FileResponse("./analyst.html")
 
 # API маршруты
 @app.post("/api/analyze")
@@ -2631,16 +2648,39 @@ def process_district_properties(df: pd.DataFrame, start_date: date, end_date: da
     return properties
 
 @app.get("/statistics")
-async def serve_statistics_page():
-    """Страница общей статистики"""
-    return FileResponse("statistics.html")
+async def serve_statistics_page(request: Request):
+    """Страница общей статистики с авто-редиректом на мобильную версию"""
+    user_agent = request.headers.get("user-agent", "")
+    
+    if is_mobile_device(user_agent):
+        return FileResponse("M_statistics.html")
+    else:
+        return FileResponse("statistics.html")
+
+@app.get("/info")
+async def serve_info_page(request: Request):
+    """Страница с полной информацией о проекте"""
+    user_agent = request.headers.get("user-agent", "")
+    
+    if is_mobile_device(user_agent):
+        return FileResponse("M_info.html")
+
 
 # Fallback маршрут для SPA (должен быть последним)
 @app.get("/{full_path:path}")
 async def serve_spa(request: Request, full_path: str):
-    if os.path.exists(full_path) and full_path != "main.py":
+    user_agent = request.headers.get("user-agent", "")
+    is_mobile = is_mobile_device(user_agent)
+    
+    # Если файл существует и это не системный файл
+    if os.path.exists(full_path) and full_path not in ["main.py", "backend.py"]:
         return FileResponse(full_path)
-    return FileResponse("index.html")
+    
+    # Для неизвестных путей возвращаем главную страницу соответствующей версии
+    if is_mobile:
+        return FileResponse("M_index.html")
+    else:
+        return FileResponse("index.html")
 
 if __name__ == "__main__":
     logger.info("Запуск объединенного сервера FastAPI")
