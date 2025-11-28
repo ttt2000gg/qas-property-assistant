@@ -16,7 +16,17 @@
   <div class="orb o1" aria-hidden="true"></div>
   <div class="orb o2" aria-hidden="true"></div>
   <div class="noise" aria-hidden="true"></div>
-
+    <!-- Плавающая кнопка действий -->
+  <div class="floating-action-btn" id="action-btn">
+    <i class="fas fa-bolt"></i>
+  </div>
+    <!-- Уведомление -->
+  <div class="notification" id="notification">
+    <div id="notification-message">Уведомление</div>
+    <div class="progress-bar">
+      <div class="progress-fill" id="notification-progress"></div>
+    </div>
+  </div>
   <div class="container">
     <div class="enhanced-topbar">
       <a href="/" class="glow-button">
@@ -187,19 +197,57 @@
     </div>
   </div>
 
-  <!-- Плавающая кнопка действий -->
-  <div class="floating-action-btn" id="action-btn">
-    <i class="fas fa-bolt"></i>
-  </div>
-  
 
-  <!-- Уведомление -->
-  <div class="notification" id="notification">
-    <div id="notification-message">Уведомление</div>
-    <div class="progress-bar">
-      <div class="progress-fill" id="notification-progress"></div>
+
+
+  <div class="export-panel" id="export-panel" style="display: none;">
+    <div class="export-options">
+      <h3 style="margin-bottom: 15px; color: var(--text);">
+        <i class="fas fa-download"></i> Экспорт данных
+      </h3>
+      
+      <div class="export-format-selector">
+        <button class="export-format-btn active" data-format="csv">
+          <i class="fas fa-file-csv"></i> CSV
+        </button>
+        <button class="export-format-btn" data-format="excel">
+          <i class="fas fa-file-excel"></i> Excel
+        </button>
+        <button class="export-format-btn" data-format="json">
+          <i class="fas fa-code"></i> JSON
+        </button>
+        <button class="export-format-btn" data-format="pdf">
+          <i class="fas fa-file-pdf"></i> PDF отчет
+        </button>
+      </div>
+
+      <div class="export-data-selector">
+        <label class="checkbox-label">
+          <input type="checkbox" id="export-overview" checked>
+          <span>Общая статистика</span>
+        </label>
+        <label class="checkbox-label">
+          <input type="checkbox" id="export-districts" checked>
+          <span>Данные по районам</span>
+        </label>
+        <label class="checkbox-label">
+          <input type="checkbox" id="export-properties">
+          <span>Детали по объявлениям</span>
+        </label>
+      </div>
+
+      <div class="export-actions">
+        <button class="glow-button" onclick="generateExport()">
+          <i class="fas fa-download"></i> Скачать
+        </button>
+        <button class="btn-secondary" onclick="hideExportPanel()">
+          Отмена
+        </button>
+      </div>
     </div>
   </div>
+
+
     <!-- Simple District Modal -->
   <div class="district-modal-simple" id="districtModalSimple">
     <div class="district-modal-content-simple">
@@ -692,6 +740,7 @@
       initThresholdSelector();
       initTabs();
       initFloatingButton();
+      initExportFormatButtons(); 
       initDistrictModalSimple();
       initFullAnalyticsButton();
       loadStatistics();
@@ -786,18 +835,627 @@
       });
     }
 
+    let currentExportData = null;
+
+    // Показываем панель экспорта
+    function showExportPanel() {
+      const exportPanel = document.getElementById('export-panel');
+      exportPanel.style.display = 'block';
+      
+      // Сохраняем текущие данные для экспорта
+      currentExportData = prepareExportData();
+    }
+
+    // Скрываем панель экспорта
+    function hideExportPanel() {
+      const exportPanel = document.getElementById('export-panel');
+      exportPanel.style.display = 'none';
+    }
+
+    // Подготовка данных для экспорта
+    function prepareExportData() {
+      const period = window.currentStatisticsPeriod || { days: 3 };
+      const threshold = currentThreshold || 10;
+      
+      return {
+        metadata: {
+          export_date: new Date().toISOString(),
+          period: period,
+          threshold: threshold,
+          source: 'SHAMUZZI Analytics'
+        },
+        overview: getOverviewData(),
+        districts: getDistrictsData(),
+        chart_data: getChartData()
+      };
+    }
+
+    // Получение данных общей статистики
+    function getOverviewData() {
+      return {
+        average_change: parseFloat(document.getElementById('dubai-average-change').textContent.replace('%', '')),
+        significant_districts: parseInt(document.getElementById('significant-districts-count').textContent),
+        all_districts: parseInt(document.getElementById('all-districts-count').textContent),
+        total_changes: parseInt(document.getElementById('total-changes-count').textContent)
+      };
+    }
+
+    // Получение данных по районам
+    function getDistrictsData() {
+      const growingDistricts = Array.from(document.querySelectorAll('#growingDistricts .district-card')).map(card => ({
+        name: card.querySelector('.district-name').textContent.replace(/^\d+\.\s*/, ''),
+        changes: parseInt(card.querySelector('.district-count').textContent),
+        change_percent: parseFloat(card.querySelector('.district-change').textContent.replace('+', '').replace('%', ''))
+      }));
+      
+      const decliningDistricts = Array.from(document.querySelectorAll('#decliningDistricts .district-card')).map(card => ({
+        name: card.querySelector('.district-name').textContent.replace(/^\d+\.\s*/, ''),
+        changes: parseInt(card.querySelector('.district-count').textContent),
+        change_percent: parseFloat(card.querySelector('.district-change').textContent.replace('%', ''))
+      }));
+      
+      return {
+        growing: growingDistricts,
+        declining: decliningDistricts
+      };
+    }
+
+    // Получение данных графика
+    function getChartData() {
+      if (!window.statisticsChart) return null;
+      
+      return {
+        labels: window.statisticsChart.data.labels,
+        datasets: window.statisticsChart.data.datasets.map(dataset => ({
+          label: dataset.label,
+          data: dataset.data
+        }))
+      };
+    }
+
+    // Генерация экспорта
+    async function generateExport() {
+      const format = document.querySelector('.export-format-btn.active').dataset.format;
+      const includeOverview = document.getElementById('export-overview').checked;
+      const includeDistricts = document.getElementById('export-districts').checked;
+      const includeProperties = document.getElementById('export-properties').checked;
+      
+      showNotification(`Генерация ${format.toUpperCase()} файла...`, 3000);
+      
+      try {
+        // Проверяем, есть ли данные для экспорта
+        if (!currentExportData) {
+          currentExportData = prepareExportData();
+        }
+        
+        let blob;
+        let filename;
+        
+        switch (format) {
+          case 'csv':
+            ({ blob, filename } = await generateCSV(includeOverview, includeDistricts, includeProperties));
+            break;
+          case 'excel':
+            ({ blob, filename } = await generateExcel(includeOverview, includeDistricts, includeProperties));
+            break;
+          case 'json':
+            ({ blob, filename } = generateJSON(includeOverview, includeDistricts, includeProperties));
+            break;
+          case 'pdf':
+            ({ blob, filename } = await generatePDF(includeOverview, includeDistricts, includeProperties));
+            break;
+          default:
+            throw new Error(`Неизвестный формат: ${format}`);
+        }
+        
+        if (!blob) {
+          throw new Error('Не удалось сгенерировать файл');
+        }
+        
+        downloadFile(blob, filename);
+        showNotification(`Файл ${filename} успешно скачан!`, 3000);
+        hideExportPanel();
+        
+      } catch (error) {
+        console.error('Export error:', error);
+        showNotification(`Ошибка при генерации файла: ${error.message}`, 5000);
+      }
+    }
+
+    // Генерация CSV
+    async function generateCSV(includeOverview, includeDistricts, includeProperties) {
+      let csvContent = '';
+      const separator = ';'; // Используем точку с запятой для лучшей совместимости с Excel
+      
+      // Заголовок и метаданные
+      csvContent += `SHAMUZZI Analytics - Экспорт данных${separator}\n`;
+      csvContent += `Дата экспорта${separator}${new Date().toLocaleString('ru-RU')}\n`;
+      csvContent += `Период анализа${separator}${getPeriodText()}\n`;
+      csvContent += `Порог изменений${separator}${currentThreshold}\n\n`;
+      
+      // Общая статистика
+      if (includeOverview) {
+        csvContent += `ОБЩАЯ СТАТИСТИКА${separator}\n`;
+        csvContent += `Показатель${separator}Значение\n`;
+        
+        const overview = getOverviewData();
+        csvContent += `Среднее изменение цен${separator}${overview.average_change}%\n`;
+        csvContent += `Значимых районов${separator}${overview.significant_districts}\n`;
+        csvContent += `Всего районов${separator}${overview.all_districts}\n`;
+        csvContent += `Всего изменений${separator}${overview.total_changes}\n\n`;
+      }
+      
+      // Данные по районам
+      if (includeDistricts) {
+        const districtsData = getDistrictsData();
+        
+        // Растущие районы
+        csvContent += `РАСТУЩИЕ РАЙОНЫ${separator}${separator}\n`;
+        csvContent += `№${separator}Район${separator}Изменение цены${separator}Количество изменений\n`;
+        
+        districtsData.growing.forEach((district, index) => {
+          csvContent += `${index + 1}${separator}${district.name}${separator}+${district.change_percent}%${separator}${district.changes}\n`;
+        });
+        
+        csvContent += `\n`;
+        
+        // Падающие районы
+        csvContent += `ПАДАЮЩИЕ РАЙОНЫ${separator}${separator}\n`;
+        csvContent += `№${separator}Район${separator}Изменение цены${separator}Количество изменений\n`;
+        
+        districtsData.declining.forEach((district, index) => {
+          csvContent += `${index + 1}${separator}${district.name}${separator}${district.change_percent}%${separator}${district.changes}\n`;
+        });
+      }
+      
+      // Добавляем BOM для правильного отображения кириллицы в Excel
+      const BOM = '\uFEFF';
+      const blob = new Blob([BOM + csvContent], { 
+        type: 'text/csv;charset=utf-8;' 
+      });
+      
+      const filename = `shamuzzi_analytics_${getFormattedDate()}.csv`;
+      return { blob, filename };
+    }
+
+    // Генерация JSON
+    function generateJSON(includeOverview, includeDistricts, includeProperties) {
+      const exportData = {
+        metadata: {
+          export_date: new Date().toISOString(),
+          export_date_formatted: new Date().toLocaleString('ru-RU'),
+          period: getPeriodText(),
+          threshold: currentThreshold,
+          source: 'SHAMUZZI Analytics'
+        }
+      };
+      
+      if (includeOverview) {
+        exportData.overview = getOverviewData();
+      }
+      
+      if (includeDistricts) {
+        exportData.districts = getDistrictsData();
+      }
+      
+      if (includeProperties) {
+        exportData.properties = currentExportData?.properties || [];
+      }
+      
+      const jsonString = JSON.stringify(exportData, null, 2);
+      const blob = new Blob([jsonString], { type: 'application/json' });
+      const filename = `shamuzzi_analytics_${getFormattedDate()}.json`;
+      
+      return { blob, filename };
+    }
+
+    // Генерация Excel (используем библиотеку)
+    async function generateExcel(includeOverview, includeDistricts, includeProperties) {
+      await loadScript('https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js');
+      
+      const wb = XLSX.utils.book_new();
+      
+      // Метаданные
+      const metadata = [
+        ['SHAMUZZI Analytics - Export Data'],
+        ['Export Date', new Date().toLocaleString('ru-RU')],
+        ['Analysis Period', getPeriodText()],
+        ['Changes Threshold', currentThreshold],
+        ['']
+      ];
+      
+      const metadataWs = XLSX.utils.aoa_to_sheet(metadata);
+      XLSX.utils.book_append_sheet(wb, metadataWs, 'Information');
+      
+      // Общая статистика
+      if (includeOverview) {
+        const overviewData = [
+          ['GENERAL STATISTICS'],
+          ['Metric', 'Value'],
+          ['Average Price Change', `${getOverviewData().average_change}%`],
+          ['Significant Districts', getOverviewData().significant_districts],
+          ['Total Districts', getOverviewData().all_districts],
+          ['Total Changes', getOverviewData().total_changes]
+        ];
+        
+        const overviewWs = XLSX.utils.aoa_to_sheet(overviewData);
+        XLSX.utils.book_append_sheet(wb, overviewWs, 'General Statistics');
+      }
+      
+      // Данные по районам - ИСПРАВЛЯЕМ: проверяем есть ли данные
+      if (includeDistricts) {
+        const districtsData = getDistrictsData();
+        
+        // Растущие районы - только если есть данные
+        if (districtsData.growing && districtsData.growing.length > 0) {
+          const growingData = [
+            ['TOP GROWING DISTRICTS'],
+            ['#', 'District', 'Price Change', 'Number of Changes']
+          ];
+          
+          districtsData.growing.forEach((district, index) => {
+            growingData.push([
+              index + 1,
+              district.name,
+              `+${district.change_percent}%`,
+              district.changes
+            ]);
+          });
+          
+          const growingWs = XLSX.utils.aoa_to_sheet(growingData);
+          XLSX.utils.book_append_sheet(wb, growingWs, 'Growing Districts');
+        }
+        
+        // Падающие районы - только если есть данные
+        if (districtsData.declining && districtsData.declining.length > 0) {
+          const decliningData = [
+            ['TOP DECLINING DISTRICTS'],
+            ['#', 'District', 'Price Change', 'Number of Changes']
+          ];
+          
+          districtsData.declining.forEach((district, index) => {
+            decliningData.push([
+              index + 1,
+              district.name,
+              `${district.change_percent}%`,
+              district.changes
+            ]);
+          });
+          
+          const decliningWs = XLSX.utils.aoa_to_sheet(decliningData);
+          XLSX.utils.book_append_sheet(wb, decliningWs, 'Declining Districts');
+        }
+      }
+      
+      const excelBuffer = XLSX.write(wb, { 
+        bookType: 'xlsx', 
+        type: 'array',
+        bookSST: false 
+      });
+      
+      const blob = new Blob([excelBuffer], { 
+        type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' 
+      });
+      
+      const filename = `shamuzzi_analytics_${getFormattedDate()}.xlsx`;
+      return { blob, filename };
+    }
+
+    // Генерация PDF отчета
+    async function generatePDF(includeOverview, includeDistricts, includeProperties) {
+      try {
+        await loadScript('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');
+        await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
+        
+        const { jsPDF } = window.jspdf;
+        const pdf = new jsPDF();
+        
+        const getEnglishText = (russianText) => {
+          const translations = {
+            'SHAMUZZI Analytics - Отчет': 'SHAMUZZI Analytics - Report',
+            'Дата генерации': 'Generated',
+            'Период анализа': 'Analysis Period', 
+            'Порог изменений': 'Changes Threshold',
+            'Общая статистика': 'General Statistics',
+            'Среднее изменение цен': 'Average Price Change',
+            'Значимых районов': 'Significant Districts',
+            'Всего районов': 'Total Districts',
+            'Всего изменений': 'Total Changes',
+            'Топ растущих районов': 'Top Growing Districts',
+            'Топ падающих районов': 'Top Declining Districts',
+            'изменений': 'changes',
+            'Динамика среднего изменения цен в Дубае': 'Dubai Average Price Change Dynamics'
+          };
+          return translations[russianText] || russianText;
+        };
+
+        // Заголовок
+        pdf.setFontSize(20);
+        pdf.setTextColor(59, 130, 246);
+        pdf.text('SHAMUZZI Analytics - Report', 20, 30);
+        
+        // Метаданные
+        pdf.setFontSize(12);
+        pdf.setTextColor(100, 100, 100);
+        pdf.text(`${getEnglishText('Дата генерации')}: ${new Date().toLocaleString('ru-RU')}`, 20, 45);
+        pdf.text(`${getEnglishText('Период анализа')}: ${getPeriodText()}`, 20, 55);
+        pdf.text(`${getEnglishText('Порог изменений')}: ${currentThreshold}`, 20, 65);
+        
+        let yPosition = 80;
+
+        // Общая статистика
+        if (includeOverview) {
+          pdf.setFontSize(16);
+          pdf.setTextColor(0, 0, 0);
+          pdf.text(getEnglishText('Общая статистика'), 20, yPosition);
+          yPosition += 20;
+          
+          const overview = getOverviewData();
+          pdf.setFontSize(12);
+          
+          const stats = [
+            `${getEnglishText('Среднее изменение цен')}: ${overview.average_change}%`,
+            `${getEnglishText('Значимых районов')}: ${overview.significant_districts}`,
+            `${getEnglishText('Всего районов')}: ${overview.all_districts}`,
+            `${getEnglishText('Всего изменений')}: ${overview.total_changes}`
+          ];
+          
+          stats.forEach(stat => {
+            pdf.text(stat, 25, yPosition);
+            yPosition += 10;
+          });
+          
+          yPosition += 10;
+        }
+
+        // График - ПРОСТОЙ РАБОЧИЙ ВАРИАНТ
+        const chartCanvas = document.getElementById('price-chart');
+        if (chartCanvas) {
+          try {
+            console.log('🔄 Пытаемся захватить график...');
+            
+            // Просто делаем скриншот как есть
+            const chartImage = await html2canvas(chartCanvas, {
+              scale: 1,
+              useCORS: true,
+              logging: true,
+              backgroundColor: null // Прозрачный фон
+            });
+            
+            console.log('✅ График захвачен, добавляем в PDF...');
+            
+            pdf.setFontSize(14);
+            pdf.setTextColor(0, 0, 0);
+            pdf.text(getEnglishText('Динамика среднего изменения цен в Дубае'), 20, yPosition);
+            yPosition += 15;
+            
+            const imgData = chartImage.toDataURL('image/png');
+            const imgWidth = 170;
+            const imgHeight = 80;
+            
+            pdf.addImage(imgData, 'PNG', 20, yPosition, imgWidth, imgHeight);
+            yPosition += imgHeight + 20;
+            
+            console.log('✅ График добавлен в PDF');
+            
+          } catch (chartError) {
+            console.error('❌ Ошибка захвата графика:', chartError);
+            pdf.text('Chart not available for export', 20, yPosition);
+            yPosition += 15;
+          }
+        } else {
+          console.log('❌ Canvas графика не найден');
+          pdf.text('Chart canvas not found', 20, yPosition);
+          yPosition += 15;
+        }
+
+        // Данные по районам
+        if (includeDistricts) {
+          const districtsData = getDistrictsData();
+          
+          // Растущие районы
+          if (districtsData.growing && districtsData.growing.length > 0) {
+            if (yPosition > 180) {
+              pdf.addPage();
+              yPosition = 20;
+            }
+            
+            pdf.setFontSize(16);
+            pdf.setTextColor(0, 150, 0);
+            pdf.text(getEnglishText('Топ растущих районов'), 20, yPosition);
+            yPosition += 15;
+            
+            pdf.setFontSize(10);
+            districtsData.growing.forEach((district, index) => {
+              if (yPosition > 270) {
+                pdf.addPage();
+                yPosition = 20;
+              }
+              
+              const districtText = `${index + 1}. ${district.name}: +${district.change_percent}% (${district.changes} ${getEnglishText('изменений')})`;
+              pdf.text(districtText, 25, yPosition);
+              yPosition += 8;
+            });
+            
+            yPosition += 10;
+          }
+          
+          // Падающие районы
+          if (districtsData.declining && districtsData.declining.length > 0) {
+            if (yPosition > 200) {
+              pdf.addPage();
+              yPosition = 20;
+            }
+            
+            pdf.setFontSize(16);
+            pdf.setTextColor(200, 0, 0);
+            pdf.text(getEnglishText('Топ падающих районов'), 20, yPosition);
+            yPosition += 15;
+            
+            pdf.setFontSize(10);
+            districtsData.declining.forEach((district, index) => {
+              if (yPosition > 270) {
+                pdf.addPage();
+                yPosition = 20;
+              }
+              
+              const districtText = `${index + 1}. ${district.name}: ${district.change_percent}% (${district.changes} ${getEnglishText('изменений')})`;
+              pdf.text(districtText, 25, yPosition);
+              yPosition += 8;
+            });
+          }
+        }
+        
+        const blob = pdf.output('blob');
+        const filename = `shamuzzi_analytics_report_${getFormattedDate()}.pdf`;
+        
+        return { blob, filename };
+        
+      } catch (error) {
+        console.error('PDF generation error:', error);
+        throw new Error('Failed to generate PDF report');
+      }
+    }
+
+    function debugExport() {
+      console.log('=== DEBUG EXPORT ===');
+      console.log('1. Проверяем панель экспорта:', document.getElementById('export-panel'));
+      console.log('2. Проверяем кнопки форматов:', document.querySelectorAll('.export-format-btn').length);
+      console.log('3. Проверяем чекбоксы:', {
+        overview: document.getElementById('export-overview').checked,
+        districts: document.getElementById('export-districts').checked,
+        properties: document.getElementById('export-properties').checked
+      });
+      console.log('4. Проверяем данные:', currentExportData);
+      console.log('5. Проверяем функцию prepareExportData:', typeof prepareExportData);
+      
+      // Тестируем подготовку данных
+      const testData = prepareExportData();
+      console.log('6. Тестовые данные:', testData);
+    }
+
+    // Вспомогательные функции
+    function downloadFile(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function loadScript(src) {
+      return new Promise((resolve, reject) => {
+        if (document.querySelector(`script[src="${src}"]`)) {
+          resolve();
+          return;
+        }
+        
+        const script = document.createElement('script');
+        script.src = src;
+        script.onload = resolve;
+        script.onerror = reject;
+        document.head.appendChild(script);
+      });
+    }
+
+    function getFormattedDate() {
+      return new Date().toISOString().slice(0, 10).replace(/-/g, '');
+    }
+
+    function getPeriodText() {
+      const period = window.currentStatisticsPeriod;
+      if (!period) return 'Unknown period';
+      
+      if (period.days) {
+        return `Last ${period.days} days`;
+      } else if (period.start_date && period.end_date) {
+        return `${period.start_date} - ${period.end_date}`;
+      } else {
+        return 'Custom period';
+      }
+    }
+
     function initFloatingButton() {
       const actionBtn = document.getElementById('action-btn');
       
+      // Создаем контекстное меню
+      const actionMenu = document.createElement('div');
+      actionMenu.className = 'floating-action-menu';
+      actionMenu.innerHTML = `
+          <div class="action-menu-item" onclick="showExportPanel()">
+              <i class="fas fa-download"></i>
+              <span>Экспорт данных</span>
+          </div>
+          <div class="action-menu-item" onclick="generateQuickReport()">
+              <i class="fas fa-file-pdf"></i>
+              <span>Быстрый отчет</span>
+          </div>
+      `;
+      document.body.appendChild(actionMenu);
+      
+      let menuVisible = false;
+      
       actionBtn.addEventListener('click', () => {
-        // Показать меню действий
-        showNotification('Экспорт данных в процессе...', 3000);
-        
-        // Имитация экспорта
-        setTimeout(() => {
-          showNotification('Данные успешно экспортированы!', 3000);
-        }, 3200);
+          menuVisible = !menuVisible;
+          actionMenu.classList.toggle('visible', menuVisible);
       });
+      
+      // Закрытие меню при клике вне его
+      document.addEventListener('click', (e) => {
+          if (!actionBtn.contains(e.target) && !actionMenu.contains(e.target)) {
+              menuVisible = false;
+              actionMenu.classList.remove('visible');
+          }
+      });
+      
+      // Закрытие меню при скролле
+      window.addEventListener('scroll', () => {
+          menuVisible = false;
+          actionMenu.classList.remove('visible');
+      });
+  }
+
+    function initExportFormatButtons() {
+      document.querySelectorAll('.export-format-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+          document.querySelectorAll('.export-format-btn').forEach(b => b.classList.remove('active'));
+          this.classList.add('active');
+        });
+      });
+    }
+
+    // Функция быстрого отчета
+    function generateQuickReport() {
+      document.getElementById('export-overview').checked = true;
+      document.getElementById('export-districts').checked = true;
+      document.getElementById('export-properties').checked = false;
+      
+      const pdfBtn = document.querySelector('.export-format-btn[data-format="pdf"]');
+      document.querySelectorAll('.export-format-btn').forEach(btn => btn.classList.remove('active'));
+      pdfBtn.classList.add('active');
+      
+      showExportPanel();
+    }
+
+    // Функция шаринга
+    function shareAnalytics() {
+      const periodText = getPeriodText();
+      const text = `Аналитика рынка недвижимости Дубая за ${periodText} | SHAMUZZI Analytics`;
+      
+      if (navigator.share) {
+        navigator.share({
+          title: 'SHAMUZZI Analytics',
+          text: text,
+          url: window.location.href
+        });
+      } else {
+        // Fallback - копирование в буфер обмена
+        navigator.clipboard.writeText(`${text}\n${window.location.href}`);
+        showNotification('Ссылка скопирована в буфер обмена!', 3000);
+      }
     }
 
     function loadStatistics() {
@@ -836,66 +1494,7 @@
       fetchStatistics(currentPeriod);
     }
 
-    async function fetchStatistics(periodData) {
-      console.log('🔄 Начало загрузки статистики...');
-      const requestData = {
-        ...periodData,
-        min_changes_threshold: currentThreshold
-      };
-      // Показываем загрузку с анимацией прогресса
-      document.getElementById('loading').style.display = 'block';
-      document.getElementById('results').style.display = 'none';
-      
-      const progressFill = document.getElementById('progress-fill');
-      progressFill.style.width = '0%';
-      
-      // Имитация прогресса загрузки
-      let progress = 0;
-      const progressInterval = setInterval(() => {
-        progress += Math.random() * 10;
-        if (progress > 90) progress = 90;
-        progressFill.style.width = `${progress}%`;
-      }, 200);
-      
-      // Обновляем статус
-      updateElement('period-info', '<div class="muted">🔄 Загрузка данных...</div>');
-
-      try {
-        const response = await fetch('/api/statistics/price-changes', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify(requestData)
-        });
-        
-        console.log('📡 Ответ сервера:', response.status);
-        
-        if (!response.ok) {
-          throw new Error(`Ошибка сервера: ${response.status}`);
-        }
-        
-        const data = await response.json();
-        console.log('📊 Данные получены:', data);
-        
-        // Завершаем анимацию прогресса
-        clearInterval(progressInterval);
-        progressFill.style.width = '100%';
-        
-        setTimeout(() => {
-          displayPriceChangesStatistics(data);
-        }, 500);
-        
-      } catch (error) {
-        console.error('❌ Ошибка загрузки статистики:', error);
-        clearInterval(progressInterval);
-        showError('Не удалось загрузить статистику: ' + error.message);
-      } finally {
-        setTimeout(() => {
-          document.getElementById('loading').style.display = 'none';
-        }, 500);
-      }
-    }
+    
 
     // Функция для загрузки реального количества объявлений
     async function loadRealPropertiesCount(districtName) {
@@ -932,7 +1531,12 @@
         const firstDistrict = data.growing_districts[0];
         console.log('📈 ПЕРВЫЙ растущий район (все поля):', firstDistrict);
         console.log('📈 Все поля первого района:', Object.keys(firstDistrict));
-        
+        console.log('Growing districts:', data.growing);
+        console.log('Declining districts:', data.declining);
+        console.log('Total growing:', data.growing.length);
+        console.log('Total declining:', data.declining.length);
+        console.log('DOM elements - growing:', document.querySelectorAll('#growingDistricts .district-card').length);
+        console.log('DOM elements - declining:', document.querySelectorAll('#decliningDistricts .district-card').length);
         // Проверим все возможные поля с количеством
         const countFields = ['changes_count', 'total_price_changes', 'count', 'total_changes', 'price_changes_count'];
         countFields.forEach(field => {
@@ -940,6 +1544,7 @@
             console.log(`📈 Поле "${field}":`, firstDistrict[field]);
           }
         });
+
       }
       
       if (data.all_districts_sorted && data.all_districts_sorted.length > 0) {
@@ -957,6 +1562,18 @@
           console.log(`📊 Районов с ≥${threshold} изменениями: ${count}`);
         });
       }
+      console.log('=== DEBUG CHART ===');
+      const chartCanvas = document.getElementById('price-chart');
+      console.log('Chart canvas:', chartCanvas);
+      console.log('Chart exists:', !!chartCanvas);
+      console.log('Chart visible:', chartCanvas ? window.getComputedStyle(chartCanvas).display !== 'none' : false);
+      console.log('Chart dimensions:', chartCanvas ? `${chartCanvas.width}x${chartCanvas.height}` : 'N/A');
+      console.log('Statistics chart object:', window.statisticsChart);
+      
+      // Проверим родительский контейнер
+      const chartContainer = document.getElementById('chart-container');
+      console.log('Chart container:', chartContainer);
+      console.log('Chart container visible:', chartContainer ? window.getComputedStyle(chartContainer).display !== 'none' : false);
     }
     
     let currentThreshold = 10;

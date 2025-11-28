@@ -1900,27 +1900,30 @@
       
       /* Floating Action Button */
       .floating-action-btn {
-        position: fixed;
-        bottom: 30px;
-        right: 30px;
-        width: 60px;
-        height: 60px;
-        border-radius: 50%;
-        background: var(--gradient-primary);
-        color: white;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        cursor: pointer;
-        box-shadow: var(--shadow-lg), var(--glow-primary);
-        z-index: 1000;
-        transition: all 0.3s ease;
-        animation: pulse 2s infinite;
+          position: fixed;
+          bottom: 30px;
+          right: 30px;
+          width: 60px;
+          height: 60px;
+          border-radius: 50%;
+          background: var(--gradient-primary);
+          color: white;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          cursor: pointer;
+          box-shadow: var(--shadow-lg), var(--glow-primary);
+          z-index: 10000;
+          transition: all 0.3s ease;
+          border: none;
+          animation: pulse 2s infinite;
       }
+
       
       .floating-action-btn:hover {
-        transform: scale(1.1) rotate(90deg);
-        box-shadow: 0 10px 25px rgba(91, 124, 250, 0.5), var(--glow-primary);
+          transform: scale(1.1) rotate(90deg);
+          box-shadow: 0 10px 25px rgba(91, 124, 250, 0.5), var(--glow-primary);
+          animation: none;
       }
       
       /* Notifications */
@@ -2025,12 +2028,7 @@
           justify-content: center;
         }
         
-        .floating-action-btn {
-          bottom: 20px;
-          right: 20px;
-          width: 50px;
-          height: 50px;
-        }
+
         
         .tab-enhanced {
           flex-direction: column;
@@ -2578,4 +2576,130 @@
       height: 100% !important;
       display: block;
       overflow: visible !important;
+    }
+
+    /* Стили для панели экспорта */
+    .export-panel {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      z-index: 1000;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      backdrop-filter: blur(10px);
+      min-width: 400px;
+    }
+
+    .export-format-selector {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .export-format-btn {
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg);
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .export-format-btn.active {
+      border-color: var(--primary);
+      background: rgba(59, 130, 246, 0.1);
+      color: var(--primary);
+    }
+
+    .export-format-btn:hover {
+      border-color: var(--primary);
+    }
+
+    .export-data-selector {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .checkbox-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .checkbox-label input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+    }
+
+    .export-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+    }
+
+    .btn-secondary {
+      padding: 10px 20px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: transparent;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    /* Стили для контекстного меню */
+    .floating-action-menu {
+        position: fixed;
+        bottom: 100px;
+        right: 30px;
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 10px;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+        backdrop-filter: blur(10px);
+        z-index: 10001;
+        opacity: 0;
+        transform: translateY(10px);
+        transition: all 0.3s ease;
+        min-width: 200px;
+    }
+
+    .floating-action-menu.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .action-menu-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 15px;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: background 0.3s ease;
+        white-space: nowrap;
+        color: var(--text);
+        text-decoration: none;
+    }
+
+    .action-menu-item:hover {
+      background: rgba(59, 130, 246, 0.1);
+    }
+
+    .action-menu-item i {
+      width: 20px;
+      text-align: center;
     }

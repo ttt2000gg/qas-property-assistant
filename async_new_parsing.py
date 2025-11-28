@@ -1,3 +1,4 @@
+
 import aiohttp
 import asyncio
 from aiohttp import TCPConnector, ClientTimeout
@@ -23,7 +24,7 @@ import re
 from typing import Dict, List, Any
 import json
 
-PARSE_START_TIME = "12:04"
+PARSE_START_TIME = "20:38"
 
 logging.basicConfig(
     level=logging.INFO,
@@ -49,8 +50,8 @@ stats = {
 }
 
 class AnalyticsGenerator:
-    def __init__(self, consolidated_file: str = "csv_data/changes/price_changes.csv", 
-                 output_dir: str = "./analytics_cache"):
+    def __init__(self, consolidated_file: str = "csv_data/changes/price_changes.csv",
+                 output_dir: str = "analytics_cache"):
         self.consolidated_file = consolidated_file
         self.output_dir = output_dir
         os.makedirs(output_dir, exist_ok=True)
@@ -430,6 +431,7 @@ def clean_price(price):
         return price
 
 def create_empty_csv_files():
+    # ИСПРАВЛЕН ПУТЬ
     changes_dir = "csv_data/changes"
     os.makedirs(changes_dir, exist_ok=True)
     files_columns = {
@@ -452,6 +454,7 @@ def save_data(data, filename):
             return False
         df = pd.DataFrame(data)
         df = df.drop_duplicates()
+        # ИСПРАВЛЕН ПУТЬ
         os.makedirs('csv_data', exist_ok=True)
         df.to_csv(filename, index=False, encoding='utf-8')
         logger.info(f'Данные сохранены: {filename} (объектов: {len(df)})')
@@ -848,14 +851,12 @@ def print_examples(result_data, count=5):
 
 def analyze_property_data():
     """
-    Основная функция анализа данных (заменена на версию из anal_itik.py)
+    Основная функция анализа данных
     """
     create_empty_csv_files()
     
-    # Директория с CSV файлами
+    # ИСПРАВЛЕНЫ ПУТИ
     csv_directory = "csv_data"
-    
-    # Выходной файл
     output_file = "csv_data/changes/price_changes.csv"
     
     logger.info("Анализ изменения цен в объявлениях...")
@@ -878,17 +879,20 @@ def filter_by_keyword(df, keyword):
 
 def changes():
     create_empty_csv_files()
-    palm_keywords = load_keywords_from_json("./districts_data.json")
+    # ИСПРАВЛЕН ПУТЬ
+    palm_keywords = load_keywords_from_json("districts_data.json")
     if not palm_keywords:
         logger.error("Нет ключевых слов для фильтрации")
         return
     logger.info("Загрузка исходных таблиц...")
+    # ИСПРАВЛЕН ПУТЬ
     changes_dir = "csv_data/changes"
     try:
         df_updated = pd.read_csv(os.path.join(changes_dir, "price_changes.csv"))
     except (pd.errors.EmptyDataError, FileNotFoundError):
         df_updated = pd.DataFrame(columns=['title', 'price', 'currency', 'location', 'bedrooms', 'bathrooms', 'size', 'property_type', 'url', 'lat', 'lon', 'changes', 'procentage'])
-    output_dir = "./csv_data/csv_analytics"
+    # ИСПРАВЛЕН ПУТЬ
+    output_dir = "csv_data/csv_analytics"
     os.makedirs(output_dir, exist_ok=True)
     logger.info(f"Папка для результатов: {output_dir}")
     logger.info(f"Начинаем обработку {len(palm_keywords)} ключевых слов...")
@@ -918,6 +922,7 @@ async def run_fast_parsing_cycle():
         
         # 2. СОХРАНЕНИЕ СЫРЫХ ДАННЫХ
         current_date = datetime.now().strftime("%Y-%m-%d")
+        # ИСПРАВЛЕН ПУТЬ
         csv_filename = f'csv_data/{current_date}.csv'
         save_data(listings, csv_filename)
         logger.info(f"Сырые данные сохранены в: {csv_filename}")
@@ -928,7 +933,8 @@ async def run_fast_parsing_cycle():
         logger.info("Анализ изменений цен завершен")
         
         # 4. РАЗДЕЛЕНИЕ ПО РАЙОНАМ
-        if os.path.exists("districts_data.json"):
+        # ИСПРАВЛЕН ПУТЬ
+        if os.path.exists("/qas/districts_data.json"):
             logger.info("Запуск фильтрации изменений по районам...")
             changes()
             logger.info("Фильтрация по районам завершена")
@@ -1016,4 +1022,4 @@ if __name__ == "__main__":
         while True:
             time.sleep(3600)
     except KeyboardInterrupt:
-        logger.info("Планировщик остановлен пользователем")
+        logger.info("Планировщик остановен пользователем")
