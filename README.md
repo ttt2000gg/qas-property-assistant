@@ -1,8 +1,14 @@
 # QAS Property Assistant
 
-> **Automated Real Estate Data Scraping & Production Analytics Engine**
+> **Commercial MVP of an analytics platform for the UAE (Dubai) real estate market. The system addresses the need for daily price monitoring, market trend identification, and the provision of interactive analytics to investors and real estate agents.**
 
-Production-ready A service system for the automated collection, parsing, and processing of real estate data, and its distribution via a Telegram bot. The project is deployed on a Linux server using containerization and system services.
+### Key Capabilities & Architecture:
+* **High-Load Scraping Engine:** Automated daily collection and normalization of data on hundreds of properties (apartments, villas, commercial units), including prices, floor areas, locations, and property specifications.
+* **Analytical Engine & Market Intelligence:** Price dynamics tracking algorithm—automatically identifying properties with rising or falling prices, calculating average prices by district, and filtering for new and delisted listings.
+* **Multi-Format Reporting & Visualization:** Generation of Excel and PDF reports, plus data preparation for dashboards featuring interactive graphs and charts.
+* **Geospatial Analytics:** Interactive map with building/complex-level detail, featuring color-coded price trends and marker-based highlighting.
+* **Notifications & Integrations:** Telegram bot for sending real-time alerts regarding significant price fluctuations.
+* **AI Roadmap (Planned):** Architectural preparation for integrating an LLM-based assistant to enable predictive price analysis and intelligent database search capabilities.
 
 ---
 
@@ -46,6 +52,8 @@ sudo docker run --rm --network host --name qas-shmurik \
   --volume /var/log/qas:/var/log/qas \
   qas:0.1 python shmurik_full.py
 
+---
+
 ### 2. Server Setup (Systemd Services & Cron)
 
 **Initial setup on a clean server:**
@@ -80,6 +88,8 @@ systemctl reload crond.service
 ln -s /var/qas/etc/systemd/system/hiddify.service /etc/systemd/system/hiddify.service
 systemctl daemon-reload
 
+---
+
 ### 3. Nginx Setup
 cd etc/nginx
 mkdir -p /var/log/nginx
@@ -92,6 +102,8 @@ ln -s /var/qas/etc/systemd/system/nginx.service /etc/systemd/system/nginx.servic
 systemctl daemon-reload
 systemctl enable nginx.service
 systemctl start nginx.service
+
+---
 
 ### 4. Data Processing Pipelines (excel_data)
 
@@ -108,6 +120,8 @@ docker ps -a
 
 **(After a code change, the database is now stored in JSON format.)**
 
+---
+
 ### 5. Deployment Updates & Data Backup
 
 **Updating code on the server:**
@@ -118,10 +132,11 @@ git pull
 systemctl restart qas-backend.service
 
 **Creating and downloading a database archive locally:**
-# On the server:
+
+**On the server:**
 tar -czf csv_data.tgz csv_data/
 
-# Locally:
+**Locally:**
 scp 44.236.73.58:/var/qas/csv_data.tgz .
 tar xzf csv_data.tgz
 
