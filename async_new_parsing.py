@@ -1,4 +1,3 @@
-
 import aiohttp
 import asyncio
 from aiohttp import TCPConnector, ClientTimeout
@@ -24,7 +23,7 @@ import re
 from typing import Dict, List, Any
 import json
 
-PARSE_START_TIME = "20:38"
+PARSE_START_TIME = "14:02"
 
 logging.basicConfig(
     level=logging.INFO,

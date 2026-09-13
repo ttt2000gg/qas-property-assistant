@@ -230,10 +230,10 @@ def print_examples(result_data, count=5):
 
 def main():
     # Директория с CSV файлами
-    csv_directory = "/home/t2g/Codes/work/qas_property/csv_data"
+    csv_directory = "./csv_data"
     
     # Выходной файл
-    output_file = "/home/t2g/Codes/work/qas_property/csv_data/changes/price_changes.csv"
+    output_file = "./csv_data/changes/price_changes.csv"
     
     print("Анализ изменения цен в объявлениях...")
     print("=" * 50)
